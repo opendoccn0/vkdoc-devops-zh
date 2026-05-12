@@ -1,0 +1,1852 @@
+- "\n![A978-1-4842-3024-4_CoverFigure.jpg](img/A978-1-4842-3024-4_CoverFigure.jpg)\n\
+  \nSenthil Kumaran S.  \n实用 LXC 与 LXD  \n用于虚拟化和编排的 Linux 容器\n\n![A441185_1_En_BookFrontmatter_Figa_HTML.png](img/A441185_1_En_BookFrontmatter_Figa_HTML.png)\n\
+  \n本书作者引用的任何源代码或其他补充材料，读者均可通过 GitHub 在本书的产品页面上获取，该页面位于 [`www.apress.com/978-1-4842-3023-7`](http://www.apress.com/978-1-4842-3023-7)。如需更详细信息，请访问\
+  \ [`http://www.apress.com/source-code`](http://www.apress.com/source-code)。\n\n\
+  ISBN 978-1-4842-3023-7  \n电子书 ISBN 978-1-4842-3024-4  \n[`doi.org/10.1007/978-1-4842-3024-4`](https://doi.org/10.1007/978-1-4842-3024-4)\n\
+  \n美国国会图书馆控制编号：2017953000\n\n© Senthil Kumaran S. 2017  \n本作品受版权保护。出版商保留所有权利，涉及全部或部分材料的翻译、重印、插图复用、朗诵、广播、微缩复制或以任何其他物理形式的复制、传输或信息存储与检索、电子改编、计算机软件，或目前已知或未来开发的任何相似或不同方法。\n\
+  \n本书中可能出现的商标名称、徽标和图片。我们未在每次出现商标名称、徽标或图片时使用商标符号，而是仅以编辑方式使用这些名称、徽标和图片，以维护商标所有者的利益，且无意侵犯商标权。本出版物中使用的商品名称、商标、服务标志及类似术语，即使未明确标注，也不应被视为对其是否受所有权保护的立场表达。\n\
+  \n尽管本书出版时的建议和信息据信真实准确，但作者、编辑和出版商均不对可能存在的任何错误或遗漏承担法律责任。出版商对本书内容不作任何明示或暗示的担保。\n\n\
+  采用无酸纸印刷  \n本书全球图书发行业务由 Springer Science+Business Media New York 负责，地址：233 Spring\
+  \ Street, 6th Floor, New York, NY 10013。电话：1-800-SPRINGER，传真：(201) 348-4505，电子邮件：orders-ny@springer-sbm.com，或访问\
+  \ www.springeronline.com。  \nApress Media, LLC 是加利福尼亚有限责任公司，其唯一成员（所有者）为 Springer\
+  \ Science + Business Media Finance Inc (SSBM Finance Inc)。SSBM Finance Inc 是特拉华州公司。\n\
+  \n献给我的父亲，他教会了我“B.B. Roy of Great Britain Has a Very Good Wife.”\n\n## 致谢\n\n在过去的\
+  \ 5 年中，我几乎从项目初期就一直参与 Linaro 自动化验证架构（`LAVA`）项目。在 `LAVA` 项目中引入 Linux 容器（`LXC`）解决了许多难以处理或复杂的用例。我在\
+  \ `LAVA` 中使用 `LXC` 获得的经验是撰写本书的主要原因。\n\n我要感谢 Linaro Ltd. 的 `LAVA` 项目负责人 Neil Williams，当我在提出撰写本书的想法时，他给了我支持。Steve\
+  \ McIntyre 立即接受了担任本书技术审阅者的邀请，他以非凡的细心和投入提供了许多重要的技术建议，使本书得以形成今天的面貌。我还要感谢 Stephane\
+  \ Graber 关于该主题的精彩文档，正是通过这些文档，我开始学习 `LXC` 和 `LXD`。\n\n感谢 Apress 收购编辑 Nikhil Karkal，他从选择本书的主题/创意开始，就给予我机会和完全的自由。来自\
+  \ Apress 的 Matthew Moodie 和 Prachi Mehta 帮助我规划和组织了各章节，并为按计划实现本书发挥了关键作用。\n\n我要感谢我的家人和朋友，他们是我在人生道路上追求目标的主要鼓励来源。特别感谢我的妻子，她虽出身医学背景，却仍然耐心倾听我（通常在深夜）关于\
+  \ Linux 容器的无尽絮叨，以及我对本书每一个字句的叙述。\n\n\n"
+- "# 目录\n\n- 第 1 章：Linux 容器简介 1\n    - 容器的定义 2\n    - 容器的发展历史 3\n    - 支持容器的特性 4\n\
+  \        - 控制组（Cgroups） 4\n        - 命名空间（Namespaces） 6\n        - 文件系统或根文件系统（rootfs）\
+  \ 8\n        - 本章小结 9\n- 第 2 章：安装 11\n    - LXC 安装 11\n    - 在 Ubuntu 上安装 LXC 12\n\
+  \    - LXC 默认配置 15\n    - LXC 的网络设置 15\n    - LXD 安装 18\n    - LXD 对 LXC 的要求 18\n\
+  \    - 在 Ubuntu 上安装 LXD 19\n    - 本章小结 21\n- 第 3 章：LXC 与 LXD 快速入门 23\n    - 使用 LXC\
+  \ 23\n        - 模板 23\n        - 基本用法 24\n    - 使用 LXD 34\n        - 使用远程 LXD 作为镜像服务器\
+  \ 34\n        - 使用内置远程仓库 35\n        - 手动导入镜像 35\n        - 使用 LXD 运行你的第一个容器 35\n\
+  \        - 本章小结 38\n- 第 4 章：LXC 与 LXD 资源 39\n    - 默认 LXC 模板 39\n    - 下载模板 39\n\
+  \    - 特定发行版的模板 43\n    - LXD 镜像 49\n    - LXD 镜像格式 49\n    - 使用 LXD 镜像 53\n   \
+  \ - 本章小结 58\n- 第 5 章：常见的虚拟化和编排工具 59\n    - libvirt 59\n        - 启动容器 62\n     \
+  \   - 连接到容器控制台 62\n        - 监控容器资源利用率 64\n        - 重启容器 64\n        - 停止和销毁容器\
+  \ 64\n        - 从 libvirt 中取消定义或删除容器 65\n        - 虚拟机管理器图形界面 65\n    - LXC 与 SaltStack\
+  \ 74\n        - Salt Master 设置 75\n        - 远程 Salt Minion 设置 77\n        - Salt\
+  \ LXC 管理 80\n    - LXC 与 Vagrant 82\n    - LXD-WebGUI 85\n        - LXD 配置 89\n\
+  \        - 使用 LXD-WebGUI 92\n    - 本章小结 95\n- 第 6 章：使用案例 97\n    - 使用 Pelican 静态站点生成器\
+  \ 98\n    - 在 LXC 内运行 Android CTS 102\n    - 在 LXC 中运行单元测试 108\n    - 在 LXC 内运行应用程序\
+  \ 109\n    - 使用 LXC 部署 Memcached 实例 110\n    - 使用 LXD 进行实时迁移 113\n    - 运行其他架构 118\n\
+  \        - armhf 容器 119\n        - ppc64el 容器 122\n        - 在 LXC 中启动虚拟机镜像 123\n\
+  \    - 将 JuJu 与 LXD 结合使用 126\n    - 本章小结 144\n- 第 7 章：容器与安全 145\n    - 控制组（Cgroups）\
+  \ 145\n    - 权限能力 146\n    - AppArmor 146\n    - SELinux 147\n    - Seccomp 147\n\
+  \    - 用户命名空间 148\n    - 特权容器 148\n    - 非特权容器 148\n    - 容器与物联网（IoT） 149\n    -\
+  \ 案例分析：Ubuntu Snappy Core 151\n    - 本章小结 155\n\n索引 157\n\n**内容概要**\n\n关于作者 xi \
+  \ \n关于技术审校者 xiii  \n致谢 xv  \n第 1 章：Linux 容器简介 1  \n第 2 章：安装 11  \n第 3 章：LXC 与 LXD\
+  \ 快速入门 23  \n第 4 章：LXC 与 LXD 资源 39  \n第 5 章：常见的虚拟化和编排工具 59  \n第 6 章：使用案例 97  \n\
+  第 7 章：容器与安全 145  \n索引 157\n\n**关于作者和关于技术审校者**\n\n- 关于作者\n- 关于技术审校者\n\n## 1. Linux\
+  \ 容器简介\n\n计算机科学是一个飞速发展的领域，要求该行业的每个人都要紧跟最新的技术进步。近年来，该行业迎来了分布式计算、并行处理、虚拟化、云计算以及最近的物联网（IoT）等新技术。每一项技术都为下一项技术铺平了道路，并为其他技术奠定了坚实的基础。例如，虚拟化彻底改变了云计算，并为其奠定了基础。自计算机发明之初，通过分时、多任务处理或最近的虚拟化趋势，充分利用计算机资源已成为普遍做法。\n\
+  \n自 20 世纪 90 年代初 Linux 内核诞生以来，许多操作系统发行版都围绕 Linux 内核发展起来。然而，直到最近，GNU/Linux 还主要被那些具备配置和维护技能的高级用户广泛使用。随着几家\
+  \ GNU/Linux 供应商引入了用户友好的界面，这种情况发生了变化，现在 GNU/Linux 在桌面、笔记本电脑等消费级用户中得到了更广泛的采用。随着基于\
+  \ Linux 内核的 Android 手机的普及，Linux 在更广泛的用户群体中变得无处不在。\n\n容器化是虚拟化的下一个合乎逻辑的步骤，这项技术引起了巨大的轰动。容器可以在操作系统级别和应用级别提供虚拟化。本书重点介绍如何将容器化技术与\
+  \ Linux 内核结合使用。\n\n容器的部分可能性如下：\n\n- 提供沙盒化（隔离的）完整操作系统环境\n- 允许将应用程序及其整个运行时环境打包和隔离\n\
+  - 提供便携且轻量级的环境\n- 有助于最大化数据中心的资源利用率\n- 辅助不同的开发、测试和生产部署工作流程\n\n\n好的，作为高级文档工程师和翻译员，我将严格按照您提供的注意事项和示例进行翻译。\n\
+  \n\n### 容器定义\n\n容器可以定义为一个单一的操作系统镜像，它捆绑了一组隔离的应用程序及其依赖资源，使它们能够与宿主机分离运行。同一台宿主机上可以运行多个这样的容器。\n\
+  \n容器可以分为两种类型：\n\n-   **操作系统级别**：整个操作系统在宿主机内的隔离空间中运行，与宿主机共享同一个内核。\n-   **应用程序级别**：一个应用程序或服务，以及该应用所需的最小进程，在宿主机内的隔离空间中运行。\n\
+  \n容器化与传统虚拟化技术不同，并提供了许多优于传统虚拟化的优势：\n\n-   与传统的虚拟机相比，容器更轻量。\n-   与容器不同，虚拟机需要模拟层（软件或硬件），这会消耗更多资源并增加额外的开销。\n\
+  -   容器与底层宿主机共享资源，并实现了用户空间和进程隔离。\n-   由于容器的轻量特性，每台宿主机可运行的容器数量多于虚拟机数量。\n-   与虚拟机较慢的启动过程相比，启动一个容器几乎是瞬间完成的。\n\
+  -   容器是可移植的，无论底层宿主机操作系统为何，都能可靠地重建包含所需软件包的系统环境。\n\n图 1-1 展示了虚拟机、Linux 容器（LXC）或操作系统级容器以及应用级容器在宿主机操作系统内的组织结构差异。\n\
+  \n![A441185_1_En_1_Fig1_HTML.jpg](img/A441185_1_En_1_Fig1_HTML.jpg)\n\n图 1-1. 比较虚拟机、LXC\
+  \ 或 OS 级容器以及应用级容器\n\n### 容器历史\n\n虚拟化是为了充分利用可用计算资源而发展起来的技术。虚拟化使得多个虚拟机能够在单一宿主机上运行，各自拥有独立的隔离空间，服务于不同目的。虚拟化通过虚拟机监控程序（hypervisor）实现了这种隔离的操作系统环境，虚拟机监控程序是一种计算机软件，位于宿主机操作系统和客户机或虚拟机操作系统之间。正如引言中所述，容器化是虚拟化合乎逻辑的下一步发展，它在操作系统级别和应用级别都提供了虚拟化。\n\
+  \n容器技术以不同形式存在已久，但直到最近，随着 Linux 内核引入原生容器化支持，它在 Linux 世界中才变得广受欢迎。表 1-1 列出了一些早期的相关技术，这些技术引领我们走到了当前的技术水平。\n\
+  \n表 1-1. 容器技术时间线\n\n| 年份 | 技术 | 首次引入的操作系统 |\n| --- | --- | --- |\n| 1982 | `Chroot`\
+  \ | 类 Unix 操作系统 |\n| 2000 | `Jail` | FreeBSD |\n| 2000 | `Virtuozzo containers`\
+  \ | Linux, Windows (Parallels Inc. 版本) |\n| 2001 | `Linux VServer` | Linux, Windows\
+  \ |\n| 2004 | `Solaris containers (zones)` | Sun Solaris, Open Solaris |\n| 2005\
+  \ | `OpenVZ` | Linux (Virtuozzo 的开源版本) |\n| 2008 | `LXC` | Linux |\n| 2013 | `Docker`\
+  \ | Linux, FreeBSD, Windows |\n\n> **注意：** 表 1-1 中涵盖的某些技术可能支持比所列出的更多的操作系统。大多数技术适用于各种形式的\
+  \ Unix 操作系统，包括 Linux。\n\n表 1-1 中列出的一些容器技术具有非常特定的用途，例如 `chroot`，它通过切换运行进程及其子进程的根目录来提供文件系统隔离。列出的其他技术提供了完整的操作系统级虚拟化，例如\
+  \ `Solaris containers (zones)` 和 `LXC`。\n\n现代通用的容器源自于 `LXC`，后者于 2008 年首次引入。`LXC`\
+  \ 之所以成为可能，是因为 Linux 内核自 2.6.24 版本开始添加了一些关键特性，这些特性将在下一节中描述。\n\n### 实现容器的特性\n\n容器依赖\
+  \ Linux 内核中的以下特性，在宿主机内获得一个受限制或隔离的区域。这个区域与虚拟机密切相关，但无需虚拟机监控程序。\n\n-   控制组（`cgroups`）\n\
+  -   命名空间（Namespaces）\n-   文件系统或根文件系统（rootfs）\n\n#### 控制组 (Cgroups)\n\n要理解 `cgroups`\
+  \ 的重要性，考虑一个常见场景：系统上运行的某个进程在某个特定时刻向系统请求某些资源，但不幸的是这些资源当前不可用，因此系统决定推迟该进程直到请求的资源可用。当其他进程释放这些资源时，所请求的资源可能变得可用。这会延迟进程的执行，这在许多应用程序中可能是不可接受的。当恶意进程消耗掉系统上所有或大部分可用资源，并且不允许其他进程执行时，就可能发生此类资源不可用的情况。\n\
+  \n谷歌在 2007 年通过 `cgroups` 项目提出了一种新的通用方法来解决资源控制问题。控制组允许基于进程组来控制资源并进行资源核算。主线 Linux\
+  \ 内核于 2008 年首次包含了 `cgroups` 实现，这为 `LXC` 铺平了道路。\n\n`Cgroups` 提供了一种机制，可以将一组任务或进程及其未来的子进程聚合成层次化组。这些组可以配置为具有所需的特定行为。\n\
+  \n##### 列出 Cgroups\n\n`Cgroups` 在 `/sys/fs/cgroup` 目录下的伪文件系统子系统中列出，该目录提供了当前运行系统中所有可用或已挂载的\
+  \ cgroup 子系统的概览：\n\n```\nstylesen@harshu:∼$ ls -alh /sys/fs/cgroup\ntotal 0\ndrwxr-xr-x\
+  \ 12 root root 320 Mar 24 20:40 .\ndrwxr-xr-x  8 root root   0 Mar 24 20:40 ..\n\
+  dr-xr-xr-x  6 root root   0 Mar 24 20:40 blkio\nlrwxrwxrwx  1 root root  11 Mar\
+  \ 24 20:40 cpu -> cpu,cpuacct\nlrwxrwxrwx  1 root root  11 Mar 24 20:40 cpuacct\
+  \ -> cpu,cpuacct\ndr-xr-xr-x  6 root root   0 Mar 24 20:40 cpu,cpuacct\ndr-xr-xr-x\
+  \  3 root root   0 Mar 24 20:40 cpuset\ndr-xr-xr-x  6 root root   0 Mar 24 20:40\
+  \ devices\ndr-xr-xr-x  4 root root   0 Mar 24 20:40 freezer\ndr-xr-xr-x  7 root\
+  \ root   0 Mar 24 20:40 memory\nlrwxrwxrwx  1 root root  16 Mar 24 20:40 net_cls\
+  \ -> net_cls,net_prio\ndr-xr-xr-x  3 root root   0 Mar 24 20:40 net_cls,net_prio\n\
+  lrwxrwxrwx  1 root root  16 Mar 24 20:40 net_prio -> net_cls,net_prio\ndr-xr-xr-x\
+  \  3 root root   0 Mar 24 20:40 perf_event\ndr-xr-xr-x  6 root root   0 Mar 24 20:40\
+  \ pids\ndr-xr-xr-x  7 root root   0 Mar 24 20:40 systemd\n```\n\n\n\n##### 内存子系统层次结构\n\
+  \n让我们来看一个 `cgroups` 内存子系统层次结构的示例。它位于以下路径：\n\n```\n/sys/fs/cgroup/memory\n```\n\n\
+  该内存子系统层次结构包含以下文件：\n\n```\nroot@harshu:/sys/fs/cgroup/memory# ls\ncgroup.clone_children\
+  \                    memory.memsw.failcnt\ncgroup.event_control                \
+  \     memory.memsw.limit_in_bytes\ncgroup.procs                             memory.memsw.max_usage_in_bytes\n\
+  cgroup.sane_behavior                     memory.memsw.usage_in_bytes\ninit.scope\
+  \                               memory.move_charge_at_immigrate\nlxc           \
+  \                           memory.numa_stat\nmemory.failcnt                   \
+  \        memory.oom_control\nmemory.force_empty                       memory.pressure_level\n\
+  memory.kmem.failcnt                      memory.soft_limit_in_bytes\nmemory.kmem.limit_in_bytes\
+  \               memory.stat\nmemory.kmem.max_usage_in_bytes           memory.swappiness\n\
+  memory.kmem.slabinfo                     memory.usage_in_bytes\nmemory.kmem.tcp.failcnt\
+  \                  memory.use_hierarchy\nmemory.kmem.tcp.limit_in_bytes        \
+  \   notify_on_release\nmemory.kmem.tcp.max_usage_in_bytes       release_agent\n\
+  memory.kmem.tcp.usage_in_bytes           system.slice\nmemory.kmem.usage_in_bytes\
+  \               tasks\nmemory.limit_in_bytes                    user\nmemory.max_usage_in_bytes\
+  \                user.slice\nroot@harshu:/sys/fs/cgroup/memory#\n```\n\n上述每个文件都包含了为其创建的控制组的相关信息。例如，最大内存使用量（以字节为单位）可通过以下命令获取（由于这是顶层层次结构，它列出了当前主机系统的默认设置）：\n\
+  \n```\nroot@harshu:/sys/fs/cgroup/memory# cat memory.max_usage_in_bytes\n```\n\n\
+  上述值以字节为单位；它对应约 14.8GB 的内存，可供当前运行的系统使用。你可以在 `/sys/fs/cgroup` 目录下创建自己的 `cgroups`，并控制每个子系统。\n\
+  \n#### 命名空间\n\n在 2006 年于渥太华举行的 Linux 研讨会上，Eric W. Bierderman 发表了题为“全球 Linux 命名空间的多个实例”的论文（可在\
+  \ [`https://www.kernel.org/doc/ols/2006/ols2006v1-pages-101-112.pdf`](https://www.kernel.org/doc/ols/2006/ols2006v1-pages-101-112.pdf)\
+  \ 获取）。该论文提议向 Linux 内核添加十个命名空间。他提出这些额外命名空间的灵感来源于 2002 年引入的现有文件系统挂载命名空间。提议的命名空间如下：\n\
+  \n- 文件系统挂载命名空间（`mnt`）\n- UTS 命名空间\n- IPC 命名空间（`ipc`）\n- 网络命名空间（`net`）\n- 进程 ID 命名空间（`pid`）\n\
+  - 用户和组 ID 命名空间\n- 安全模块与命名空间\n- 安全密钥命名空间\n- 设备命名空间\n- 时间命名空间\n\n命名空间对全局系统资源提供了一种抽象，使得定义在其中的进程将该资源视为一个自身独有的、隔离的特定全局资源实例。命名空间用于实现容器；它们在容器和宿主机系统之间提供了所需的隔离。\n\
+  \n随着时间的推移，Linux 内核中实现了不同的命名空间。截至撰写本文时，Linux 内核中已实现了七个命名空间，如表 1-2 所列。\n\n**表 1-2.**\
+  \ 现有 Linux 命名空间\n\n| 命名空间 | 常量 |  隔离内容 |\n| --- | --- | --- |\n| Cgroup | `CLONE_NEWCGROUP`\
+  \ | Cgroup 根目录 |\n| IPC | `CLONE_NEWIPC` | System V IPC、POSIX 消息队列 |\n| 网络 | `CLONE_NEWNET`\
+  \ | 网络设备、栈、端口等 |\n| 挂载 | `CLONE_NEWNS` | 挂载点 |\n| PID | `CLONE_NEWPID` | 进程 ID |\n\
+  | 用户 | `CLONE_NEWUSER` | 用户和组 ID |\n| UTS | `CLONE_NEWUTS` | 主机名和 NIS 域名 |\n\n让我们通过一个使用网络命名空间的简单示例来了解命名空间的工作原理。\n\
+  \n##### 简单网络命名空间\n\n命名空间通过将适当的 clone 标志传递给 `clone()` 系统调用来创建。对于网络命名空间，有一个命令行接口可用于演示简单的网络命名空间，如下所示：\n\
+  \n**注意：** 创建网络命名空间需要 root 权限。\n\n1.  创建一个名为 `stylesen-net` 的网络命名空间：\n\n    ```\n\
+  \    # ip netns add stylesen-net\n    ```\n\n2.  要列出新创建的网络命名空间中的所有设备，请执行以下命令。此示例显示了默认的回环（loopback）设备。\n\
+  \n    ```\n    # ip netns exec stylesen-net ip link list\n    1: lo:  mtu 65536\
+  \ qdisc noop state DOWN mode DEFAULT group default qlen 1\n    link/loopback 00:00:00:00:00:00\
+  \ brd 00:00:00:00:00:00\n    ```\n\n3.  尝试 ping 回环设备：\n\n    ```\n    # ip netns\
+  \ exec stylesen-net ping 127.0.0.1\n    connect: Network is unreachable\n    ```\n\
+  \n4.  尽管回环设备可用，但它尚未启用。启用回环设备并再次尝试 ping：\n\n    ```\n    # ip netns exec stylesen-net\
+  \ ip link set dev lo up\n    # ip netns exec stylesen-net ping 127.0.0.1\n    PING\
+  \ 127.0.0.1 (127.0.0.1) 56(84) bytes of data.\n    64 bytes from 127.0.0.1: icmp_seq=1\
+  \ ttl=64 time=0.045 ms\n    64 bytes from 127.0.0.1: icmp_seq=2 ttl=64 time=0.059\
+  \ ms\n    64 bytes from 127.0.0.1: icmp_seq=3 ttl=64 time=0.097 ms\n    64 bytes\
+  \ from 127.0.0.1: icmp_seq=4 ttl=64 time=0.084 ms\n    64 bytes from 127.0.0.1:\
+  \ icmp_seq=5 ttl=64 time=0.095 ms\n    ^C\n    --- 127.0.0.1 ping statistics ---\n\
+  \    5 packets transmitted, 5 received, 0% packet loss, time 4082ms\n    rtt min/avg/max/mdev\
+  \ = 0.045/0.076/0.097/0.020 ms\n    ```\n\n因此，我们可以创建网络命名空间并向其中添加设备。可以创建任意数量的网络命名空间，然后在这些独立命名空间中的可用设备之间设置不同的网络配置。\n\
+  \n#### 文件系统或 rootfs\n\n容器所需的另一个组件是磁盘镜像，它提供了容器的根文件系统（`rootfs`）。`rootfs` 由一组文件组成，其结构类似于任何基于\
+  \ GNU/Linux 的机器上挂载在根目录的文件系统。`rootfs` 的大小比典型的操作系统磁盘镜像要小，因为它不包含内核。容器与宿主机共享同一个内核。\n\
+  \n通过让 `rootfs` 仅包含应用程序并配置其共享宿主机的 `rootfs`，可以进一步减小其大小。使用写时复制（COW）技术，多个容器可以共享单个精简的只读磁盘镜像。\n\
+  \n### 本章小结\n\n本章通过将容器与使用虚拟机的传统虚拟化技术进行对比，向你介绍了容器技术的世界。你还了解了容器技术的简要历史以及为支撑现代容器技术而引入的重要\
+  \ Linux 内核特性。本章最后概述了实现容器化的三个基本特性（`cgroups`、命名空间和 `rootfs`）。\n\n## 2. 安装\n\n本章将介绍在\
+  \ Ubuntu GNU/Linux 系统中安装 LXC 和 LXD 的步骤。如果你已经安装了 LXC 和 LXD 并且环境可正常运行，则可以安全地跳过本章。\n\
+  \nLXC 受到所有现代 GNU/Linux 发行版的支持，并且你的发行版的标准软件仓库中应该已经存在 LXC 软件包。\n\n本书中的安装、插图以及示例均使用\
+  \ LXC 用户空间工具版本 2.0.7 和 LXD 版本 2.12。截至撰写本文时，这些是 Ubuntu Zesty Zapus（17.04）版本中可用的默认版本。除非另有说明，此处使用的宿主机操作系统是\
+  \ Ubuntu Zesty Zapus（17.04）。\n\n\n\n### LXC 安装\n\nLXC 的安装涉及用户空间工具的部署，这些工具利用底层内核特性来运行容器。典型的\
+  \ LXC 安装会包含以下组件：\n\n- 一套用户空间工具\n- 模板\n- 库\n- 语言绑定\n\n目前上游支持两个版本的 LXC 用户空间工具：\n\n\
+  - LXC 1.0（支持至 2019 年 6 月 1 日）\n- LXC 2.0（支持至 2021 年 6 月 1 日）\n\n#### 在 Ubuntu 上安装\
+  \ LXC\n\n在任何一个基于 Ubuntu 的系统上，由于默认软件仓库中软件包丰富，安装 LXC 并通过以下命令安装其用户空间工具：\n\n**注意：**\
+  \ Ubuntu 是一个基于 Debian 的发行版。此安装方法适用于任何基于 Debian 的 GNU/Linux 发行版。对于非 Debian 系的发行版，请通过其各自的包管理器查找安装\
+  \ LXC 的方法。\n\n```\n$ sudo apt install lxc\n正在读取软件包列表... 完成\n正在分析软件包的依赖关系树\n正在读取状态信息...\
+  \ 完成\n将会同时安装下列附加软件包：\nbridge-utils cloud-image-utils debootstrap distro-info dns-root-data\n\
+  dnsmasq-base libaio1 libboost-random1.62.0 libiscsi7 liblxc1 libpam-cgfs\nlibrados2\
+  \ librbd1 lxc-common lxc-templates lxc1 lxcfs python3-lxc\nqemu-block-extra qemu-utils\
+  \ sharutils uidmap\n建议安装：\ncloud-utils-euca shunit2 qemu-user-static btrfs-tools\
+  \ lvm2 lxctl\nsharutils-doc bsd-mailx | mailx\n下列【新】软件包将被安装：\nbridge-utils cloud-image-utils\
+  \ debootstrap distro-info dns-root-data\ndnsmasq-base libaio1 libboost-random1.62.0\
+  \ libiscsi7 liblxc1 libpam-cgfs\nlibrados2 librbd1 lxc lxc-common lxc-templates\
+  \ lxc1 lxcfs python3-lxc\nqemu-block-extra qemu-utils sharutils uidmap\n升级了 0 个软件包，新安装了\
+  \ 23 个，卸载了 0 个，有 0 个软件包未被升级。\n需要下载 6,255 kB 的归档。\n解压缩后会消耗 25.6 MB 的额外磁盘空间。\n您希望继续执行吗？[Y/n]\
+  \ y\n获取:1 http://in.archive.ubuntu.com/ubuntu zesty/main amd64 bridge-utils amd64\
+  \ 1.5-9ubuntu2 [29.2 kB]\n----------输出已截断----------\n正在设置 librbd1 (10.2.7-0ubuntu0.17.04.1)\
+  \ ...\n正在设置 qemu-block-extra:amd64 (1:2.8+dfsg-3ubuntu2.2) ...\n正在设置 qemu-utils\
+  \ (1:2.8+dfsg-3ubuntu2.2) ...\n正在设置 cloud-image-utils (0.30-0ubuntu2) ...\n正在设置\
+  \ liblxc1 (2.0.7-0ubuntu2) ...\n正在设置 python3-lxc (2.0.7-0ubuntu2) ...\n正在设置 lxc-common\
+  \ (2.0.7-0ubuntu2) ...\n正在设置 lxc1 (2.0.7-0ubuntu2) ...\n已创建符号链接 /etc/systemd/system/multi-user.target.wants/lxc-net.service\
+  \ → /lib/systemd/system/lxc-net.service。\n已创建符号链接 /etc/systemd/system/multi-user.target.wants/lxc.service\
+  \ → /lib/systemd/system/lxc.service。\n正在设置 lxc dnsmasq 配置。\n正在设置 lxc (2.0.7-0ubuntu2)\
+  \ ...\n正在设置 lxc-templates (2.0.7-0ubuntu2) ...\n正在处理用于 libc-bin (2.24-9ubuntu2)\
+  \ 的触发器 ...\n正在处理用于 systemd (232-21ubuntu3) 的触发器 ...\n正在处理用于 ureadahead (0.100.0-19)\
+  \ 的触发器 ...\n$\n```\n\n**注意：** 建议在安装 LXC 软件包之前，先对 Ubuntu Zesty 主机系统执行 `apt update`\
+  \ 和 `apt upgrade`，以获取 LXC 直接或间接依赖的软件包的最新版本。\n\n如上所示安装 LXC 后，主机系统中将可以使用以下命令：\n\n\
+  ```\nlxc-attach               lxc-create              lxc-snapshot\nlxc-autostart\
+  \            lxc-destroy             lxc-start\nlxc-cgroup               lxc-device\
+  \              lxc-start-ephemeral\nlxc-checkconfig          lxc-execute       \
+  \      lxc-stop\nlxc-checkpoint           lxc-freeze              lxc-top\nlxc-clone\
+  \                lxcfs                   lxc-unfreeze\nlxc-config              \
+  \ lxc-info                lxc-unshare\nlxc-console              lxc-ls         \
+  \         lxc-usernsexec\nlxc-copy                 lxc-monitor             lxc-wait\n\
+  ```\n\n上述每个命令都有其专用的手册页，为命令的用法、可用选项以及附加信息提供了便捷的参考。\n\n为了 LXC 用户空间工具能在主机操作系统中正常工作，必须确保运行中的主机内核已启用所有\
+  \ LXC 支持所需的内核特性。这可以通过您刚安装的 LXC 软件包所提供的 `lxc-checkconfig` 命令来验证。`lxc-checkconfig`\
+  \ 命令输出中列出的所有项的状态都应显示为 `enabled`；否则，请尝试重启系统。`lxc-checkconfig` 命令的输出示例如下：\n\n```\n\
+  $ lxc-checkconfig\n未在 /proc/config.gz 找到内核配置；正在搜索...\n已在 /boot/config-4.10.0-22-generic\
+  \ 找到内核配置\n--- Namespaces (命名空间) ---\nNamespaces: enabled\nUtsname namespace: enabled\n\
+  Ipc namespace: enabled\nPid namespace: enabled\nUser namespace: enabled\nNetwork\
+  \ namespace: enabled\n--- Control groups (控制组) ---\nCgroup: enabled\nCgroup clone_children\
+  \ flag: enabled\nCgroup device: enabled\nCgroup sched: enabled\nCgroup cpu account:\
+  \ enabled\nCgroup memory controller: enabled\nCgroup cpuset: enabled\n--- Misc (杂项)\
+  \ ---\nVeth pair device: enabled\nMacvlan: enabled\nVlan: enabled\nBridges: enabled\n\
+  Advanced netfilter: enabled\nCONFIG_NF_NAT_IPV4: enabled\nCONFIG_NF_NAT_IPV6: enabled\n\
+  CONFIG_IP_NF_TARGET_MASQUERADE: enabled\nCONFIG_IP6_NF_TARGET_MASQUERADE: enabled\n\
+  CONFIG_NETFILTER_XT_TARGET_CHECKSUM: enabled\nFUSE (for use with lxcfs): enabled\n\
+  --- Checkpoint/Restore (检查点/恢复) ---\ncheckpoint restore: enabled\nCONFIG_FHANDLE:\
+  \ enabled\nCONFIG_EVENTFD: enabled\nCONFIG_EPOLL: enabled\nCONFIG_UNIX_DIAG: enabled\n\
+  CONFIG_INET_DIAG: enabled\nCONFIG_PACKET_DIAG: enabled\nCONFIG_NETLINK_DIAG: enabled\n\
+  File capabilities: enabled\n注意：在引导新内核之前，您可以检查其配置\n用法： CONFIG=/path/to/config /usr/bin/lxc-checkconfig\n\
+  $\n```\n\n**注意：** 在上例中安装 LXC 软件包的主机系统运行的是 \"Linux 4.10.0-22-generic #24-Ubuntu SMP\
+  \ Mon May 22 17:43:20 UTC 2017 x86_64 GNU/Linux\" Linux 内核版本，该版本是 Ubuntu Zesty Zapus\
+  \ 安装中的默认版本，未对 Linux 内核或主机系统进行任何修改。\n\n#### LXC 默认配置\n\n`/etc/lxc/default.conf` 是使用标准\
+  \ Ubuntu 软件包安装的 LXC 的默认配置文件。此配置文件为在主机系统上创建的所有容器提供默认配置。特定于容器的覆盖配置可以在单个容器的配置文件中进行设置，该文件通常位于\
+  \ `/var/lib/lxc/{container-name}/config`。\n\n安装后，默认配置文件 `/etc/lxc/default.conf`\
+  \ 包含以下内容：\n\n```\n$ cat /etc/lxc/default.conf\nlxc.network.type = veth\nlxc.network.link\
+  \ = lxcbr0\nlxc.network.flags = up\nlxc.network.hwaddr = 00:16:3e:xx:xx:xx\n$\n\
+  ```\n\n网络将被设置为虚拟以太网连接类型——即，对于将要创建的每个容器，从网络桥接 `lxcbr0` 使用 `veth`。\n\n#### LXC 的网络设置\n\
+  \n默认情况下，容器运行在一个隔离的操作系统环境中。如果操作系统需要与容器外部的系统通信，则需要为其配置网络。Ubuntu Zesty 的 LXC 软件包包含一个使用桥接的\
+  \ LXC 默认网络设置。\n\n如果您的操作系统不包含默认的网络设置，那么以下部分将非常有用。根据您的网络需求，设置 LXC 网络的方法不止一种。让我们看几种简单的方法来做到这一点。\n\
+  \n\n\n##### 使用桥接网络\n\n最新的 LXC 软件包包含一些默认的网络脚本，这些脚本在启用后会为 LXC 容器设置桥接网络。这可以通过创建一个包含以下配置的文件\
+  \ `/etc/default/lxc-net` 来实现：\n\n**注意：** 使用以下命令安装 `bridge-utils`（如果尚未安装）。`bridge-utils`\
+  \ 软件包提供了建立桥接网络的相关工具。\n\n```\n$ sudo apt install bridge-utils\n```\n\n```\nUSE_LXC_BRIDGE=\"\
+  true\"\nLXC_BRIDGE=\"lxcbr0\"\nLXC_ADDR=\"10.0.0.1\"\nLXC_NETMASK=\"255.255.255.0\"\
+  \nLXC_NETWORK=\"10.0.0.0/24\"\nLXC_DHCP_RANGE=\"10.0.0.2,10.0.0.254\"\nLXC_DHCP_MAX=\"\
+  253\"\nLXC_DHCP_CONFILE=\"\"\nLXC_DOMAIN=\"\"\n```\n\n通过这些设置，借助脚本 `/usr/lib/x86_64-linux-gnu/lxc/lxc-net`，在主机系统中创建的每个容器都会生成一个默认的桥接网络。\n\
+  \n**注意：** 安装 LXC 软件包后，文件 `/etc/default/lxc-net` 并不会自动存在，需要由用户手动创建。\n\n或者，编辑文件 `/etc/lxc/default.conf`，将以下内容：\n\
+  \n```\nlxc.network.type = empty\n```\n\n替换为：\n\n```\nlxc.network.type = veth\nlxc.network.link\
+  \ = lxcbr0\nlxc.network.flags = up\nlxc.network.hwaddr = 00:18:5e:xx:xx:xx\n```\n\
+  \n这些设置将使得每个新创建的容器都使用基于 `lxc-net` 服务的网络。\n\n使用上述任一配置后，按如下方式启动或重启 `lxc-net` 服务：\n\n\
+  ```\n$ sudo service lxc-net restart\n```\n\n这将确保在主机系统上创建的每个容器都能正常使用网络。\n\n#####\
+  \ 使用 libvirt 默认网络\n\n此方法优于使用桥接网络进行设置。使用桥接网络有时会变得复杂，尤其是在使用笔记本电脑进行测试并且需要桥接 Wi-Fi 网络接口（如果可用）时。桥接\
+  \ Wi-Fi 网络接口是一个繁琐的过程，涉及大量配置，而 libvirt 可以极大地简化网络设置，特别是在类似这样的复杂情况下。\n\n安装所需的软件包并启动虚拟桥接：\n\
+  \n```\n$ sudo apt install libvirt-clients libvirt-daemon-system ebtables dnsmasq\n\
+  $ sudo virsh net-start default\n$ /sbin/ifconfig -a\n```\n\n应该会看到一个新的虚拟桥接，如下所示：\n\
+  \n```\nvirbr0: flags=4099  mtu 1500\ninet 192.168.122.1  netmask 255.255.255.0 \
+  \ broadcast 192.168.122.255\nether 52:54:00:ad:2c:7a  txqueuelen 1000  (Ethernet)\n\
+  RX packets 0  bytes 0 (0.0 B)\nRX errors 0  dropped 0  overruns 0  frame 0\nTX packets\
+  \ 0  bytes 0 (0.0 B)\nTX errors 0  dropped 0 overruns 0  carrier 0  collisions 0\n\
+  ```\n\n通过编辑 `/etc/lxc/default.conf` 文件，将所有容器连接到这个新的虚拟桥接，使其内容为：\n\n```\n$ sudo cat\
+  \ /etc/lxc/default.conf\nlxc.network.type = veth\nlxc.network.flags = up\nlxc.network.link\
+  \ = virbr0\n```\n\n接下来，使默认的虚拟网络桥接接口在主机启动时自动启动：\n\n```\n$ sudo virsh net-autostart\
+  \ default\n$ sudo virsh net-info default\n名称:            default\nUUID:        \
+  \    xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx\n状态:            激活\n持久性:          是\n\
+  自动启动:        是\n桥接:            virbr0\n```\n\n##### 其他资源\n\n以下其他有用的资源可能有助于您在基于 Debian\
+  \ 的操作系统中为 LXC 设置网络：\n\n*   网络设置：[`https://wiki.debian.org/LXC#network_setup`](https://wiki.debian.org/LXC#network_setup)\n\
+  *   简单桥接：[`https://wiki.debian.org/LXC/SimpleBridge`](https://wiki.debian.org/LXC/SimpleBridge)\n\
+  *   伪装桥接：[`https://wiki.debian.org/LXC/MasqueradedBridge`](https://wiki.debian.org/LXC/MasqueradedBridge)\n\
+  *   VLAN 网络：[`https://wiki.debian.org/LXC/VlanNetworking`](https://wiki.debian.org/LXC/VlanNetworking)\n\
+  \n### LXD 安装\n\nLXD 在 LXC 的基础上构建，为用户提供了全新且更优的 LXC 使用体验。LXD 使用 `liblxc` 及其 Go 语言绑定来创建和管理容器。\n\
+  \nLXD 由三个组件构成：\n\n*   系统级守护进程 (`lxd`)\n*   命令行客户端 (`lxc`)\n*   OpenStack Nova 插件\
+  \ (`nova-compute-lxd`)\n\nLXD 在基于 Ubuntu 的发行版中支持良好，但尚未为 Debian 打包。Ubuntu Zesty Zapus\
+  \ (17.04) 中可用的最新 LXD 软件包版本是 2.12。\n\n#### LXD 对 LXC 的要求\n\nLXD 2.x 需要 LXC 2.0.0\
+  \ 或更高版本，并且需要包含以下构建选项：\n\n*   `apparmor`（如果使用 LXD 的 apparmor 支持）\n*   `seccomp`\n\
+  \n为了运行包括 Ubuntu 在内的各种发行版的最新版本，还应该安装 LXCFS。\n\n\n好的，以下是按照您的要求翻译的文本。\n\n\n#### 在 Ubuntu\
+  \ 上安装 LXD\n\n在拥有庞大软件包仓库的 Ubuntu 系统上，安装 LXD 需执行以下命令。此安装使用了一个 Ubuntu Zesty Zapus (17.04)\
+  \ 主机，其上可用的最新 LXD 版本为 2.12。\n\n```\n$ sudo apt install lxd\nReading package lists...\
+  \ Done\nBuilding dependency tree\nReading state information... Done\nThe following\
+  \ additional packages will be installed:\nebtables libgolang-1.7-std1 libgolang-github-gorilla-context1\n\
+  libgolang-github-gorilla-mux1 libgolang-github-gorilla-websocket1\nlibgolang-github-gosexy-gettext1\
+  \ libgolang-github-mattn-go-colorable1\nlibgolang-github-mattn-go-sqlite3-1 libgolang-github-olekukonko-tablewriter1\n\
+  libgolang-github-pborman-uuid1 libgolang-gocapability1\nlibgolang-golang-x-crypto1\
+  \ libgolang-golang-x-net1 libgolang-golang-x-text1\nlibgolang-gopkg-flosch-pongo2.v3-1\n\
+  libgolang-gopkg-inconshreveable-log15.v2-1 libgolang-gopkg-lxc-go-lxc.v2-1\nlibgolang-gopkg-tomb.v2-1\
+  \ libgolang-gopkg-yaml.v2-1 libgolang-goprotobuf1\nlibgolang-petname1 lxd-client\n\
+  Suggested packages:\ncriu lxd-tools\nThe following NEW packages will be installed:\n\
+  ebtables libgolang-1.7-std1 libgolang-github-gorilla-context1\nlibgolang-github-gorilla-mux1\
+  \ libgolang-github-gorilla-websocket1\nlibgolang-github-gosexy-gettext1 libgolang-github-mattn-go-colorable1\n\
+  libgolang-github-mattn-go-sqlite3-1 libgolang-github-olekukonko-tablewriter1\nlibgolang-github-pborman-uuid1\
+  \ libgolang-gocapability1\nlibgolang-golang-x-crypto1 libgolang-golang-x-net1 libgolang-golang-x-text1\n\
+  libgolang-gopkg-flosch-pongo2.v3-1\nlibgolang-gopkg-inconshreveable-log15.v2-1 libgolang-gopkg-lxc-go-lxc.v2-1\n\
+  libgolang-gopkg-tomb.v2-1 libgolang-gopkg-yaml.v2-1 libgolang-goprotobuf1\nlibgolang-petname1\
+  \ lxd lxd-client\n0 upgraded, 23 newly installed, 0 to remove and 0 not upgraded.\n\
+  Need to get 11.7 MB of archives.\nAfter this operation, 56.6 MB of additional disk\
+  \ space will be used.\nDo you want to continue? [Y/n] y\nGet:1 http://in.archive.ubuntu.com/ubuntu\
+  \ zesty/main amd64 ebtables amd64 2.0.10.4-3.5ubuntu1 [80.1 kB]\n----------OUTPUT\
+  \ TRUNCATED----------\nUnpacking libgolang-goprotobuf1 (0.0∼git20161116.0.224aaba-3ubuntu1)\
+  \ ...\nSelecting previously unselected package lxd.\nPreparing to unpack .../22-lxd_2.12-0ubuntu3_amd64.deb\
+  \ ...\nAdding system user `lxd' (UID 126) ...\nAdding new user `lxd' (UID 126) with\
+  \ group `nogroup' ...\nCreating home directory `/var/lib/lxd/' ...\nAdding group\
+  \ `lxd' (GID 133) ...\nDone.\nUnpacking lxd (2.12-0ubuntu3) ...\nProcessing triggers\
+  \ for ureadahead (0.100.0-19) ...\nSetting up libgolang-1.7-std1 (1.7.4-2ubuntu1)\
+  \ ...\nSetting up libgolang-gopkg-flosch-pongo2.v3-1 (3.0+git20141028.0.5e81b81-0ubuntu7)\
+  \ ...\nSetting up libgolang-github-mattn-go-sqlite3-1 (1.1.0∼dfsg1-2ubuntu4) ...\n\
+  Processing triggers for libc-bin (2.24-9ubuntu2) ...\nSetting up libgolang-gopkg-lxc-go-lxc.v2-1\
+  \ (0.0∼git20161126.1.82a07a6-0ubuntu3) ...\nProcessing triggers for systemd (232-21ubuntu3)\
+  \ ...\nSetting up ebtables (2.0.10.4-3.5ubuntu1) ...\nCreated symlink /etc/systemd/system/multi-user.target.wants/ebtables.service\
+  \ → /lib/systemd/system/ebtables.service.\n----------OUTPUT TRUNCATED----------\n\
+  Setting up lxd (2.12-0ubuntu3) ...\nCreated symlink /etc/systemd/system/multi-user.target.wants/\
+  \ → lxd-containers.service/lib/systemd/system/lxd-containers.service.\nCreated symlink\
+  \ /etc/systemd/system/sockets.target.wants/lxd.socket → /lib/systemd/system/lxd.socket.\n\
+  Setting up lxd dnsmasq configuration.\nTo go through the initial LXD configuration,\
+  \ run: lxd init\nProcessing triggers for libc-bin (2.24-9ubuntu2) ...\nProcessing\
+  \ triggers for systemd (232-21ubuntu3) ...\nProcessing triggers for ureadahead (0.100.0-19)\
+  \ ...\n$\n```\n\n**注意：** 建议在安装 LXD 软件包之前，先在 Ubuntu 主机系统上运行 `apt update` 和 `apt upgrade`，以便获取\
+  \ LXD 直接或间接依赖的最新版本软件包。\n\n该软件包会创建一个新的 `lxd` 组，用于控制对 `lxd` 服务的访问。为方便起见，您主机系统上 `admin`\
+  \ 和 `sudoers` 组中的所有用户将自动添加到此组。如果您需要授予其他用户 `lxd` 访问权限，请也将他们添加到 `lxd` 组。\n\n要继续从当前\
+  \ shell 会话与 `lxd` 交互，请使用以下命令：\n\n\n```\n$ groups\nstylesen adm cdrom sudo dip plugdev\
+  \ lpadmin sambashare\n$ newgrp lxd\n$ groups\nlxd adm cdrom sudo dip plugdev lpadmin\
+  \ sambashare stylesen\n$\n```\n\n\n否则，您必须关闭当前 shell 会话并启动一个新会话，该会话在启动时即应用了正确的组成员身份。\n\
+  \n正如软件包安装时所提示的，运行 `lxd init` 命令以完成 LXD 的初始配置。如果您对默认值满意，只需按 Enter 键接受它们并启动 `lxd`\
+  \ 服务。以下是 `lxd` 初始配置运行的示例输出：\n\n```\n$ sudo lxd init\nDo you want to configure a\
+  \ new storage pool (yes/no) [default=yes]?\nName of the new storage pool [default=default]:\n\
+  Name of the storage backend to use (dir) [default=dir]:\nWould you like LXD to be\
+  \ available over the network (yes/no) [default=no]? yes\nAddress to bind LXD to\
+  \ (not including port) [default=all]:\nPort to bind LXD to [default=8443]:\nTrust\
+  \ password for new clients:\nAgain:\nWould you like stale cached images to be updated\
+  \ automatically (yes/no) [default=yes]?\nWould you like to create a new network\
+  \ bridge (yes/no) [default=yes]?\nWhat should the new bridge be called [default=lxdbr0]?\n\
+  What IPv4 address should be used (CIDR subnet notation, \"auto\" or \"none\") [default=auto]?\n\
+  What IPv6 address should be used (CIDR subnet notation, \"auto\" or \"none\") [default=auto]?\n\
+  LXD has been successfully configured.\n$\n```\n\n请记住您之前提供的信任密码，客户端将使用此密码来联系此 LXD\
+  \ 服务器。如果稍后您忘记了在 `lxd init` 期间设置的信任密码，可以在 LXD 服务器上运行以下命令来设置新密码，其中 `secret-password`\
+  \ 将是您的新密码：\n\n```\n$ sudo lxc config set core.trust_password secret-password\n```\n\
+  \n### 总结\n\n在任何基于 Ubuntu 或 Debian 的发行版中，利用各自的软件包仓库来安装 LXC 和 LXD 是非常容易的。在其他常见发行版中安装和配置\
+  \ LXC 和 LXD 同样简单。\n\n## 3. LXC 与 LXD 入门\n\n至此，您应该已经在主机上拥有了一个可正常工作的 LXC 和 LXD 安装。本章将指导您了解\
+  \ LXC 和 LXD 的基本用法。\n\n### 使用 LXC\n\nLXC 是一种在宿主机内运行的容器，可运行一个与宿主机隔离的、功能完备的操作系统。LXC\
+  \ 与宿主机共享同一个内核。为了创建不同操作系统的容器，我们使用模板，这些模板是用于引导特定操作系统的脚本。\n\n\n\n#### 模板\n\nLXC 中提供的模板是特定于操作系统的脚本。LXC\
+  \ 安装所支持的每个操作系统都有一个专用的脚本。此外，还有一个名为“download”的通用脚本，它可以通过一个通用接口安装许多不同的操作系统。截至目前，download\
+  \ 模板可以安装表 3-1 中描述的操作系统发行版。\n\n表 3-1.\n\nLXC 2.0.7 - 支持的发行版、版本及架构\n\n| 发行版 | 支持的版本\
+  \ | 支持的架构 |\n| --- | --- | --- |\n| Alpine | 3.1, 3.2, 3.3, 3.4, 3.5, edge | amd64,\
+  \ armhf, i386 |\n| ArchLinux | current | amd64, i386 |\n| CentOS | 6, 7 | amd64,\
+  \ i386 |\n| Debian | jessie, sid, stretch, wheezy | amd64, arm64, armel, armhf,\
+  \ i386, powerpc, ppc64el, s390x |\n| Fedora | 22, 23, 24, 25 | amd64, i386 |\n|\
+  \ Gentoo | current | amd64, i386 |\n| openSUSE | 13.2, 42.2 | amd64 |\n| Oracle\
+  \ | 6, 7 | amd64, i386 |\n| Plamo | 5.x, 6.x | amd64, i386 |\n| Ubuntu | precise,\
+  \ trusty, xenial, yakkety, zesty | amd64, arm64, armhf, i386, powerpc, ppc64el,\
+  \ s390x |\n\n关于表 3-1，请注意以下几点：\n\n- Debian Wheezy 在 arm64 和 ppc64el 架构上不受支持。\n- Oracle\
+  \ 7 在 i386 架构上不受支持。\n- Ubuntu Precise 在 ppc64el 和 s390x 上不受支持。Ubuntu Trusty 在 s390x\
+  \ 上不受支持。\n\n#### 基本用法\n\n图 3-1 展示了 LXC 容器的生命周期及其可能进入的各种状态。\n\n![A441185_1_En_3_Fig1_HTML.jpg](img/A441185_1_En_3_Fig1_HTML.jpg)\n\
+  \n图 3-1.\n\nLXC 容器生命周期\n\n一个简单的 LXC 生命周期包含以下步骤：\n\n1.  `lxc-create`: 使用给定的操作系统模板和选项创建一个容器。\n\
+  2.  `lxc-start`: 启动刚才创建的容器。\n3.  `lxc-ls`: 列出主机系统中的所有容器。\n4.  `lxc-attach`: 在容器内获取一个默认的\
+  \ shell 会话。\n5.  `lxc-stop`: 停止正在运行的容器，就像关闭一台机器的电源一样。\n6.  `lxc-destroy`: 如果容器不再使用，则将其销毁。\n\
+  \n##### 使用 Download 模板\n\n让我们通过使用通用 download 模板创建一个 Debian Jessie 容器，来看看上述步骤在实践中是如何进行的。\n\
+  \n###### lxc-create\n\n`lxc-create` 命令使用给定的操作系统模板和提供的选项（如果有）创建容器。如下所示，`-t` 选项指定了用于创建容器的模板，在我们的示例中是\
+  \ download 模板。`-n` 选项对于大多数 LXC 命令是必需的，它指定了容器的名称，或者说容器标识名称，它是一个字母数字字符串。\n\n```\n\
+  $ sudo lxc-create -t download -n example-debian-jessie\nSetting up the GPG keyring\n\
+  Downloading the image index\n\nDIST      RELEASE    ARCH     VARIANT    BUILD\n\n\
+  alpine    3.1        amd64    default    20170319_17:50\nalpine    3.1        armhf\
+  \    default    20161230_08:09\n----------OUTPUT TRUNCATED----------\narchlinux\
+  \ current    amd64    default    20170505_01:27\narchlinux current    i386     default\
+  \    20170504_01:27\ncentos    6          amd64    default    20170504_02:16\ncentos\
+  \    6          i386     default    20170504_02:16\n----------OUTPUT TRUNCATED----------\n\
+  debian    stretch    amd64    default    20170504_02:41\ndebian    stretch    arm64\
+  \    default    20170504_22:42\n----------OUTPUT TRUNCATED----------\nfedora   \
+  \ 25         amd64    default    20170505_02:42\nfedora    25         i386     default\
+  \    20170504_01:27\ngentoo    current    amd64    default    20170503_14:12\ngentoo\
+  \    current    i386     default    20170504_14:12\nopensuse  13.2       amd64 \
+  \   default    20170320_00:53\nopensuse  42.2       amd64    default    20170504_00:53\n\
+  oracle    6          amd64    default    20170505_11:40\noracle    6          i386\
+  \     default    20170505_12:47\n----------OUTPUT TRUNCATED----------\nplamo   \
+  \  6.x        amd64    default    20170504_22:05\nplamo     6.x        i386    \
+  \ default    20170504_22:05\n----------OUTPUT TRUNCATED----------\nubuntu    zesty\
+  \      ppc64el  default    20170430_03:49\nubuntu    zesty      s390x    default\
+  \    20170504_03:49\n\nDistribution: debian\nRelease: jessie\nArchitecture: amd64\n\
+  Downloading the image index\nDownloading the rootfs\nDownloading the metadata\n\
+  The image cache is now ready\nUnpacking the rootfs\n\nYou just created a Debian\
+  \ container (release=jessie, arch=amd64, variant=default)\nTo enable sshd, run:\
+  \ apt-get install openssh-server\nFor security reason, container images ship without\
+  \ user accounts\nand without a root password.\nUse lxc-attach or chroot directly\
+  \ into the rootfs to set a root password\nor create user accounts.\n$\n```\n\n现在，您已经创建了一个名为\
+  \ `example-debian-jessie` 的 Debian Jessie 容器，使用的是 amd64 架构。正如 `lxc-create` 命令末尾所指出的，容器中没有设置任何用户账户或\
+  \ root 密码。稍后您可以使用 `lxc-attach` 在容器中启动一个 shell 会话，以便进行此类更改。\n\n默认情况下，`lxc-create`\
+  \ 命令在 `/var/lib/lxc/{container-name}` 目录中创建容器；例如，新容器将在 `/var/lib/lxc/example-debian-jessie`\
+  \ 目录中创建。以下是容器目录的内容：\n\n```\n$ sudo ls -alh /var/lib/lxc/example-debian-jessie\n\
+  total 16K\ndrwxrwx---  3 root root 4.0K Jun 12 14:47 .\ndrwx------  4 root root\
+  \ 4.0K Jun 12 14:46 ..\n-rw-r--r--  1 root root  844 Jun 12 14:47 config\ndrwxr-xr-x\
+  \ 22 root root 4.0K May  4 08:55 rootfs\n$ sudo ls /var/lib/lxc/example-debian-jessie/rootfs\n\
+  bin   dev  home  lib64    mnt  proc  run     selinux  sys  usr\nboot  etc  lib \
+  \  media    opt  root  sbin    srv      tmp  var\n$\n```\n\n此容器特定的配置文件存在于 `/var/lib/lxc/example-debian-jessie/config`，其内容如下所示：\n\
+  \n```\n$ sudo cat /var/lib/lxc/example-debian-jessie/config\n# Template used to\
+  \ create this container: /usr/share/lxc/templates/lxc-download\n# Parameters passed\
+  \ to the template: --release jessie --arch amd64\n# Template script checksum (SHA-1):\
+  \ 740c51206e35463362b735e68b867876048a8baf\n# For additional config options, please\
+  \ look at lxc.container.conf(5)\n# Uncomment the following line to support nesting\
+  \ containers:\n#lxc.include = /usr/share/lxc/config/nesting.conf\n# (Be aware this\
+  \ has security implications)\n# Distribution configuration\nlxc.include = /usr/share/lxc/config/debian.common.conf\n\
+  lxc.arch = x86_64\n# Container specific configuration\nlxc.rootfs = /var/lib/lxc/example-debian-jessie/rootfs\n\
+  lxc.rootfs.backend = dir\nlxc.utsname = example-debian-jessie\n# Network configuration\n\
+  lxc.network.type = veth\nlxc.network.link = lxcbr0\nlxc.network.flags = up\nlxc.network.hwaddr\
+  \ = 00:16:3e:44:8e:e8\n$\n```\n\n默认的容器创建路径可以使用 `-P` 选项覆盖，如下所示，它将在 `/tmp` 目录中创建容器：\n\
+  \n```\n$ sudo lxc-create -P /tmp/ -t download -n example-debian-jessie\n```\n\n\
+  注意\n\n许多 `lxc-*` 命令接受 `-P` 选项来访问特定路径上的容器。请参考各个 `lxc-*` 命令的手册页，了解哪些命令接受 `-P` 选项。\n\
+  \n\n\n##### `lxc-start`\n\n在使用容器之前，我们必须先通过`lxc-start`命令启动它。`lxc-start`中的`-d`选项会使容器以后台守护进程模式启动，此时启动过程的输出不可见：\n\
+  \n```\n$ sudo lxc-start -d -n example-debian-jessie\n```\n\n由于`-d`是默认模式，因此不必显式指定它。如果希望以前台模式启动容器，可以使用`-F`选项。这对于查看调试信息和完整的启动过程输出非常有用。以下是以前台模式启动容器时产生的示例输出：\n\
+  \n```\n$ sudo lxc-start -F -n example-debian-jessie\nsystemd 215 running in system\
+  \ mode. (+PAM +AUDIT +SELINUX +IMA +SYSVINIT +LIBCRYPTSETUP +GCRYPT +ACL +XZ -SECCOMP\
+  \ -APPARMOR)\nDetected virtualization 'lxc'.\nDetected architecture 'x86-64'.\n\
+  Welcome to Debian GNU/Linux 8 (jessie)!\nSet hostname to .\nFailed to install release\
+  \ agent, ignoring: No such file or directory\nCannot add dependency job for unit\
+  \ dbus.socket, ignoring: Unit dbus.socket failed to load: No such file or directory.\n\
+  [  OK  ] Reached target Remote File Systems (Pre).\n[  OK  ] Reached target Paths.\n\
+  [  OK  ] Reached target Encrypted Volumes.\n----------OUTPUT TRUNCATED----------\n\
+  Starting Getty on tty4...\n[  OK  ] Started Getty on tty4.\nStarting Getty on tty3...\n\
+  [  OK  ] Started Getty on tty3.\nStarting Getty on tty2...\n[  OK  ] Started Getty\
+  \ on tty2.\nStarting Getty on tty1...\n[  OK  ] Started Getty on tty1.\nStarting\
+  \ Console Getty...\n[  OK  ] Started Console Getty.\n[  OK  ] Reached target Login\
+  \ Prompts.\n[  OK  ] Reached target Multi-User System.\nStarting Update UTMP about\
+  \ System Runlevel Changes...\n[  OK  ] Started Cleanup of Temporary Directories.\n\
+  [  OK  ] Started Update UTMP about System Runlevel Changes.\nDebian GNU/Linux 8\
+  \ example-debian-jessie console\nexample-debian-jessie login:\n```\n\n##### `lxc-ls`\n\
+  \n此命令列出宿主系统中可用的容器：\n\n```\n$ sudo lxc-ls\nexample-debian-jessie\n$\n```\n\n`lxc-ls`还可以通过`--fancy`选项显示更多信息：\n\
+  \n```\n$ sudo lxc-ls --fancy\nNAME                    STATE   AUTOSTART GROUPS IPV4\
+  \         IPV6\nexample-debian-jessie RUNNING 0        -        10.0.3.206 -\n$\n\
+  ```\n\n`lxc-ls`在获取宿主系统所有容器的概览时非常实用。\n\n##### `lxc-attach`\n\n我们的容器`example-debian-jessie`现已启动并运行。要登录或获取容器的\
+  \ shell 访问权限，我们可以首先使用`lxc-attach`。`lxc-attach`命令用于在运行中的容器内启动一个进程；或者，若未提供命令，则`lxc-attach`会在运行中的容器内提供一个\
+  \ shell 会话，如下所示：\n\n```\n$ sudo lxc-attach -n example-debian-jessie\nroot@example-debian-jessie:/#\
+  \ ls\nbin   dev  home  lib64    mnt  proc  run     selinux  sys  usr\nboot  etc\
+  \  lib   media    opt  root  sbin    srv      tmp  var\nroot@example-debian-jessie:/#\
+  \ passwd\nEnter new UNIX password:\nRetype new UNIX password:\npasswd: password\
+  \ updated successfully\nroot@example-debian-jessie:/# exit\n$\n```\n\n注意\n\n上面的示例运行展示了如何在容器内重置\
+  \ root 密码。\n\n##### `lxc-stop`\n\n当我们完成对容器的操作后，可以停止容器。停止容器相当于关闭机器电源；我们可以在将来随时重新启动容器。同样，使用`lxc-stop`时必须通过`-n`选项提供容器名称：\n\
+  \n```\n$ sudo lxc-stop -n example-debian-jessie\n```\n\n容器停止后，`lxc-ls --fancy`的输出将显示容器状态为`STOPPED`，如下所示，同时也表明相应的\
+  \ IPv4 地址已被释放：\n\n```\n$ sudo lxc-ls --fancy\nNAME                  STATE   AUTOSTART\
+  \ GROUPS IPV4 IPV6\nexample-debian-jessie STOPPED 0       -       -       -\n$\n\
+  ```\n\n##### `lxc-destroy`\n\n要从宿主系统中永久删除一个容器，请使用`lxc-destroy`命令。此命令不可逆，容器内的任何数据或更改都将丢失。仅当您不再需要该容器时才使用此命令。同样，此命令通过`-n`选项指定要销毁的容器名称：\n\
+  \n```\n$ sudo lxc-destroy -n example-debian-jessie\nDestroyed container example-debian-jessie\n\
+  $\n```\n\n#### 使用操作系统模板\n\n在本节中，我们将按照与上一节相同的步骤，使用特定的操作系统模板创建一个容器。您可以在`/usr/share/lxc/templates`中找到所有可用的\
+  \ LXC 操作系统模板脚本。在 LXC 2.0.7 安装中，表 3-2 中显示的模板是可用的。\n\n表 3-2. LXC 2.0.7 中的操作系统模板脚本\n\
+  \n| `lxc-alpine` | `lxc-debian` | `lxc-plamo` |\n| --- | --- | --- |\n| `lxc-altlinux`\
+  \ | `lxc-fedora` | `lxc-slackware` |\n| `lxc-archlinux` | `lxc-gentoo` | `lxc-sparclinux`\
+  \ |\n| `lxc-busybox` | `lxc-openmandriva` | `lxc-sshd` |\n| `lxc-centos` | `lxc-opensuse`\
+  \ | `lxc-ubuntu` |\n| `lxc-cirros` | `lxc-oracle` | `lxc-ubuntu-cloud` |\n\n在这个例子中，我们以\
+  \ fedora 模板为例进行说明。\n\n提示\n\n要查找任何模板可用的选项，请对模板使用`--help`选项，该选项将提供该特定模板的完整使用信息。例如：\n\
+  \n```\n$ sudo lxc-create -t fedora --help\n```\n\n\n\n##### `lxc-create`\n\n针对特定操作系统的模板，最好显式指定操作系统发行版版本，而不是让模板脚本选择默认版本。这在下面的`lxc-create`命令执行中展示，该命令使用名为`example-fedora-25`的\
+  \ Fedora 模板创建了一个容器，并将 Fedora 发行版版本指定为 25：\n\n```\n$ sudo lxc-create -t fedora -n\
+  \ example-fedora-25 -- --release=25\nHost CPE ID from /etc/os-release:\nChecking\
+  \ cache download in /var/cache/lxc/fedora/x86_64/25/rootfs ...\nDownloading fedora\
+  \ minimal ...\nFetching release rpm name from http://ftp.jaist.ac.jp/pub/Linux/Fedora/releases/25/Everything/x86_64/os//Packages/f...\n\
+  %  Total %   Received % Xferd Average Speed  Time     Time     Time     Current\n\
+  Dload   Upload Total    Spent    Left     Speed\n100 392   100 392      0 0    \
+  \ 820     0      --:--:-- --:--:-- --:--:-- 820\n100 297k  0   297k     0 0    \
+  \ 140k    0      --:--:-- 0:00:02  --:--:-- 361k\n----------输出已截断----------\nBootstrap\
+  \ Environment testing...\nFedora Installation Bootstrap Build...\nDownloading stage\
+  \ 0 LiveOS squashfs file system from archives.fedoraproject.org...\nHave a beer\
+  \ or a cup of coffee. This will take a bit (∼300MB).\n----------输出已截断----------\n\
+  receiving incremental file list\nLiveOS/\nLiveOS/squashfs.img\n----------输出已截断----------\n\
+  Container rootfs and config have been created.\nEdit the config file to check/enable\
+  \ networking setup.\nYou have successfully built a Fedora container and cache. This\
+  \ cache may\nbe used to create future containers of various revisions. The directory\n\
+  /var/cache/lxc/fedora/x86_64/bootstrap contains a bootstrap\nwhich may no longer\
+  \ needed and can be removed.\nA LiveOS directory exists at /var/cache/lxc/fedora/x86_64/LiveOS.\n\
+  This is only used in the creation of the bootstrap run-time-environment\nand may\
+  \ be removed.\nThe temporary root password is stored in:\n'/var/lib/lxc/example-fedora-25/tmp_root_pass'\n\
+  The root password is set up as expired and will require it to be changed\nat first\
+  \ login, which you should do as soon as possible. If you lose the\nroot password\
+  \ or wish to change it without starting the container, you\ncan change it from the\
+  \ host by running the following command (which will\nalso reset the expired flag):\n\
+  chroot /var/lib/lxc/example-fedora-25/rootfs passwd\n$\n```\n\n> **注意**\n> \n> Fedora\
+  \ 模板使用`curl`下载一些工件，因此如果`curl`不可用，需要使用以下命令安装它：\n> ```\n> $ sudo apt install curl\n\
+  > ```\n\n如前所述，Fedora 模板设置了临时 root 密码。现在我们可以启动容器了。\n\n##### `lxc-start`\n\n启动容器的方法在不同模板之间没有变化：\n\
+  \n```\n$ sudo lxc-start -n example-fedora-25\n```\n\n##### `lxc-ls`\n\n让我们查看容器列表及其状态信息：\n\
+  \n```\n$ sudo lxc-ls --fancy\nNAME                    STATE    AUTOSTART GROUPS\
+  \ IPV4           IPV6\nexample-fedora-25       RUNNING  0                10.0.3.207\
+  \ -\n$\n```\n\n##### `lxc-attach`\n\n现在，让我们在运行的容器`example-fedora-25`中启动一个 shell\
+  \ 会话：\n\n```\n$ sudo lxc-attach -n example-fedora-25\n[root@example-fedora-25 /]#\
+  \ passwd\nChanging password for user root.\nNew password:\nRetype new password:\n\
+  passwd: all authentication tokens updated successfully.\n[root@example-fedora-25\
+  \ /]# exit\n$\n```\n\n##### `lxc-stop`\n\n以下命令停止正在运行的容器`example-fedora-25`：\n\n\
+  ```\n$ sudo lxc-stop -n example-fedora-25\n$ sudo lxc-ls --fancy\nNAME         \
+  \           STATE   AUTOSTART GROUPS IPV4 IPV6\nexample-fedora-25       STOPPED\
+  \ 0       -       -       -\n$\n```\n\n##### `lxc-destroy`\n\n要从主机系统中永久删除容器`example-fedora-25`，我们使用如下所示的`lxc-destroy`命令。请记住：此命令是不可逆的，容器内的任何数据或更改都将丢失。仅当您不再需要该容器时，才使用此命令。\n\
+  \n```\n$ sudo lxc-destroy -n example-fedora-25\nDestroyed container example-fedora-25\n\
+  $\n```\n\n### 使用 LXD\n\n与 LXC 使用操作系统模板脚本来创建容器不同，LXD 使用镜像作为其容器的基础。它会从远程镜像存储下载基础镜像，或利用本地镜像存储中的可用镜像。镜像存储本质上是通过网络暴露的\
+  \ LXD 服务器。\n\n> **注意**\n> \n> 有点令人困惑的是，LXD 也提供了一个`lxc`命令。这与前面描述的 LXC 包中的`lxc`命令不同。在本节的其余部分，我们使用的`lxc`命令是针对\
+  \ LXD 的。LXD 使用`liblxc`API，因此产生了命名问题。\n\nLXD 将要使用的镜像存储可以通过三种方式填充：\n\n*   使用远程 LXD\
+  \ 作为镜像服务器\n*   使用内置镜像远程仓库\n*   手动导入镜像\n\n#### 使用远程 LXD 作为镜像服务器\n\n将远程镜像服务器添加为远程镜像存储后，您可以立即开始使用它。以下输出说明了这一点：\n\
+  \n```\n$ lxc remote add stylesen 192.168.1.8\n$ lxc launch stylesen:image-name your-container\n\
+  ```\n\n这里，`192.168.1.8`是您已配置且可从主机访问的 LXD 镜像服务器，`stylesen`是您为远程 LXD 镜像服务器提供的短名称。\n\
+  \n#### 使用内置远程仓库\n\n默认情况下，LXD 包配置了三个远程仓库和一个通过本地 Unix 套接字通信的本地镜像存储（`local`）。三个默认的远程仓库如下：\n\
+  \n*   `images`：用于非 Ubuntu 发行版\n*   `ubuntu`：用于稳定的 Ubuntu 镜像\n*   `ubuntu-daily`：用于每日构建的\
+  \ Ubuntu 镜像\n\n要获取远程仓库列表，请使用以下命令：\n\n```\n$ lxc remote list\nIf this is your first\
+  \ time using LXD, you should also run: lxd init\nTo start your first container,\
+  \ try: lxc launch ubuntu:16.04\n+---------------+---------------------+-----------------+--------+--------+\n\
+  |       NAME    |         URL         |   PROTOCOL      | PUBLIC | STATIC |\n+---------------+---------------------+-----------------+--------+--------+\n\
+  | images  | https://images.linuxcontainers.org | simplestreams  | YES | NO  |\n\
+  +---------------+---------------------+-----------------+--------+--------+\n| local\
+  \ (default) | unix://                    |   lxd        | NO  | YES |\n+---------------+---------------------+-----------------+-----+-----|-----+\n\
+  | ubuntu  | https://cloud-images.ubuntu.com/releases | simplestreams | YES  | YES\
+  \ |\n+---------------+---------------------+-----------------+--------+--------+\n\
+  | ubuntu-daily | https://cloud-images.ubuntu.com/daily | simplestreams | YES  |\
+  \ YES |\n+---------------+---------------------+-----------------+-----+-----+-----+\n\
+  $\n```\n\n#### 手动导入镜像\n\n您可以按照位于[`https://github.com/lxc/lxd/blob/master/doc/image-handling.md`](https://github.com/lxc/lxd/blob/master/doc/image-handling.md)\
+  \ 的规范手动创建 LXD 兼容的镜像文件。您可以使用以下命令导入使用此规范创建的镜像：\n\n```\n# lxc image import  --alias\
+  \ \n```\n\n\n\n### 使用 LXD 运行你的第一个容器\n\n在创建第一个容器之前，如果尚未运行过 `lxd init`，请按如下方式执行：\n\
+  \n```\n$ lxd init\nDo you want to configure a new storage pool (yes/no) [default=yes]?\n\
+  Name of the new storage pool [default=default]:\nName of the storage backend to\
+  \ use (dir) [default=dir]:\nWould you like LXD to be available over the network\
+  \ (yes/no) [default=no]? yes\nAddress to bind LXD to (not including port) [default=all]:\n\
+  Port to bind LXD to [default=8443]:\nTrust password for new clients:\nAgain:\nWould\
+  \ you like stale cached images to be updated automatically (yes/no) [default=yes]?\n\
+  Would you like to create a new network bridge (yes/no) [default=yes]?\nWhat should\
+  \ the new bridge be called [default=lxdbr0]?\nWhat IPv4 address should be used (CIDR\
+  \ subnet notation, \"auto\" or \"none\") [default=auto]?\nWhat IPv6 address should\
+  \ be used (CIDR subnet notation, \"auto\" or \"none\") [default=auto]?\nLXD has\
+  \ been successfully configured.\n$\n```\n\n你可以使用 `ubuntu:` 镜像存储库，通过以下命令导入或复制一个 Ubuntu\
+  \ 云镜像：\n\n```\n$ lxc image copy ubuntu:16.04 local: --alias ubuntu-xenial\nImage\
+  \ copied successfully!\n$\n```\n\n将镜像导入到 `\"local:\"` 镜像存储库后，你可以使用以下命令启动第一个容器：\n\
+  \n```\n$ lxc launch ubuntu-xenial first-lxd-container\nCreating first-lxd-container\n\
+  Starting first-lxd-container\n$\n```\n\n上述命令将创建并启动一个名为 `first-lxd-container` 的新\
+  \ Ubuntu 容器，可以通过以下命令确认：\n\n```\n$ lxc list\n+--------------+---------+-----------+-----------+------------+-----------+\n\
+  | NAME     | STATE   | IPV4           | IPV6           | TYPE       | SNAPSHOTS\
+  \ |\n+--------------+---------+-----------+-----------+------------+-----------+\n\
+  | first-   | RUNNING | 10.79\\. 218.118 | fd42:fb6:bc78: | PERSISTENT | 0      \
+  \   |\nlxd-                 (eth0)          699c:216:3eff:\ncontainer          \
+  \                  fe54:28d (eth0)\n+--------------+---------+-----------+-----------+------------+-----------+\n\
+  $\n```\n\n如果没有指定容器名称，LXD 将为其生成一个随机名称。\n\n要进入正在运行的容器的 shell，请使用以下命令：\n\n```\n$ lxc\
+  \ exec first-lxd-container -- /bin/bash\nroot@first-lxd-container:∼# ls /\nbin \
+  \  dev  home  lib64  mnt  proc  run   snap  sys  usr\nboot  etc  lib   media  opt\
+  \  root  sbin  srv   tmp  var\nroot@first-lxd-container:∼#\n```\n\n要直接运行命令而不启动 shell，请使用以下命令：\n\
+  \n```\n$ lxc exec first-lxd-container -- apt-get update\n```\n\n或者，你可以使用 `lxc-tools`\
+  \ 软件包提供的 `lxc-console` 命令连接到 LXD 容器：\n\n```\n$ sudo lxc-console -n first-lxd-container\
+  \ -P /var/lib/lxd/containers -t 0\nConnected to tty 0\nType  to exit the console,\
+  \  to enter Ctrl+a itself\nUbuntu 16.04.2 LTS first-lxd-container console\nfirst-lxd-container\
+  \ login:\n$\n```\n\nLXD 容器默认创建在 `/var/lib/lxd/containers/` 目录下。例如，上述 LXD 容器（`first-lxd-container`）创建在\
+  \ `/var/lib/lxd/containers/first-lxd-container` 中，而该路径是一个符号链接，指向 `lxc init` 期间定义的存储池。由于\
+  \ `lxc-console` 默认在 `/var/lib/lxc/` 目录下查找容器（因为它是为 LXC 容器设计的），因此你需要传递 `-P` 选项来指定\
+  \ LXD 容器的默认路径。我们可以通过以下命令查看 LXD 容器创建默认路径的结构：\n\n```\n$ sudo ls -alh /var/lib/lxd/containers/\n\
+  total 16K\ndrwx--x--x   2 root root 4.0K Jun 12 14:21 .\ndrwxr-xr-x   12 lxd  nogroup\
+  \ 4.0K Jun 12 14:22 ..\nlrwxrwxrwx   1 root root         65 Jun 12 14:21 first-lxd-container\
+  \ -> /var/lib/lxd/storage-pools/default/containers/first-lxd-container\n-rw-r--r--\
+  \   1 root root 2.8K Jun 12 14:22 lxc-monitord.log\n$ sudo ls -alh /var/lib/lxd/containers/first-lxd-container/\n\
+  total 24K\ndrwxr-xr-x+  4 165536 165536 4.0K Jun 12 14:22 .\ndrwxr-xr-x   3 root\
+  \   root   4.0K Jun 12 14:21 ..\n-r--------   1 root   root   2.2K Jun 12 14:22\
+  \ backup.yaml\n-rw-r--r--   1 root   root   1.6K May 16 20:56 metadata.yaml\ndrwxr-xr-x\
+  \ v 22 165536 165536 4.0K May 16 19:49 rootfs\ndrwxr-xr-x   2 root   root   4.0K\
+  \ May 16 20:56 templates\n$ sudo ls /var/lib/lxd/containers/first-lxd-container/rootfs/\n\
+  bin   dev  home  lib64    mnt  proc  run     snap  sys  usr\nboot  etc  lib   media\
+  \    opt  root  sbin    srv   tmp  var\n$\n```\n\n要将文件从容器的文件系统复制到你的普通系统中，请使用以下命令：\n\
+  \n```\n$ lxc file pull first-lxd-container/etc/hosts .\n```\n\n要将文件放入容器中，请使用以下命令：\n\
+  \n```\n$ lxc file push hosts first-lxd-container/tmp/\n```\n\n要停止正在运行的容器，请使用以下命令，该命令将停止容器但保留其镜像，以便以后可以重新启动：\n\
+  \n```\n$ lxc stop first-lxd-container\n$ lxc list\n+---------------------+---------+------+------+------------+-----------+\n\
+  |       NAME          |  STATE  | IPV4 | IPV6 |    TYPE    | SNAPSHOTS |\n+---------------------+---------+------+------+------------+-----------+\n\
+  | first-lxd-container | STOPPED |      |      | PERSISTENT | 0         |\n+---------------------+---------+------+------+------------+-----------+\n\
+  $\n```\n\n要永久移除或删除容器，请使用以下命令：\n\n```\n$ lxc delete first-lxd-container\n$ lxc list\n\
+  +------+-------+------+------+------+-----------+\n| NAME | STATE | IPV4 | IPV6\
+  \ | TYPE | SNAPSHOTS |\n+------+-------+------+------+------+-----------+\n$\n```\n\
+  \n### 总结\n\n在本章中，你创建、启动了由 LXC 和 LXD 各自创建的容器，并登录其中。使用这些工具创建容器非常容易。它们轻量且易于使用，你可以在几秒钟内启动并运行。到目前为止，我们只了解了容器的一些基本用法，以便让操作系统正常工作。更高级的使用场景将在后续章节中介绍。\n\
+  \n## 4. LXC 与 LXD 资源\n\n本章讨论可用于创建 LXC 和 LXD 容器的各种资源。它借助图解阐述了一些 LXC 模板和 LXD 镜像的内部工作原理。LXC\
+  \ 安装提供了用于创建各种操作系统发行版容器的模板。每个模板都是一个 shell 脚本，它下载或引导一个包含使用 `lxc-create` 命令创建容器所需基本内容的精简系统。\n\
+  \n### 默认 LXC 模板\n\n`lxc-create` 命令使用 `-t` 选项将模板作为参数。我们将介绍一些常用模板及其提供的选项。\n\n典型的 LXC\
+  \ 安装中可用的默认模板如下：\n\n```\nlxc-alpine              lxc-centos              lxc-fedora\n\
+  lxc-oracle              lxc-sshd                lxc-altlinux\nlxc-cirros       \
+  \       lxc-gentoo              lxc-plamo\nlxc-ubuntu              lxc-archlinux\
+  \           lxc-debian\nlxc-openmandriva        lxc-slackware           lxc-ubuntu-cloud\n\
+  lxc-busybox             lxc-download            lxc-opensuse\nlxc-sparclinux\n```\n\
+  \n上一章介绍了 LXC 用于创建 LXC 容器的一些模板脚本。如你所见，download 模板与其他模板有很大不同；它使用镜像服务器来提供创建不同操作系统发行版容器所需的基础文件。其他模板则在宿主机上执行完整的发行版引导，这既耗时又依赖于宿主机资源。在接下来的几个小节中，让我们更深入地了解\
+  \ download 模板和发行版特定模板的工作原理。\n\n\n\n#### 下载模板\n\n下载模板提供了一种通过通用接口创建不同操作系统发行版容器的方法。如前所述，下载模板使用镜像服务器来下载创建容器所需的初始数据。它使用预打包、高度压缩、经过签名的容器镜像，这些镜像来自中央镜像服务器（例如\
+  \ `https://images.linuxcontainers.org/`），这提供了一种更快、更可靠的容器创建方式。镜像服务器存储着不同操作系统发行版的镜像构建。这些镜像的格式将在本章后续的“LXD\
+  \ 镜像格式”部分中介绍。\n\n在资源较少的主机上，下载模板非常有用，因为它使用的是预先构建的镜像，而不是在主机上构建镜像。构建镜像涉及引导一个最小的根文件系统（rootfs）并将目标操作系统发行版的所有基础软件包安装到其中。如果网络连接速度较慢，在主机上构建镜像可能是一个耗时的过程。下载模板提供了以下选项（来自\
+  \ `download template --help` 菜单）：\n\n```\nLXC 容器镜像下载器\n特殊参数：\n[ -h | --help ]: 打印此帮助信息并退出。\n\
+  [ -l | --list ]: 列出所有可用镜像并退出。\n必需参数：\n[ -d | --dist  ]: 发行版名称\n[ -r | --release\
+  \  ]: 发行版名称/版本\n[ -a | --arch  ]: 容器的架构\n可选参数：\n[ --variant  ]: 镜像的变体（默认值：\"default\"\
+  ）\n[ --server  ]: 镜像服务器（默认值：\"images.linuxcontainers.org\"）\n[ --keyid  ]: GPG 密钥\
+  \ ID（默认值：0x...）\n[ --keyserver  ]: 使用的 GPG 密钥服务器\n[ --no-validate ]: 禁用 GPG 验证（不推荐）\n\
+  [ --flush-cache ]: 刷新本地副本（如果存在）\n[ --force-cache ]: 即使过期也强制使用本地副本\nLXC 内部参数（请勿手动传递！）：\n\
+  [ --name  ]: 容器名称\n[ --path  ]: 容器的路径\n[ --rootfs  ]: 容器根文件系统的路径\n[ --mapped-uid\
+  \  ]: UID 映射（用户命名空间）\n[ --mapped-gid  ]: GID 映射（用户命名空间）\n```\n\n以下是使用下载模板创建基于 Arch\
+  \ Linux 的容器的示例：\n\n```\n$ sudo lxc-create -t download -n archlinux-test -- --dist\
+  \ archlinux --release current --arch amd64\n正在设置 GPG 密钥环...\n正在下载镜像索引...\n正在下载根文件系统...\n\
+  正在下载元数据...\n镜像缓存已就绪\n正在解压根文件系统...\n\n您刚刚创建了一个 ArchLinux 容器（发行版=current，架构=amd64，变体=default）\n\
+  出于安全原因，容器镜像不附带用户账户\n也没有 root 密码。\n请使用 lxc-attach 或直接 chroot 进入根文件系统来设置 root 密码\n\
+  或创建用户账户。\n$\n```\n\n让我们更仔细地看看创建上述 Arch Linux 容器所涉及的步骤。下载模板执行以下操作：\n\n1.  它从镜像服务器（`http://images.linuxcontainers.org/`）下载镜像索引，以确定是否可以使用提供的参数找到请求的发行版。索引包含每个可用镜像的基本信息，例如发行版、架构、创建时间戳以及镜像文件在服务器中的路径。镜像索引文件包含类似下面所示的几行内容：\n\
+  \n    ```\n    alpine;3.1;amd64;default;20170319_17:50;/images/alpine/3.1/amd64/default/20170319_17:50/\n\
+  \    ```\n\n    例如，所请求的 Arch Linux 发行版的镜像文件在服务器上的路径为：`https://images.linuxcontainers.org/images/archlinux/current/amd64/default/20170505_01:27/`\
+  \ 该位置包含以下文件：\n\n    ```\n    SHA256SUMS            2017-05-05 04:34        232\n\
+  \    SHA256SUMS.asc        2017-05-05 04:34        819\n    lxd.tar.xz         \
+  \   2017-05-05 04:34        604\n    lxd.tar.xz.asc        2017-05-05 04:34    \
+  \    819\n    meta.tar.xz           2017-05-05 04:34        556\n    meta.tar.xz.asc\
+  \       2017-05-05 04:34        819\n    rootfs.tar.xz         2017-05-05 04:34\
+  \        114M\n    rootfs.tar.xz.asc     2017-05-05 04:34        819\n    ```\n\n\
+  \    注意：上述列表可能有所不同，并且这里的链接有可能失效。服务器通过一个构建系统进行更新，该系统会删除不相关或旧的文件。此列表是编写本章时的文件列表。\n\
+  \n2.  然后，下载模板会针对所请求的特定发行版，从镜像服务器 URL 下载 `rootfs.tar.xz`。这为所请求的 Arch Linux 发行版的特定版本和架构提供了特定的根文件系统。\n\
+  \n3.  下载根文件系统之后，接着下载元数据文件。它包含设置 Arch Linux 容器所需的一些基本信息。以下是 `meta.tar.xz` 文件中存在的文件：\n\
+  \n    ```\n    config  config-user  create-message  excludes-user  expiry templates\n\
+  \    ```\n\n    上述文件的内容如下：\n\n    ```\n    $ cat config\n    lxc.include = LXC_TEMPLATE_CONFIG/archlinux.common.conf\n\
+  \    lxc.arch = x86_64\n    $ cat config-user\n    lxc.include = LXC_TEMPLATE_CONFIG/archlinux.common.conf\n\
+  \    lxc.include = LXC_TEMPLATE_CONFIG/archlinux.userns.conf\n    lxc.arch = x86_64\n\
+  \    $ cat create-message\n    您刚刚创建了一个 ArchLinux 容器（发行版=current，架构=amd64，变体=default）\n\
+  \    出于安全原因，容器镜像不附带用户账户\n    也没有 root 密码。\n    请使用 lxc-attach 或直接 chroot 进入根文件系统来设置\
+  \ root 密码\n    或创建用户账户。\n    $ cat excludes-user\n    $ cat expiry\n\n    $ cat\
+  \ templates\n    /etc/hostname\n    /etc/hosts\n    $\n    ```\n\n4.  从镜像服务器下载的上述文件会缓存在\
+  \ `/var/cache/lxc/download` 文件夹中，并为每个发行版单独存放一棵目录树。只要镜像服务器中的时间戳匹配或有效期仍然有效，该缓存将用于后续创建相同类型的容器。\n\
+  \n5.  根文件系统被提取到 `/var/lib/lxc/{容器名称}`，其中 `容器名称` 是通过 `-n` 选项提供的容器名称。\n\n6.  提取根文件系统后，会对容器进行最小化设置，使其能够启动，并安装任何已请求的软件包。\n\
+  \n因此，使用下载模板创建了一个具有所请求发行版、版本和架构的容器。\n\n#### 特定发行版模板\n\n本节将介绍两个发行版的模板：Debian 和 Fedora。\n\
+  \n\n\n##### Debian 模板\n\nDebian 模板提供了以下选项，这些选项与下载模板所提供的选项有很大不同：\n\nDebian 模板专属选项可以通过在\
+  \ `--` 之后传递给 `lxc-create`，具体如下：\n\n```\nlxc-create --name=名称 [-lxc-create 选项] --\
+  \ [-模板选项]\n用法: /usr/share/lxc/templates/lxc-debian -h|--help -p|--path= [-c|--clean]\
+  \ [-a|--arch=] [-r|--release=]\n[--mirror=] [--security-mirror=]\n[--package=]\n\
+  选项 :\n-h, --help             输出此帮助文本\n-p, --path=路径        保存此虚拟机配置和根文件系统的目录\n-a,\
+  \ --arch=架构        容器架构。可选值包括：i686、x86_64、\namd64、armhf、armel、powerpc。默认为宿主架构。\n\
+  -r, --release=发行版   Debian 发行版。可选值包括：wheezy、jessie、stretch、sid。\n默认为当前稳定版。\n--mirror=镜像源\
+  \       安装期间使用的 Debian 镜像源。覆盖 MIRROR\n环境变量（见下文）。\n--security-mirror=安全镜像源\n用于安全更新的\
+  \ Debian 镜像源。覆盖\nSECURITY_MIRROR 环境变量（见下文）。\n--packages=包名 1,包名 2,...\n要安装的额外软件包列表。用逗号分隔，不含空格。\n\
+  -c, --clean            仅清理缓存后终止\n--enable-non-free      同时包含 Debian 的 contrib 和\
+  \ non-free 仓库。\n环境变量:\nMIRROR                 要使用的 Debian 软件包镜像源。另请参阅上面的 --mirror\
+  \ 选项。\n默认为 'http://httpredir.debian.org/debian'\nSECURITY_MIRROR        要使用的 Debian\
+  \ 软件包安全镜像源。另请参阅上面的 --security-mirror 选项。\n默认为 'http://security.debian.org/'\n```\n\
+  \n以下是使用 Debian 模板创建基于 Stretch 的容器的示例：\n\n```\n$ sudo lxc-create -t debian -n stretch-test\
+  \ -- --release stretch --packages=wget,iputils-ping --mirror=http://deb.debian.org/debian/\
+  \ --security-mirror=http://deb.debian.org/debian-security/\ndebootstrap 位于 /usr/sbin/debootstrap\n\
+  检查 /var/cache/lxc/debian/rootfs-stretch-amd64 中的缓存下载...\ngpg：密钥盒 '/var/cache/lxc/debian/archive-key.gpg'\
+  \ 已创建\ngpg：目录 '/home/stylesen/.gnupg' 已创建\ngpg：新配置文件 '/home/stylesen/.gnupg/dirmngr.conf'\
+  \ 已创建\ngpg：新配置文件 '/home/stylesen/.gnupg/gpg.conf' 已创建\ngpg：/home/stylesen/.gnupg/trustdb.gpg：信任数据库已创建\n\
+  gpg：密钥 7638D0442B90D010：公钥 \"Debian Archive Automatic Signing Key (8/jessie) \"\
+  \ 已导入\ngpg：处理总数：1\ngpg：           已导入：1\ngpg：未找到最终信任的密钥\n正在下载 Debian 最小系统 ...\n\
+  I: 正在检索 InRelease\n----------输出已截断----------\nI: 基础系统安装成功。\n下载完成。\n正在复制根文件系统到 /var/lib/lxc/stretch-test/rootfs...正在生成区域设置（这可能需要一段时间）...\n\
+  en_IN.en_IN...字符映射文件 `en_IN' 未找到：没有那个文件或目录\n完成\n生成完毕。\nupdate-rc.d：错误：找不到 checkroot.sh\
+  \ 的 LSB 脚本\nupdate-rc.d：错误：找不到 umountfs 的 LSB 脚本\nupdate-rc.d：错误：找不到 hwclockfirst.sh\
+  \ 的 LSB 脚本\n正在创建 SSH2 RSA 密钥；这可能需要一些时间 ...\n----------输出已截断----------\ninvoke-rc.d：无法确定当前运行级别\n\
+  invoke-rc.d：policy-rc.d 拒绝了启动的执行。\n当前默认时区：'Etc/UTC'\n现在本地时间为： 2017 年 5 月 24 日 星期三\
+  \ 15:13:39 UTC。\n现在世界标准时间为： 2017 年 5 月 24 日 星期三 15:13:39 UTC。\nRoot 密码为 'root'，请更改！\n\
+  正在安装软件包：wget iputils-ping\n命中：1 http://deb.debian.org/debian stretch InRelease\n\
+  ----------输出已截断----------\n正在处理 libc-bin (2.24-10) 的触发器...\nW: --force-yes 已被弃用，请使用以\
+  \ --allow 开头的选项之一代替。\n$\n```\n\n我们来分析创建上述 Debian 容器所涉及的步骤：\n\n1.  Debian 模板使用 `debootstrap`\
+  \ 创建一个最小化的 Debian 系统，其中包含提供的参数，如 `release`、`mirror` 和 `security_mirror`。如果请求的根文件系统在\
+  \ `/var/cache/lxc/debian/` 目录下尚不存在，则在此文件夹中引导该最小化 Debian 系统。在 `/var/cache/lxc/debian/`\
+  \ 中创建的根文件系统会被复制到 `/var/lib/lxc/{容器名称}`，其中 `容器名称` 是通过 `-n` 选项传递的容器名称。  \n2.  复制根文件系统后，Debian\
+  \ 模板脚本为新创建的容器设置基本配置。\n\n以下是一些 Debian 模板独有的选项：\n\n*   选项 `--packages` 接受一个逗号分隔的软件包列表，这些软件包应安装到新创建的容器中。一旦最小化的\
+  \ Debian 系统根文件系统被复制到容器位置，下载模板脚本会使用 `apt` 将 `--packages` 选项提供的软件包列表安装到新创建的容器中。这发生在容器启动之前，作为容器创建过程的一部分。当我们希望在启动到容器之前，让容器设置好所有工具和已安装的软件包时，这个功能非常方便。\n\
+  *   选项 `--mirror` 和 `--security-mirror` 接受 Debian 镜像源的 URL，这些镜像源将用于下载所需的任何软件包，无论是用于引导过程还是请求的额外软件包列表。某些用户可能拥有本地\
+  \ Debian 镜像源，可以从中安装软件包以节省互联网带宽；否则，用户可以指向一个地理位置接近的镜像源以加快下载速度。\n\n\n\n##### Fedora\
+  \ 模板\n\nFedora 模板提供以下选项来创建基于 Fedora 的容器：\n\n```\n来自 /etc/os-release 的主机 CPE ID：\n\
+  用法：\n/usr/share/lxc/templates/lxc-fedora -n|--name=\n[-p|--path=] [-c|--clean] [-R|--release=]\n\
+  [--fqdn=] [-a|--arch=]\n[--mask-tmp]\n[-h|--help]\n必需参数：\n-n,--name      容器名称，用作该容器的标识符\n\
+  可选参数：\n-p,--path      容器将被创建的路径，\n默认为 /var/lib/lxc。\n--rootfs       实际根文件系统的路径。\n\
+  -c,--clean     清理缓存\n-R,--release   新容器的 Fedora 发行版。\n如果主机是 Fedora，则默认为主机的发行版。\n\
+  --fqdn         完全限定域名 (FQDN)，用于 DNS 和系统命名\n-a,--arch      定义容器架构 [i686,x86_64]\n\
+  --mask-tmp     阻止 systemd 使用 tmpfs 覆盖挂载 /tmp。\n-h,--help      打印此帮助信息\n```\n\n以下是使用\
+  \ Fedora 模板创建基于 Fedora 25 发行版容器的示例：\n\n```\n$ sudo lxc-create -t fedora -n fedora-test\
+  \ -- --release 25\n来自 /etc/os-release 的主机 CPE ID：\n检查 /var/cache/lxc/fedora/x86_64/25/rootfs\
+  \ 中的缓存下载...\n正在下载 Fedora 最小系统 ...\n从 http://mirror.rise.ph/fedora/linux/releases/25/Everything/x86_64/os//Packages/f...\
+  \ 获取发布版 rpm 名称\n  % Total    % Received % Xferd  平均速度   时间    时间   时间  当前\n    \
+  \                             下载   上传   总耗时  剩余  速度\n----------输出已截断----------\n\
+  引导环境测试...\nFedora 安装引导构建...\n正在从 archives.fedoraproject.org 下载第 0 阶段 LiveOS squashfs\
+  \ 文件系统...\n喝杯啤酒或咖啡。这需要一些时间（约 300MB）。\n----------输出已截断----------\n完成！\n修复 rpm 数据库\n\
+  下载完成。\n将 /var/cache/lxc/fedora/x86_64/25/rootfs 复制到 /var/lib/lxc/fedora-test/rootfs\
+  \ ...\n将根文件系统复制到 /var/lib/lxc/fedora-test/rootfs ...\n将 root 密码存储在 '/var/lib/lxc/fedora-test/tmp_root_pass'\
+  \ 中\n正在使 root 用户密码过期。\npasswd: 成功\n正在安装 fedora-release 软件包\n重定向到 '/usr/bin/dnf -y\
+  \ install fedora-release'（参见 'man yum2dnf'）\n无法设置区域设置，默认使用 C\nFedora 25 - x86_64\
+  \                              4.7 MB/s |  50 MB     00:10\nFedora 25 - x86_64 -\
+  \ 更新                       2.0 MB/s |  23 MB     00:11\n上次元数据过期检查：2017 年 5 月 25\
+  \ 日星期四 22:59:00 前 0:00:11。\n软件包 fedora-release-25-2.noarch 已安装，跳过。\n依赖关系已解决。\n无需执行任何操作。\n\
+  完成！\n容器根文件系统和配置已创建。\n编辑配置文件以检查/启用网络设置。\n您已成功构建了一个 Fedora 容器和缓存。此缓存可\n用于创建不同修订版本的未来容器。目录\n\
+  /var/cache/lxc/fedora/x86_64/bootstrap 包含一个引导程序\n该引导程序可能不再需要，可以删除。\n/var/cache/lxc/fedora/x86_64/LiveOS\
+  \ 中存在一个 LiveOS 目录。\n这仅用于创建引导运行时环境\n并且可以删除。\n临时 root 密码存储在：\n'/var/lib/lxc/fedora-test/tmp_root_pass'\n\
+  root 密码已被设置为过期，要求在首次登录时\n更改，您应尽快更改。如果丢失了\nroot 密码或希望在不启动容器的情况下更改它，您\n可以通过在主机上运行以下命令来更改它（该命令也会\n\
+  重置过期标志）：\nchroot /var/lib/lxc/fedora-test/rootfs passwd\n$\n```\n\n创建上述 Fedora 容器涉及以下步骤：\n\
+  \n1.  Fedora 模板会使用提供的参数（如发行版）下载一个最小的 Fedora 系统。如果请求的根文件系统尚不存在，则此最小 Fedora 系统将在 `/var/cache/lxc/fedora/`\
+  \ 文件夹中创建。\n2.  在此最小 Fedora 系统内，设置所需的 Fedora 镜像源，并使用 `yum` 包管理器安装基本软件包。\n3.  将 `/var/cache/lxc/fedora/`\
+  \ 中创建的根文件系统复制到 `/var/lib/lxc/{容器名称}`，其中 `容器名称` 是通过 `-n` 选项传递的容器名称。\n4.  复制根文件系统后，Fedora\
+  \ 模板脚本会为新创建的容器设置基本配置。该模板还会生成一个 root 密码并将其复制到容器目录内的特定位置。\n\n**注意**\n\n要查看任何 LXC 模板脚本提供的不同选项，请使用以下命令（其中\
+  \ `{名称}` 是模板的名称）：\n\n```\n$ /usr/share/lxc/templates/lxc-{名称} --help\n```\n\n所有\
+  \ LXC 模板脚本都使用 `/var/cache/lxc/` 作为缓存文件夹，以存储不同发行版的最小引导根文件系统。后续用于创建已存在于缓存中的容器的 `lxc-create`\
+  \ 命令将使用缓存中的根文件系统，而不是从互联网下载所有内容，从而加快创建速度。每个模板对缓存使用不同的失效机制。\n\n### LXD 镜像\n\nLXD 使用镜像来创建容器，并且与\
+  \ LXC 不同，它没有其他机制。LXD 使用与下载模板相同的镜像服务器来提供基于镜像的工作流程，并具有高级缓存和预加载支持，以保持主机缓存中的镜像为最新。由\
+  \ LXD 创建的容器是从镜像服务器获取的镜像或本地创建的具有特定格式的镜像创建的。\n\n#### LXD 镜像格式\n\nLXD 镜像格式易于理解。LXD\
+  \ 镜像格式的标准内容如下：\n\n*   容器文件系统\n*   元数据文件，描述\n    *   镜像的创建时间\n    *   镜像的过期时间\n \
+  \   *   镜像支持的架构\n*   可选地，一组用于配置容器的文件模板\n\nLXD 支持两种镜像格式：\n\n*   统一镜像（单个 tarball）\n\
+  *   拆分镜像（两个 tarball）\n\n**注意**\n\nLXD 用于基于操作系统的容器，与应用程序容器无关。因此，LXD 不支持本文撰写时可用的任何特定于应用程序容器的标准镜像格式。换句话说，LXD\
+  \ 既不支持 Docker 镜像格式，也不支持其他虚拟机镜像格式。\n\n\n\n#### 统一镜像\n\n统一镜像格式是一个自包含的单个 tarball 压缩包，其中包含了支持\
+  \ LXD 镜像所需的所有文件。这是过去官方提供的 LXD 镜像所使用的格式（如今官方镜像采用分割镜像格式，详见下一节）。该压缩包可以选择压缩或未压缩，镜像压缩包的\
+  \ SHA256 校验和用作镜像标识符。\n\n统一镜像压缩包的内容如下：\n\n- `rootfs/`\n- `metadata.yaml`\n- `templates/\
+  \ （可选）`\n\n一个典型的 `metadata.yaml` 文件示例如下：\n\n```\narchitecture: \"x86_64\"\ncreation_date:\
+  \ 1495726848\nproperties:\narchitecture: \"x86_64\"\ndescription: \"Ubuntu 16.04\
+  \ LTS server (20170525)\"\nos: \"ubuntu\"\nrelease: \"xenial\"\ntemplates:\n/etc/hostname:\n\
+  when:\n- create\n- copy\ntemplate: hostname.tpl\n/var/lib/cloud/seed/nocloud-net/meta-data:\n\
+  when:\n- create\n- copy\ntemplate: cloud-init-meta.tpl\n/var/lib/cloud/seed/nocloud-net/network-config:\n\
+  when:\n- create\n- copy\ntemplate: cloud-init-network.tpl\n/var/lib/cloud/seed/nocloud-net/user-data:\n\
+  when:\n- create\n- copy\ntemplate: cloud-init-user.tpl\nproperties:\ndefault: |\n\
+  #cloud-config\n{}\n/var/lib/cloud/seed/nocloud-net/vendor-data:\nwhen:\n- create\n\
+  - copy\ntemplate: cloud-init-vendor.tpl\nproperties:\ndefault: |\n#cloud-config\n\
+  {}\n/etc/init/console.override:\nwhen:\n- create\ntemplate: upstart-override.tpl\n\
+  /etc/init/tty1.override:\nwhen:\n- create\ntemplate: upstart-override.tpl\n/etc/init/tty2.override:\n\
+  when:\n- create\ntemplate: upstart-override.tpl\n/etc/init/tty3.override:\nwhen:\n\
+  - create\ntemplate: upstart-override.tpl\n/etc/init/tty4.override:\nwhen:\n- create\n\
+  template: upstart-override.tpl\n```\n\n该 `metadata.yaml` 文件包含两个必填字段：`architecture`\
+  \ 和 `creation_date`。`architecture` 字段指定镜像适用的架构，`creation_date` 字段以 UNIX `time_t`\
+  \ 格式指定镜像的创建日期。元数据文件中提供的其他额外属性（extra）是为了方便用户使用，它们提供了镜像的详细描述。这些额外属性可供 `lxc image list`\
+  \ 等命令使用，也可用于对特定镜像执行键/值搜索。用户可以通过 `lxc image edit` 命令编辑这些额外属性，但 `architecture` 和 `creation_date`\
+  \ 字段是不可变的。\n\n> **注意**  \n> UNIX `time_t`（也称为 POSIX 时间）是一种描述时间点的时间系统，定义为自协调世界时（UTC）1970\
+  \ 年 1 月 1 日星期四 00:00:00（称为纪元）以来所经过的秒数。\n\n#### 模板\n\nLXD 模板使用 pongo2 模板引擎实现模板语法。模板提供了一种在容器生命周期内生成或重新生成某些文件的方法。在自定义镜像中，也可以添加自定义模板来更改或动态配置容器内的某些特定文件。前面讨论的\
+  \ `metadata.yaml` 文件中的模板，其 `when` 键可以取以下值之一：\n\n- `create`：在基于该镜像创建新容器时运行\n- `copy`：在基于现有容器创建新容器时运行\n\
+  - `start`：每次容器启动时运行\n\n模板执行期间可以使用以下上下文：\n\n- `trigger`：触发模板的事件名称\n- `path`：正在应用模板的文件路径\n\
+  - `container`：容器属性的键/值映射（名称、架构、特权模式和临时性）\n- `config`：容器配置的键/值映射\n- `devices`：分配给该容器的设备的键/值映射\n\
+  - `properties`：`metadata.yaml` 中指定的模板属性的键/值映射\n\n> **注意**  \n> pongo2 是 pongo 的后继者，是一种类似\
+  \ Django 语法的模板语言。该项目可自 [`https://github.com/flosch/pongo2`](https://github.com/flosch/pongo2)\
+  \ 获取。\n\n#### 分割镜像\n\n分割镜像格式包含两个独立的 tarball 压缩包，一个用于根文件系统（rootfs），另一个用于元数据（metadata）。元数据文件包含以下内容：\n\
+  \n- `expiry`\n- `create-message`\n- `templates` （可选）\n- `config-user`\n- `config`\n\
+  - `excludes-user`\n\n根文件系统压缩包则在其根目录下直接包含容器根文件系统。解压后的 `rootfs.tar` 文件列表应包含以下文件夹：\n\
+  \n```\n$ ls\nbin   dev  home  lib64  opt   root  sbin  sys  usr\nboot  etc  lib\
+  \   mnt    proc  run   srv   tmp  var\n$\n```\n\n这两个压缩包可以选择压缩或未压缩，每个压缩包可以自行选择压缩算法，两者不必使用相同的压缩算法。这是目前撰写本文时\
+  \ LXD 项目官方生成镜像所使用的格式。镜像标识符是元数据压缩包和根文件系统压缩包（按此顺序）拼接后的 SHA256 校验和。例如，要计算镜像标识符，可以在元数据和根文件系统压缩包上使用以下命令：\n\
+  \n```\n$ cat meta.tar.xz rootfs.tar.xz | sha256sum\n119fd125d0c4f67525096aa5d34759cf15971fd667915dd84ad509b3d18c1848\
+  \  -\n$\n```\n\n许多操作系统发行版都会提供根文件系统压缩包，该压缩包可以直接用作根文件系统压缩包而无需任何修改。这是分割镜像格式相比于旧版单一镜像格式的主要优势。\n\
+  \n\n\n#### 使用 LXD 镜像\n\n镜像通常从远程镜像服务器获取并缓存在本地 LXD 镜像存储中，然后用于创建容器。这意味着首次使用某个镜像时，下载可能需要一些时间，但后续使用通常会快得多。\n\
+  \n在镜像服务器上，可以通过多种不同的方式来引用镜像，例如使用镜像的短哈希、完整哈希或别名。以下是通过不同镜像标识符创建 Debian Stretch 容器的一些示例：\n\
+  \n```\n$ sudo lxc launch images:debian/stretch test-container-1\nCreating test-container-1\n\
+  Starting test-container-1\n$ sudo lxc launch images:93e45634460f test-container-2\n\
+  Creating test-container-2\nStarting test-container-2\n$ sudo lxc launch images:93e45634460fcd6d8107a2d9ddfb06dba18634d134ac26819af74b33d31add11\
+  \ test-container-3\nCreating test-container-3\nStarting test-container-3\n$\n```\n\
+  \n由于镜像已缓存在本地 LXD 镜像存储中，我们也可以从本地镜像存储启动容器，如下所示：\n\n```\n$ sudo lxc launch local:93e45634460f\
+  \ test-container-4\nCreating test-container-4\nStarting test-container-4\n$\n```\n\
+  \n或者，我们只需执行以下操作，其中如果未指定，则默认理解为 `local:`：\n\n```\n$ sudo lxc launch 93e45634460f\
+  \ test-container-5\nCreating test-container-5\nStarting test-container-5\n$\n```\n\
+  \n如前所述，当首次从远程镜像服务器创建容器时，LXD 会自动缓存镜像。它会下载镜像，将其标记为已缓存，并记录镜像的来源。如果该镜像在一段时间内（默认为 10\
+  \ 天）未被使用，LXD 会自动从本地镜像存储中删除缓存的镜像。默认情况下，LXD 每 6 小时检查一次远程服务器上的镜像更新，并在有新版本可用时更新本地缓存。所有这些行为都可以在\
+  \ LXD 配置中进行控制。\n\n要将未使用镜像从本地缓存中删除的默认天数（10 天）更改为其他值，请使用以下命令：\n\n```\n$ sudo lxc config\
+  \ set images.remote_cache_expiry 5\n```\n\n你也可以使用以下命令将自动更新间隔从默认的 6 小时修改为 24 小时，以检查远程服务器上的新版本更新：\n\
+  \n```\n$ sudo lxc config set images.auto_update_interval 24\n```\n\n要仅更新设置了 `--auto-update`\
+  \ 标志的缓存镜像，请使用以下命令：\n\n```\n$ sudo lxc config set images.auto_update_cached false\n\
+  ```\n\n要查看在本地镜像存储/服务器上设置的配置参数，请使用以下命令。我们之前设置的配置参数如下所示：\n\n```\n$ sudo lxc config\
+  \ show\nconfig:\ncore.https_address: '[::]:8443'\nimages.auto_update_cached: \"\
+  false\"\nimages.auto_update_interval: \"24\"\nimages.remote_cache_expiry: \"5\"\n\
+  $\n```\n\n#### 复制镜像\n\nLXD 提供了一种从远程镜像服务器复制镜像到本地镜像存储的方法，而无需立即创建或启动容器。复制的镜像稍后可用于创建容器——当你拥有网络连接时想缓存某些镜像，然后在断网时使用这些缓存的镜像创建容器，这会非常有用。\n\
+  \n```\n$ sudo lxc image copy images:debian/jessie local:\nImage copied successfully!\n\
+  $\n$ sudo lxc image list\n+-------+-------------+------+-------------+------+--------+---------------+\n\
+  |别名   | 指纹        |公开  | 描述        | 架构  | 大小   | 上传日期      |\n+-------+-------------+------+-------------+------+--------+---------------+\n\
+  |       | 489c3fa793c4| 否   |Debian jessie |x86_64| 94.17MB| 2017 年 5 月 26 日 |\n\
+  \        |amd64        |      |             |      |        | 上午 9:20 (UTC)|\n \
+  \                                                                   (20170504_02:41)\n\
+  +-------+-------------+------+-------------+------+--------+---------------+\n$\n\
+  ```\n\n为了避免在本地镜像存储中复制后的镜像需要记住晦涩的指纹作为镜像标识符，你可以在复制镜像时创建一个别名，如下所示：\n\n```\n$ sudo lxc\
+  \ image copy images:debian/stretch local: --alias debian-stretch\nImage copied successfully!\n\
+  $ sudo lxc image list debian\n+---------+-------------+-------+-------------+-------+------+-------------+\n\
+  | 别名    | 指纹        |公开   | 描述        | 架构   | 大小  | 上传日期    |\n+---------+-------------+-------+-------------+-------+------+-------------+\n\
+  |debian-  | 93e45634460f| 否    | Debian stretch|x86_64|95.98MB| 2017 年 5 月 26 日|\n\
+  |stretch  |amd64        |      |             |       |      | 上午 9:14 (UTC)|\n \
+  \                                                                    (20170504_02:41)\n\
+  +---------+-------------+-------+-------------+-------+------+-------------+\n$\n\
+  ```\n\n#### 导入镜像\n\n如前文“LXD 镜像格式”部分所述的各种 LXD 镜像格式，可以使用本节描述的 `lxc import` 命令导入到本地镜像存储。\n\
+  \n要导入单个压缩包或统一压缩包，并为其指定一个别名以便引用，请使用以下命令：\n\n```\n$ sudo lxc image import xenial-server-cloudimg-amd64-lxd.tar.xz\
+  \ --alias custom-xenial\nImage imported with fingerprint: a1fca7830c07fb024fa246fb02798e3627caafd793bba81397e6a7bd8b5f547e\n\
+  $ sudo lxc image list\n+--------+-------------+--------+-------------+------+------+-------------+\n\
+  | 别名   | 指纹        | 公开   | 描述        | 架构  | 大小  | 上传日期    |\n+--------+-------------+--------+-------------+------+------+-------------+\n\
+  |custom- | a1fca7830c07| 否     | Ubuntu 16.04 |x86_64|0.00MB| 2017 年 5 月 26 日|\n\
+  | xenial |             |        | LTS server   |      |      | 上午 9:23 (UTC)|\n\
+  \                                                                      (20170525)\n\
+  +--------+-------------+--------+-------------+------+------+-------------+\n$\n\
+  \n```\n\n要导入拆分后的压缩包（即两个独立的压缩包）并指定别名，请使用以下命令：\n\n```\n$ sudo lxc image import meta.tar.gz\
+  \ rootfs.tar.xz --alias split-xenial\nImage imported with fingerprint: e127122143e88dd7f18eae7e60cfecdc6f0c4fc5b469689def6f4a0c70fab0d7\n\
+  $ sudo lxc image list\n+--------+-------------+--------+------------+-------+------+--------------+\n\
+  | 别名   | 指纹        | 公开   | 描述       | 架构  | 大小  | 上传日期     |\n+--------+-------------+--------+------------+-------+------+--------------+\n\
+  | split- | e127122143e8| 否     | Ubuntu 16.04|x86_64|81.93MB| 2017 年 5 月 26 日 |\n\
+  | xenial |             |        | LTS server  |       |      | 上午 9:30 (UTC)|\n\
+  \                                                                       (20170525)\n\
+  +--------+-------------+--------+------------+-------+------+--------------+\n$\n\
+  ```\n\n\n\n##### 查看与编辑镜像信息\n\n要获取镜像的详细信息，请使用以下命令：\n\n```\n$ sudo lxc image info\
+  \ ubuntu:16.04\n指纹: 8fa08537ae51c880966626561987153e72d073cbe19dfe5abc062713d929254d\n\
+  大小: 153.70MB\n架构: x86_64\n公开: 是\n时间戳:\n创建时间: 2017/05/16 00:00 UTC\n上传时间: 2017/05/16\
+  \ 00:00 UTC\n过期时间: 2021/04/21 00:00 UTC\n最后使用时间: 从未\n属性:\n描述: ubuntu 16.04 LTS amd64\
+  \ (release) (20170516)\n操作系统: ubuntu\n发行版: xenial\n版本: 16.04\n架构: amd64\n标签: release\n\
+  序列号: 20170516\n别名:\n- 16.04\n- 16.04/amd64\n- default\n- default/amd64\n- lts\n\
+  - lts/amd64\n- x\n- x/amd64\n- xenial\n- xenial/amd64\n自动更新: 已禁用\n$\n```\n\n使用 `lxc\
+  \ image edit` 命令可以在文本编辑器的帮助下编辑镜像信息，执行命令时会弹出编辑器：\n\n```\n$ sudo lxc image edit split-xenial\n\
+  ```\n\n注意\n\n在上述命令中，您可以通过别名或指纹来引用镜像。\n\n在文本编辑器中显示的待编辑内容如下所示：\n\n```\n### 这是镜像属性的\
+  \ yaml 表示形式。\n### 以 '#' 开头的行将被忽略。\n###\n### 每个属性由一行表示：\n### 示例如下：\n###  description:\
+  \ My custom image\nauto_update: false\nproperties:\narchitecture: x86_64\ndescription:\
+  \ Ubuntu 16.04 LTS server (20170525)\nos: ubuntu\nrelease: xenial\npublic: false\n\
+  ```\n\n#### 删除镜像\n\n您可以通过以下方式从镜像仓库中删除镜像：\n\n```\n$ sudo lxc image delete 3e50ba589426\n\
+  ```\n\n最后一个参数可以使用镜像别名或指纹。\n\n#### 导出镜像\n\n如果您想将 LXD 镜像发送给其他人，可以使用导出镜像的选项：\n\n```\n\
+  $ sudo lxc image export split-xenial\n输出位于 .\n$ ls * -alh\n-rw------- 1 root root\
+  \ 82M 5 月 26 15:10 e127122143e88dd7f18eae7e60cfecdc6f0c4fc5b469689def6f4a0c70fab0d7.tar.xz\n\
+  -rw------- 1 root root 456 5 月 26 15:10 meta-e127122143e88dd7f18eae7e60cfecdc6f0c4fc5b469689def6f4a0c70fab0d7.tar.gz\n\
+  $\n```\n\n### 总结\n\n在本章中，您了解了 LXC 的各种模板以及它们如何利用模板提供的某些有趣选项来工作。LXD 处理从镜像服务器下载的镜像，并使用镜像的本地缓存版本创建容器。您了解了\
+  \ LXD 支持的两种不同镜像格式，并学习了如何操作远程和本地镜像服务器。\n\n## 5. 常用虚拟化与编排工具\n\nLXC 提供操作系统级容器，如您在前几章中所见。本章我们将介绍可用于管理\
+  \ LXC 容器的各种工具。这里讨论的一些工具是通用的，适用于不同的容器化和虚拟化技术，而另一些则是 LXC 特有的。从某种意义上说，LXD 可以被视为一种提供新用户空间体验来管理\
+  \ LXC 的工具。\n\n### libvirt\n\nlibvirt 是一个可与多种虚拟化技术配合使用的库，并提供与这些技术交互的通用接口。借助 libvirt\
+  \ 的 LXC 驱动程序，libvirt 同样可用于管理 LXC 容器。在 Ubuntu 上安装 libvirt 很简单，您可以通过以下命令完成：\n\n```\n\
+  $ sudo apt install libvirt-bin lxc\n```\n\n您可以通过以下命令查看安装的 `libvirt-bin` 软件包版本：\n\
+  \n```\n$ sudo dpkg -s libvirt-bin | grep '^版本:'\n版本: 2.5.0-3ubuntu5.1\n$\n```\n\n\
+  在撰写本文时，Ubuntu 17.04 中可用的 `libvirt-bin` 版本为 2.5.0。上述命令也应安装 libvirt 的 LXC 驱动程序，但您可以通过以下命令再次确认其安装情况：\n\
+  \n```\n$ /usr/lib/libvirt/libvirt_lxc -h\n/usr/lib/libvirt/libvirt_lxc: 选项需要一个参数\
+  \ -- 'h'\n语法: /usr/lib/libvirt/libvirt_lxc [选项]\n选项\n-b, --background\n-n 名称, --name\
+  \ 名称\n-c 文件描述符, --console 文件描述符\n-v VETH, --veth VETH\n-s 文件描述符, --handshakefd 文件描述符\n\
+  -S 名称, --security 名称\n-N 文件描述符, --share-net 文件描述符\n-I 文件描述符, --share-ipc 文件描述符\n\
+  -U 文件描述符, --share-uts 文件描述符\n-h, --help\n$\n```\n\n如前所述，libvirt 是一个用于管理虚拟机或容器的库，具体取决于\
+  \ libvirt 库中可用的不同驱动程序。许多命令行工具使用 libvirt。其中一个工具是 `virsh`，您可以通过指定虚拟机监控程序连接 URI 参数为\
+  \ `lxc:///` 来使用它管理 LXC，即 `virsh -c lxc:///`。您不必在每个 `virsh` 命令后都传递 `-c` 选项，而是可以将\
+  \ `LIBVIRT_DEFAULT_URI` 环境变量设置为 `lxc:///`，以便将 LXC 作为默认连接 URI。\n\nlibvirt 使用 XML\
+  \ 定义来管理容器或虚拟机。让我们为将由 libvirt 管理的容器创建一个简单的 XML 定义。XML 定义如下所示：\n\n```\n$ cat lxc-vm1.xml\n\
+  \nlxc-vm1\n\nexe\n/sbin/init\n\ndestroy\nrestart\ndestroy\n\n/usr/lib/libvirt/libvirt_lxc\n\
+  \n```\n\n此 XML 配置文件可用于在 libvirt 中创建域并将其保存到磁盘：\n\n```\n$ sudo virsh -c lxc:/// define\
+  \ lxc-vm1.xml\n域 lxc-vm1 已从 lxc-vm1.xml 定义\n```\n\n保存的 XML 配置可以按如下方式查看：\n\n```\n\
+  $ sudo virsh -c lxc:// dumpxml lxc-vm1\n\nlxc-vm1\n232530c7-2ddf-40d5-9082-670dfd87b2b3\n\
+  \nexe\n/sbin/init\n\ndestroy\nrestart\ndestroy\n\n/usr/lib/libvirt/libvirt_lxc\n\
+  \n$\n```\n\n此 XML 转储显示了一些原始配置中未定义的额外参数，例如 `uuid`、`currentMemory` 以及内存的 `unit`、`mac\
+  \ address` 等。这些是由 `virsh define` 使用默认值自动生成的。\n\n现在域已定义，让我们创建一个基于 Debian Stretch\
+  \ 的 LXC 容器，该容器应与之前 XML 配置中定义的名称相同（即 `lxc-vm1`）：\n\n```\n$ sudo lxc-create -t debian\
+  \ -n lxc-vm1 -- --release stretch\n```\n\n注意\n\n在前面的章节中，您已经了解到默认情况下容器是在 `/var/lib/lxc/{容器名称}`\
+  \ 目录内创建的。此目录应通过 `-n` 选项在 XML 配置的 `source dir` 参数中使用，该参数指向容器的 rootfs（使用先前给定的`容器名称`）。还有其他方法可以指向\
+  \ rootfs 而无需使用 `lxc-create` 命令，您可以借助 libvirt 的文档来探索这些方法。\n\n管理 LXC 容器所需的一切都已就绪，现在我们来看看一些用于管理我们新创建的\
+  \ LXC 容器的管理命令。\n\n#### 启动容器\n\n使用 `virsh start` 命令启动容器：\n\n```\n$ sudo virsh -c\
+  \ lxc:/// start lxc-vm1\n域 lxc-vm1 已启动\n$\n```\n\n使用 `virsh list` 命令查看容器的当前状态：\n\
+  \n```\n$ sudo virsh -c lxc:/// list\nId      名称                           状态\n\n\
+  22595 lxc-vm1                          运行中\n$\n```\n\n\n\n#### 连接到容器控制台\n\n要连接到上一节中启动的容器，请使用`virsh\
+  \ connect`命令，如下所示：\n\n```\n$ sudo virsh -c lxc:/// console lxc-vm1\nConnected to\
+  \ domain lxc-vm1\nEscape character is ^]\nsystemd 232 running in system mode. (+PAM\
+  \ +AUDIT +SELINUX +IMA +APPARMOR +SMACK +SYSVINIT +UTMP +LIBCRYPTSETUP +GCRYPT +GNUTLS\
+  \ +ACL +XZ +LZ4 +SECCOMP +BLKID +ELFUTILS +KMOD +IDN)\nDetected virtualization lxc-libvirt.\n\
+  Detected architecture x86-64.\nWelcome to Debian GNU/Linux 9 (stretch)!\nSet hostname\
+  \ to .\ncontainer-getty@3.service: Cannot add dependency job, ignoring: Unit container-getty@3.service\
+  \ is masked.\ncontainer-getty@2.service: Cannot add dependency job, ignoring: Unit\
+  \ container-getty@2.service is masked.\ncontainer-getty@1.service: Cannot add dependency\
+  \ job, ignoring: Unit container-getty@1.service is masked.\ncontainer-getty@0.service:\
+  \ Cannot add dependency job, ignoring: Unit container-getty@0.service is masked.\n\
+  container-getty@4.service: Cannot add dependency job, ignoring: Unit container-getty@4.service\
+  \ is masked.\n[  OK  ] Reached target Swap.\n[  OK  ] Reached target Remote File\
+  \ Systems.\n[  OK  ] Started Forward Password Requests to Wall Directory Watch.\n\
+  [  OK  ] Listening on Journal Audit Socket.\n[  OK  ] Listening on Journal Socket.\n\
+  [  OK  ] Listening on /dev/initctl Compatibility Named Pipe.\n[  OK  ] Listening\
+  \ on Journal Socket (/dev/log).\n[  OK  ] Reached target Sockets.\n[  OK  ] Created\
+  \ slice System Slice.\n----------OUTPUT TRUNCATED----------\n[  OK  ] Started Getty\
+  \ on tty1.\n[  OK  ] Started Getty on tty3.\n[  OK  ] Started Console Getty.\n[\
+  \  OK  ] Started Getty on tty2.\n[  OK  ] Started Getty on tty4.\n[  OK  ] Reached\
+  \ target Login Prompts.\n[  OK  ] Started OpenBSD Secure Shell server.\n[  OK  ]\
+  \ Reached target Multi-User System.\nStarting Update UTMP about System Runlevel\
+  \ Changes...\n[  OK  ] Started Update UTMP about System Runlevel Changes.\nDebian\
+  \ GNU/Linux 9 lxc-vm1 tty1\nlxc-vm1 login:\n```\n\n如果容器中有多个控制台，你可以使用以下命令根据控制台设备名称连接到不同的控制台。在\
+  \ LXC 中，控制台设备通常被命名为`console0`、`console1`、`console2`等。\n\n```\n$ sudo virsh -c lxc:///\
+  \ console lxc-vm1 --devname console0\n```\n\n注意\n\n使用`^]`或按 `Ctrl+]` 退出控制台，这与从 telnet\
+  \ 终端退出的方式类似。\n\n#### 监控容器利用率\n\n你可以使用一个名为`virt-top`的命令来监控主机上所有容器的资源利用率和活动。此命令不会随`libvirt-bin`一起默认安装，因此你必须单独安装它，操作如下：\n\
+  \n```\n$ sudo apt install virt-top\n$ sudo virt-top -c lxc:///\n(will open a \"\
+  top\" like interface to show container activities)\n$\n```\n\n#### 重启容器\n\n使用`virsh\
+  \ reboot`命令如下所示来重启一个 LXC 容器。该命令首先通过设备节点`/dev/initctl`向`init`进程发送消息；如果容器中不存在此设备，那么该命令会向\
+  \ LXC 容器内的`PID 1`发送`SIGHUP`信号。\n\n```\n$ sudo virsh -c lxc:/// reboot lxc-vm1\n\
+  Domain lxc-vm1 is being rebooted\n$\n```\n\n#### 停止并销毁容器\n\n使用`virsh shutdown`命令如下所示来请求优雅地关闭\
+  \ LXC 容器。该命令首先通过设备节点`/dev/initctl`向`init`进程发送消息；如果容器中不存在此设备，那么它会向 LXC 容器内的`PID 1`发送`SIGHTERM`信号。\n\
+  \n```\n$ sudo virsh -c lxc:/// shutdown lxc-vm1\nDomain lxc-vm1 is being shutdown\n\
+  $\n```\n\n如果优雅关闭不起作用，请使用`virsh destroy`命令强制停止容器：\n\n```\n$ sudo virsh -c lxc:///\
+  \ destroy lxc-vm1\nDomain lxc-vm1 destroyed\n$\n```\n\n注意\n\n`virsh destroy`命令用于关闭容器，而不是像`lxc-destroy`（在第\
+  \ [4] 章节中介绍）那样用于删除或移除容器。\n\n#### 从 libvirt 中取消定义或删除容器\n\n要从 libvirt 中删除或取消定义容器，请使用`virsh\
+  \ undefine`命令：\n\n```\n$ sudo virsh -c lxc:/// undefine lxc-vm1\nDomain lxc-vm1\
+  \ has been undefined\n$ sudo virsh -c lxc:/// dumpxml lxc-vm1\nerror: failed to\
+  \ get domain 'lxc-vm1'\nerror: Domain not found: No domain with matching name 'lxc-vm1'\n\
+  $\n```\n\n注意\n\n建议在停止容器后取消定义容器。否则，正在运行的容器将从持久状态变为临时状态。如果你想知道更多，可以在 libvirt 文档中阅读关于持久状态和临时状态的内容。\n\
+  \n\n\n### 虚拟机管理器图形界面\n\n`virt-manager` 是一个用于管理虚拟机的桌面应用程序。它最初是为配合 KVM 使用而创建的，但后来增加了对其他虚拟化技术（如\
+  \ XEN）以及容器（如 LXC）的支持。如果容器提供图形控制台，它还可以使用内置的 VNC 或 SPICE 客户端查看器显示该控制台。`virt-manager`\
+  \ 使用 libvirt lxc 驱动来管理 LXC 容器；因此，要在 `virt-manager` 中管理 LXC 容器，必须安装 `libvirt-bin`。在\
+  \ Ubuntu 中使用以下命令安装虚拟机管理器桌面应用程序：\n\n```\n$ sudo apt install virt-manager\n```\n\n\
+  可以通过在 Ubuntu Dash 中搜索“virtual”来启动虚拟机管理器 GUI 应用程序，如图 5-1 所示。\n\n![A441185_1_En_5_Fig1_HTML.jpg](img/A441185_1_En_5_Fig1_HTML.jpg)\n\
+  \n图 5-1. 在 Ubuntu Dash 中搜索虚拟机管理器\n\n或者，你也可以通过终端使用以下命令打开虚拟机管理器：\n\n```\n$ sudo virt-manager\n\
+  ```\n\n无论哪种方式，应用程序都会打开一个如图 5-2 所示的 GUI。\n\n![A441185_1_En_5_Fig2_HTML.jpg](img/A441185_1_En_5_Fig2_HTML.jpg)\n\
+  \n图 5-2. 虚拟机管理器初始界面\n\n要在 `virt-manager` 中处理 LXC 容器，你需要为 LXC 添加一个新的连接类型。默认连接类型（如图\
+  \ 5-2 所示）是 QEMU/KVM。从菜单中选择 文件 ➤ 添加连接，如图 5-3 所示。\n\n![A441185_1_En_5_Fig3_HTML.jpg](img/A441185_1_En_5_Fig3_HTML.jpg)\n\
+  \n图 5-3. 选择添加连接\n\n将打开“添加连接”对话框，如图 5-4 所示。\n\n![A441185_1_En_5_Fig4_HTML.jpg](img/A441185_1_En_5_Fig4_HTML.jpg)\n\
+  \n图 5-4. 添加连接对话框\n\n然后从“虚拟机监控程序”下拉菜单中选择 LXC 连接 `Libvirt-LXC (Linux 容器)`，如图 5-5 所示。\n\
+  \n![A441185_1_En_5_Fig5_HTML.jpg](img/A441185_1_En_5_Fig5_HTML.jpg)\n\n图 5-5. 选择\
+  \ LXC 连接\n\n保持其余设置不变，然后点击“连接”。这将列出在虚拟机管理器应用程序中新添加的连接类型，如图 5-6 所示。\n\n![A441185_1_En_5_Fig6_HTML.jpg](img/A441185_1_En_5_Fig6_HTML.jpg)\n\
+  \n图 5-6. 列出连接类型\n\n在开始使用 `virt-manager` 管理 LXC 容器之前，你需要先使用 `lxc-create` 命令创建一个 LXC\
+  \ 容器，如下所示：\n\n```\n$ sudo lxc-create -t debian -n lxc-vm1 -- --release stretch\n\
+  ```\n\n**注意：** 这是必需的，因为 `virt-manager` 期望存在一个操作系统目录树，而 `virt-manager` 尚不支持创建操作系统目录树。这在新建虚拟机屏幕中也会显示为一条警告。\n\
+  \n让我们创建一个 LXC 操作系统级容器，然后使用 `virt-manager` 进行管理。点击“创建新虚拟机”图标，如图 5-7 所示。\n\n![A441185_1_En_5_Fig7_HTML.jpg](img/A441185_1_En_5_Fig7_HTML.jpg)\n\
+  \n图 5-7. 点击创建新虚拟机\n\n这将打开“创建新虚拟机”向导的步骤 1，如图 5-8 所示。在此步骤中，你应该选择“操作系统容器”，因为这是你打算使用\
+  \ LXC 创建的类型。“连接”字段应设置为 `Libvirt-LXC`。点击“前进”。\n\n![A441185_1_En_5_Fig8_HTML.jpg](img/A441185_1_En_5_Fig8_HTML.jpg)\n\
+  \n图 5-8. 创建新虚拟机向导的步骤 1\n\n在“创建新虚拟机”向导的步骤 2 中，如图 5-9 所示，提供一个现有的操作系统根目录。这是你在启动向导之前已经使用\
+  \ `lxc-create` 命令创建的 LXC 容器。使用此容器的 rootfs，它默认会创建在 `/var/lib/lxc/{容器名称}/rootfs` 目录下，如图\
+  \ 5-9 所示。点击“前进”。\n\n![A441185_1_En_5_Fig9_HTML.jpg](img/A441185_1_En_5_Fig9_HTML.jpg)\n\
+  \n图 5-9. 创建新虚拟机向导的步骤 2\n\n在“创建新虚拟机”向导的步骤 3 中，提供 LXC 容器应使用的内存和 CPU 值。最大允许值如图 5-10\
+  \ 所示。点击“前进”。\n\n![A441185_1_En_5_Fig10_HTML.jpg](img/A441185_1_En_5_Fig10_HTML.jpg)\n\
+  \n图 5-10. 创建新虚拟机向导的步骤 3\n\n在“创建新虚拟机”向导的步骤 4 中，如图 5-11 所示，为容器命名并选择网络设置。在大多数情况下，默认的\
+  \ NAT 网络应该可以工作。\n\n![A441185_1_En_5_Fig11_HTML.jpg](img/A441185_1_En_5_Fig11_HTML.jpg)\n\
+  \n图 5-11. 创建新虚拟机向导的步骤 4\n\n点击“完成”开始在 `virt-manager` 中创建容器，创建进度如图 5-12 所示。\n\n![A441185_1_En_5_Fig12_HTML.jpg](img/A441185_1_En_5_Fig12_HTML.jpg)\n\
+  \n图 5-12. 正在创建虚拟机\n\n创建容器后，`virt-manager` 会在一个单独的窗口中弹出容器的控制台。你可以使用此控制台与容器进行交互，如图\
+  \ 5-13 所示。\n\n![A441185_1_En_5_Fig13_HTML.jpg](img/A441185_1_En_5_Fig13_HTML.jpg)\n\
+  \n图 5-13. 容器控制台\n\n图 5-14 显示了刚刚在 `virt-manager` 中创建的容器的概览。点击其他导航菜单项，如性能、CPU、内存、引导选项、NIC、控制台\
+  \ 1 和文件系统，可以获取关于容器其他参数的详细信息。\n\n![A441185_1_En_5_Fig14_HTML.jpg](img/A441185_1_En_5_Fig14_HTML.jpg)\n\
+  \n图 5-14. 容器概览\n\n该容器将列在 `virt-manager` 图形界面中，如图 5-15 所示，这为管理容器提供了一种便捷的方式。\n\n![A441185_1_En_5_Fig15_HTML.jpg](img/A441185_1_En_5_Fig15_HTML.jpg)\n\
+  \n图 5-15. 列出容器\n\n虚拟机管理器的图形界面非常简单且易于上手。`virt-manager` 还提供了其他命令，例如下面这些，用于执行各种可以从命令行进行的虚拟机管理任务；您已经了解了如何安装\
+  \ `virt-top` 命令来监控容器活动。您可以自行探索列出的其他命令。\n\n```\nvirt-admin                   virt-login-shell\
+  \             virt-viewer\nvirt-clone                   virt-xml               \
+  \      virt-convert\nvirt-pki-validate            virt-xml-validate            virt-host-validate\n\
+  virt-sanlock-cleanup         virt-install                 virt-top\n```\n\n\n\n\
+  ### 使用 SaltStack 管理 LXC\n\nSaltStack 是一个高度灵活且功能强大的配置管理与远程执行系统，可用于从中央位置管理计算基础设施，从而最大限度减少维护所需的手动或重复步骤。SaltStack\
+  \ 几乎可以管理任何类型的计算机系统。当需要维护大量计算机系统时，SaltStack 就能大显身手。本节假定读者已具备 SaltStack 相关知识。我们将要搭建的环境需满足以下列表中的要求。尽管可以配置任意数量的\
+  \ minion，但为了演示，我们将只创建一台 salt minion 机器。图 5-16 展示了此环境的示意结构。\n\n-   将机器 1 配置为 salt\
+  \ master 服务器。\n-   将机器 2 配置为 salt minion。\n-   借助 salt 在机器 1 上创建两个 LXC 容器，因为 salt\
+  \ master 本身也是一个 minion。\n-   借助 salt 在机器 2 上创建三个 LXC 容器。\n\n![A441185_1_En_5_Fig16_HTML.jpg](img/A441185_1_En_5_Fig16_HTML.jpg)\n\
+  \n图 5-16. SaltStack 环境示意图\n\n**注意：** salt master 和 salt minion 这两台机器均使用 Ubuntu Server\
+  \ 17.04（Zesty Zapus）作为操作系统。\n\n#### Salt Master 设置\n\n我们将从设置 salt master 服务器开始。在我的本地网络中，salt\
+  \ master 机器安装了 Ubuntu Server 17.04，其 IP 地址为 `192.168.1.9`，该地址将用于与机器通信。登录到将用作 salt\
+  \ master 服务器的机器，并安装 SaltStack——包括 salt master 和 salt minion 守护进程包，操作如下：\n\n```\n\
+  stylesen@salt-master:∼$ sudo apt install salt-master salt-minion salt-ssh salt-cloud\n\
+  ```\n\n**注意：** 我们正在设置的 salt master 服务器也将充当 salt minion，这样我们就可以通过 SaltStack 控制 salt\
+  \ master 服务器。\n\n在 salt 查找各种文件的默认位置创建必要的目录：\n\n```\nstylesen@salt-master:∼$ sudo\
+  \ mkdir -p /srv/salt\nstylesen@salt-master:∼$ sudo mkdir -p /srv/formulas\nstylesen@salt-master:∼$\
+  \ sudo mkdir -p /srv/pillar\n```\n\n打开文件 `/etc/salt/master`，并在文件末尾添加以下内容：\n\n```\n\
+  file_roots:\nbase:\n- /srv/salt\n- /srv/formulas\npillar_roots:\nbase:\n- /srv/pillar\n\
+  ```\n\n**注意：** 配置文件 `/etc/salt/master` 使用 YAML 格式编写，因此请注意不要混用空格和制表符，并保持缩进一致。\n\n\
+  在上述配置中，`base` 指定了默认环境。首先定义了 `file_roots` 部分，它指定了 salt master 查找配置管理指令的位置。同样，`pillar_roots`\
+  \ 部分指定了 pillar 配置的目录。\n\n##### Minion 配置\n\n由于 master 也将充当 minion，我们还需要在 master\
+  \ 服务器上设置 minion 配置。为此，请编辑文件 `/etc/salt/minion`，并在文件末尾添加以下内容：\n\n```\nmaster: 127.0.0.1\n\
+  ```\n\n这指定了此 minion 的 salt master 服务器就是它自己，因为 minion 和 master 在同一台机器上。\n\n#####\
+  \ 重启守护进程\n\n完成上述所有设置后，重启守护进程以应用新的配置更改：\n\n```\nstylesen@salt-master:∼$ sudo service\
+  \ salt-master restart\nstylesen@salt-master:∼$ sudo service salt-minion restart\n\
+  ```\n\n##### 接受 Minion 密钥\n\n我们需要验证并接受在此（master）机器上运行的 minion 的密钥。列出 salt master\
+  \ 已知的所有密钥：\n\n```\nstylesen@salt-master:∼$ sudo salt-key --list all\nAccepted Keys:\n\
+  Denied Keys:\nUnaccepted Keys:\nsalt-master\nRejected Keys:\nstylesen@salt-master:∼$\n\
+  ```\n\n上一行中显示的待接受密钥是标签为 `salt-master` 的 salt minion 的密钥，该标签是 master 机器的主机名。现在，按如下方式手动验证\
+  \ minion 和 `salt-master` 的指纹：\n\n```\nstylesen@salt-master:∼$ sudo salt-call key.finger\
+  \ --local\nlocal:\ne5:89:95:ca:7b:c1:ed:80:09:4a:32:e1:9b:1f:c7:47:05:ab:c2:de:a0:d3:c0:0e:f9:80:fa:1d:b0:25:c4:c3\n\
+  stylesen@salt-master:∼$ sudo salt-key -f salt-master\nUnaccepted Keys:\nsalt-master:\
+  \  e5:89:95:ca:7b:c1:ed:80:09:4a:32:e1:9b:1f:c7:47:05:ab:c2:de:a0:d3:c0:0e:f9:80:fa:1d:b0:25:c4:c3\n\
+  stylesen@salt-master:∼$\n```\n\n确认密钥匹配后，将其标记为已接受：\n\n```\nstylesen@salt-master:∼$\
+  \ sudo salt-key -a salt-master\nThe following keys are going to be accepted:\nUnaccepted\
+  \ Keys:\nsalt-master\nProceed? [n/Y] y\nKey for minion salt-master accepted.\nstylesen@salt-master:∼$\
+  \ sudo salt-key --list all\nAccepted Keys:\nsalt-master\nDenied Keys:\nUnaccepted\
+  \ Keys:\nRejected Keys:\nstylesen@salt-master:∼$\n```\n\n使用 salt 的 `test.ping` 模块测试设置是否工作正常，操作如下：\n\
+  \n```\nstylesen@salt-master:∼$ sudo salt '*' test.ping\nsalt-master:\nTrue\nstylesen@salt-master:∼$\n\
+  ```\n\n现在，salt master 服务器设置已完成，同一台机器上运行着一个 salt minion。\n\n#### 远程 Salt Minion 设置\n\
+  \n远程 salt minion 的设置与上一节演示的本地 minion 设置类似，但明显的细微差别在于它是在另一台机器上完成的。在我的本地网络中，salt minion\
+  \ 机器的 IP 地址为 `192.168.1.7`，该地址将用于与机器通信。登录到远程机器并安装 salt minion 守护进程，操作如下：\n\n```\n\
+  stylesen@salt-minion:∼$ sudo apt install salt-minion\n```\n\n安装 `salt-minion` 包后，我们将再次手动验证指纹。登录到\
+  \ salt master 机器并获取密钥；我们将特别需要 `master.pub` 的值：\n\n```\nstylesen@salt-master:∼$ sudo\
+  \ salt-key -F master\nLocal Keys:\nmaster.pem:   49:07:9e:6a:d3:ed:47:98:46:6a:e7:a0:02:5e:60:e9:35:43:3c:c8:95:5d:77:f8:4d:bd:e6:9d:b2:ef:ea:36\n\
+  master.pub:   b5:61:ed:2f:fe:6e:f9:53:d0:57:a7:fa:7a:57:68:cb:6e:74:04:37:ab:eb:28:9d:43:43:ed:f4:52:ee:ec:ec\n\
+  Accepted Keys:\nsalt-master:  e5:89:95:ca:7b:c1:ed:80:09:4a:32:e1:9b:1f:c7:47:05:ab:c2:de:a0:d3:c0:0e:f9:80:fa:1d:b0:25:c4:c3\n\
+  stylesen@salt-master:∼$\n```\n\n在 `salt-minion` 机器上，修改 minion 配置文件 `/etc/salt/minion`，并在文件末尾附近添加以下内容：\n\
+  \n```\nmaster: 192.168.1.9\nmaster_finger: 5:61:ed:2f:fe:6e:f9:53:d0:57:a7:fa:7a:57:68:cb:6e:74:04:37:ab:e\\\
+  \nb:28:9d:43:43:ed:f4:52:ee:ec:ec\n```\n\n将 salt master 服务器的 IP 地址从 `192.168.1.9`\
+  \ 更改为你网络中的适当值。`master_finger` 是从 salt master 获取的 `master.pub` 值。\n\n完成上述配置更改后，按如下方式重启\
+  \ salt minion 守护进程：\n\n```\nstylesen@salt-minion:∼$ sudo service salt-minion restart\n\
+  ```\n\n\n\n##### 接受 Minion 密钥\n\nMinion 现在应联系 Salt Master 以发送其密钥，供 Master 接受。这可以通过以下命令完成：\n\
+  \n```\nstylesen@salt-minion:∼$ sudo salt-call key.finger --local\nlocal:\nf8:2c:c5:b3:b6:52:37:68:de:b5:5f:25:f6:70:a7:1b:91:2a:16:a4:e9:43:56:d7:54:dd:bb:33:c2:f4:16:95\n\
+  stylesen@salt-minion:∼$\n```\n\n在 Salt Master 机器上，列出密钥，手动验证指纹，然后如下接受密钥：\n\n```\n\
+  stylesen@salt-master:∼$ sudo salt-key --list all\n已接受密钥:\nsalt-master\n已拒绝密钥:\n\
+  未接受密钥:\nsalt-minion\n已驳回密钥:\nstylesen@salt-master:∼$ sudo salt-key -f salt-minion\n\
+  未接受密钥:\nsalt-minion:  f8:2c:c5:b3:b6:52:37:68:de:b5:5f:25:f6:70:a7:1b:91:2a:16:a4:e9:43:56:d7:54:dd:bb:33:c2:f4:16:95\n\
+  stylesen@salt-master:∼$ sudo salt-key -a salt-minion\n以下密钥将被接受：\n未接受密钥:\nsalt-minion\n\
+  是否继续？[n/Y] y\n已接受 minion salt-minion 的密钥。\nstylesen@salt-master:∼$ sudo salt-key\
+  \ -a salt-minion\n以下密钥将被接受：\n未接受密钥:\nsalt-minion\n是否继续？[n/Y] y\n已接受 minion salt-minion\
+  \ 的密钥。\nstylesen@salt-master:∼$ sudo salt-key --list all\n已接受密钥:\nsalt-master\n\
+  salt-minion\n已拒绝密钥:\n未接受密钥:\n已驳回密钥:\nstylesen@salt-master:∼$\n```\n\n使用以下命令测试向 minion\
+  \ 发送消息：\n\n```\nstylesen@salt-master:∼$ sudo salt '*' test.ping\nsalt-minion:\n\
+  True\nsalt-master:\nTrue\nstylesen@salt-master:∼$\n```\n\n至此，我们已成功设置好第二个 minion。接下来，我们将继续了解如何在\
+  \ SaltStack 的帮助下在 minion 上创建 LXC 容器。\n\n#### Salt LXC 管理\n\n为了在 minion 中创建 LXC 容器，我们必须创建配置文件。配置文件是在\
+  \ Master 或 Minion 配置文件中定义的配置项。\n\n> **注意**：本节假定已在 `salt-master` 和 `salt-minion`\
+  \ 两台机器上安装 LXC。LXC 的安装将在第 2 章中详细说明。\n\n让我们在 Salt Master 配置文件 `/etc/salt/master` 中添加一个简单的容器配置文件，内容如下。同时还需要一个网络配置文件，以便容器创建时具备网络功能。\n\
+  \n```\nlxc.container_profile:\ndebian_stretch:\ntemplate: debian\noptions:\nrelease:\
+  \ stretch\narch: amd64\ndebian_jessie:\ntemplate: debian\noptions:\nrelease: jessie\n\
+  arch: amd64\nlxc.network_profile:\ndebian_stretch:\neth0:\nlink: virbr0\ntype: veth\n\
+  flags: up\ndebian_jessie:\neth0:\nlink: virbr0\ntype: veth\nflags: up\n```\n\n配置完成后，按计划在\
+  \ `salt-master` 机器上使用以下命令创建两个容器：\n\n```\nstylesen@salt-master:∼$ sudo salt salt-master\
+  \ lxc.create container1 profile=debian_stretch template=debian network_profile=debian_stretch\n\
+  salt-master:\n\nresult:\nTrue\nstate:\n\nnew:\nstopped\nold:\nNone\nstylesen@salt-master:∼$\n\
+  ```\n\n第二个容器可以从第一个容器克隆而来，如下所示：\n\n```\nstylesen@salt-master:∼$ sudo salt salt-master\
+  \ lxc.clone container2 orig=container1\nsalt-master:\n\nresult:\nTrue\nstate:\n\n\
+  new:\nstopped\nold:\nNone\nstylesen@salt-master:∼$\n```\n\n现在，我们可以在 Salt Master\
+  \ 服务器上使用 `lxc-ls` 命令查看容器是否存在：\n\n```\nstylesen@salt-master:∼$ sudo lxc-ls --fancy\n\
+  名称    状态     自动启动 组  IPV4 IPV6\ncontainer1 停止中  0            -       -       -\n\
+  container2 停止中  0            -       -       -\nstylesen@salt-master:∼$\n```\n\n\
+  类似地，让我们通过从 `salt-master` 执行 salt 命令，在 `salt-minion` 机器上创建三个基于 Debian Jessie 的 LXC\
+  \ 容器，如下所示：\n\n```\nstylesen@salt-master:∼$ sudo salt salt-minion lxc.create container3\
+  \ profile=debian_jessie template=debian network_profile=debian_jessie\nsalt-minion:\n\
+  \nresult:\nTrue\nstate:\n\nnew:\nstopped\nold:\nNone\nstylesen@salt-master:∼$ sudo\
+  \ salt salt-minion lxc.create container4 profile=debian_jessie template=debian network_profile=debian_jessie\n\
+  salt-minion:\n\nresult:\nTrue\nstate:\n\nnew:\nstopped\nold:\nNone\nstylesen@salt-master:∼$\
+  \ sudo salt salt-minion lxc.create container5 profile=debian_jessie template=debian\
+  \ network_profile=debian_jessie\nsalt-minion:\n\nresult:\nTrue\nstate:\n\nnew:\n\
+  stopped\nold:\nNone\nstylesen@salt-master:∼$\n```\n\n我们可以通过在 `salt-minion` 机器上执行以下命令，来确认这三个容器已在\
+  \ `salt-minion` 机器上创建：\n\n```\nstylesen@salt-minion:∼$ sudo lxc-ls --fancy\n名称 \
+  \   状态     自动启动 组  IPV4 IPV6\ncontainer3 停止中  0            -       -       -\ncontainer4\
+  \ 停止中  0            -       -       -\ncontainer5 停止中  0            -       -  \
+  \     -\nstylesen@salt-minion:∼$\n```\n\n\n\n### LXC 与 Vagrant\n\nVagrant 是一款流行的虚拟机管理器，用于管理基于\
+  \ VirtualBox 的虚拟机。Vagrant 已通过提供插件扩展至可管理其他类型的虚拟机。借助 `vagrant-lxc` 提供插件，Vagrant 可用于管理\
+  \ LXC 容器，该插件在 Ubuntu Zesty 中作为软件包提供。要使用 `vagrant-lxc` 提供插件，请按如下方式安装：\n\n```\n$ sudo\
+  \ apt install vagrant-lxc\n```\n\n在 Vagrant 术语中，新实例称为 vagrant box。要创建 vagrant box，首先需要创建一个目录来存放该\
+  \ box，如下所示。容器本身仍会创建在默认位置 `/var/lib/lxc`。\n\n```\n$ mkdir vagrant-box-holder\n$ cd\
+  \ vagrant-box-holder/\n$\n```\n\n在此目录中，创建一个名为 `Vagrantfile` 的 Vagrant 配置文件。Vagrant\
+  \ 会查找这个确切名称的配置文件。该 Vagrant 文件的内容如下，用于创建我们的 LXC 容器：\n\n```\nVagrant.configure(2)\
+  \ do |config|\nconfig.vm.hostname = \"vagrant-debian-jessie-lxc\"\nconfig.vm.box\
+  \ = \"debian/jessie64\"\nconfig.vm.box_url = \"https://atlas.hashicorp.com/debian/boxes/jessie64\"\
+  \nconfig.vm.provider :lxc do |lxc, override|\nlxc.container_name = \"vagrant-debian-jessie-lxc\"\
+  \nlxc.customize 'network.type', 'veth'\nlxc.customize 'network.link', 'lxcbr0'\n\
+  end\nend\n```\n\n前面大多数参数的含义应该很明了，并且对于任何 Ruby 语言开发者来说都很熟悉。我们来看一下每个参数的作用：\n\n*   `config.vm.hostname`\
+  \ 定义 vagrant box 的主机名。\n*   `config.vm.box` 是 box 镜像名称，它将从 `config.vm.box_url` 指定的\
+  \ box 镜像 URL 下载。\n*   所有以 `lxc.*` 开头的参数都是 LXC 容器的配置参数。\n\n要通过 Vagrant 创建我们的 LXC\
+  \ 容器的 vagrant box，请 `cd` 到包含 `Vagrantfile` 的 `vagrant-box-holder` 目录，然后运行 `vagrant\
+  \ up`，如下所示：\n\n```\n$ sudo vagrant up\nBringing machine 'default' up with 'lxc'\
+  \ provider...\n==> default: Box 'debian/jessie64' could not be found. Attempting\
+  \ to find and install...\ndefault: Box Provider: lxc\ndefault: Box Version: >= 0\n\
+  ==> default: Loading metadata for box 'https://atlas.hashicorp.com/debian/boxes/jessie64'\n\
+  default: URL: https://atlas.hashicorp.com/debian/boxes/jessie64\n==> default: Adding\
+  \ box 'debian/jessie64' (v8.7.0) for provider: lxc\ndefault: Downloading: https://atlas.hashicorp.com/debian/boxes/jessie64/versions/8.7.0/providers/lxc.box\n\
+  ==> default: Successfully added box 'debian/jessie64' (v8.7.0) for 'lxc'!\n==> default:\
+  \ Importing base box 'debian/jessie64'...\n==> default: Checking if box 'debian/jessie64'\
+  \ is up to date...\n==> default: Setting up mount entries for shared folders...\n\
+  default: /vagrant => /home/stylesen/vagrant-box-holder\n==> default: Starting container...\n\
+  ==> default: Waiting for machine to boot. This may take a few minutes...\ndefault:\
+  \ SSH address: 10.0.3.188:22\ndefault: SSH username: vagrant\ndefault: SSH auth\
+  \ method: private key\ndefault:\ndefault: Vagrant insecure key detected. Vagrant\
+  \ will automatically replace\ndefault: this with a newly generated keypair for better\
+  \ security.\ndefault:\ndefault: Inserting generated public key within guest...\n\
+  default: Removing insecure key from the guest if it's present...\ndefault: Key inserted!\
+  \ Disconnecting and reconnecting using new SSH key...\n==> default: Machine booted\
+  \ and ready!\n==> default: Setting hostname...\n$\n```\n\n因此，vagrant box 已通过 LXC\
+  \ 提供插件创建并启动。我们可以按如下方式查看新创建的 vagrant box：\n\n```\n$ sudo lxc-ls --fancy\nNAME   \
+  \                 STATE   AUTOSTART GROUPS IPV4           IPV6\nvagrant-debian-jessie-lxc\
+  \ RUNNING 0             -          10.0.3.188 -\n$\n```\n\n我们可以使用 Vagrant 的方式通过\
+  \ `vagrant ssh` 登录到 vagrant box，如下所示：\n\n```\n$ sudo vagrant ssh\nThe programs included\
+  \ with the Debian GNU/Linux system are free software;\nthe exact distribution terms\
+  \ for each program are described in the\nindividual files in /usr/share/doc/*/copyright.\n\
+  Debian GNU/Linux comes with ABSOLUTELY NO WARRANTY, to the extent\npermitted by\
+  \ applicable law.\nvagrant@vagrant-debian-jessie-lxc:~$ ls /\nbin   dev  home  lib64\
+  \    mnt  proc  run   selinux  sys  usr    var\nboot  etc  lib   media    opt  root\
+  \  sbin  srv      tmp  vagrant\nvagrant@vagrant-debian-jessie-lxc:~$\n```\n\n`lxc-attach`\
+  \ 也应该能够正常工作：\n\n```\n$ sudo lxc-attach -n vagrant-debian-jessie-lxc\nroot@vagrant-debian-jessie-lxc:/#\n\
+  ```\n\n### LXD-WebGUI\n\nLXD-WebGUI 是一个用 AngularJS 编写的轻量级 LXD Web 管理界面。由于此 Web 界面的编写方式，它不需要任何特殊的应用服务器或数据库服务器即可运行。这使得\
+  \ LXD 可以在访问 Web 界面的同一系统中安装和初始化。此外，LXD 应该可通过网络访问。\n\n如果你之前没有按照第 2 章所述，在安装 LXD 时运行\
+  \ `sudo lxd init`，请运行以下命令：\n\n```\n$ sudo lxd init\nDo you want to configure a new\
+  \ storage pool (yes/no) [default=yes]? yes\nName of the new storage pool [default=default]:\
+  \ default\nName of the storage backend to use (dir, lvm) [default=dir]: dir\nWould\
+  \ you like LXD to be available over the network (yes/no) [default=no]? yes\nWould\
+  \ you like stale cached images to be updated automatically (yes/no) [default=yes]?\
+  \ yes\nWould you like to create a new network bridge (yes/no) [default=yes]? yes\n\
+  What should the new bridge be called [default=lxdbr0]? lxdbr0\nWhat IPv4 address\
+  \ should be used (CIDR subnet notation, \"auto\" or \"none\") [default=auto]? auto\n\
+  What IPv6 address should be used (CIDR subnet notation, \"auto\" or \"none\") [default=auto]?\
+  \ auto\nLXD has been successfully configured.\n$\n```\n\nLXD-WebGUI 仍处于测试版发布状态。它无法作为原生\
+  \ Ubuntu 软件包从 Ubuntu 软件源获取。以下内容说明了如何使用 Node 包管理器（`npm`）安装 LXD-WebGUI 的依赖项，并从其 git\
+  \ 源码安装 LXD-WebGUI 本身：\n\n使用以下命令安装 `npm`：\n\n```\n$ sudo apt install npm\n```\n\n\
+  然后通过 `npm` 安装两个包，分别是 `bower` 和 `http-server`：\n\n```\n$ sudo npm install -g bower\n\
+  npm WARN deprecated bower@1.8.0: ..psst! While Bower is maintained, we recommend\
+  \ Yarn and Webpack for *new* front-end projects! Yarn's advantage is security and\
+  \ reliability, and Webpack's is support for both CommonJS and AMD projects. Currently\
+  \ there's no migration path but we hope you'll help us figure out one.\n/usr/local/bin/bower\
+  \ -> /usr/local/lib/node_modules/bower/bin/bower\n/usr/local/lib\n`-- bower@1.8.0\n\
+  $ sudo npm install -g http-server\n```\n\n按如下方式将 `nodejs` 符号链接或复制为 `node`：\n\n```\n\
+  $ sudo ln -s /usr/bin/nodejs /usr/bin/node\n```\n\n按如下方式克隆 LXD-WebGUI 的 git 仓库：\n\
+  \n```\n$ git clone https://github.com/dobin/lxd-webgui.git lxd-webgui.git\n$ cd\
+  \ lxd-webgui.git/\n```\n\n注意\n\n`git` 是一个分布式版本控制系统。如果你之前没有安装过 `git`，请使用以下命令安装：\n\
+  \n```\n$ sudo apt install git-all\n```\n\n使用 `bower`（之前通过 `npm` 安装）安装 LXD-WebGUI\
+  \ 的所有 Web 依赖项：\n\n\n\n```sh\n$ bower install\nbower not-cached        https://github.com/angular/bower-angular.git#∼1.4.0\n\
+  bower resolve           https://github.com/angular/bower-angular.git#∼1.4.0\n----------OUTPUT\
+  \ TRUNCATED----------\n无法为 angular 找到合适的版本，请通过输入下方数字之一来选择：\n1) angular#1.4.14 解析为\
+  \ 1.4.14，由 angular-loader#1.4.14、angular-mocks#1.4.14、angular-route#1.4.14 要求\n\
+  2) angular#∼1.4.0 解析为 1.4.14，由 angular-seed 要求\n3) angular#¹.2 解析为 1.4.14，由 ng-table#0.8.3\
+  \ 要求\n4) angular#>=1.4.0 解析为 1.4.14，由 angular-bootstrap#1.3.3 要求\n5) angular#>=1.2.18\
+  \ 解析为 1.4.14，由 ui-select#0.16.1 要求\n6) angular#1.6.4 解析为 1.6.4，由 angular-sanitize#1.6.4\
+  \ 要求\n在选项前添加 ! 以将其永久保存到 bower.json\n? 选择 6\nbower install           angular-mocks#1.4.14\n\
+  bower install           angular-sanitize#1.6.4\nbower install           angular-route#1.4.14\n\
+  bower install           angular-bootstrap#1.3.3\nbower install           ui-select#0.16.1\n\
+  bower install           html5-boilerplate#5.2.0\nbower install           angular#1.6.4\n\
+  bower install           components-font-awesome#4.7.0\nbower install           angular-loader#1.4.14\n\
+  bower install           angular-ui#0.4.0\nbower install           ng-table#0.8.3\n\
+  bower install           bootstrap#3.3.7\nbower install           underscore#1.8.3\n\
+  bower install           jquery#3.2.1\nangular-mocks#1.4.14 bower_components/angular-mocks\n\
+  └── angular#1.6.4\nangular-sanitize#1.6.4 bower_components/angular-sanitize\n└──\
+  \ angular#1.6.4\nangular-route#1.4.14 bower_components/angular-route\n└── angular#1.6.4\n\
+  angular-bootstrap#1.3.3 bower_components/angular-bootstrap\n└── angular#1.6.4\n\
+  ui-select#0.16.1 bower_components/ui-select\n└── angular#1.6.4\nhtml5-boilerplate#5.2.0\
+  \ bower_components/html5-boilerplate\nangular#1.6.4 bower_components/angular\ncomponents-font-awesome#4.7.0\
+  \ bower_components/components-font-awesome\nangular-loader#1.4.14 bower_components/angular-loader\n\
+  └── angular#1.6.4\nangular-ui#0.4.0 bower_components/angular-ui\nng-table#0.8.3\
+  \ bower_components/ng-table\n└── angular#1.6.4\nbootstrap#3.3.7 bower_components/bootstrap\n\
+  └── jquery#3.2.1\nunderscore#1.8.3 bower_components/underscore\njquery#3.2.1 bower_components/jquery\n\
+  ```\n\n请注意问题 `在选项前添加 ! 以将其永久保存到 bower.json`，我们回答了 6，这将选择 Angular 版本 1.6.4——列表中最高的最新版本。\n\
+  \n为 `http-server` 创建 SSL 证书，然后在端口 8000 启动服务器以提供 `lxd-webgui` 服务，操作如下：\n\n```sh\n\
+  $ openssl req -x509 -newkey rsa:2048 -keyout key.pem -out cert.pem -days 365 -nodes\n\
+  正在生成 2048 位 RSA 私钥\n.........................................++++\n.......................................................................+++\n\
+  无法写入 'random state'\n正在将新的私钥写入 'key.pem'\n\n您即将被要求输入将包含在证书请求中的信息。\n您即将输入的内容称为专有名称或\
+  \ DN。\n有很多字段，但您可以留空其中一些。\n对于某些字段，将有一个默认值，\n如果输入 '.'，则该字段将留空。\n\n国家名称（2 字母代码）[AU]:IN\n\
+  州或省名称（全名）[Some-State]:TamilNadu\n地区名称（例如，城市）[]:Chennai\n组织名称（例如，公司）[Internet Widgits\
+  \ Pty Ltd]:Linaro Ltd\n组织单位名称（例如，部门）[]:LAVA\n通用名称（例如，服务器 FQDN 或您的名称）[]:lxd.stylesen.org\n\
+  电子邮件地址 []:sk@stylesen.org\n$ http-server -S -a 0.0.0.0 -p 8000\n正在启动 http-server，通过\
+  \ https 提供 ./ 服务\n可访问地址：\nhttps://127.0.0.1:8000\nhttps://192.168.1.4:8000\n按 CTRL-C\
+  \ 停止服务器\n```\n\n#### LXD 配置\n\n首先创建一个自签名证书以向 LXD 验证身份：\n\n```sh\n$ openssl req -x509\
+  \ -newkey rsa:2048 -keyout key.pem -out cert.pem -days 365 -nodes\n正在生成 2048 位 RSA\
+  \ 私钥\n.........................................................................+++\n\
+  ........+++\n无法写入 'random state'\n正在将新的私钥写入 'key.pem'\n\n您即将被要求输入将包含在证书请求中的信息。\n\
+  您即将输入的内容称为专有名称或 DN。\n有很多字段，但您可以留空其中一些。\n对于某些字段，将有一个默认值，\n如果输入 '.'，则该字段将留空。\n\n国家名称（2\
+  \ 字母代码）[AU]:IN\n州或省名称（全名）[Some-State]:TamilNadu\n地区名称（例如，城市）[]:Chennai\n组织名称（例如，公司）[Internet\
+  \ Widgits Pty Ltd]:Linaro Ltd\n组织单位名称（例如，部门）[]:LAVA\n通用名称（例如，服务器 FQDN 或您的名称）[]:lxd-api.stylesen.org\n\
+  电子邮件地址 []:sk@stylesen.org\n```\n\n将新创建的证书转换为 PKCS#12 证书，该证书可作为客户端证书加载到用户的网络浏览器中：\n\
+  \n```sh\n$ openssl pkcs12 -export -out cert.p12 -inkey key.pem -in cert.pem\n输入导出密码：\n\
+  验证 - 输入导出密码：\n```\n\n> **注意**  \n> 在执行上述命令期间，如果收到 `unable to write 'random state'`\
+  \ 的错误，请执行以下命令删除由 root 创建的 `.rnd` 文件，然后重新运行上述命令以生成 PKCS#12 客户端证书：\n> ```sh\n> $ sudo\
+  \ rm ∼/.rnd\n> ```\n\nPKCS#12 客户端证书现在已生成，位于当前目录中，文件名为 `cert.p12`。以下列表显示了如何在 Chrome\
+  \ 和 Firefox 中加载客户端证书：\n\n*   在 Chrome 中：点击右上角有三个垂直点的图标，选择设置，点击页面底部的高级，点击管理证书，点击导入，点击下一步启动证书导入向导，点击浏览，然后选择\
+  \ `cert.p12` 证书。\n*   在 Firefox 中：从编辑菜单中选择首选项，点击左侧菜单中的高级，点击页面上的证书选项卡，点击查看证书启动证书管理器向导，点击导入然后选择\
+  \ `cert.p12` 证书。\n\n> **注意**  \n> 如果在证书导入过程中提示输入密码，请提供之前客户端证书创建时输入的相同 `导出密码`。\n\n\
+  现在，我们需要将在同一目录中生成的 `cert.pem` 客户端证书添加为 LXD 的受信任证书，操作如下：\n\n```sh\n$ sudo lxc config\
+  \ trust add cert.pem\n```\n\n以下命令用于配置 LXD 在端口 9000 上侦听，并允许从 `lxd-webgui` 运行的本地主机端口\
+  \ 8000 访问，同时还包含一些运行 LXD API 服务器的 HTTP 特定配置：\n\n```sh\n$ sudo lxc config set core.https_address\
+  \ 0.0.0.0:9000\n$ sudo lxc config set core.https_allowed_methods \"GET, POST, PUT,\
+  \ DELETE, OPTIONS\"\n$ sudo lxc config set core.https_allowed_headers \"Origin,\
+  \ X-Requested-With, Content-Type, Accept\"\n$ sudo lxc config set core.https_allowed_credentials\
+  \ \"true\"\n$ sudo lxc config set core.https_allowed_origin \"*\"\n$ sudo service\
+  \ lxd restart\n```\n\n现在，LXD API 服务器将在端口 9000 上侦听，可以通过以下方式验证：\n\n```sh\n$ netstat\
+  \ -ant | grep 9000\ntcp6    0        0 :::9000              :::*               \
+  \ LISTEN\n```\n\n使用正确的 IP 地址和端口从您的网络浏览器访问 LXD API 服务器，如果从同一台机器提供服务，则使用 `https://localhost:9000/`，然后选择您要用于身份验证的证书，并单击“确定”，如图\
+  \ 5-17 所示。\n\n![A441185_1_En_5_Fig17_HTML.jpg](img/A441185_1_En_5_Fig17_HTML.jpg)\n\
+  \n图 5-17. 选择客户端证书\n\n一旦证书警告被接受，LXD API 服务器将做出响应，如图 5-18 所示。\n\n\n\n![A441185_1_En_5_Fig18_HTML.jpg](img/A441185_1_En_5_Fig18_HTML.jpg)\n\
+  \n**图 5-18.** LXD API 服务器响应\n\n#### 证书的必要性\n\n以下列表说明了证书的必要性：\n\n- `LXD` 通过端口 9000\
+  \ 可用的 HTTPS Web 服务器提供基于 REST 的 API，该服务器需要服务器证书。\n- `LXD-WebGUI` 通过端口 8000 可用的 Web\
+  \ 服务器以 HTTPS 方式提供服务，该服务器同样需要服务器证书。\n- 对 `LXD` API 的认证通过存储在用户 Web 浏览器中的客户端证书执行。`LXD-WebGUI`\
+  \ 向 `LXD` API 服务器发送 HTTP 请求，这些请求也应通过此客户端证书进行认证。\n\n#### 使用 LXD-WebGUI\n\n现在，我们已准备就绪，可以访问托管在端口\
+  \ 8000 的 `LXD-WebGUI`。当我们访问 `LXD-WebGUI` 服务器时，将打开如图 5-19 所示的“设置”页面。\n\n![A441185_1_En_5_Fig19_HTML.jpg](img/A441185_1_En_5_Fig19_HTML.jpg)\n\
+  \n**图 5-19.** 设置页面\n\n> **注意：** 如果连接到 `LXD` API 服务器时出现连接错误，请取消选中 `Send XHRs with\
+  \ credentials`（发送带凭据的 XHR），尤其是在通过除 `localhost` 之外的 IP 地址从不同机器访问时。在此处阅读更多关于 XHR 的信息：[`https://developer.mozilla.org/en-US/docs/Web/API/XMLHttpRequest/withCredentials`](https://developer.mozilla.org/en-US/docs/Web/API/XMLHttpRequest/withCredentials)。\n\
+  \n让我们使用 `LXD-WebGUI` 创建一个新容器。在创建容器之前，请查看图 5-20，了解此 LXD 服务器中可用的镜像。\n\n![A441185_1_En_5_Fig20_HTML.jpg](img/A441185_1_En_5_Fig20_HTML.jpg)\n\
+  \n**图 5-20.** LXD 服务器中的可用镜像\n\n> **注意：** 图 5-20 中显示的可用镜像是已复制到 `local:` 镜像服务器中的镜像。详细信息请参阅第\
+  \ 4 章的“导入镜像”部分。\n\n让我们使用 `lxd-webgui` 创建一个基于 Debian Stretch 的容器，为此我们需要转到“添加容器”页面，如图\
+  \ 5-21 所示。\n\n![A441185_1_En_5_Fig21_HTML.jpg](img/A441185_1_En_5_Fig21_HTML.jpg)\n\
+  \n**图 5-21.** 添加容器页面\n\n点击 **Add Container**（添加容器）按钮，容器将立即被创建并列出在“容器”页面上。该容器将以 `Stopped`（已停止）状态被添加，如图\
+  \ 5-22 所示。\n\n![A441185_1_En_5_Fig22_HTML.jpg](img/A441185_1_En_5_Fig22_HTML.jpg)\n\
+  \n**图 5-22.** 容器列表\n\n对于特定容器，点击 **Actions**（操作）列中的 **Start**（启动）按钮以启动容器运行。一旦容器开始运行，我们就可以在网页上直接访问容器的控制台，如图\
+  \ 5-23 所示。\n\n![A441185_1_En_5_Fig23_HTML.jpg](img/A441185_1_En_5_Fig23_HTML.jpg)\n\
+  \n**图 5-23.** 运行中的容器\n\n点击 **Details**（详情）按钮以获取关于该容器的更多信息，如图 5-24 所示。\n\n![A441185_1_En_5_Fig24_HTML.jpg](img/A441185_1_En_5_Fig24_HTML.jpg)\n\
+  \n**图 5-24.** 容器详情\n\n`LXD-WebGUI` 为管理 LXD 容器提供了一个轻量级、易于使用的图形用户界面。\n\n### 总结\n\n\
+  容器类似于虚拟化；许多常见的虚拟化管理工具都能够处理容器。当需要管理大量容器集群时，使用管理工具就变得至关重要。本章仅介绍了少数管理和编排工具，尽管市场上有很多可用的工具。几乎所有现代编排工具（如\
+  \ `Ansible`、`Puppet` 等）都以插件形式提供 LXC 集成。已经熟悉特定管理或编排工具的用户可以继续毫无困难地使用它们来管理容器。\n\n##\
+  \ 6. 使用案例\n\n学习新技术是值得追求的，但要完全理解该技术，你需要将其付诸实践。既然你已经从前面章节中牢固掌握了 LXC 和 LXD 的知识，本章将推荐一些使用案例，你可以按照这些案例在实践中应用\
+  \ LXC 和 LXD。当然，除了本章讨论的内容之外，LXC 和 LXD 还有许多其他可能的应用。本章描述的使用案例为你自行探索其他可能性奠定了极好的基础。\n\
+  \nLXC 和 LXD 的一些常见使用案例源于以下需求：\n\n- 需要一个隔离的开发环境而不污染你的宿主机\n- 生产服务器内的隔离，以及在同一台服务器上独立运行多个服务的可能性\n\
+  - 需要使用同一软件的多个版本或不同的操作系统环境测试东西\n- 尝试不同的 GNU/Linux 发行版的新版本，而无需将其安装在物理宿主机上\n- 尝试某个软件或开发栈，该软件或栈在试用后可能会或可能不会被使用\n\
+  - 在你的主要开发机器或生产服务器中安装多种类型的软件，并进行长期维护\n- 在实际执行任何安装或维护任务之前，在生产机器上进行预演\n- 通过为不同用户或客户端运行多个服务，实现服务器资源的更好利用和供应\n\
+  - 高密度虚拟私有服务器托管，在其中需要隔离但又不需要完全虚拟化的开销\n- 与虚拟机中复杂的访问方法相比，从容器的层面更容易访问宿主机硬件\n- 具有不同定制配置的多个构建环境\n\
+  \n\n### 使用 Pelican 静态网站生成器\n\n在本节中，我们将探讨如何在容器内使用名为 Pelican 的静态网站生成器来安装和设置一个静态网站。Pelican\
+  \ 采用 Python 编写。\n\n首先，通过以下命令创建一个名为 `ubuntu-pelican` 的 Ubuntu Zesty 容器：\n\n```\n\
+  $ sudo lxc-create -t ubuntu -n ubuntu-pelican -- --release zesty\n```\n\n容器创建完成后，使用以下命令启动并登录到容器：\n\
+  \n```\n$ sudo lxc-start -n ubuntu-pelican\n$ sudo lxc-attach -n ubuntu-pelican\n\
+  root@ubuntu-pelican:/#\n```\n\n与所有基于 Debian 的系统一样，在安装任何软件之前，确保系统保持最新状态是一个良好实践。更新系统可确保您拥有最新版本的软件包，并且安全更新（如有）已应用到系统中。在我们刚刚创建的\
+  \ Ubuntu 容器内，通过以下命令执行此操作：\n\n```\nroot@ubuntu-pelican:/# apt update\nroot@ubuntu-pelican:/#\
+  \ apt upgrade\n```\n\n现在系统已确认保持最新状态，我们将安装 Pelican、Emacs 文本编辑器、net-tools 以及 Apache2\
+  \ Web 服务器，以提供由 Pelican 生成的静态页面。以下命令将安装必要的软件包：\n\n```\nroot@ubuntu-pelican:/# apt\
+  \ install pelican emacs25-nox net-tools apache2\n```\n\nPelican 现在已安装在容器中。我们已准备好使用\
+  \ Pelican 启动一个新网站项目：\n\n```\nroot@ubuntu-pelican:/# pelican-quickstart\nWelcome\
+  \ to pelican-quickstart v3.7.1.\nThis script will help you create a new Pelican-based\
+  \ website.\nPlease answer the following questions so this script can generate the\
+  \ files\nneeded by Pelican.\n> Where do you want to create your new web site? [.]\
+  \ demosite\n> What will be the title of this web site? Demo Static Website\n> Who\
+  \ will be the author of this web site? stylesen\n> What will be the default language\
+  \ of this web site? [en]\n> Do you want to specify a URL prefix? e.g., http://example.com\
+  \   (Y/n) n\n> Do you want to enable article pagination? (Y/n) y\n> How many articles\
+  \ per page do you want? [10]\n> What is your time zone? [Europe/Paris] Asia/Kolkata\n\
+  > Do you want to generate a Fabfile/Makefile to automate generation and publishing?\
+  \ (Y/n) y\n> Do you want an auto-reload & simpleHTTP script to assist with theme\
+  \ and site development? (Y/n) y\n> Do you want to upload your website using FTP?\
+  \ (y/N) n\n> Do you want to upload your website using SSH? (y/N) n\n> Do you want\
+  \ to upload your website using Dropbox? (y/N) n\n> Do you want to upload your website\
+  \ using S3? (y/N) n\n> Do you want to upload your website using Rackspace Cloud\
+  \ Files? (y/N) n\n> Do you want to upload your website using GitHub Pages? (y/N)\
+  \ n\nDone. Your new project is available at /demosite\nroot@ubuntu-pelican:/#\n\
+  ```\n\n通过上述脚本，Pelican 已在 `/demosite` 目录中引导了我们的新网站项目：\n\n```\nroot@ubuntu-pelican:/#\
+  \ cd demosite/\nroot@ubuntu-pelican:/demosite# ls\ncontent         fabfile.py  \
+  \    output                 publishconf.py\ndevelop_server.sh       Makefile   \
+  \    pelicanconf.py\nroot@ubuntu-pelican:/demosite#\n```\n\n在 Pelican 快速启动过程中，我们选择了使用\
+  \ Makefile 来自动化生成和发布。因此，Pelican 在此目录中创建了一个 `Makefile`，所以我们还需要在容器中安装 `make`（一个构建工具）来生成我们的静态网站：\n\
+  \n```\nroot@ubuntu-pelican:/demosite# apt install make\n```\n\n如下所示，我们在 `content`\
+  \ 目录内创建一个 `pages` 目录，用于存放演示站点的所有静态页面。然后，使用 `content/pages/` 目录中的 `home.md` 文件以及示例内容，在我们的演示站点中创建主页。\n\
+  \n```\nroot@ubuntu-pelican:/demosite# mkdir content/pages\nroot@ubuntu-pelican:/demosite#\
+  \ emacs content/pages/home.md\nroot@ubuntu-pelican:/demosite# cat content/pages/home.md\n\
+  Title: My Home Page\nCategory: Home\nTags: pelican, publishing, demo, sample\nAuthors:\
+  \ Senthil Kumaran S\nThis is the home page of this demo site.\nroot@ubuntu-pelican:/demosite\
+  \ #\n```\n\n现在，我们已拥有一个包含单个页面的简单演示站点，接下来使用 `make` 生成网站，操作如下：\n\n```\nroot@ubuntu-pelican:/demosite#\
+  \ make html\npelican /demosite/content -o /demosite/output -s /demosite/pelicanconf.py\n\
+  Done: Processed 0 articles, 0 drafts, 1 page and 0 hidden pages in 0.08 seconds.\n\
+  root@ubuntu-pelican:/demosite#\n```\n\n上述命令在 `output` 目录中生成网站的静态文件，如下所示：\n\n```\n\
+  root@ubuntu-pelican:/demosite# ls output/ -alh\ntotal 36K\ndrwxr-xr-x 4 root root\
+  \ 4.0K Jun 10 17:12 .\ndrwxr-xr-x 4 root root 4.0K Jun 10 17:08 ..\n-rw-r--r-- 1\
+  \ root root 2.2K Jun 10 17:12 archives.html\n-rw-r--r-- 1 root root 2.2K Jun 10\
+  \ 17:12 authors.html\n-rw-r--r-- 1 root root 2.1K Jun 10 17:12 categories.html\n\
+  -rw-r--r-- 1 root root 2.1K Jun 10 17:12 index.html\ndrwxr-xr-x 2 root root 4.0K\
+  \ Jun 10 17:12 pages\n-rw-r--r-- 1 root root 2.2K Jun 10 17:12 tags.html\ndrwxr-xr-x\
+  \ 4 root root 4.0K Jun 10 17:08 theme\nroot@ubuntu-pelican:/demosite#\n```\n\n接下来，我们将网站内容复制到\
+  \ Apache2 Web 根目录，这样 Apache2 Web 服务器将会提供我们的网站服务：\n\n```\nroot@ubuntu-pelican:/demosite#\
+  \ cp output/* /var/www/html/ -rf\n```\n\n要访问我们新发布的网站，我们需要使用以下命令找出容器的 IP 地址：\n\n\
+  ```\nroot@ubuntu-pelican:/demosite# ifconfig eth0\neth0: flags=4163  mtu 1500\n\
+  inet 192.168.122.150  netmask 255.255.255.0  broadcast 192.168.122.255\ninet6 fe80::216:3eff:fee2:98da\
+  \  prefixlen 64  scopeid 0x20\nether 00:16:3e:e2:98:da  txqueuelen 1000  (Ethernet)\n\
+  RX packets 72250  bytes 105161334 (105.1 MB)\nRX errors 0  dropped 0  overruns 0\
+  \  frame 0\nTX packets 28468  bytes 1931727 (1.9 MB)\nTX errors 0  dropped 0 overruns\
+  \ 0  carrier 0  collisions 0\nroot@ubuntu-pelican:/demosite#\n```\n\n现在我们知道了容器的\
+  \ IP 地址是 `192.168.122.150`。使用此 IP 地址通过 Web 浏览器访问网站，将打开我们演示站点的索引页面，如图 6-1 所示。\n\n\
+  ![A441185_1_En_6_Fig1_HTML.jpg](img/A441185_1_En_6_Fig1_HTML.jpg)\n\n图 6-1. Pelican\
+  \ 生成的演示站点\n\n点击我们演示站点上的“My Home Page”链接，将跳转到如图 6-2 所示的主页。\n\n![A441185_1_En_6_Fig2_HTML.jpg](img/A441185_1_En_6_Fig2_HTML.jpg)\n\
+  \n图 6-2. 演示站点主页\n\n如上所示，我们可以在 LXC 容器内使用 Pelican 静态网站生成器发布一个静态网站。\n\n\n\n### 在 LXC\
+  \ 中运行 Android CTS\n\n这是我开始研究 LXC 的主要场景。为了与智能手机、平板电脑等 Android 设备通信，我们使用了诸如 `fastboot`\
+  \ 和 `adb` 之类的工具。Android 兼容性测试套件 (CTS) 是一组在 Android 设备上运行的测试，用于检查被测设备 (DUT) 的兼容性。CTS\
+  \ 是一个庞大的测试套件，运行时间很长。它由一台主机驱动；主机将测试发送到 DUT，并在每个测试用例在 DUT 上完成后收集测试结果。根据您运行的 CTS 版本，主机上可能需要安装特定版本的\
+  \ Java 和其他工具。这使得在同一台机器上维护和使用多个版本的 CTS 变得困难。在这种情况下使用 LXC 将帮助我们运行 CTS，并可以选择从不同的操作系统和不同的\
+  \ Java 版本运行 CTS。\n\n在本节中，我将演示如何从运行 Debian Jessie 的 LXC 容器中运行 CTS。DUT 是一台已加载工厂镜像并启用用户调试模式的\
+  \ Nexus 4 手机。Nexus 4 中的 Android 工厂镜像是 Lollipop（即 5.1.1，LMY48T）。CTS 版本是 Android 5.1\
+  \ R20 兼容性测试套件 (CTS) - ARM，这是撰写本文时可用的最新兼容 CTS。设置如图 6-3 所示。\n\n![A441185_1_En_6_Fig3_HTML.jpg](img/A441185_1_En_6_Fig3_HTML.jpg)\n\
+  \n图 6-3. LXC 与 Nexus 4 的通信\n\n> **注意**  \n> 本节假设您具备一定的 Android 知识，包括如何使用 Android\
+  \ 工具（如 `fastboot` 和 `adb`）。此外，您应该知道如何让 DUT 进入 fastboot 模式并启用用户调试模式。\n\n在本用例中，Debian\
+  \ Jessie 是我们的容器操作系统。Android 5.1 R20 兼容性测试套件 (CTS) - ARM 需要 OpenJDK 版本 7.0，该版本在 Debian\
+  \ Jessie 中可用。这是之前强调的灵活运行特定版本软件能力的一个很好演示。\n\n首先，创建、启动并连接到一个 Debian Jessie LXC 容器：\n\
+  \n```\n$ sudo lxc-create -t debian -n jessie-cts -- --release jessie --packages\
+  \ \"systemd,systemd-sysv\"\n$ sudo lxc-start -n jessie-cts\n$ sudo lxc-attach -n\
+  \ jessie-cts\nroot@jessie-cts:/#\n```\n\n和之前一样，更新并升级 `jessie-cts` 容器内的软件包，以确保我们拥有最新的软件包和安全更新：\n\
+  \n```\nroot@jessie-cts:/# apt update\nroot@jessie-cts:/# apt upgrade\n```\n\n首先，我们将了解如何通过\
+  \ `adb` 或 `fastboot` 从 LXC 容器访问 Android 设备。当 Nexus 4 通过 USB 线缆插入我的主机时，我在 `lsusb`\
+  \ 输出中看到以下内容：\n\n```\n$ lsusb\nBus 002 Device 005: ID 17ef:1013 Lenovo\nBus 002 Device\
+  \ 001: ID 1d6b:0003 Linux Foundation 3.0 root hub\nBus 001 Device 005: ID 138a:0017\
+  \ Validity Sensors, Inc. Fingerprint Reader\nBus 001 Device 004: ID 5986:0706 Acer,\
+  \ Inc\nBus 001 Device 003: ID 8087:0a2b Intel Corp.\nBus 001 Device 002: ID 058f:9540\
+  \ Alcor Micro Corp. AU9540 Smartcard Reader\nBus 001 Device 016: ID 0835:1601 Action\
+  \ Star Enterprise Co., Ltd\nBus 001 Device 015: ID 17ef:1013 Lenovo\nBus 001 Device\
+  \ 035: ID 18d1:4ee2 Google Inc. Nexus 4 (debug)\nBus 001 Device 001: ID 1d6b:0002\
+  \ Linux Foundation 2.0 root hub\n$\n```\n\n> **注意**  \n> `lsusb` 是一个通过 `usbutils`\
+  \ 软件包提供的命令。如果主机和 LXC 容器 `jessie-cts` 中尚未安装 `usbutils`，请使用以下命令进行安装：\n> \n> ```\n\
+  > $ sudo apt install usbutils\n> ```\n\n上面的输出显示 Nexus 4 (Google Inc.) 连接在 USB 总线\
+  \ 001 上，设备号为 023。Nexus 4 设备的实际路径转换如下：\n\n```\n/dev/bus/usb/001/035\n```\n\n在 LXC\
+  \ 内部，尽管 Nexus 4 出现在 `lsusb` 输出中如下所示，但 `adb` 或 `fastboot` 还无法访问此设备：\n\n```\nroot@jessie-cts:/#\
+  \ lsusb\nBus 002 Device 005: ID 17ef:1013 Lenovo\nBus 002 Device 001: ID 1d6b:0003\
+  \ Linux Foundation 3.0 root hub\nBus 001 Device 005: ID 138a:0017 Validity Sensors,\
+  \ Inc. Fingerprint Reader\nBus 001 Device 004: ID 5986:0706 Acer, Inc\nBus 001 Device\
+  \ 003: ID 8087:0a2b Intel Corp.\nBus 001 Device 002: ID 058f:9540 Alcor Micro Corp.\
+  \ AU9540 Smartcard Reader\nBus 001 Device 016: ID 0835:1601 Action Star Enterprise\
+  \ Co., Ltd\nBus 001 Device 015: ID 17ef:1013 Lenovo\nBus 001 Device 035: ID 18d1:4ee0\
+  \ Google Inc.\nBus 001 Device 001: ID 1d6b:0002 Linux Foundation 2.0 root hub\n\
+  root@jessie-cts:/#\n```\n\n在容器内安装 `fastboot`、`adb` 和所有其他必需的软件包，并尝试如下所示访问设备。LXC 容器无法看到\
+  \ Nexus 4。\n\n```\nroot@jessie-cts:/# apt install openjdk-7-jdk aapt android-tools-adb\
+  \ android-tools-fastboot wget unzip\n----------输出已截断----------\nroot@jessie-cts:/#\
+  \ fastboot devices\nroot@jessie-cts:/# adb start-server\nroot@jessie-cts:/# adb\
+  \ devices\nList of devices attached\nroot@jessie-cts:/#\n```\n\n要使该设备可从容器内访问，请在主机上使用以下命令。此时\
+  \ DUT 处于 `fastboot` 模式。\n\n```\n$ sudo lxc-device -n jessie-cts add /dev/bus/usb/001/035\n\
+  ```\n\n现在，我们可以在容器内通过 `fastboot` 或 `adb` 访问 Nexus 4，如下所示：\n\n```\nroot@jessie-cts:/#\
+  \ fastboot devices\n04f228d1d9c76f39    fastboot\nroot@jessie-cts:/#\n```\n\n重新启动\
+  \ DUT 以使用其上安装的 Android 操作系统：\n\n```\nroot@jessie-cts:/# fastboot reboot\nrebooting...\n\
+  finished. total time: 3.017s\nroot@jessie-cts:/#\n```\n\n每次 Nexus 4 断开 USB 端口连接并重新连接（也包括\
+  \ `reboot` 或 `reboot-bootloader`）时，USB 总线内的设备编号都会更改，尽管总线编号保持不变。例如，每次 `reboot` 或\
+  \ `disconnect` 后，设备路径将递增如下：\n\n```\nafter reboot:  /dev/bus/usb/001/035\nafter reboot:\
+  \  /dev/bus/usb/001/036\n...\nafter reboot: /dev/bus/usb/001/0NN\n```\n\n这种行为使得一致地引用\
+  \ DUT 变得困难，因为每次您都必须检查 `lsusb` 的输出来识别设备编号。为了使事情更加确定和简单，我在 `/etc/udev/rules.d/51-android.rules`\
+  \ 中添加了以下 `udev` 规则：\n\n```\nSUBSYSTEM==\"usb\", ATTR{idVendor}==\"18d1\", ATTR{idProduct}==\"\
+  4ee2\", ATTRS{serial}==\"04f228d1d9c76f39\", MODE=\"0666\", GROUP=\"plugdev\", SYMLINK+=\"\
+  android-nexus4\"\n```\n\n> **注意**  \n> `ATTRS{serial}` 和 `SYMLINK+=\"android-nexus4\"\
+  ` 可以帮助我们一致地唯一标识 Nexus 4 设备，并为其创建符号链接，而无需担心总线上的 USB 设备编号。\n\n添加上述规则后，重新加载 `udev`\
+  \ 规则，以便规则在不重启主机的情况下生效：\n\n```\n$ sudo service udev stop\nWarning: Stopping udev.service,\
+  \ but it can still be activated by:\nsystemd-udevd-control.socket\nsystemd-udevd-kernel.socket\n\
+  $ sudo udevadm control --reload-rules\n$ sudo service udev start\n```\n\n完成上述配置后，我们得到一个如下所示的设备：\n\
+  \n```\n$ ls -alh /dev/android-nexus4\nlrwxrwxrwx 1 root root 15 Jun 11 01:15 /dev/android-nexus4\
+  \ -> bus/usb/001/036\n$\n```\n\n现在，使用以下命令将 Android 设备添加到容器应该更容易了：\n\n```\n$ sudo\
+  \ lxc-device -n ubuntu-cts add /dev/android-nexus4\n```\n\n在容器内，我们可以通过 `adb` 如下访问\
+  \ Nexus 4：\n\n```\nroot@ubuntu-cts:/# adb kill-server\nroot@ubuntu-cts:/# adb start-server\n\
+  * daemon not running. starting it now on port 5037 *\n* daemon started successfully\
+  \ *\nroot@ubuntu-cts:/# adb devices\nList of devices attached\n04f228d1d9c76f39\
+  \    device\nroot@ubuntu-cts:/#\n```\n\n> **注意**  \n> 通过 `adb` 访问 LXC 容器内的设备时，请确保主机也没有运行\
+  \ `adb` 守护进程，否则它将掩盖容器内 `adb` 设备的可见性。\n\n让我们使用以下命令下载 CTS 并解压压缩文件：\n\n\n\n```bash\n\
+  root@jessie-cts:/# wget -c https://dl.google.com/dl/android/cts/android-cts-5.1_r6-linux_x86-arm.zip\n\
+  root@jessie-cts:/# unzip android-cts-5.1_r6-linux_x86-arm.zip\n----------输出已截断----------\n\
+  root@jessie-cts:/#\n```\n\n我们按如下方式开始运行 CTS 测试：\n\n```bash\nroot@jessie-cts:/# ./android-cts/tools/cts-tradefed\
+  \ run cts --plan Android --disable-reboot\nAndroid CTS 5.1_r6\nUsing commandline\
+  \ arguments as starting command: [run, cts, --plan, Android, --disable-reboot]\n\
+  06-11 02:25:41 I/DeviceManager: Detected new device 04f228d1d9c76f39\n06-11 02:25:41\
+  \ I/TestInvocation: Starting invocation for 'cts' on build '5.1_r6' on device 04f228d1d9c76f39\n\
+  06-11 02:25:41 I/04f228d1d9c76f39: Created result dir 2017.06.11_02.25.41\n06-11\
+  \ 02:25:41 I/CtsTest: ABIs: [armeabi-v7a]\n06-11 02:25:52 I/04f228d1d9c76f39: Collecting\
+  \ device info\n06-11 02:25:53 I/CtsTest: Start test run of 84 packages, containing\
+  \ 65,097 tests\n06-11 02:25:53 I/CtsTest: Installing prerequisites\n06-11 02:25:06\
+  \ I/04f228d1d9c76f39: -----------------------------------------\n06-11 02:25:06\
+  \ I/04f228d1d9c76f39: Test package armeabi-v7a android.JobScheduler started\n06-11\
+  \ 02:25:06 I/04f228d1d9c76f39: -----------------------------------------\n06-11\
+  \ 02:25:40 I/04f228d1d9c76f39: android.jobscheduler.cts.TimingConstraintsTest#testCancel\
+  \ PASS\n06-11 02:25:45 I/04f228d1d9c76f39: android.jobscheduler.cts.TimingConstraintsTest#testScheduleOnce\
+  \ PASS\n06-11 02:25:00 I/04f228d1d9c76f39: android.jobscheduler.cts.TimingConstraintsTest#testSchedulePeriodic\
+  \ PASS\n----------输出已截断----------\nroot@jessie-cts:/#\n```\n\n同样的原理也应用于 Linaro 自动化验证架构（LAVA），它可以自动运行广泛的测试，包括在\
+  \ Android DUT（被测设备）上运行 CTS。要查看 LAVA 中运行的一些示例任务以及结果是如何收集的，请访问 [`https://validation.linaro.org/`](https://validation.linaro.org/)。想要了解更多关于\
+  \ LAVA 的信息，可以在 [`https://validation.linaro.org/static/docs/v2/`](https://validation.linaro.org/static/docs/v2/)\
+  \ 找到有用的文档。\n\n### 在 LXC 中运行单元测试\n\nLXC 容器可用于运行不同项目的单元测试。LXC 提供了在不同操作系统和发行版上运行单元测试的灵活性。如果编写得当的脚本，它可以成为跨平台自动化运行单元测试的强大工具。在本节中，我们将了解如何在\
+  \ Debian Stretch 容器中为 Scrapy 项目运行单元测试。Scrapy 是一个快速、高级的网页爬取和网页抓取框架，用于爬取网站并从网页中提取结构化数据。\n\
+  \n创建容器，并在创建过程中预安装我们将使用的所有软件包：\n\n```bash\n$ sudo lxc-create -t debian -n stretch-scrapy-unit-test\
+  \ -- --release stretch --packages \"python,git-all,python-pip,python-setuptools,python-dev,libssl-dev,tox,build-essential\"\
+  \n```\n\n让我们启动容器，并在连接到容器后克隆 Scrapy 的 Git 仓库：\n\n```bash\n$ sudo lxc-start -n stretch-scrapy-unit-test\n\
+  $ sudo lxc-attach -n stretch-scrapy-unit-test\nroot@stretch-scrapy-unit-test:/#\
+  \  git clone https://github.com/scrapy/scrapy.git scrapy.git\nCloning into 'scrapy.git'...\n\
+  remote: Counting objects: 45066, done.\nremote: Compressing objects: 100% (22/22),\
+  \ done.\nremote: Total 45066 (delta 6), reused 12 (delta 5), pack-reused 45039\n\
+  Receiving objects: 100% (45066/45066), 15.38 MiB | 1.93 MiB/s, done.\nResolving\
+  \ deltas: 100% (24435/24435), done.\nroot@stretch-scrapy-unit-test:/#\n```\n\n在\
+  \ `scrapy.git` 目录下，运行 `tox`。这将安装运行 Scrapy 项目单元测试所需的全部依赖项，然后运行单元测试，如下所示：\n\n```bash\n\
+  root@stretch-scrapy-unit-test:/scrapy.git# tox\npy27 create: /scrapy.git/.tox/py27\n\
+  py27 installdeps: -rrequirements.txt, botocore, Pillow != 3.0.0, leveldb, -rtests/requirements.txt\n\
+  py27 inst: /scrapy.git/.tox/dist/Scrapy-1.4.0.zip\npy27 installed: asn1crypto==0.22.0,attrs==17.2.0,Automat==0.6.0,backports.shutil-get-terminal-size==1.0.0,blessings==1.6,botocore==1.5.65,bpython==0.16,brotlipy==0.7.0,certifi==2017.4.17,cffi==1.10.0,chardet==3.0.4,click==6.7,constantly==15.1.0,coverage==4.4.1,cryptography==1.9,cssselect==1.0.1,curtsies==0.2.11,decorator==4.0.11,docutils==0.13.1,enum34==1.1.6,Flask==0.12.2,funcsigs==1.0.2,greenlet==0.4.12,hyperlink==17.1.1,idna==2.5,incremental==17.5.0,ipaddress==1.0.18,ipython==5.4.1----------输出已截断----------\n\
+  identity==17.0.0,simplegeneric==0.8.1,six==1.10.0,testfixtures==5.1.1,traitlets==4.3.2,Twisted==17.5.0,urllib3==1.21.1,urwid==1.3.1,w3lib==1.17.0,wcwidth==0.0.1.7,Werkzeug==0.12.2,zope.interface==4.4.1\n\
+  py27 runtests: PYTHONHASHSEED='2963483774'\npy27 runtests: commands[0] | py.test\
+  \ --cov=scrapy --cov-report= scrapy tests\n============================= test session\
+  \ starts ==========================\nplatform linux2 -- Python 2.7.13, pytest-2.9.2,\
+  \ py-1.4.34, pluggy-0.3.1\nrootdir: /scrapy.git, inifile: pytest.ini\nplugins: twisted-1.5,\
+  \ cov-2.2.1\ncollected 1688 items\n----------输出已截断----------\ntests/test_cmdline/__init__.py\
+  \ .....\ntests/test_settings/__init__.py .................................\ntests/test_spiderloader/__init__.py\
+  \ ............\ntests/test_utils_misc/__init__.py ....\n============ 1669 passed,\
+  \ 5 skipped, 14 xfailed in 345.75 seconds ============\n_________________________________\
+  \ summary _________________________________\npy27: commands succeeded\ncongratulations\
+  \ :)\nroot@stretch-scrapy-unit-test:/scrapy.git#\n```\n\n通过上述简单的步骤，我们获得了在不同平台上运行单元测试的便利，而无需担心在宿主机上安装软件。你可以应用类似的逻辑来搭建需要安装多种软件的复杂开发环境。\n\
+  \n### 在 LXC 内部运行应用程序\n\n为了在 LXC 容器中快速运行应用程序，我们可以使用 `lxc-execute`，它会在由 `lxc-create`\
+  \ 先前定义的容器内运行特定的命令。它还接受一个配置文件，用于定义在最初创建容器时不可用的参数。指定的命令通过一个名为 `lxc-init` 的中间进程在容器内运行。`lxc-init`\
+  \ 进程将作为第一个进程启动，PID 为 1，而我们想要运行的应用程序将作为 PID 2 启动。\n\n我们将创建一个基于 Debian Stretch 的容器，并预安装\
+  \ Apache2：\n\n```bash\n$ sudo lxc-create -t debian -n stretch-apache2 -- --release\
+  \ stretch --packages \"apache2\"\n```\n\n像平常一样，此命令创建了容器，但并未启动它。\n\n我们不要正常启动容器，而是仅在此容器中启动\
+  \ Apache2：\n\n```bash\n$ sudo lxc-execute -n stretch-apache2 -- /etc/init.d/apache2\
+  \ start &\n[2] 4862\n[1]   Done                      sudo lxc-execute -n stretch-apache2\
+  \ -- /etc/init.d/apache2 start\ninit.lxc.static: initutils.c: mount_fs: 36 failed\
+  \ to mount /proc : Device or resource busy\nStarting Apache httpd web server: apache2AH00557:\
+  \ apache2: apr_sockaddr_info_get() failed for stretch-apache2\nAH00558: apache2:\
+  \ Could not reliably determine the server's fully qualified domain name, using 127.0.0.1.\
+  \ Set the 'ServerName' directive globally to suppress this message\n.\n$\n```\n\n\
+  上述命令仅在容器内运行 `apache2` 进程。容器信息如下：\n\n```bash\n$ sudo lxc-info -n stretch-apache2\n\
+  Name:           stretch-apache2\nState:          RUNNING\nPID:            4877\n\
+  CPU use:        0.16 seconds\nBlkIO use:      8.00 KiB\nMemory use:     9.84 MiB\n\
+  KMem use:       3.35 MiB\nLink:           veth43CQKX\nTX bytes:       796 bytes\n\
+  RX bytes:       4.03 KiB\nTotal bytes:   4.81 KiB\n$\n```\n\n\n\n### 使用 LXC 部署 Memcached\
+  \ 实例\n\n`Memcached` 是一个分布式、通用内存对象缓存系统。在本节中，我们将介绍一种使用默认配置快速部署基于容器的 `Memcached` 服务器的简单方法。将以下内容保存到名为\
+  \ `memcached-init.sh` 的文件中：\n\n```\n#!/bin/sh\nLXC_NAME=$1\n# 创建包含某些预装软件包的容器。\n\
+  sudo lxc-create -q -t debian -n $LXC_NAME -- --release jessie --arch amd64 --packages\
+  \ systemd,systemd-sysv,memcached,emacs24-nox,openssh-server,inetutils-ping,wget,netcat\n\
+  echo \"已成功创建 $LXC_NAME 容器\"\n# 启动容器。\nsudo lxc-start -d -n $LXC_NAME\n# 复制一些文件。\n\
+  sleep 10\nsudo cp -v ./memcached.conf /var/lib/lxc/$LXC_NAME/rootfs/etc/\nsudo lxc-attach\
+  \ -n $LXC_NAME -- service memcached restart\nsudo cp -v ./resolv.conf /var/lib/lxc/$LXC_NAME/rootfs/etc/\n\
+  ```\n\n此脚本将创建并运行一个安装了 `Memcached` 的 LXC 容器。`memcached.conf` 和 `resolv.conf` 的文件内容如下，分别指定了\
+  \ `Memcached` 配置和名称服务器：\n\n`memcached.conf` 文件内容：\n\n```\n# memcached 默认配置文件\n#\
+  \ 2003 - Jay Bonci \n# 本配置文件由 Debian GNU/Linux 发行版自带的 start-memcached 脚本读取。\n# 以守护进程方式运行\
+  \ memcached。此命令是隐含的，无需为守护进程运行显式指定。\n# 更多信息请参阅本软件包附带的 README.Debian 文件。\n-d\n# 将\
+  \ memcached 的输出记录到 /var/log/memcached\nlogfile /var/log/memcached.log\n# 输出详细信息\n\
+  # -v\n# 输出更详细的信息（同时打印客户端命令）\n# -vv\n# 启动时内存上限为 64 兆。此值较为合理，也是守护进程的默认值。\n# 请注意，守护进程会增长到此大小，但启动时不会立即占用这么多内存。\n\
+  -m 1000\n# 默认连接端口为 11211\n-p 11211\n# 以 root 用户身份运行守护进程。如果此配置文件中没有 -u 命令，start-memcached\
+  \ 默认以 root 身份运行。\n-u memcache\n# 指定监听哪个 IP 地址。默认监听所有 IP 地址。\n# 此参数是 memcached 为数不多的安全措施之一，请确保它监听的是有防火墙保护的接口。\n\
+  -l 0.0.0.0\n# 限制同时传入的连接数。守护进程默认值为 1024。\n# -c 1024\n# 锁定所有分页内存。执行此操作前请参阅 README\
+  \ 和主页。\n# -k\n# 内存耗尽时返回错误（而非移除条目）\n# -M\n# 最大化核心文件限制\n# -r\n```\n\n`resolv.conf`\
+  \ 文件内容：\n\n```\nnameserver 8.8.8.8\nnameserver 8.8.4.4\nnameserver 192.168.1.1\n\
+  ```\n\n**注意**\n\n上述所有文件应位于同一目录中。\n\n如下所示调用 `memcached-init.sh` 脚本来创建并运行 `memcached-1`\
+  \ LXC 容器：\n\n```\n$ chmod +x ./memcached-init.sh\n$ ./memcached-init.sh memcached-1\n\
+  已成功创建 memcached-1 容器\n'./memcached.conf' -> '/var/lib/lxc/memcached-1/rootfs/etc/memcached.conf'\n\
+  './resolv.conf' -> '/var/lib/lxc/memcached-1/rootfs/etc/resolv.conf'\n$\n```\n\n\
+  现在我们的 `memcached-1` 服务器已准备就绪，监听在端口 `11211` 上：\n\n```\n$ sudo lxc-attach -n memcached-1\n\
+  root@memcached-1:/# netstat -ant\n活动的互联网连接（服务器和已建立连接）\nProto   Recv-Q    Send-Q\
+  \  Local Address      Foreign Address     State\ntcp     0         0       0.0.0.0:22\
+  \         0.0.0.0:*           LISTEN\ntcp     0         0       0.0.0.0:11211  \
+  \    0.0.0.0:*           LISTEN\ntcp6    0         0       :::22              :::*\
+  \                LISTEN\nroot@memcached-1:/#\n```\n\n部署第二个 `Memcached` 服务器同样简单：\n\
+  \n```\n$ ./memcached-init.sh memcached-2\n已成功创建 memcached-2 容器\n'./memcached.conf'\
+  \ -> '/var/lib/lxc/memcached-2/rootfs/etc/memcached.conf'\n'./resolv.conf' -> '/var/lib/lxc/memcached-2/rootfs/etc/resolv.conf'\n\
+  $ sudo lxc-attach -n memcached-2\nroot@memcached-2:/# netstat -ant\n活动的互联网连接（服务器和已建立连接）\n\
+  Proto  Recv-Q  Send-Q  Local Address        Foreign Address         State\ntcp \
+  \   0       0       0.0.0.0:11211        0.0.0.0:*               LISTEN\ntcp   \
+  \ 0       0       0.0.0.0:22           0.0.0.0:*               LISTEN\ntcp6   0\
+  \       0       :::22                :::*                    LISTEN\nroot@memcached-2:/#\n\
+  ```\n\n使用上述脚本和文件，我们可以快速部署任意数量的 `Memcached` 服务器。\n\n\n\n### 使用 LXD 进行实时迁移\n\nLXD\
+  \ 提供了一种对容器进行检查点保存和恢复的功能。检查点保存是将容器的特定状态保存到磁盘，而恢复则是从已保存的检查点将容器恢复到特定状态。当一台主机上保存的检查点在另一台主机上恢复时，这被称为实时迁移。我们将使用用户空间检查点/恢复工具（CRIU）来实现容器的实时迁移。\n\
+  \n首先，在宿主机上安装 CRIU，命令如下：\n\n```\n$ sudo apt install criu\n```\n\n我们将启动一个 LXD Ubuntu\
+  \ 16.04 容器来演示实时迁移：\n\n```\n$ sudo lxc launch ubuntu:16.04 container1\nCreating container1\n\
+  Starting container1\n$\n```\n\n可以通过以下方式为上述容器创建快照：\n\n```\n$ sudo lxc snapshot container1\
+  \ checkpoint-1\n```\n\n这将生成一个无状态快照，其中容器的状态不会保存到磁盘：\n\n```\n$ sudo lxc info container1\
+  \ | grep checkpoint-1\ncheckpoint-1 (taken at 2017/06/11 08:08 UTC) (stateless)\n\
+  $\n```\n\n当容器状态被保存后，我们可以从快照中恢复容器，而无需从头启动。相反，它可以利用快照中保存的状态启动并开始运行服务。要将容器的当前状态保存到磁盘，请使用以下命令：\n\
+  \n```\n$ sudo lxc snapshot container1 checkpoint-2 --stateful\n$ sudo lxc info container1\
+  \ | grep checkpoint-2\ncheckpoint-2 (taken at 2017/06/11 08:09 UTC) (stateful)\n\
+  $\n```\n\n类似地，我们可以停止和启动容器，并通过以下方式保留状态：\n\n```\n$ sudo lxc stop container1 --stateful\n\
+  ```\n\n上述命令将容器状态写入磁盘。如果你查看 LXD 存储区域，可以看到它是如何存储的：\n\n```\n$ sudo ls /var/lib/lxd/containers/container1/state\n\
+  cgroup.img      fs-23060.img     mountpoints-12.img  rule-9.img\ncore-132.img  \
+  \  fs-33.img        netdev-9.img        seccomp.img\ncore-1.img      fs-89.img \
+  \       netlinksk.img       sigacts-132.img\ncore-23057.img  ids-132.img      netns-9.img\
+  \         sigacts-1.img\ncore-23058.img  ids-1.img        packetsk.img        sigacts-23057.img\n\
+  core-23059.img  ids-23057.img    pagemap-132.img     sigacts-23058.img\ncore-23060.img\
+  \  ids-23058.img    pagemap-1.img       sigacts-23059.img\ncore-33.img     ids-23059.img\
+  \    pagemap-23057.img   sigacts-23060.img\ncore-89.img     ids-23060.img    pagemap-23058.img\
+  \   sigacts-33.img\ndump.log        ids-33.img       pagemap-23059.img   sigacts-89.img\n\
+  eventpoll.img   ids-89.img       pagemap-23060.img   signalfd.img\nfdinfo-2.img\
+  \    ifaddr-9.img     pagemap-33.img      stats-dump\nfdinfo-3.img    inetsk.img\
+  \       pagemap-89.img      timerfd.img\nfdinfo-4.img    inotify.img      pages-1.img\
+  \         tmpfs-dev-47.tar.gz.img\nfdinfo-5.img    inventory.img    pages-2.img\
+  \         tmpfs-dev-53.tar.gz.img\nfdinfo-6.img    ip6tables-9.img  pages-3.img\
+  \         tmpfs-dev-54.tar.gz.img\nfdinfo-7.img    ipcns-var-10.img pages-4.img\
+  \         tmpfs-dev-55.tar.gz.img\nfdinfo-8.img    iptables-9.img   pages-5.img\
+  \         tmpfs-dev-56.tar.gz.img\nfdinfo-9.img    mm-132.img       pages-6.img\
+  \         tty.img\nfifo-data.img   mm-1.img         pages-7.img         tty.info\n\
+  fifo.img        mm-23057.img     pages-8.img         tty-info.img\nfs-132.img  \
+  \    mm-23058.img     pstree.img          unixsk.img\nfs-1.img        mm-23059.img\
+  \     reg-files.img       userns-13.img\nfs-23057.img    mm-23060.img     remap-fpath.img\
+  \     utsns-11.img\nfs-23058.img    mm-33.img        route6-9.img\nfs-23059.img\
+  \    mm-89.img        route-9.img\n$\n```\n\n`container1` 的详细信息显示了可用的快照，并且 `container1`\
+  \ 的状态为已停止：\n\n```\n$ sudo lxc info container1\nName: container1\nRemote: unix:/var/lib/lxd/unix.socket\n\
+  Architecture: x86_64\nCreated: 2017/06/04 23:55 UTC\nStatus: Stopped\nType: persistent\n\
+  Profiles: default\nSnapshots:\ncheckpoint-1 (taken at 2017/06/11 08:08 UTC) (stateless)\n\
+  checkpoint-2 (taken at 2017/06/11 08:09 UTC) (stateful)\n$\n```\n\n让我们启动容器，并恢复其状态：\n\
+  \n```\n$ sudo lxc start container1\n$ sudo lxc info container1\nName: container1\n\
+  Remote: unix:/var/lib/lxd/unix.socket\nArchitecture: x86_64\nCreated: 2017/06/04\
+  \ 23:55 UTC\nStatus: Running\nType: persistent\nProfiles: default\nPid: 22560\n\
+  Ips:\neth0:  inet      10.186.2.185                veth56JKGX\neth0:  inet6    \
+  \ fe80::216:3eff:fe97:8202    veth56JKGX\nlo:    inet      127.0.0.1\nlo:    inet6\
+  \     ::1\nResources:\nProcesses: 8\nCPU usage:\nCPU usage (in seconds): 0\nMemory\
+  \ usage:\nMemory (current): 120.53MB\nMemory (peak): 125.00MB\nNetwork usage:\n\
+  eth0:\nBytes received: 2.42kB\nBytes sent: 426B\nPackets received: 19\nPackets sent:\
+  \ 5\nlo:\nBytes received: 0B\nBytes sent: 0B\nPackets received: 0\nPackets sent:\
+  \ 0\nSnapshots:\ncheckpoint-1 (taken at 2017/06/11 08:08 UTC) (stateless)\ncheckpoint-2\
+  \ (taken at 2017/06/11 08:09 UTC) (stateful)\n$\n```\n\n现在让我们将容器（`container1`）迁移到另一台已配置\
+  \ LXD 的主机。（该主机的 IP 地址在我本地网络中是 `192.168.1.8`。）在尝试实时迁移之前，请先在此宿主机上安装 CRIU。让该主机按如下方式监听网络：\n\
+  \n```\n$ sudo lxc config set core.https_address [::]:8443\n$ sudo lxc config set\
+  \ core.trust_password secret\n```\n\n在拥有 `container1` 的主机上完成上述设定后，按如下方式添加该主机为远程仓库：\n\
+  \n```\n$ sudo lxc remote add stylesen 192.168.1.8\nCertificate fingerprint: 31343766313334336264366335333539653562373930323064623465333662656464653862633265373265353565396535313334356463396638373235393134\n\
+  ok (y/n)? y\nAdmin password for stylesen:\nClient certificate stored at server:\
+  \  stylesen\n$\n```\n\n我们现在可以看到 `stylesen` 已被列为一个远程 LXD 服务器：\n\n```\n$ sudo lxc\
+  \ remote list\n+---------+----------------------------------+----------+--------+--------+\n\
+  |   NAME  |               URL                | PROTOCOL | PUBLIC | STATIC |\n+---------+----------------------------------+----------+--------+--------+\n\
+  | images  | https://images.linuxcontainers.org | simplestreams | YES | NO   |\n\
+  +---------+----------------------------------+---------------+-----+------+\n| local\
+  \ (default) | unix://                  |      lxd      | NO  | YES  |\n+---------+----------------------------------+---------------+-----+------+\n\
+  | stylesen| https://192.168.1.8:8443         |      lxd      | NO  | NO   |\n+---------+----------------------------------+---------------+-----+------+\n\
+  | ubuntu  | https://cloud-images.ubuntu.com/releases| simplestreams | YES | YES\
+  \   |\n+---------+----------------------------------+---------------+-----+------+\n\
+  | ubuntu-daily| https://cloud-images.ubuntu.com/daily| simplestreams | YES | YES\
+  \   |\n+---------+----------------------------------+---------------+-----+------+\n\
+  $\n```\n\n在实时迁移之前，让我们看看远程服务器 `stylesen` 上有哪些容器可用：\n\n```\n$ sudo lxc list stylesen:\n\
+  +------+-------+------+------+------+-----------+\n| NAME | STATE | IPV4 | IPV6\
+  \ | TYPE | SNAPSHOTS |\n+------+-------+------+------+------+-----------+\n$\n```\n\
+  \n使用以下命令将 `container1` 迁移到远程 LXD 服务器 `stylesen`：\n\n```\n$ sudo lxc move container1\
+  \ stylesen:\n```\n\n现在容器已被实时迁移到远程 LXD 服务器 `stylesen`，因此列出我们本地 `local` LXD 服务器时将不会显示\
+  \ `container1`：\n\n```\n$ sudo lxc list local: container1\n+------+-------+------+------+------+-----------+\n\
+  | NAME | STATE | IPV4 | IPV6 | TYPE | SNAPSHOTS |\n+------+-------+------+------+------+-----------+\n\
+  ```\n\n在远程 LXD 服务器 `stylesen` 上，我们可以看到 `container1` 已迁移并开始运行。\n\n\n\n```\n$ sudo\
+  \ lxc list stylesen:\n+-------------+---------+----------+-----------+--------------+-----------+\n\
+  |NAME      |STATE   |    IPV4   |IPV6              |  TYPE    | SNAPSHOTS |\n+-------------+---------+----------+-----------+--------------+-----------+\n\
+  |container1|RUNNING |10.186.2.185|fd42:17c8:cc98:282b:|PERSISTENT|  2        |(eth0)\
+  \       216:3eff:fe97:8202 (eth0)\n+-------------+---------+----------+-----------+--------------+-----------+\n\
+  $\n```\n\n图 6-4 描述了实时迁移的场景。\n\n![A441185_1_En_6_Fig4_HTML.jpg](img/A441185_1_En_6_Fig4_HTML.jpg)\n\
+  \n图 6-4.\n\n实时迁移场景\n\n因此，LXD 结合 CRIU 提供了一种将容器从一台主机实时迁移到另一台主机的方法，这在许多不同场景中可能会派上用场。\n\
+  \n#### 运行其他架构\n\nLXC 存在一个限制，即只能基于主机的内核架构运行。不支持在 `amd64` 之上运行 `armhf` 容器，因为底层 CPU\
+  \ 无法处理所请求的新架构。但是，ubuntu 模板可以通过使用 `qemu-user-static` 包来调用特定架构的模拟器，从而运行其他架构。\n\n`qemu-user-static`\
+  \ 包为不同的架构提供了模拟器。在撰写本文时，`qemu-user-static` 支持的一些有趣架构如下：\n\n*   SPARC\n*   ARM\n*\
+  \   AArch64\n*   PowerPC\n*   x86\n*   mips\n*   MicroBlaze\n\n这开启了使用不同架构进行试验的广泛可能性，而无需实际硬件。例如，考虑为不同架构进行构建，或者设置一个将在不同架构上构建二进制文件的构建系统。按如下方式安装\
+  \ `qemu-user-static`：\n\n```\n$ sudo apt install qemu-user-static\n$\n```\n\n安装\
+  \ `qemu-user-static` 后，我们可以使用以下命令查看可用的受支持目标模拟器二进制文件：\n\n```\n$ update-binfmts --display\n\
+  qemu-aarch64 (enabled):\npackage = qemu-user-static\ntype = magic\noffset = 0\n\
+  magic = \\x7f\\x45\\x4c\\x46\\x02\\x01\\x01\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\\
+  x00\\x00\\x02\\x00\\xb7\\x00\nmask = \\xff\\xff\\xff\\xff\\xff\\xff\\xff\\x00\\\
+  xff\\xff\\xff\\xff\\xff\\xff\\xff\\xff\\xfe\\xff\\xff\\xff\ninterpreter = /usr/bin/qemu-aarch64-static\n\
+  detector =\nqemu-microblaze (enabled):\npackage = qemu-user-static\ntype = magic\n\
+  offset = 0\nmagic = \\x7f\\x45\\x4c\\x46\\x01\\x02\\x01\\x00\\x00\\x00\\x00\\x00\\\
+  x00\\x00\\x00\\x00\\x00\\x02\\xba\\xab\n----------输出截断----------\n$\n```\n\n在宿主机中，我可以看到已启用的架构及其对应的解释器位置，如表\
+  \ 6-1 所示。\n\n表 6-1.\n\n模拟器架构及其解释器位置\n\n| 已启用架构 | 解释器位置 |\n| --- | --- |\n| qemu-aarch64\
+  \ | /usr/bin/qemu-aarch64-static |\n| qemu-microblaze | /usr/bin/qemu-microblaze-static\
+  \ |\n| qemu-arm | /usr/bin/qemu-arm-static |\n| qemu-m68k | /usr/bin/qemu-m68k-static\
+  \ |\n| qemu-ppc64le | /usr/bin/qemu-ppc64le-static |\n| qemu-ppc64abi32 | /usr/bin/qemu-ppc64abi32-static\
+  \ |\n| qemu-sparc64 | /usr/bin/qemu-sparc64-static |\n| qemu-sparc | /usr/bin/qemu-sparc-static\
+  \ |\n| qemu-mips64el | /usr/bin/qemu-mips64el-static |\n| qemu-sparc32plus | /usr/bin/qemu-sparc32plus-static\
+  \ |\n| qemu-ppc64 | /usr/bin/qemu-ppc64-static |\n| qemu-ppc | /usr/bin/qemu-ppc-static\
+  \ |\n| qemu-mipsel | /usr/bin/qemu-mipsel-static |\n| qemu-alpha | /usr/bin/qemu-alpha-static\
+  \ |\n| qemu-cris | /usr/bin/qemu-cris-static |\n| qemu-mips | /usr/bin/qemu-mips-static\
+  \ |\n| qemu-mips64 | /usr/bin/qemu-mips64-static |\n| qemu-s390x | /usr/bin/qemu-s390x-static\
+  \ |\n| qemu-armeb | /usr/bin/qemu-armeb-static |\n\n##### armhf 容器\n\n我们将使用 `qemu-user-static`\
+  \ 和 ubuntu 模板创建一个基于 ARM 的容器，如下所示：\n\n```\n$ sudo lxc-create -t ubuntu -n zesty-armhf\
+  \ -- --release zesty --arch armhf --packages \"wget\"\nChecking cache download in\
+  \ /var/cache/lxc/zesty/rootfs-armhf ...\nInstalling packages in template: apt-transport-https,ssh,vim,language-pack-en\n\
+  Downloading ubuntu zesty minimal ...\nI: Running command: debootstrap --arch armhf\
+  \ --foreign --verbose --components=main,universe --include=apt-transport-https,ssh,vim,language-pack-en\
+  \ zesty /var/cache/lxc/zesty/partial-armhf http://ports.ubuntu.com/ubuntu-ports\n\
+  I: Retrieving InRelease\nI: Checking Release signature\nI: Valid Release signature\
+  \ (key id 790BC7277767219C42C86F933B4FE6ACC0B21F32)\nI: Retrieving Packages\n----------输出截断----------\n\
+  update-initramfs: deferring update (trigger activated)\nupdate-rc.d: warning: start\
+  \ and stop actions are no longer supported; falling back to defaults\nupdate-rc.d:\
+  \ warning: start and stop actions are no longer supported; falling back to defaults\n\
+  Setting up mountall:amd64 (2.54ubuntu1) ...\nProcessing triggers for libc-bin (2.24-9ubuntu2)\
+  \ ...\nProcessing triggers for dbus (1.10.10-1ubuntu2) ...\nProcessing triggers\
+  \ for systemd (232-21ubuntu3) ...\nProcessing triggers for initramfs-tools (0.125ubuntu9)\
+  \ ...\nW: --force-yes is deprecated, use one of the options starting with --allow\
+  \ instead.\nCurrent default time zone: 'Etc/UTC'\nLocal time is now:      Sun Jun\
+  \ 11 04:38:10 UTC 2017.\nUniversal Time is now:  Sun Jun 11 04:38:10 UTC 2017.\n\
+  ##\n# The default user is 'ubuntu' with password 'ubuntu'!\n# Use the 'sudo' command\
+  \ to run tasks as root in the container.\n##\n$\n```\n\n创建容器的宿主机使用 `amd64`（或 `x86_64`）架构，如下所示：\n\
+  \n```\n$ uname -a\nLinux hanshu 4.10.0-21-generic #23-Ubuntu SMP Fri Apr 28 16:14:22\
+  \ UTC 2017 x86_64 x86_64 x86_64 GNU/Linux\n$ file /bin/pwd\n/bin/pwd: ELF 64-bit\
+  \ LSB shared object, x86-64, version 1 (SYSV), dynamically linked, interpreter /lib64/ld-linux-x86-64.so.2,\
+  \ for GNU/Linux 2.6.32, BuildID[sha1]=b8ff2ce5a5ef32ab15d8afb775a4c3e0ddd41e99,\
+  \ stripped\n$\n```\n\n现在，让我们启动我们新创建的基于 `armhf` 的容器并进行验证，如下所示：\n\n```\n$ sudo lxc-start\
+  \ -n zesty-armhf\n$ sudo lxc-attach -n zesty-armhf\nroot@zesty-armhf:/# uname -a\n\
+  Linux zesty-armhf 4.10.0-21-generic #23-Ubuntu SMP Fri Apr 28 16:14:22 UTC 2017\
+  \ armv7l armv7l armv7l GNU/Linux\nroot@zesty-armhf:/# file /bin/pwd\n/bin/pwd: ELF\
+  \ 32-bit LSB executable, ARM, EABI5 version 1 (SYSV), dynamically linked, interpreter\
+  \ /lib/ld-linux-armhf.so.3, for GNU/Linux 3.2.0, BuildID[sha1]=155a8b5547327c505dc2662b6bc8c86238a2e4bd,\
+  \ stripped\nroot@zesty-armhf:/#\n```\n\n让我们尝试安装 \"hello\" `armhf` 的 Debian 软件包，看看它是否能在该\
+  \ `armhf` 容器中工作：\n\n```\nroot@zesty-armhf:/# wget http://http.us.debian.org/debian/pool/main/h/hello/hello_2.10-1%2bb1_armhf.deb\n\
+  --2017-06-11 05:17:05--  http://http.us.debian.org/debian/pool/main/h/hello/hello_2.10-1%2bb1_armhf.deb\n\
+  Resolving http.us.debian.org (http.us.debian.org)... 64.50.236.52, 128.61.240.89,\
+  \ 208.80.154.15, ...\nConnecting to http.us.debian.org (http.us.debian.org)|64.50.236.52|:80...\
+  \ connected.\nHTTP request sent, awaiting response... 200 OK\nLength: 54540 (53K)\n\
+  Saving to: 'hello_2.10-1+b1_armhf.deb'\nhello_2.10-1+b1_arm 100%[===================>]\
+  \  53.26K   111KB/s    in 0.5s\n2017-06-11 05:17:06 (111 KB/s) - 'hello_2.10-1+b1_armhf.deb'\
+  \ saved [54540/54540]\nroot@zesty-armhf:/# dpkg -i hello_2.10-1+b1_armhf.deb\nSelecting\
+  \ previously unselected package hello.\n(Reading database ... 14199 files and directories\
+  \ currently installed.)\nPreparing to unpack hello_2.10-1+b1_armhf.deb ...\nUnpacking\
+  \ hello (2.10-1+b1) ...\nSetting up hello (2.10-1+b1) ...\nroot@zesty-armhf:/# which\
+  \ hello\n/usr/bin/hello\nroot@zesty-armhf:/# /usr/bin/hello\nHello, world!\nroot@zesty-armhf:/#\n\
+  ```\n\n\n\n##### ppc64el 容器\n\n类似地，我们来尝试运行基于 `ppc64el` 架构的 Ubuntu Zesty 容器。`ppc64el`\
+  \ 是一种 64 位小端序的 PowerPC 架构：\n\n```\n$ sudo lxc-create -t ubuntu -n zesty-ppc64el\
+  \ -- --release zesty --arch ppc64el\nChecking cache download in /var/cache/lxc/zesty/rootfs-ppc64el\
+  \ ...\nInstalling packages in template: apt-transport-https,ssh,vim,language-pack-en\n\
+  Downloading ubuntu zesty minimal ...\nI: Running command: debootstrap --arch ppc64el\
+  \ --foreign --verbose --components=main,universe --include=apt-transport-https,ssh,vim,language-pack-en\
+  \ zesty /var/cache/lxc/zesty/partial-ppc64el http://ports.ubuntu.com/ubuntu-ports\n\
+  I: Retrieving InRelease\nI: Checking Release signature\nI: Valid Release signature\
+  \ (key id 790BC7277767219C42C86F933B4FE6ACC0B21F32)\nI: Retrieving Packages\n----------OUTPUT\
+  \ TRUNCATED----------\nCurrent default time zone: 'Etc/UTC'\nLocal time is now:\
+  \      Sun Jun 11 05:08:33 UTC 2017.\nUniversal Time is now:  Sun Jun 11 05:08:33\
+  \ UTC 2017.\n##\n# The default user is 'ubuntu' with password 'ubuntu'!\n# Use the\
+  \ 'sudo' command to run tasks as root in the container.\n##\n$\n```\n\n让我们启动这个基于\
+  \ `ppc64el` 架构的容器，并查看它内部运行的内容，操作如下：\n\n```\n$ sudo lxc-start -n zesty-ppc64el\n\
+  $ sudo lxc-attach -n zesty-ppc64el\nroot@zesty-ppc64el:/# uname -a\nLinux zesty-ppc64el\
+  \ 4.10.0-21-generic #23-Ubuntu SMP Fri Apr 28 16:14:22 UTC 2017 ppc64le ppc64le\
+  \ ppc64le GNU/Linux\nroot@zesty-ppc64el:/# file /bin/pwd\n/bin/pwd: ELF 64-bit LSB\
+  \ shared object, 64-bit PowerPC or cisco 7500, version 1 (SYSV), dynamically linked,\
+  \ interpreter /lib64/ld64.so.2, for GNU/Linux 3.2.0, BuildID[sha1]=730338a76710095bd2b651ce823cc9c014333e0f,\
+  \ stripped\nroot@zesty-ppc64el:/#\n```\n\n让我们尝试安装 `ppc64el` 架构的 Debian \"hello\"\
+  \ 软件包，并验证它是否能在此容器中运行：\n\n```\nroot@zesty-ppc64el:/# wget http://http.us.debian.org/debian/pool/main/h/hello/hello_2.9-2%2bdeb8u1_ppc64el.deb\n\
+  --2017-06-11 05:23:04--  http://http.us.debian.org/debian/pool/main/h/hello/hello_2.9-2%2bdeb8u1_ppc64el.deb\n\
+  Resolving http.us.debian.org (http.us.debian.org)... 208.80.154.15, 64.50.236.52,\
+  \ 64.50.233.100, ...\nConnecting to http.us.debian.org (http.us.debian.org)|208.80.154.15|:80...\
+  \ connected.\nHTTP request sent, awaiting response... 200 OK\nLength: 50314 (49K)\
+  \ [application/octet-stream]\nSaving to: 'hello_2.9-2+deb8u1_ppc64el.deb'\nhello_2.9-2+deb8u1_\
+  \ 100%[================>]  49.13K   112KB/s       in 0.4s\n2017-06-11 05:23:05 (112\
+  \ KB/s) - 'hello_2.9-2+deb8u1_ppc64el.deb' saved [50314/50314]\nroot@zesty-ppc64el:/#\
+  \ dpkg -i hello_2.9-2+deb8u1_ppc64el.deb\nSelecting previously unselected package\
+  \ hello.\n(Reading database ... 14284 files and directories currently installed.)\n\
+  Preparing to unpack hello_2.9-2+deb8u1_ppc64el.deb ...\nUnpacking hello (2.9-2+deb8u1)\
+  \ ...\nSetting up hello (2.9-2+deb8u1) ...\nroot@zesty-ppc64el:/# which hello\n\
+  /usr/bin/hello\nroot@zesty-ppc64el:/# /usr/bin/hello\nHello, world!\nroot@zesty-ppc64el:/#\n\
+  ```\n\n如上所示，借助 ubuntu 模板，我们可以运行基于（几乎！）任何架构的容器。有时需要合适的根文件系统（rootfs）并进行一些调整，才能使特定架构与宿主机环境兼容。\n\
+  \n### 在 LXC 中启动虚拟机镜像\n\n在 LXC 中运行专为虚拟机设计的原始格式镜像也是可行的。在宿主机上使用 `wget` 获取原始磁盘镜像，操作如下：\n\
+  \n```\n$ wget http://images.validation.linaro.org/kvm/jessie.img.gz\n--2017-06-11\
+  \ 15:06:38--  http://images.validation.linaro.org/kvm/jessie.img.gz\nResolving images.validation.linaro.org\
+  \ (images.validation.linaro.org)... 51.148.40.7\nConnecting to images.validation.linaro.org\
+  \ (images.validation.linaro.org)|51.148.40.7|:80... connected.\nHTTP request sent,\
+  \ awaiting response... 200 OK\nLength: 181109804 (173M) [application/x-gzip]\nSaving\
+  \ to: 'jessie.img.gz'\njessie.img.gz        100%[=================>] 172.72M  1.23MB/s\
+  \   in 2m 48s\n2017-06-11 15:09:27 (1.03 MB/s) - 'jessie.img.gz' saved [181109804/181109804]\n\
+  $\n```\n\n注意\n\n此处下载的 `jessie.img.gz` 镜像中，第一个分区是其根分区。\n\n按如下方式解压镜像，这将在当前目录中创建文件\
+  \ `jessie.img`：\n\n```\n$ gzip -d jessie.img.gz\n$ ls -alh jessie.img\n-rw-rw-r--\
+  \ 1 stylesen stylesen 954M May 29  2014 jessie.img\n$\n```\n\n使用以下命令安装 `kpartx`，这是一个用于从原始镜像中的可用分区创建设备映射的工具：\n\
+  \n```\n$ sudo apt install kpartx\n```\n\n按如下方式使用 `kpartx` 创建必要的循环设备：\n\n```\n$ sudo\
+  \ kpartx -a jessie.img\n$ ls /dev/mapper/ -alh\ntotal 0\ndrwxr-xr-x  2 root root\
+  \         80 Jun 11 15:13 .\ndrwxr-xr-x 21 root root 4.1K Jun 11 15:13 ..\ncrw-------\
+  \  1 root root 10, 236 Jun 10 22:17 control\nlrwxrwxrwx  1 root root         7 Jun\
+  \ 11 15:13 loop0p1 -> ../dm-0\n$\n```\n\n创建一个名为 `vm-img-lxc.conf` 的 LXC 配置文件，内容如下：\n\
+  \n```\n$ cat vm-img-lxc.conf\nlxc.network.type = veth\nlxc.network.flags = up\n\
+  lxc.network.link = lxcbr0\nlxc.utsname = vm-img-lxc\nlxc.tty = 2\nlxc.pts = 2048\n\
+  lxc.rootfs = /dev/mapper/loop0p1\nlxc.arch = amd64\nlxc.cap.drop = sys_module mac_admin\n\
+  ```\n\n现在启动容器，观察它如何引导虚拟机镜像。\n\n\n\n```text\n$ sudo lxc-start -n vm-img-lxc -f vm-img-lxc.conf\
+  \ -F\nMount failed for selinuxfs on /sys/fs/selinux:  No such file or directory\n\
+  INIT: version 2.88 booting\nUsing makefile-style concurrent boot in runlevel S.\n\
+  findfs: unable to resolve 'UUID=e91502e4-0fcb-41f9-9147-8cec6d059660'\nmount: block\
+  \ device pstore is write-protected, mounting read-only\nmount: cannot mount block\
+  \ device pstore read-only\nudev does not support containers, not started ... (warning).\n\
+  Setting the system clock.\nhwclock: Cannot access the Hardware Clock via any known\
+  \ method.\nhwclock: Use the --debug option to see the details of our search for\
+  \ an access method.\nUnable to set System Clock to: Sun Jun 11 09:48:46 UTC 2017\
+  \ ... (warning).\nfindfs: unable to resolve 'UUID=e91502e4-0fcb-41f9-9147-8cec6d059660'\n\
+  Activating swap...done.\nUsage: mountpoint [-q] [-d] [-x] path\nmount: you must\
+  \ specify the filesystem type\nCannot check root file system because it is not mounted\
+  \ read-only. ... failed!\nmount: cannot remount block device UUID=e91502e4-0fcb-41f9-9147-8cec6d059660\
+  \ read-write, is write-protected\nfindfs: unable to resolve 'UUID=e91502e4-0fcb-41f9-9147-8cec6d059660'\n\
+  mount: cannot remount block device tmpfs read-write, is write-protected\nmount:\
+  \ cannot remount block device tmpfs read-write, is write-protected\nmount: cannot\
+  \ remount block device proc read-write, is write-protected\nmount: cannot remount\
+  \ block device sysfs read-write, is write-protected\nmount: cannot remount block\
+  \ device tmpfs read-write, is write-protected\nmount: cannot remount block device\
+  \ devpts read-write, is write-protected\nActivating lvm and md swap...done.\nChecking\
+  \ file systems...fsck from util-linux 2.20.1\ndone.\nCleaning up temporary files...\
+  \ /tmp.\nMounting local filesystems...done.\nActivating swapfile swap...done.\n\
+  findfs: unable to resolve 'UUID=e91502e4-0fcb-41f9-9147-8cec6d059660'\nCleaning\
+  \ up temporary files....\nSetting kernel variables ...sysctl: permission denied\
+  \ on key 'vm.min_free_kbytes'\nfailed.\nConfiguring network interfaces...Internet\
+  \ Systems Consortium DHCP Client 4.2.4\nCopyright 2004-2012 Internet Systems Consortium.\n\
+  All rights reserved.\nFor info, please visit https://www.isc.org/software/dhcp/\n\
+  Listening on LPF/eth0/c6:f8:a6:45:f5:6c\nSending on   LPF/eth0/c6:f8:a6:45:f5:6c\n\
+  Sending on   Socket/fallback\nDHCPREQUEST on eth0 to 255.255.255.255 port 67\nDHCPNAK\
+  \ from 10.0.3.1\nDHCPDISCOVER on eth0 to 255.255.255.255 port 67 interval 3\nDHCPREQUEST\
+  \ on eth0 to 255.255.255.255 port 67\nDHCPOFFER from 10.0.3.1\nDHCPACK from 10.0.3.1\n\
+  bound to 10.0.3.24 -- renewal in 1597 seconds.\ndone.\nCleaning up temporary files....\n\
+  INIT: Entering runlevel: 2\nUsing makefile-style concurrent boot in runlevel 2.\n\
+  Starting enhanced syslogd: rsyslogd.\n----------输出已截断----------\n```\n\n按如下方式使用`lxc-console`登录到容器：\n\
+  \n```\n$ sudo lxc-console -n vm-img-lxc\nDebian GNU/Linux jessie/sid debian tty1\n\
+  debian login: root\nPassword:\nLast login: Sun Jun 11 09:53:05 UTC 2017 on tty1\n\
+  Linux debian 4.10.0-21-generic #23-Ubuntu SMP Fri Apr 28 16:14:22 UTC 2017 x86_64\n\
+  The programs included with the Debian GNU/Linux system are free software;\nthe exact\
+  \ distribution terms for each program are described in the\nindividual files in\
+  \ /usr/share/doc/*/copyright.\nDebian GNU/Linux comes with ABSOLUTELY NO WARRANTY,\
+  \ to the extent\npermitted by applicable law.\nroot@debian:∼#\n```\n\n输入`<Ctrl+a\
+  \ q>`退出控制台。该镜像的 root 密码是`root`。\n\n使用以下命令停止容器；无需销毁，因为根文件系统是通过循环设备挂载的。\n\n```\n$\
+  \ sudo lxc-stop -k -n vm-img-lxc\n```\n\n### 将 JuJu 与 LXD 结合使用\n\nJuJu 是一款应用建模工具，可用于在公有云和私有云上部署、配置、扩展和运维软件。JuJu\
+  \ 支持 LXD。在本节中，我们将探索如何将 JuJu 和 LXD 配合使用：将除 JuJu 和 LXD 本身之外的所有内容安装在 LXD 容器中，而 JuJu\
+  \ 和 LXD 则安装于宿主机上。\n\n我们在宿主机上使用以下命令安装 JuJu：\n\n```\n$ sudo apt install juju\n```\n\
+  \n首先创建一个 JuJu 控制器，它是 JuJu 的管理服务。使用以下命令将其安装为一个独立的 LXD 容器：\n\n```\n$ juju bootstrap\
+  \ localhost juju-controller\nSince Juju 2 is being run for the first time, downloading\
+  \ latest cloud information.\nFetching latest public cloud list...\nUpdated your\
+  \ list of public clouds with 1 cloud and 11 cloud regions added:\nadded cloud:\n\
+  - oracle\nadded cloud region:\n- aws/ca-central-1\n- aws/eu-west-2\n- azure/canadacentral\n\
+  - azure/canaeast\n- azure/uksouth\n- azure/ukwest\n- azure/westcentralus\n- azure/westus2\n\
+  - google/asia-northeast1\n- google/asia-southeast1\n- google/us-west1\nERROR creating\
+  \ LXD client: juju doesn't support ipv6\\. Please disable LXD's IPV6:\n$ lxc network\
+  \ set lxdbr0 ipv6.address none\nand rebootstrap\n$\n```\n\n正如图所示，当 JuJu 首次运行时，它会更新其公有云列表。上述命令因错误而失败，提示\
+  \ JuJu 不支持 IPv6，但贴心地给出了用于在 LXD 中禁用 IPv6 的命令；因此，请运行以下命令：\n\n```\n$ lxc network set\
+  \ lxdbr0 ipv6.address none\n```\n\n在 LXD 中禁用 IPv6 后，重新尝试引导 JuJu 控制器：\n\n```\n$ juju\
+  \ bootstrap localhost juju-controller\nCreating Juju controller \"juju-controller\"\
+  \ on localhost/localhost\nLooking for packaged Juju agent version 2.0.2 for amd64\n\
+  To configure your system to better support LXD containers, please see: https://github.com/lxc/lxd/blob/master/doc/production-setup.md\n\
+  Launching controller instance(s) on localhost/localhost...\n- juju-d729dc-0 (arch=amd64)\n\
+  Fetching Juju GUI 2.7.3\nWaiting for address\nAttempting to connect to 10.186.2.131:22\n\
+  Logging to /var/log/cloud-init-output.log on the bootstrap machine\nRunning apt-get\
+  \ update\nRunning apt-get upgrade\nInstalling curl, cpu-checker, bridge-utils, cloud-utils,\
+  \ tmux\nFetching Juju agent version 2.0.2 for amd64\nInstalling Juju machine agent\n\
+  Starting Juju machine agent (service jujud-machine-0)\nBootstrap agent now started\n\
+  Contacting Juju controller at 10.186.2.131 to verify accessibility...\nBootstrap\
+  \ complete, \"juju-controller\" controller now available.\nController machines are\
+  \ in the \"controller\" model.\nInitial model \"default\" added.\n$\n```\n\n通过以下命令确认\
+  \ JuJu 控制器正在运行：\n\n```\n$ lxc list juju\n+-------------+---------+---------------------+------+---------+-----------+\n\
+  |   NAME      |  STATE  |       IPV4          | IPV6 |  TYPE   | SNAPSHOTS |\n+-------------+---------+---------------------+------+---------+-----------+\n\
+  | juju-d729dc-0 | RUNNING | 10.186.2.131 (eth0)    |       | PERSISTENT| 0     \
+  \     |\n+-------------+---------+---------------------+------+---------+-----------+\n\
+  $\n```\n\n要验证 JuJu 是否设置正确，请使用`juju status`命令，如下所示：\n\n```\n$ juju status\nModel\
+  \   Controller      Cloud/Region           Version\ndefault  juju-controller  localhost/localhost\
+  \  2.0.2\nApp  Version  Status  Scale  Charm  Store  Rev  OS  Notes\nUnit  Workload\
+  \  Agent  Machine  Public address  Ports  Message\nMachine  State  DNS  Inst id\
+  \  Series  AZ\n$\n```\n\n现在 JuJu 控制器已成功设置。我们可以看到在控制器设置过程中已安装了 JuJu 图形用户界面。我们稍后将会查看\
+  \ JuJu 图形用户界面。在访问图形用户界面 Web 应用程序之前，请通过以下命令获取凭据：\n\n\n\n```\n$ juju show-controller\
+  \ --show-password\njuju-controller:\ndetails:\nuuid: 011cc077-c1b4-4323-847f-d78080093bfe\n\
+  api-endpoints: ['10.186.2.131:17070']\nca-cert: |\n-----BEGIN CERTIFICATE-----\n\
+  MIIDrDCCApSgAwIBAgIUDSACo861iQXuFKZjFG+WoHzfy0cwDQYJKoZIhvcNAQEL\nBQAwbjENMAsGA1UEChMEanVqdTEuMCwGA1UEAwwlanVqdS1nZW5lcmF0ZWQgQ0Eg\n\
+  Zm9yIG1vZGVsICJqdWp1LWNhIjEtMCsGA1UEBRMkN2E3NzAzZmItZTY1OS00MjEz\nLThkYjAtMWE4NGNlMDg0N2E4MB4XDTE3MDYwNDEzMjcwMFoXDTI3MDYxMTEzMjcw\n\
+  MFowbjENMAsGA1UEChMEanVqdTEuMCwGA1UEAwwlanVqdS1nZW5lcmF0ZWQgQ0Eg\nZm9yIG1vZGVsICJqdWp1LWNhIjEtMCsGA1UEBRMkN2E3NzAzZmItZTY1OS00MjEz\n\
+  LThkYjAtMWE4NGNlMDg0N2E4MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKC\nAQEA5nhETDPrpixCklGf8SNyKUd1QQKOsDFumwz46HCWDxBOPXbJ58eVXAN7pM5Y\n\
+  1sKhrPIRXI+lQ/FWjlGFZVp1jBAG+Y+hNw+vk8Od+KAEimamv7uTFsSkBEGa7P8T\nk/7HFu+LpkrGcaP37NYFBNyq2iNap60MrpJUv2WGF+/PvR3hE/sZIiE4+U9sDuGB\n\
+  k4Rj+IJPIzrL2gyKYobV9UmYPNhEaYrsUXv7mCRNaMIvxDabjFCpL8ycEjunSKN2\nvR+z5sZgcPyjqXqukRU0WH5BUxWNdXUJ3Rms4G4nvgZl0AjPlQa+ujAU1rh6/z1C\n\
+  UqAyaLMv50FJDW0K0igFGdHR0QIDAQABo0IwQDAOBgNVHQ8BAf8EBAMCAqQwDwYD\nVR0TAQH/BAUwAwEB/zAdBgNVHQ4EFgQUH3ZOs+HFIwvyTSulTBAflbykYi8wDQYJ\n\
+  KoZIhvcNAQELBQADggEBAMg/lfIQfp0SVW24z00Tg0QFpMUn2L0ake+3qO5VwpF4\n5i3CERAAk0MgMVNOC7cZ4+RowNYUylrG+dCeD0Td+ZlvhlDZDhfdlE2G21tskd1R\n\
+  vmFG6CJg85IEKlQ29ZW9rITNy0JWVEZz/qDUIv9z49kS39A172xIH/ouujXISwK9\nSxBPHve3LNzoAh+PE25NgDywrhPXwjpWD9uL1XrD/g3heGE5zw7ckscXVutVS1OE\n\
+  LMWTXyck1Q/XSUH4SMHb4tj3y4ONEWySQjjKO2DAwklKC+Pjbwgkx6vvCvFz9L3i\npBp6V8q0GtpuVHn0OUGVtHjQLtMPr87pl6YOe2ix/3w=\n\
+  -----END CERTIFICATE-----\ncloud: localhost\nregion: localhost\nagent-version: 2.0.2\n\
+  controller-machines:\n\"0\":\ninstance-id: juju-d729dc-0\nmodels:\ncontroller:\n\
+  uuid: dc86e29d-c9f4-4fb9-868e-db264fd729dc\nmachine-count: 1\ndefault:\nuuid: 4a1c7ebd-aca2-4f83-89a2-07aace2fdcbf\n\
+  current-model: admin/default\naccount:\nuser: admin\naccess: superuser\npassword:\
+  \ 9b520684687f26eadda5bf3df94b37b5\n$\n```\n\n上述输出显示了控制器实例的各种信息，以及用于登录 JuJu Web\
+  \ GUI 的账户凭据。执行以下命令，在 Web 浏览器中访问 JuJu GUI；如果该命令尝试在 Web 浏览器中打开 GUI 失败，请将指定的 URL 复制并粘贴到\
+  \ Web 浏览器中：\n\n```\n$ juju gui\n正在浏览器中打开 Juju GUI。\n如果未能打开，请打开此 URL：\nhttps://10.186.2.131:17070/gui/4a1c7ebd-aca2-4f83-89a2-07aace2fdcbf/\n\
+  $\n```\n\nWeb 浏览器会打开登录页面，如图 6-5 所示，你可以在其中输入先前通过 `juju show-controller --show-password`\
+  \ 获取的凭据。\n\n![A441185_1_En_6_Fig5_HTML.jpg](img/A441185_1_En_6_Fig5_HTML.jpg)\n\n\
+  图 6-5.\n\nJuJu 控制器登录页面\n\n输入凭据并点击 Login 后，将显示如图 6-6 所示的 JuJu 控制器 GUI。\n\n![A441185_1_En_6_Fig6_HTML.jpg](img/A441185_1_En_6_Fig6_HTML.jpg)\n\
+  \n图 6-6.\n\nJuJu 控制器主页\n\n要使用 JuJu 控制器 GUI 部署 charm 或 bundle，请点击屏幕中央显示工具提示“Add a\
+  \ charm or bundle to get started”的绿白两色加号图标，这应该会打开 JuJu Store 页面，如图 6-7 所示（其中包含 charm\
+  \ 和 bundle 的有用定义）。\n\n![A441185_1_En_6_Fig7_HTML.jpg](img/A441185_1_En_6_Fig7_HTML.jpg)\n\
+  \n图 6-7.\n\nJuJu Store\n\n点击 View all the charms 按钮查看推荐 charms 页面。向下滚动页面，将鼠标悬停在“rabbitmq\
+  \ server”上，行右侧应会出现一个绿白两色加号图标，如图 6-8 所示。点击该图标，通过 JuJu 安装 charm。\n\n![A441185_1_En_6_Fig8_HTML.jpg](img/A441185_1_En_6_Fig8_HTML.jpg)\n\
+  \n图 6-8.\n\n推荐 charms 页面\n\n图 6-9 展示了 JuJu 控制器 GUI 中 LXD 容器上新可用的 charm rabbitmq-server。\n\
+  \n![A441185_1_En_6_Fig9_HTML.jpg](img/A441185_1_En_6_Fig9_HTML.jpg)\n\n图 6-9.\n\n\
+  Rabbitmq-server charm 已安装\n\n如右下角按钮所示，我们需要提交更改以部署实际的 LXD 容器。点击 Commit changes 按钮，应会打开\
+  \ Machines to be deployed 页面，如图 6-10 所示。\n\n![A441185_1_En_6_Fig10_HTML.jpg](img/A441185_1_En_6_Fig10_HTML.jpg)\n\
+  \n图 6-10.\n\nMachines to be deployed 页面\n\n点击页面底部的 Deploy 按钮，部署并启动安装了 rabbitmq-server\
+  \ 的 LXD 容器。图 6-11 显示 rabbitmq-server 已安装，在 JuJu 控制器 GUI 中显示了 rabbitmq-server 图标。\n\
+  \n![A441185_1_En_6_Fig11_HTML.jpg](img/A441185_1_En_6_Fig11_HTML.jpg)\n\n图 6-11.\n\
+  \nRabbitmq-server 已安装在 JuJu 中\n\n使用以下命令查看为 rabbitmq-server 创建的额外 LXD 容器：\n\n```\n\
+  $ lxc list juju-\n+--------------+---------+--------------------+------+---------+-----------+\n\
+  |     NAME     |  STATE  |     IPV4           | IPV6 |   TYPE  | SNAPSHOTS |\n+--------------+---------+--------------------+------+---------+-----------+\n\
+  | juju-2fdcbf-1 | RUNNING | 10.186.2.160 (eth0) |      | PERSISTENT | 0        \
+  \    |\n+--------------+---------+--------------------+------+---------+-----------+\n\
+  | juju-d729dc-0 | RUNNING | 10.186.2.131 (eth0) |      | PERSISTENT | 0        \
+  \   |\n+--------------+---------+--------------------+------+------------+--------+\n\
+  $\n```\n\n到目前为止，我们安装了一个“charm”，即 JuJu 术语中简单的单服务器应用程序。现在尝试安装一个在 JuJu 术语中称为 bundle\
+  \ 的更复杂应用，它是一个服务的集合，可以跨多个 LXD 容器部署。转到 JuJu Store 页面（如图 6-7 之前所示），方法是点击 JuJu 控制器主页上的绿白两色加号图标。在\
+  \ JuJu Store 页面上，点击 View all the bundles 按钮打开推荐 bundles 页面，如图 6-12 所示。\n\n![A441185_1_En_6_Fig12_HTML.jpg](img/A441185_1_En_6_Fig12_HTML.jpg)\n\
+  \n图 6-12.\n\n推荐 bundles 页面\n\n部署图 6-12 中推荐 bundles 列表顶部的 mediawiki bundle，方法是将鼠标悬停在其上并点击加号图标。mediawiki\
+  \ bundle 需要一个 Web 服务器和一个 MySQL 服务器，是跨越两个 LXD 容器的最简单的 bundle，如图 6-13 所示。\n\n![A441185_1_En_6_Fig13_HTML.jpg](img/A441185_1_En_6_Fig13_HTML.jpg)\n\
+  \n图 6-13.\n\nMediawiki JuJu bundle 已安装\n\n点击 Commit changes 按钮提交 bundle 更改并进行部署，以开始运行\
+  \ mediawiki bundle。使用以下命令查看为运行 mediawiki bundle 创建的额外容器：\n\n```\n$ lxc list juju-\n\
+  +-------------+---------+---------------------+-----+-----------+----------+\n|\
+  \    NAME     |  STATE  |      IPV4           | IPV6|   TYPE    | SNAPSHOTS|\n+-------------+---------+---------------------+------+----------+----------+\n\
+  | juju-2fdcbf-1 | RUNNING | 10.186.2.160 (eth0) |     | PERSISTENT | 0        |\n\
+  +-------------+---------+---------------------+-----+------------+---------+\n|\
+  \ juju-2fdcbf-2 | RUNNING | 10.186.2.225 (eth0) |     | PERSISTENT | 0        |\n\
+  +-------------+---------+---------------------+-----+------------+---------+\n|\
+  \ juju-2fdcbf-3 | RUNNING | 10.186.2.87 (eth0)  |     | PERSISTENT | 0        |\n\
+  +-------------+---------+---------------------+-----+------------+-----v---+\n|\
+  \ juju-d729dc-0 | RUNNING | 10.186.2.131 (eth0) |     | PERSISTENT | 0        |\n\
+  +-------------+---------+---------------------+-----+-----------+---------+\n$\n\
+  ```\n\n\n\nLXD 容器（例如 `juju-2fdcbf-2` 和 `juju-2fdcbf-3`）是为 MediaWiki 组件包创建的。让我们通过在\
+  \ Web 浏览器中访问 IP 地址 `10.186.2.225` 来访问刚刚部署在 LXD 容器中的 MediaWiki 组件包，其中 IP 地址 `10.186.2.225`\
+  \ 是运行 Apache Web 服务器以提供 MediaWiki 服务的机器。图 6-14 显示了正在运行的 MediaWiki。\n\n![A441185_1_En_6_Fig14_HTML.jpg](img/A441185_1_En_6_Fig14_HTML.jpg)\n\
+  \n图 6-14.\n\n正在运行的 MediaWiki\n\n要找出 JuJu 创建的每个 LXD 容器正在运行哪个服务，请使用以下命令：\n\n```\n\
+  $ juju status\nModel   Controller      Cloud/Region           Version\ndefault \
+  \ juju-controller  localhost/localhost  2.0.2\nApp             Version Status Scale\
+  \ Charm       Store      Rev  OS     Notes\nmediawiki       1.19.14 active 1/1 \
+  \  mediawiki   jujucharms 3    ubuntu\nmysql           5.5.55  active 1/1   mysql\
+  \       jujucharms 29   ubuntu\nrabbitmq-server 3.5.7   active 1     bitmq-server\
+  \ jujucharms 62   ubuntu\nUnit               Workload  Agent      Machine  Public\
+  \ address  Ports     Message\nmediawiki/1        active    allocating  1       \
+  \  10.186.2.225     80/tcp    Unit is ready\nmysql/1            active    allocating\
+  \   2         10.186.2.87     3306/tcp  Unit is ready\nrabbitmq-server/0* active\
+  \    idle         0         10.186.2.160     5672/tcp  Unit is ready\nMachine  State\
+  \    DNS             Inst id        Series  AZ\n0        started  10.186.2.160 \
+  \   juju-2fdcbf-1  xenial\n1        started  10.186.2.225    juju-2fdcbf-2  trusty\n\
+  2        started  10.186.2.87     juju-2fdcbf-3  trusty\nRelation  Provides    \
+  \     Consumes         Type\ndb        mediawiki        mysql            regular\n\
+  cluster   mysql            mysql            peer\ncluster   rabbitmq-server  rabbitmq-server\
+  \  peer\n$\n```\n\n关于 JuJu GUI 的介绍就到这里！您可以通过浏览 JuJu GUI 链接来探索其他 JuJu 控制器选项。\n\n\
+  接下来，我们将尝试引导一个复杂且可伸缩的 JuJu 组件包，以便从命令行安装 WordPress。该组件包将在总共六个 LXD 容器上安装 WordPress、HAProxy、Memcached、Nagios\
+  \ 和 MariaDB。运行以下命令：\n\n```\n$ juju deploy cs:∼arosales/wordpress-site\nLocated bundle\
+  \  \"cs:∼arosales/bundle/wordpress-site-3\"\nDeploying charm \"cs:haproxy-41\"\n\
+  Deploying charm \"cs:trusty/mariadb-7\"\nDeploying charm \"cs:trusty/mariadb-7\"\
+  \nDeploying charm \"cs:memcached-17\"\nDeploying charm \"cs:nagios-15\"\nDeploying\
+  \ charm \"cs:trusty/wordpress-5\"\napplication wordpress exposed\nRelated \"haproxy:reverseproxy\"\
+  \ and \"wordpress:website\"\nRelated \"wordpress:cache\" and \"memcached:cache\"\
+  \nRelated \"wordpress:db\" and \"mariadb:db\"\nRelated \"mariadb-slave:slave\" and\
+  \ \"mariadb:master\"\nRelated \"nagios:nagios\" and \"wordpress:juju-info\"\nDeploy\
+  \ of bundle completed.\n$\n```\n\nJuJu 创建所有必需的 LXD 容器并通过上述 wordpress 组件包安装启动服务需要几分钟时间。完成后，发出以下命令以查看已创建的六个附加容器：\n\
+  \n```\n$ lxc list juju-\n+--------------+---------+-------------------+------+-----------+----------+\n\
+  |     NAME     |  STATE  |     IPV4          | IPV6 |    TYPE   |SNAPSHOTS |\n+--------------+---------+-------------------+------+-----------+----------+\n\
+  | juju-2fdcbf-1| RUNNING | 10.186.2.160 (eth0) |      | PERSISTENT | 0        |\n\
+  +--------------+---------+-------------------+------+-----------+----------+\n|\
+  \ juju-2fdcbf-10 | RUNNING | 10.186.2.83 (eth0) |      | PERSISTENT | 0        |\n\
+  +--------------+---------+-------------------+------+-----------+----------+\n|\
+  \ juju-2fdcbf-2| RUNNING | 10.186.2.225 (eth0)|      | PERSISTENT | 0       |\n\
+  +--------------+---------+-------------------+------+----------+-----------+\n|\
+  \ juju-2fdcbf-3| RUNNING | 10.186.2.87 (eth0)|      | PERSISTENT | 0       |\n+--------------+---------+-------------------+------+------------+---------+\n\
+  | juju-2fdcbf-5 | RUNNING | 10.186.2.142 (eth0) |      | PERSISTENT | 0       |\n\
+  +--------------+---------+-------------------+------+------------+---------+\n|\
+  \ juju-2fdcbf-6| RUNNING | 10.186.2.21 (eth0)|      | PERSISTENT | 0       |\n+--------------+---------+-------------------+------+------------+---------+\n\
+  | juju-2fdcbf-7| RUNNING | 10.186.2.118 (eth0) |      | PERSISTENT | 0       |\n\
+  +--------------+---------+-------------------+------+------------+---------+\n|\
+  \ juju-2fdcbf-8| RUNNING | 10.186.2.212 (eth0) |      | PERSISTENT | 0       |\n\
+  +--------------+---------+-------------------+------+------------+---------+\n|\
+  \ juju-2fdcbf-9 | RUNNING | 10.186.2.173 (eth0)|      | PERSISTENT | 0       |\n\
+  +--------------+---------+-------------------+------+------------+---------+\n|\
+  \ juju-d729dc-0 | RUNNING | 10.186.2.131 (eth0)|      | PERSISTENT | 0       |\n\
+  +--------------+---------+-------------------+------+------------+---------+\n$\n\
+  ```\n\n安装完成后，JuJu GUI 会显示已安装的 wordpress 组件包，如图 6-15 所示。\n\n![A441185_1_En_6_Fig15_HTML.jpg](img/A441185_1_En_6_Fig15_HTML.jpg)\n\
+  \n图 6-15.\n\n安装了 wordpress 组件包的 JuJu\n\n我们可以通过刚刚创建的、IP 地址为 `10.186.2.83` 的 `juju-2fdcbf-10`\
+  \ LXD 容器访问 WordPress 网站。使用 Web 浏览器访问此容器时，会看到准备好的 WordPress 安装页面，如图 6-16 所示。\n\n\
+  ![A441185_1_En_6_Fig16_HTML.jpg](img/A441185_1_En_6_Fig16_HTML.jpg)\n\n图 6-16.\n\
+  \n正在运行的 WordPress 网站\n\n作为该组件包一部分安装的其他服务，如 `haproxy`、`nagios`、`mariadb` 和 `memcached`，可以通过它们各自的\
+  \ IP 地址在创建的每个 LXD 容器上进行访问。\n\n我们可以选择一次性销毁 JuJu 创建的所有 LXD 容器，方法如下销毁 JuJu 控制器：\n\n\
+  ```\n$ juju destroy-controller juju-controller --destroy-all-models\nWARNING! This\
+  \ command will destroy the \"juju-controller\" controller.\nThis includes all machines,\
+  \ applications, data and other resources.\nContinue? (y/N):y\nDestroying controller\n\
+  Waiting for hosted model resources to be reclaimed\nWaiting on 1 model, 9 machines,\
+  \ 9 applications\n...Waiting on 1 model\nAll hosted models reclaimed, cleaning up\
+  \ controller machines\n$ lxc list juju-\n+------+-------+------+------+------+-----------+\n\
+  | NAME | STATE | IPV4 | IPV6 | TYPE | SNAPSHOTS |\n+------+-------+------+------+------+-----------+\n\
+  +------+-------+------+------+------+-----------+\n$\n```\n\n### 总结\n\n如本章所示，LXC\
+  \ 和 LXD 是能够解决许多问题的强大容器技术。这只是一个入门指南，提供了一些用例来帮助您开始，但还有更多的用例可以整合 LXC 和 LXD。从开发到数据中心管理，再到部署，Linux\
+  \ 容器提供了无限的可能性。\n\n## 7. 容器与安全\n\n软件在安全的情况下才被视为生产就绪。安全性在处理操作系统时至关重要，而这正是 LXC 使用系统级容器所明确提供的。Linux\
+  \ 容器的基本思想是通过隔离环境共享资源，这就引出了一个安全问题：这种隔离是否安全？资源共享是否公平？当 LXC 刚起步时，许多安全方面的考虑并未得到解决，但随着\
+  \ LXC 的发展，已经添加了许多安全特性，并且根据某些推荐的配置，最新的 LXC 版本被认为是安全的，我们将在本章中探讨这些配置。LXD 从一开始就被设计为安全，并且随着时间的推移也在不断改进。\n\
+  \n在 LXC 中，通过以下方式确保安全性：\n\n-   控制组 (cgroups)\n-   能力 (Capabilities)\n-   AppArmor\n\
+  -   SELinux\n-   Seccomp\n-   用户命名空间 (User namespaces)\n\n让我们看看如何将这些特性与 LXC 一起配置，以使\
+  \ LXC 部署变得安全。这些安全特性的配置可能因您的用例而异。\n\n\n\n### Cgroups\n\n我们在第 1 章讨论了资源分配问题，以及 cgroups\
+  \ 如何用于控制不同进程的资源分配。使用容器时，我们可以设置 cgroup 值来控制分配给每个容器的资源。这些设置既可以直接写入 LXC 配置文件，也可以通过`lxc-cgroup`命令进行更改。CPU\
+  \ 和内存是通过 cgroups 控制的非常常见的资源，不过 cgroups 也可用于更复杂的资源约束。LXC 配置文件中的以下几行将设置该容器可以访问的 CPU\
+  \ 核心，并限制使用此配置创建的特定容器的内存：\n\n```\nlxc.cgroup.cpuset.cpus = 0-1,3\nlxc.cgroup.memory.limit_in_bytes\
+  \ = 1073741824\n```\n\n第一行表示该容器可以使用 CPU 核心 0、1 和 3（即，在一个总共有四个核心的主机上，除了核心 2 之外的所有核心）。第二行表示该容器可使用的最大内存为\
+  \ 1024MB（限制以字节为单位）。同样的值也可以通过以下`lxc-cgroup`命令进行设置：\n\n```\n$ sudo lxc-cgroup -n stretch-test\
+  \ cpuset.cpus 0,3\n$ sudo lxc-cgroup -n stretch-test cpuset.cpus 0,3\n$ sudo lxc-cgroup\
+  \ -n stretch-test memory.limit_in_bytes 1073741824\n$ sudo lxc-cgroup -n stretch-test\
+  \ memory.limit_in_bytes 1073741824\n$\n```\n\n这些只是几个例子；还有更多 cgroups 子系统可以控制。请参阅[`https://www.kernel.org/doc/Documentation/cgroup-v1/`](https://www.kernel.org/doc/Documentation/cgroup-v1/)以探索所有可以在\
+  \ LXC 中使用 cgroups 设置的参数。\n\n注意\n\n要使用`lxc-cgroup`命令，容器应处于`RUNNING`状态。\n\n### Capabilities\n\
+  \nLinux capabilities 支持可用于控制容器启动时应保留或丢弃的能力列表。从 Linux 内核 2.2 版本开始，就添加了对 capabilities\
+  \ 的支持；Linux 将赋予“root”的权限划分为不同的单元。在 LXC 配置文件中，为了保留或丢弃 capabilities，需要设置以下值：\n\n```\n\
+  lxc.cap.drop\nlxc.cap.keep\n```\n\n有关可用 capabilities 的完整列表，请查看`capabilities(7)`手册页。\n\
+  \n### AppArmor\n\nAppArmor 是一种工具，它允许管理员通过每个程序的配置文件来限制程序的能力。要设置 AppArmor 配置文件，请在\
+  \ LXC 配置文件中使用以下参数：\n\n```\nlxc.aa_profile\n```\n\n设置完成后，指定的 AppArmor 配置文件将在容器启动前应用。Ubuntu\
+  \ 17.04 在默认安装中提供了以下标准 AppArmor 配置文件：\n\n*   `lxc-default`：当`lxc.aa_profile`未设置时加载的默认配置文件。\n\
+  *   `lxc-default-with-mounting`：此配置文件允许挂载 btrfs、zfs、ext4 等文件系统。\n*   `lxc-default-cgns`：此配置文件禁止挂载\
+  \ devpts，因为如果允许，可能会重新挂载 devpts。\n*   `lxc-default-with-nesting`：此配置文件允许容器嵌套，这在默认情况下是受限制的。\n\
+  \n我们也可以编写自己的自定义 AppArmor 配置文件，并将其放入`/etc/apparmor.d/lxc`目录中。当在`lxc.aa_profile`中定义新的配置文件，并使用以下命令重新加载\
+  \ AppArmor 时，AppArmor 将加载该文件：\n\n```\n$ sudo service apparmor reload\n```\n\n###\
+  \ SELinux\n\nSELinux 是另一个内核安全机制，其作用范围与 AppArmor 类似。可以使用 LXC 配置文件中的以下参数设置不同的 SELinux\
+  \ 策略：\n\n```\nlxc.se_context\n```\n\n为了使其生效，需要在 LXC 容器中运行的操作系统镜像支持 SELinux。在这种情况下，LXC\
+  \ 将在启动容器前强制应用 SELinux 策略。RHEL、CentOS 和 Oracle 6.5 在`/usr/share/lxc/selinux/lxc.te`中有一个默认的\
+  \ SELinux 策略，可以通过在 LXC 配置文件中进行如下设置来选择。该文件本身包含构建策略模块的说明。\n\n```\nlxc.se_context =\
+  \ system_u:system_r:lxc_t:s0:c62,c86,c150,c228\n```\n\n### Seccomp\n\nSeccomp 是\
+  \ Linux 内核的一个特性，从 2.6.12 版本开始引入。Seccomp 限制（过滤）程序可以进行的系统调用。如果存在 seccomp 策略文件，可以通过配置文件中的以下参数配置\
+  \ LXC 来使用它：\n\n```\nlxc.seccomp\n```\n\n一个简单的 seccomp 策略文件如下所示，它只允许`syslog`系统调用。根据容器的用例，宿主机的\
+  \ Linux 内核可以过滤容器发起的对不同系统调用的访问。每个系统调用应通过其 ID 而不是名称来引用。不幸的是，ID 因架构而异。\n\n```\nWhitelist\n\
+  ```\n\n要了解更多关于 seccomp 的详细信息，请参阅其文档。\n\n### User Namespaces\n\nLXC 支持用户命名空间，这是保护\
+  \ LXC 容器安全的首选方法。用户命名空间通过为现有用户分配用户 ID（UID）和组 ID（GID）范围来配置，除了 root 之外的现有系统用户将映射到 LXC\
+  \ 容器内用户对应的这些 UID/GID 范围。\n\n基于用户命名空间，LXC 容器可以分为两种类型：\n\n*   特权容器\n*   非特权容器\n\n\
+  #### 特权容器\n\n特权容器由宿主机上的 root 用户启动；容器启动后，容器内的 root 用户将映射到宿主机上具有 UID 0 的 root 用户。这在大多数发行版中创建\
+  \ LXC 容器时是默认设置，且没有应用默认的安全策略。当容器内的 root 用户获取到宿主机的资源访问权限时，这可能导致访问宿主机的资源。限制这种访问的唯一方法是使用先前描述的方法，例如\
+  \ seccomp、SELinux 和 AppArmor。但要编写一个能够实现所需安全性的策略可能会很复杂。\n\n一旦有人获得了宿主机上 root 的访问权限，就违背了运行隔离容器的目的；一个不可信的用户可能会对宿主机造成损害。如果你信任容器的用户，那么使用特权容器是可以的。但否则，这是最不安全的配置。\n\
+  \n\n\n#### 非特权容器\n\n在大多数配置中，推荐使用非特权容器来创建和运行容器。在这种情况下，容器内用户的 UID/GID 范围会被映射到宿主机上一个较低权限的账户上。这样，即便攻击者在容器内获得了\
+  \ root 访问权限，当 root 被映射到系统用户时，只要该映射的系统用户没有 sudo 或超级用户级别的权限，就不会对宿主机造成任何潜在危害。\n\n非特权容器通过以下三种方法实现：\n\
+  \n*   `lxc-user-net`：一个 Ubuntu 专用的脚本，用于在宿主机上创建 veth 对并桥接它们。\n*   `newuidmap`：用于设置\
+  \ UID 映射。\n*   `newgidmap`：用于设置 GID 映射。\n\n要使非特权容器正常工作，宿主机的 Linux 内核需要支持用户命名空间。用户命名空间在\
+  \ Linux 内核版本 3.12 之后得到了良好的支持。使用以下命令检查用户命名空间是否启用：\n\n```\n$ lxc-checkconfig | grep\
+  \ \"User namespace\"\nUser namespace: enabled\n$\n```\n\n我们来看看如何通过 UID/GID 映射来设置非特权容器。在容器配置中添加以下内容，即可启用\
+  \ UID/GID 映射：\n\n```\nlxc.id_map = u 0 100000 65536 lxc.id_map = g 0 100000 65536\n\
+  ```\n\n然后，在 `/etc/subuid` 和 `/etc/subgid` 文件中进行以下更改，为将要运行容器的特定用户添加映射：\n\n```\n$\
+  \ sudo cat /etc/subuid | grep \"cole\"\ncole:100000:65536\n$ sudo cat /etc/subgid\
+  \ | grep \"cole\"\ncole:100000:65536\n```\n\n在此例中，`cole`是宿主机上一个较低权限的用户。完成上述配置后，我们就可以创建非特权容器了。\n\
+  \n### 容器与物联网（IoT）\n\n物联网（IoT）正在迅速发展，在不久的将来将会有海量的互联“物体”。这种不断增长的设备连接数量将计算机科学的各个领域推向了极限，并提出了更高的要求。当如此多的设备互联时，安全至关重要，这也是物联网世界中一个活跃的研究课题。\n\
+  \n我们需要创新的方式来部署和管理这些物联网设备上安装的软件，并在安全补丁发布时快速应用更新。与目前物联网设备激增及未来持续增长的规模相比，当今使用的服务器和其他计算机往往体积更大，但数量更少。如何可靠地向这些物联网设备交付软件是一个主要问题。传统的软件部署、交付和更新是通过拉取模型完成的，即每台计算机在有可用更新时从中央服务器拉取更新。如果在这些更新过程中出现问题，有成熟的自动化或手动回滚方法。但这些方法在物联网设备规模上并不适用。我们不应要求用户保持其设备更新，而是需要一种机制，能够以可靠的方式向这些设备推送更新。这种机制应确保最新的安全更新能够及时到达这些设备，并且不依赖于设备用户的系统管理技能。\n\
+  \n容器可以帮助实现一种向这些物联网设备部署和应用更新的新机制，许多处理物联网设备的片上系统（SoC）供应商和其他操作系统供应商正在考虑这种机制。从高层来看，部署在这些设备上的宿主操作系统将是一个能够运行容器的极简操作系统。容器将在这些宿主操作系统之上运行，以提供物联网设备所需的各种服务。宿主操作系统应得到加固，并且大部分情况下不应暴露给外部世界。它将作为一个管理工具来管理其上安装的容器。\n\
+  \n运行在宿主操作系统之上的容器可以是系统级容器，也可以是应用级容器，具体取决于用例。为物联网设备软件建立这样的架构具有某些优势：\n\n*   对宿主操作系统施加限制意味着设备出错的几率更小。\n\
+  *   当在容器内安装更新时，可以采用基于事务的更新方式；当更新出现异常或错误时，我们可以在该容器内进行回滚，或者直接替换该容器。\n*   可以可靠地对容器应用更新，而不会干扰宿主操作系统。\n\
+  *   只要有可用的更新，就可以多次传递更新，并且使用推送机制来更新设备内运行的不同容器。\n*   容器在隔离空间中运行，当每个容器都配备了必要的隔离机制时，这将确保对一个容器的更新不会影响其他容器。\n\
+  \n许多物联网设备带有双启动分区，这可以用来在将内核设为默认之前暂存内核更新。当宿主操作系统有新的内核更新时，会将其应用到辅助启动分区，然后尝试用该分区启动设备。如果启动失败，则使用旧的启动分区。这可以确保在关键内核更新后，设备不会处于不一致的状态。这有助于确保设备内的基础或宿主操作系统始终能正常工作，并能够可靠地向其上运行的容器推送更新。\n\
+  \n设备还需要向一个云提供商注册，容器可以从该云提供商获取更新。更新在云端可用，然后注册到云端的设备接收这些更新并刷新它们的容器。应注意使用如 SSL、VPN\
+  \ 等方法，以安全的方式将更新从云端传送到设备。\n\n\n#### 案例研究：Ubuntu Snappy Core\n\nUbuntu Snappy Core\
+  \ 是一个操作系统，其工作方式如前一节所述，旨在将容器化引入物联网设备。Ubuntu Snappy Core 由 Canonical 公司开发，该公司也是 Ubuntu\
+  \ 操作系统的开发商。Ubuntu snaps 本质上是一种功能强大的压缩包，它们是安全、沙盒化的容器化应用程序，与底层系统及其他应用程序隔离。它们用于允许在不同的设备和桌面上安全地安装应用程序。\n\
+  \n这个操作系统的 snap 包被称为 `ubuntu-core`。它是第一个被安装的 snap 包，包含一个用于运行和管理其他 snap 包的最小根文件系统。后续的\
+  \ snap 包则安装在 `ubuntu-core` 之上。\n\n让我们在我们的主机（运行 Ubuntu 17.04）上简单安装一个 `hello-world`\
+  \ snap 包。在开始之前，请确保主机上已安装 `snapd`。如果没有，请使用以下命令安装：\n\n```\n$ sudo apt install snapd\n\
+  ```\n\n`snapd` 是一个管理系统，它使用事务机制帮助安装和更新 snap 包，并管理旧版本 snap 包的垃圾回收。与 `apt` 类似，使用 `snap`\
+  \ 命令从 Canonical 安装 `hello-world` snap 包，操作如下：\n\n```\n$ sudo snap install hello-world\n\
+  2017-06-15T06:51:29+05:30 INFO cannot auto connect core:core-support-plug to core:core-support:\
+  \ (slot auto-connection), existing connection state \"core:core-support-plug core:core-support\"\
+  \ in the way\n2017-06-15T06:51:31+05:30 INFO cannot auto connect core:core-support-plug\
+  \ to core:core-support: (slot auto-connection), existing connection state \"core:core-support-plug\
+  \ core:core-support\" in the way\nhello-world 6.3 from 'canonical' installed\n$\
+  \ cd /snap/hello-world/current\n$ tree.\n.\n├── bin\n│   ├── echo\n│   ├── env\n\
+  │   ├── evil\n│   └── sh\n└── meta\n├── gui\n│   └── icon.png\n└── snap.yaml\n3\
+  \ directories, 6 files\n$\n```\n\n这里重要的文件是 `meta/snap.yaml`，它描述了 snap 包的安全需求及其与系统的集成。对于我们刚刚安装的\
+  \ `hello-world` snap 包，其内容如下：\n\n```\n$ cat meta/snap.yaml\nname: hello-world\n\
+  version: 6.3\narchitectures: [ all ]\nsummary: The 'hello-world' of snaps\ndescription:\
+  \ |\nThis is a simple snap example that includes a few interesting binaries\nto\
+  \ demonstrate snaps and their confinement.\n* hello-world.env  - dump the env of\
+  \ commands run inside app sandbox\n* hello-world.evil - show how snappy sandboxes\
+  \ binaries\n* hello-world.sh    - enter interactive shell that runs in app sandbox\n\
+  * hello-world      - simply output text\napps:\nenv:\ncommand: bin/env\nevil:\n\
+  command: bin/evil\nsh:\ncommand: bin/sh\nhello-world:\ncommand: bin/echo\n$\n```\n\
+  \n要运行我们刚刚安装的 `hello-world` snap 包，请使用以下命令：\n\n```\n$ which hello-world\n/snap/bin/hello-world\n\
+  $ hello-world\nHello World!\n$\n```\n\n我们可以使用以下命令查看系统中安装的所有 snap 包：\n\n```\n$ snap\
+  \ list\nName            Version  Rev   Developer  Notes\ncore            16-2  \
+  \   1689  canonical  -\nhello-world     6.3      27    canonical  -\n$\n```\n\n\
+  还有一个用于管理 snap 包的 GUI 网络应用程序，叫做 `Snapweb`。它本身也可以作为一个 snap 包安装，如下所示：\n\n```\n$ sudo\
+  \ snap install snapweb\nsnapweb 0.26.1 from 'canonical' installed\n$ sudo snapweb.generate-token\n\
+  Snapweb Access Token:\nSLzikVGA5aFeAF4JhE9mFj1uHepN0jaNgpHn7Y2y0TdnzPWChXp5ACKjIc7Mi4HW\n\
+  Use the above token in the Snapweb interface to be granted access.\n$\n```\n\n`Snapweb`\
+  \ 运行在 4201 端口，可以通过网络浏览器访问，如图 7-1 所示。使用前面输出中生成的令牌登录 `Snapweb`。\n\n![A441185_1_En_7_Fig1_HTML.jpg](img/A441185_1_En_7_Fig1_HTML.jpg)\n\
+  \n**图 7-1.** Snapweb 登录页面\n\n登录后，可以使用如图 7-2 所示的简单 `Snapweb` 界面来管理 snap 包。\n\n![A441185_1_En_7_Fig2_HTML.jpg](img/A441185_1_En_7_Fig2_HTML.jpg)\n\
+  \n**图 7-2.** Snapweb 仪表板\n\n此处展示 `Snapweb` 界面仅用于演示目的。它可能不适用于用于物联网的非常小的设备，在这些设备上，建议使用\
+  \ `snap` 命令行工具。\n\n### 总结\n\n可以通过选择非特权容器并使用其他可用的安全机制来确保容器的安全。容器还可以提供一种可靠的方式在物联网设备中部署、管理和更新软件。我们通过\
+  \ Ubuntu Snappy Core 回顾了这样一个实现的案例研究。还有其他可用的替代方案，它们使用不同的容器化技术和基础操作系统，采用或多或少相似的架构来向物联网设备交付软件。\n\
+  \n**索引**\n\nA, B, C, D, E, F, G, H, I, J, K, L, M, N, O, P, Q, R, S, T, U, V, W,\
+  \ X, Y, Z\n\n- `A`  \n  - Android 兼容性测试套件 (CTS)  \n  - Android 设备，添加命令配置  \n  -\
+  \ Debian Jessie DUT 安装  \n  - fastboot  \n  - Nexus 4 运行 CTS 测试  \n  - AppArmor\
+  \  \n  - LXC 容器内的应用程序  \n  - `armhf` 容器  \n- `C`  \n  - 用户空间检查点/恢复 (CRIU)  \n  -\
+  \ 容器  \n    - 应用层  \n    - 控制组 (Cgroups)  \n    - 内存子系统层次结构  \n    - 伪文件系统子系统  \n\
+  \    - 定义  \n    - 磁盘映像  \n    - 历史  \n    - 命名空间  \n    - Linux 内核  \n    - 网络\
+  \  \n    - 操作系统级技术  \n    - 时间线  \n    - 传统虚拟化  \n  - 控制组 (Cgroups)  \n- `D`  \n\
+  \  - 基于 Debian 的操作系统  \n  - 基于 Debian Stretch 的容器  \n  - Debian 模板  \n  - 默认 LXC\
+  \ 模板  \n  - 发行版特定模板  \n    - Debian 模板  \n    - Fedora 模板  \n    - 下载模板  \n  - 被测设备\
+  \ (DUT)  \n- `E`  \n  - 模拟器架构  \n- `F, G, H`  \n  - Fedora 模板  \n- `I`  \n  - 映像\
+  \  \n    - 复制  \n    - 删除  \n    - 导出  \n    - 格式  \n    - 分割映像模板  \n    - 统一映像标识符\
+  \  \n    - 导入  \n    - 查看和编辑信息  \n  - 安装  \n    - 默认配置网络设置  \n    - 桥接  \n    -\
+  \ 基于 Debian 的操作系统  \n    - `libvirt` 默认网络  \n    - Ubuntu 用户空间工具  \n  - 物联网 (IoT)\
+  \  \n- `J, K`  \n  - JuJu  \n    - 引导  \n    - 软件包页面  \n    - 控制器登录页面  \n    - 控制器运行中\
+  \  \n    - 已部署页面  \n    - GUI 网络应用程序  \n    - 在主机上安装  \n    - IPv6  \n    - 登录 \
+  \ \n    - LXD 容器安装 mediawiki  \n    - JuJu 软件包安装  \n    - mediawiki 运行中  \n    -\
+  \ rabbitmq-server 安装  \n    - 推荐 charm 页面  \n    - `status` 命令  \n    - 商店  \n \
+  \   - WordPress 软件包安装  \n    - 站点运行中  \n- `L`  \n  - `libvirt`  \n    - 容器控制台连接\
+  \  \n    - 基于 Debian Stretch 的 LXC 容器  \n    - 删除容器  \n    - LXC 驱动  \n    - 管理虚拟机\
+  \  \n    - 监控容器利用率  \n    - 重启  \n    - 停止和销毁  \n    - `virsh start` 命令  \n    -\
+  \ 虚拟化技术  \n    - XML 配置文件  \n    - XML 定义  \n  - Linaro 自动化验证架构 (LAVA)  \n  - Linux\
+  \ 容器 (LXC)  \n    - 下载模板  \n    - `lxc-create` 命令  \n    - `lxc-ls` 命令  \n    -\
+  \ `lxc-start`  \n    - `lxc-stop`  \n    - `lxc-attach`  \n    - `lxc-destroy` \
+  \ \n    - 生命周期操作系统模板脚本  \n    - `lxc-attach`  \n    - `lxc-create`  \n    - `lxc-destroy`\
+  \  \n    - `lxc-ls`  \n    - `lxc-start`  \n    - `lxc-stop`  \n    - SaltStack\
+  \  \n    - 模板  \n    - Vagrant  \n  - Linux 命名空间  \n  - 实时迁移  \n  - LXD  \n    -\
+  \ 内置远程仓库  \n    - 兼容的映像文件  \n    - 手动安装  \n    - LXC 需求  \n    - Ubuntu 远程映像服务器\
+  \  \n    - 运行第一个容器  \n  - LXD 网页 GUI  \n    - 安装网页依赖项 bower  \n    - 配置安装 npm install\
+  \  \n    - 网页依赖项 bower  \n    - 轻量级网页管理界面  \n    - 服务器访问设置  \n    - Ubuntu 软件包 \
+  \ \n- `M, N, O`  \n  - Memcached  \n- `P`  \n  - Pelican 静态站点生成器  \n  - `ppc64el`\
+  \ 容器  \n- `Q`  \n  - `qemu-user-static` 软件包  \n- `R`  \n  - 推出基于容器的 Memcached 服务器\
+  \  \n- `S`  \n  - SaltStack  \n    - 定义  \n    - LXC 管理  \n    - 远程 Salt Minion\
+  \ 设置  \n    - Salt Master 设置  \n      - 接受 Minion 密钥  \n      - Minion 配置  \n  \
+  \    - 重启守护进程设置示意图  \n  - Seccomp  \n  - 安全  \n    - AppArmor  \n    - Cgroups \
+  \ \n    - Linux 能力  \n    - Seccomp  \n    - SELinux  \n    - 用户命名空间  \n    - 特权容器\
+  \  \n    - 非特权容器  \n  - SELinux  \n  - `snapd`  \n  - `Snapweb` 界面  \n  - 分割映像格式\
+  \  \n  - 片上系统 (SoC)  \n- `T`  \n  - 传统虚拟化  \n- `U`  \n  - Ubuntu Snappy Core  \n\
+  \  - 统一映像  \n  - 运行单元测试  \n  - 用户命名空间  \n    - 特权容器  \n    - 非特权容器  \n- `V, W, X,\
+  \ Y, Z`  \n  - Vagrant  \n  - 虚拟化  \n  - 虚拟机管理器 GUI  \n    - 添加连接对话框  \n    - 连接类型\
+  \  \n    - 内置容器控制台  \n    - VNC 安装命令  \n    - 列出容器  \n    - LXC 连接屏幕  \n    - 在\
+  \ Ubuntu Dash 中搜索  \n    - 虚拟机向导创建步骤  \n    - 虚拟机映像启动\n"
