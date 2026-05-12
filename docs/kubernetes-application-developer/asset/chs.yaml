@@ -1,0 +1,1157 @@
+- '
+
+  `![](img/978-1-4842-8032-4_CoverFigure.jpg)`
+
+
+  `ISBN 978-1-4842-8031-7` `e-ISBN 978-1-4842-8032-4` [`doi.org/10.1007/978-1-4842-8032-4`](https://doi.org/10.1007/978-1-4842-8032-4)
+  © Prateek Khushalani 2022 Apress Standard 本书中使用的通用描述性名称、注册商标、商标、服务标记等，即使未作明确声明，也不意味着这些名称不受相关保护性法律法规的约束，因此可以自由使用。出版商、作者和编辑假定本书中的建议和信息在出版之日是真实和准确的。出版商、作者和编辑不对本书所含材料或可能存在的任何错误或遗漏提供明示或暗示的保证。出版商对已出版地图和机构归属中的管辖权主张保持中立。
+
+
+  本 Apress 印记由隶属于 Springer Nature 的注册公司 APress Media, LLC 出版。
+
+
+  注册公司地址为：1 New York Plaza, New York, NY 10004, U.S.A.
+
+
+  *这本书献给您，爸爸。当您从天国俯视时，我希望您为您的孩子感到骄傲。*
+
+
+  *特别感谢我的妻子，她不断地激励和推动我。*
+
+
+  *向云原生开源社区的成员们致以崇高的敬意，感谢他们开发和维护如此强大而复杂的软件解决方案。*
+
+
+  '
+- '# 引言
+
+
+  你是一个对应用程序如何在云上运行感兴趣的极客吗？如果是，那么这本书就是为你准备的。这本书将提升你对云计算的认识。即使你是一个刚接触云领域的新手，那也没关系。本书提供了关于云、`Kubernetes`和云原生技术的详细信息。它还提供了在云上开发基于`SaaS`的解决方案的最佳实践和技术。
+
+
+  *Kubernetes 应用程序开发者*主要面向从开发人员到`DevOps`再到`SREs`（站点可靠性工程）等各个领域的工程师。它解决了每位工程师在日常工作中必须面对的所有常见问题。
+
+
+  本书分为两个主要部分：
+
+
+  *   向读者介绍云和`Kubernetes`的基础知识。
+
+  *   开发基于`SaaS`的解决方案，将这些新知识付诸实践。
+
+
+  本书遵循`IaC`（基础设施即代码）、`CI`（持续集成）/`CD`（持续部署）和安全最佳实践。
+
+
+  关于作者 关于技术审阅者
+
+
+  '
+- "# 1. 什么是云计算？\n\n*云计算*这个术语如今可能很流行，但它早在 1996 年左右就出现在书籍中了。如果你认为这个词意味着计算机飞入天空中的云朵，那么你必须考虑下雨时会发生什么。计算机当然不防水，而且会变得毫无用处。\n\
+  \n我们来讨论一下云计算。那么，`Kubernetes`，也就是`K8s`，是领先的软件解决方案之一，它使你能够以集群方式运行容器。我知道我已经引入了许多技术术语。但总而言之，容器化是云计算的核心支柱之一，而`Kubernetes`则是支持容器化工作负载编排的领先软件解决方案。一个`K8`软件解决方案几乎可以运行在任何地方——私有或公共数据中心，或混合云。\n\
+  \n为了更好地理解云计算，让我们回到 20 世纪 60 年代，那时计算机体积庞大，仅用于解决商业问题。当时，工程师们按时间共享方式使用计算机进行工作。随着计算的发展，计算能力的覆盖范围也扩展到了工业界和公众。计算机已经变得无处不在，你很可能正在阅读这本书的电子版而不是纸质版。它已完美地融入了每个人的生活，并成为其中不可或缺的一部分。\n\
+  \n每个计算设备都有特定的资源上限，以`CPU`、`RAM`、`HDD`、网络带宽等来衡量。这些资源是有限的，因此一个计算设备无法完成所有事情。为了分担负载，另一个设备可以部分承担一些工作，进行计算，然后通过互联网（作为通信媒介）给出答案。这描述了云计算的一个方面。使用此功能的软件的一个突出示例是`Office\
+  \ 365`。大部分工作都委托给一个在技术上几乎可以位于世界任何地方的计算设备（见图 1-1）。\n\n`![](img/511560_1_En_1_Fig1_HTML.png)`\n\
+  \n一个云计算的示意图，标注为云计算。从云到不同元素（如笔记本电脑、智能手机、服务器、移动设备、数据库、平板电脑和网络）有各种虚线。每个上述元素都示意性地放置在云计算云的周围。\n\
+  \n图 1-1 云计算概览\n\n每个人都在以某种方式使用云计算。当你每次阅读电子书时，你也在使用云计算，这可能会让你感到惊讶。根据你使用的应用程序，这本书会被缓存，或者部分书籍内容会通过互联网从服务器（大型计算机）下载。因此，你正在使用云计算的存储服务，为了节省你计算设备的空间，仅根据你从书库中需要的内容下载特定的内容。\n\
+  \n诸如手机、平板电脑、智能手表、数字汽车和入门级笔记本电脑之类的计算设备被称为瘦客户端，因为它们便携且资源有限。这些设备需要不断得到全球数据中心中运行的服务器帮助，才能满足你作为用户的需求。它们不断运行着一些与服务器连接的应用程序。每当这些服务响应数据时，设备就会将其作为通知显示出来。\n\
+  \n注意\n\n禁用你的移动数据，断开`Wi-Fi`，然后看看你的智能手机上还能访问什么。它真的智能吗，还是变成了砖块？你可能不知道，甚至旧照片也被移到云存储中，以释放手机上的空间。\n\
+  \n说到云计算，有多个产品可供选择。这意味着你可以以不同的方式使用云计算。然而，它可以大致分为以下几类。\n\n\n\n## 云计算服务模式\n\n**IaaS**（**基础设施即服务**）是一项核心服务，将基础设施以服务形式提供给您。您可以获取一台虚拟机甚至一台裸机服务器，并在其上执行任意操作。您需要根据向所选云服务商租用基础设施的时间付费。该模式最适合\"\
+  直接迁移\"，即将数据中心运行的服务直接托管到云端。\n\n**PaaS**（**平台即服务**）提供完全托管的平台，您可直接在此托管服务。其难点在于应用程序需要适配平台并以最优方式利用平台特性。换言之，可以是一个在自管理平台上开发部署、用于执行限时任务的应用程序。在某些基于\
+  \ PaaS 的平台中，服务需要先进行容器化才能部署。在这种模式下，您无需操心操作系统的维护、补丁更新等事宜，因为您购买的是平台而非基础设施。\n\n**SaaS**（**软件即服务**）以订阅方式提供解决方案。提供服务的软件运行在云端。您只需登录即可使用其服务。最典型的例子是\
+  \ Office 365——所有服务均运行在云端，您可以在任意瘦客户端上打开浏览器创建 Excel 或 PPT 文件。存储接口和工具全部在云端，您可以随时随地创建所需内容。（本书最后一章将演示如何构建此类解决方案。）\n\
+  \n**iPaaS**（**集成平台即服务**）是一套自动化工具，用于整合部署在不同环境中的软件应用程序。运行企业级系统的大型企业常使用 iPaaS 来集成本地部署、公有云和私有云中的应用程序与数据。\n\
+  \n**FaaS**（**函数即服务**）是当您只需关注软件本身时的理想方案。在这种云服务中，开发者需将代码添加到云端运行时环境。这段代码可作为函数运行，专门执行由客户端事件触发的特定任务。云服务商必须提供所有依赖项，您只需按函数使用付费。\n\
+  \n此外还有更多云服务类型，但上述为基本类型，目前云端大多数应用都基于这些服务模式运行。归根结底，云计算是一种省心技术。您可以将工作负载转移到非本地部署的计算机集群上，以完成特定任务。您只需为任务运行时间付费，任务完成后无需再操心任何事宜。\n\
+  \n![](img/511560_1_En_1_Fig2_HTML.png)\n\n一个包含 SaaS、PaaS 和 IaaS 三层的金字塔示意图。SaaS 面向终端用户，提供封装软件、操作系统与应用栈、服务器存储网络。PaaS\
+  \ 面向应用开发者，提供操作系统与应用栈、服务器存储网络。IaaS 面向基础设施与网络架构师。\n\n**图 1-2** – 云计算服务模式\n\n云计算中一个需要破除的常见误区是：将应用从数据中心直接迁移到云端后，可能不会在可扩展性方面看到任何成本优势。这是因为\"\
+  直接迁移\"的概念是在启动时，为软件解决方案创建与数据中心完全相同的环境，然后原封不动地部署软件栈。这虽然不会产生神奇效果，但能让您的软件贴上\"云原生运行\"\
+  的标签。正确的做法是理解这是一个渐进过程——需要逐步将软件解决方案改造为适应云环境。最终，您的软件将达到成熟阶段，能够充分利用环境优势，实现稳健、可扩展、经济高效、智能、自监控且自优化的特性。\n\
+  \n以上内容介绍了云计算的定义、适用场景及其功能。同时阐述了构成云计算的若干要素，并为用户提供了多种利用云的方式。既然您已了解云计算的基础知识，并且 Kubernetes\
+  \ 驱动着云端大部分工作负载，现在让我们直接切入本书的核心主题——全面解析 Kubernetes 的本质及其运作机制。\n\n\n\n## 什么是 Kubernetes？\n\
+  \nKubernetes 最初由谷歌的工程师开发和设计。谷歌是 Linux 容器技术的早期贡献者之一，并曾公开表示其所有业务都在容器中运行。（这正是谷歌云服务背后的技术。）\n\
+  \n谷歌每周生成超过 20 亿个容器部署，其动力源自内部平台 `Borg`。`Borg` 是 `Kubernetes` 的前身，而多年开发 `Borg` 所积累的经验，成为了\
+  \ `Kubernetes` 众多技术的主要灵感来源。\n\n`Kubernetes` 是一个开源软件解决方案，用于在集群环境中运行容器。它是一个容器编排引擎，负责管理容器的生命周期。它也被称为\
+  \ `K8s`，是目前云环境下最流行、最广泛使用的容器管理软件之一。\n\n想象一下，你创建了一个记账软件。该软件有一个可执行的二进制文件，你需要将其作为进程来运行/启动。当你启动这个软件时，它会提示缺少某些必须的依赖项。于是，你需要安装这些前置条件才能运行该软件的二进制文件。\n\
+  \n现在，这个软件获得了批准，需要安装在数百台计算机上。因此，你必须在每一台机器上重复相同的步骤：安装前置条件并运行二进制文件。这就带来了以下问题：\n\n-\
+  \   不便分发\n-   打包问题（如何获取依赖）\n-   操作系统相关的差异（Debian/RPM 系/Windows）\n\n如果所有这些步骤都能通过一条命令完成，岂不是更简单？容器正是为你解决了这个问题。作为开发者，你将软件打包成一个包（即容器镜像），然后使用像\
+  \ `Docker` 这样的容器运行时环境（`CRE`），通过命令在任何机器上运行它。\n\n简而言之，`Docker` 是一个用于创建容器的 `CRE`。而\
+  \ `Kubernetes` 则充当了 `CRE` 的编排器，它可以将多台机器/节点/服务器整合成一个资源池，从而创建一个集群。作为开发者，你只需要构建一个应用程序的镜像，便能在任何地方创建容器。无论软件运行在何处，它都将使用你创建的同一个镜像，这使得整个过程具有同质性。开发者的生活因此被极大地简化，因为“在我的机器上能正常运行”这种说法将不复存在——无论你在本地机器上如何运行，在线上生产环境中也会以完全相同的方式运行。所以，如果你正在开发一个以容器形式运行的微服务，那么再说这种话就毫无意义了，因为它们已经过时了。:)\n\
+  \n现在，你应该对如何打包应用程序并创建镜像有了清晰的概念，但你可能会有疑问：在全球各地运行的不同环境中，这个镜像要如何被获取呢？你的思考方向是正确的，因为完成整个拼图还缺一小块。这一小块被称为“仓库”。你可以把仓库看作一个存储库，它的职责就是存储所有的容器镜像。在任何云环境中，你都能找到一个仓库，系统会从那里拉取容器镜像。因此，作为开发者，你的肩上又多了一份新的责任：“将你的应用程序镜像推送到仓库中。”最终，这也成为了开发者的一个任务，因为只要软件有任何修改，他/她就需要将新的镜像推送到仓库。这时，`CI/CD`（持续集成/持续部署）系统就派上了用场，它能自动完成健全性测试和镜像推送的任务。`CI/CD`\
+  \ 将在第 3 章中详细介绍。请记住，实现这一切是有流程的，因此作为开发者，你只需专注于一件事：编写高质量的代码。:)\n\n![](img/511560_1_En_1_Fig3_HTML.jpg)\n\
+  \n一个位于七边形内的船舵形状的符号。该符号被标记为“kebernetes”。\n\n**图 1-3** Kubernetes\n\n总而言之，`Kubernetes`\
+  \ 或 `K8s` 负责管理在其任意节点上运行的容器的生命周期。可以这样理解：如果你的服务以容器形式运行在 `K8s` 集群上，并且配置正确，那么诸如故障时自动重启、基于规则自动扩缩容、节点故障时重新调度到其他节点等事项，都能自动处理。`K8s`\
+  \ 还能为你做许多其他事情，而本书的目标就是帮助你编写出能够充分利用所有可用功能、使你的软件具备容错性和面向未来的智能代码。\n\n\n\n## Kubernetes\
+  \ 发行版\n\nKubernetes 是一个开源软件解决方案，这意味着它不属于任何组织。相反，它是由一群遍布全球、致力于为该项目的贡献的人组成的社区。其许可证为\
+  \ Apache 2.0，这意味着你可以自由使用、修改或分发它，且不含任何担保。\n\n假设你从 GitHub 仓库下载并在自己的机器上安装和设置了 Kubernetes。在这种情况下，你使用的是\
+  \ Kubernetes 的原生版本，这意味着它直接来自社区，未经任何修改。（本书的练习中使用的就是这个版本）。\n\n![](img/511560_1_En_1_Fig4_HTML.jpg)\n\
+  \n一张三个符号的插图。第一个符号是一个字母 K，被一个未完全闭合的 C 形结构包裹，该结构带有双边形状。第二个符号是一个实心立方体，放置在一个中空的立方体内，而中空立方体又位于一个六边形之内。第三个符号由七个相似的结构组成，每个结构看起来像三本书从侧面堆叠在一起。\n\
+  \n**图 1-4** – 不同的发行版\n\n每个云提供商都有自己的 Kubernetes 版本，并且各有其名称。以下是 Kubernetes 的一些流行发行版列表。\n\
+  \n- **Red Hat OpenShift**：这是 Red Hat 提供的最流行发行版之一，提供了丰富的插件集，用于与 Visual Studio、Eclipse\
+  \ 等工具集成。他们还拥有自己的 Web 控制台和自动化部署功能。\n- **Docker Kubernetes Service (DKS)**：这是最流行的容器运行时环境之一。它提供了自己的\
+  \ Kubernetes 版本，该版本甚至预装在 Docker Desktop 中，安装和设置都非常简单。只需安装 Docker Desktop，然后切换一个按钮即可启动并使用它。\n\
+  - **Rancher**：这是一个开源的容器管理平台，专为在生产环境中部署容器的组织而构建。Rancher 让您能轻松地在任何地方运行 Kubernetes，满足\
+  \ IT 要求，并赋能 DevOps 团队。\n- **Google Kubernetes Engine (GKE)**：这是 Google Cloud Platform\
+  \ 的一部分。它提供完全托管的 K8s 集群，具有丰富的功能，例如自动升级到新版本，以及与 Cloud Build 集成，从而实现 GitOps 等实践。此外，GKE\
+  \ 还具有自动扫描存储在制品仓库中的镜像等功能，以帮助防范安全威胁。将 Anthos 解决方案添加到 GKE 中，使其成为真正的混合云方案，您可以在其中管理运行在任何位置的\
+  \ Kubernetes 集群群，包括公共云或私有云。\n- **IBM Cloud Kubernetes Service**：它是 IBM 公共云产品的一部分。集群的控制平面由\
+  \ IBM 管理，镜像会被自动扫描。容器可以直接访问 IBM Watson 和 Blockchain 服务。\n- **Azure Kubernetes Service\
+  \ (AKS)**：这是微软在 Azure 云上托管 Kubernetes 的发行版。它通过服务主体的概念与 ADFS 和 Azure 对象提供了良好的集成。此外，还有私有端点的概念，用于访问不同服务，例如\
+  \ Azure 中的 Cloud SQL。\n- **Amazon Elastic Kubernetes Service (EKS)**：它提供了一种在搭载 ARM\
+  \ 架构 CPU 的 Amazon EC2 实例上运行 Kubernetes 的方法。它有自己的 CLI，名为 `eksctl`，可以帮助您轻松无虞地完成所有设置。\n\
+  \n无论您选择哪一个，请记住，由于它们都建立在原生 Kubernetes 集群的基础之上，其核心本质都是一样的。无论您使用哪种发行版，其基本原理和概念都保持不变。这听起来是不是很像\
+  \ Linux？发行版可以是 Ubuntu 或 Centos，但其核心基础原理全都一样。\n\n## Kubernetes 架构概览\n\nKubernetes\
+  \ 作为一个软件解决方案是复杂的，其架构是一个庞大的话题。然而，由于本书高度依赖 K8s 集群，因此遍历了解 K8s 集群中的不同组件以及每个组件的角色是一个很好的练习。图\
+  \ 1-5 展示了 Kubernetes 集群的组件。\n\n![](img/511560_1_En_1_Fig5_HTML.jpg)\n\n一张示意图，图中有一个主节点框，框内包含一个控制器、集群存储以及一个连接到\
+  \ API 服务器的调度器。调度器连接了 3 个工作节点，每个工作节点有 2 个 Pod。标记为 Kubectl 的本地工作站通过 J S O N 和 Y A\
+  \ M L 格式将命令发送到主节点框内的 API 服务器。主节点框内有一个标志图案。\n\n**图 1-5** – Kubernetes 架构\n\n- **Master\
+  \ (主节点)**：您看到的左侧节点是主节点。它包含了构成集群控制平面的服务。控制平面这个术语是集群的大脑。从接受请求、验证、调度到存储相关数据，所有决策都由这个平面的组件做出。没有控制平面，集群就会变得没有头绪。我们再来简要讨论一下主节点每个组件的职责。\n\
+  \  - **Cluster store（KV，集群存储）**：当您在 K8s 集群上应用某些配置时，它会被存储在这里。`etcd` 是 K8s 使用的一个开源分布式键值存储。\n\
+  \  - **Scheduler（调度器）**：当有任务到达集群时，调度器决定选择哪个工作节点来运行该任务。有许多基于资源（如存储、CPU、RAM 和网络）对节点进行评分的算法，用于对节点进行排序。调度器根据排序值为任务选择最佳节点。\n\
+  \  - **Controller（控制器）**：负责管理并观察事务是否按正确顺序进行。它由多个进程的集合组成，例如节点、任务、端点和服务账户控制器。节点控制器负责节点的状态，并对集群中节点的健康状况做出响应。\n\
+  \  - **API server（API 服务器）**：所有发往集群请求的入口点。它是一个基于 REST 的服务器，能够接受发往集群的请求。\n- **NodeX（工作节点）**：工作节点是连接到控制平面（主节点）的服务器，用于运行所有基于用户的工作负载。`kubelet`\
+  \ 是管理工作节点的服务。当有请求来创建容器时，它会将请求委托给容器运行时环境（CRE），例如运行在工作节点上的 Docker，以生成一个新的容器。每个工作节点在硬件甚至操作系统规格上都可以不同。可能会出现这样的情况：一个工作节点运行\
+  \ Windows 操作系统，而同一集群中的另一个工作节点是 Linux/Ubuntu 类型。\n- **kubectl**：命令行界面（CLI），作为您和集群之间的接口。它接收请求并将其发送到\
+  \ API 服务器。\n\n\n\n"
+- '# 搭建 K8s 集群
+
+
+  本书旨在提供 Kubernetes 的动手实践经验，因此你需要一个 Kubernetes 集群来进行操作。获取 Kubernetes 集群有多种方式。
+
+
+  ![](img/511560_1_En_1_Fig6_HTML.jpg)
+
+
+  一个包含不同元素的 Kubernetes 窗口。窗口左侧有一个搜索框，下方列出了大量选项。右侧是名为“Hello Minikube”的教程的多个步骤。窗口底部是一个黑色屏幕，其上的“终端
+  2”选项卡中显示了一系列代码。
+
+
+  图 1-6
+
+
+  `minikube`
+
+
+  *   `minikube` 提供了获取 Kubernetes 集群沙箱版最酷的方法之一。请前往 [`https://kubernetes.io/docs/tutorials/hello-minikube/`](https://kubernetes.io/docs/tutorials/hello-minikube/)
+  并点击“启动终端”以启动一个 Kubernetes 集群。终端会在浏览器中弹出，你将看到类似图 1-6 的界面。
+
+
+  *   `kubeadm` 是一个基于命令行的工具，用于在机器上搭建集群。请根据你电脑的操作系统及发行版选择合适的软件包。搭建 `kubeadm` 的步骤在 [`https://kubernetes.io/docs/setup/production-environment/tools/kubeadm/install-kubeadm/`](https://kubernetes.io/docs/setup/production-environment/tools/kubeadm/install-kubeadm/)。
+
+
+  *   **托管的 Kubernetes 集群**：GCP、AWS 和 Azure 等云服务商提供托管的 Kubernetes 解决方案，例如 GKE、EKS
+  和 AKS。在这类集群中，云服务商负责管理控制平面。
+
+
+  *   **Kubernetes Dashboard**：如果你更喜欢图形界面而非终端，那么命令行接口可能不是你理想的交互方式。在这种情况下，可以考虑使用名为
+  Dashboard 的 Kubernetes 用户界面。集群默认不会安装它。有关使用仪表板控制集群的更多信息，请前往 [`https://kubernetes.io/docs/tasks/access-application-cluster/web-ui-dashboard/#deploying-the-dashboard-ui`](https://kubernetes.io/docs/tasks/access-application-cluster/web-ui-dashboard/%2523deploying-the-dashboard-ui)。
+
+
+  Kubernetes Dashboard 如图 1-7 所示。
+
+
+  ![](img/511560_1_En_1_Fig7_HTML.jpg)
+
+
+  一个包含不同元素的 Kubernetes 窗口，标题为“概览”。左侧列出了不同的标题，如工作负载、服务、配置与存储、保密字典，以及许多子标题。右侧，服务标题下有一个名为“Kubernetes”的名称字段。配置与存储标题下也有一个名称字段。
+
+
+  图 1-7
+
+
+  Kubernetes Dashboard
+
+
+  ### 常用的 CLI 命令
+
+
+  让我们浏览一些用于与 Kubernetes 集群交互的常用命令。逐一列出所有命令意义不大，但随着你的深入学习，你将会发现新的、有趣的命令。
+
+
+  *   `kubectl` 是 Kubernetes CLI 的名称。名称的第一部分 *kube* 是 Kubernetes 的简称，第二部分是 *control*（控制）的缩写。这个
+  CLI 让你能够控制你的 Kubernetes 集群。
+
+
+  *   `K8s` 是 Kubernetes 的广泛使用的简写。数字 8 替代了字母 K 和字母 s 之间的八个字母。很有趣，对吧？
+
+
+  *   `kubectl get pods` 是用于显示默认命名空间中所有运行中 Pod 的命令。
+
+
+  *   `kubectl get nodes` 是用于显示 K8s 集群中所有节点的命令。
+
+
+  *   `kubectl describe pod <POD_NAME>` 是用于获取指定 Pod 所有详细信息的命令。
+
+
+  *   `kubectl get pods —watch` 是一个用于获取所有 Pod 并持续显示其状态（直至你按下 `Ctrl+C` 退出此模式）的命令。为
+  get 命令添加 watch 功能非常强大。
+
+
+  **从架构角度来看，Kubernetes 应置于何处？**
+
+
+  一项技术应如何融入整体架构？答案并非一成不变。这取决于你如何使用 Kubernetes。有些公司可能在裸机上运行 K8s，管理物理机器上的工作负载；而一些电子商务公司可能将其前端技术栈运行在由多台虚拟机支持的
+  K8s 集群上。
+
+
+  由于 Kubernetes 是一个容器编排引擎，其可能性是无限的。设计软件解决方案的架构师是决策者，需要根据具体用例和适用性来决定如何使用它。
+
+
+  某些情况下容器可能不太适用，例如当进程需要与内核交互或管理操作系统本身时。以下是一些有助于你更好理解这一过程的案例。
+
+
+  #### 案例 1
+
+
+  你开发的软件需要管理主机系统上有多少个网络接口，并禁用那些流量过大的接口。在这种情况下，将此服务作为容器运行可能不是一个好选择。
+
+
+  #### 案例 2
+
+
+  一家公司希望尽快将其软件解决方案迁移到云端。直接将他们的软件栈迁移到云端可能不现实，因为这会耗费该公司没有的大量时间。因此，在这种情况下，为了快速启动，公司首先将所有内容部署在
+  IaaS 云服务上。之后，他们可以重新设计软件架构，将所有部分拆分为微服务架构，最终使其落地到 K8s 引擎上。
+
+
+  #### 案例 3
+
+
+  你开发了一个在线库存管理软件，该软件只有两个服务，运行完美且满足了组织的期望。为此软件建立一个由三个或更多节点组成的完整 K8s 集群是过度设计。此外，你的组织在采购和维护一个
+  K8s 集群时产生的资本支出和运营支出会高得多，使得软件设计变得低效。
+
+
+  需要遵循的基本经验法则是：凡是能被容器化的，都应考虑以容器化方式实现。如果无法容器化，则必须坚持使用系统进程。并非在所有情况下都能套用同一规则，因为每种情况在技术上都有所不同。因此，是否使用
+  K8s 的决策取决于其可行性、最终效果以及你能获得的收益。
+
+
+  ## 总结
+
+
+  你已经学习了云计算的历史、它的起源以及云计算的典型服务或模型。由于本书是关于在 Kubernetes 上开发和部署应用程序的，因此它更侧重于云计算中提供的容器解决方案。即使你是
+  Kubernetes 和容器概念的新手，也完全没有问题。归根结底，这一切都与计算、网络、监控和系统管理有关。
+
+
+  请确保你在完成本章后有一个正在运行的 Kubernetes 集群，因为后续章节都依赖于它。本书旨在让你了解事物如何运作，并帮助你亲自实践。学完本书后，你应该能够自信地在任何云服务商提供的
+  K8s 上进行容器化并运行服务。让我们总结一下你在本章学到的关键内容。
+
+
+  *   什么是云计算
+
+  *   云计算如何运作
+
+  *   云计算提供什么
+
+  *   什么是 Kubernetes
+
+  *   如何搭建 Kubernetes
+
+  *   Kubernetes 适用于何处
+
+
+
+
+  '
+- "# 2. 在 Kubernetes 上创建应用\n\n在上一章中，你了解了 Kubernetes 及其架构，以及如何使用它和何时使用它。你还搭建了自己的 Kubernetes\
+  \ 集群，本书将全程使用该集群。如果你尚未创建集群，我强烈建议你返回上一章，尝试创建一个。\n\n你已经搭建了集群，并安装了一个名为 `kubectl` 的命令行界面（CLI），它使你能够与集群交互并查看其运行状态。到目前为止，你只运行了构成集群的最基本服务。现在是时候在集群上部署一些应用了，还有什么比一个托管网页的简单\
+  \ HTTP 服务器更好的选择呢？为此，我选择了一个基于 Apache 的 HTTP 服务器。\n\n**注意：** 如果你已经在云上托管了一个 K8s 集群，那也是可行的，因为本质上它们是一样的。\n\
+  \n现在，让我们进入本书最酷且有趣的部分：开始在 Kubernetes 上运行东西，并与之互动。你将慢慢起步，先创建小的独立应用，然后将其连接起来，最后达到一个阶段：每个应用都是一个运行着、用于完成特定任务的小型微服务。\n\
+  \n## 创建 Apache HTTP 服务器\n\nApache HTTP 服务器是一个基于 HTTP 协议的开源服务器。它是一个非常简单但功能强大的应用，可以作为网站运行的引擎。图\
+  \ 2-1 展示了 HTTP 服务器的基本视图。\n\n![]（images/511560_1_En_2_Chapter/511560_1_En_2_Fig1_HTML.jpg）\n\
+  \n一幅服务器概览的插图。不同的浏览器，如 Chrome、Internet Explorer、Firefox 和 Oracle，通过 HTTP 连接到 HTTP\
+  \ 服务器。流量在 HTTP 连接中传输。\n\n**图 2-1** HTTP 服务器概览\n\n在开始之前，让我们遵循你已经学过的关于容器及其在 K8s 上运行的流程。该流程可总结如下。\n\
+  \n* **容器镜像**用于运行容器（它是什么，以及如何获取它）。\n* **CRE** 是*容器运行时环境*的缩写；它是容器驱动程序。\n* **COE**\
+  \ 是*容器编排引擎*的缩写：它管理着成千上万的容器。\n\nApache HTTP 服务器是开源的，不属于任何组织；因此，它可以免费获取，并可以从 Docker\
+  \ Hub（[`https://hub.docker.com`]（https://hub.docker.com））下载，这是 Docker 组织提供的公共仓库，你可以从中获取所有流行的镜像。然而，组织通常避免从\
+  \ Docker Hub 拉取镜像，因为他们有自己的私有仓库。私有仓库充当镜像的存储库，这些镜像包含工程团队开发的应用。\n\n请注意，你不能完全信任从 Docker\
+  \ Hub 下载的镜像，因为任何人都可以创建账号并发布自己的镜像。要了解正在下载的是哪个镜像，请始终记住查看以下命令。\n\n* `docker pull funfact`\
+  \ 命令从 Docker Hub 拉取镜像。它会找到一个名为 `funfact` 的镜像。该镜像是官方镜像，因为其前面没有任何用户名。因此，你可以完全信任此镜像。\n\
+  * `docker pull Mario/funfact` 命令从 Docker Hub 拉取镜像，它会找到一个名为 `Mario/funfact` 的镜像。该镜像*不是*官方镜像，因为它是由\
+  \ Mario 用户账号创建的，只有在你信任该用户时才应下载。\n* `docker pull myplace.registry.com/funfact` 命令从第三方仓库\
+  \ `myplace.registry.com` 拉取镜像。只有当你了解此仓库时才应下载该镜像。大多数私有仓库是锁定的，只有授权用户才能从中下载/上传镜像。\n\
+  \n![]（images/511560_1_En_2_Chapter/511560_1_En_2_Fig2_HTML.jpg）\n\n一幅展示 Docker 镜像中不同关系的插图。Docker\
+  \ Hub 与包含本地 MC 的节点 1 双向连接。节点 1 与包含私有 Docker 仓库的节点 2 双向连接。\n\n**图 2-2** Docker 镜像\n\
+  \n本书主要使用官方公共镜像，并将 Docker Hub 作为镜像的存储库。HTTP 服务器的官方镜像名称是 `HTTPD`，因此拉取 Docker 镜像的命令是\
+  \ `docker pull httpd:2.4.46`。这里需要注意一件事：标签，它其实只是镜像的版本。由于你在冒号后指定了 `2.4.46`，因此此镜像的版本就是\
+  \ `2.4.46`。这对应了其中服务器的版本。\n\n你应该会得到类似这样的输出。如果你收到类似 *manifest not found* 的信息，则表示该镜像已不复存在，你可以尝试其他版本。即使你不指定任何版本，直接运行\
+  \ `docker pull httpd`，它也能工作，因为会从名为 `latest` 的默认标签拉取镜像。输出类似于图 2-3。\n\n![]（images/511560_1_En_2_Chapter/511560_1_En_2_Fig3_HTML.jpg）\n\
+  \n一组用于运行 docker pull 程序的命令的显示。\n\n**图 2-3** Docker pull\n\n\n\n你已拥有在你的系统上运行所需软件的镜像。代码已存放在你的机器上，等待执行。\n\
+  \n**注意**\n\n如果在拉取镜像时，你的系统崩溃或网络中断会怎样？命令会失败，但当你重新联网后再次运行该命令时，它会重新拉取整个镜像吗？这个问题的答案是：一个镜像由多个层组成，每个层都是一个独立的镜像，拥有自己的摘要和\
+  \ sha256 签名。当再次执行命令时，只会下载剩余的层/镜像。这是 Docker 最强大的特性之一。\n\n请记住，K8s 是一个管理器，而 Docker\
+  \ 是 CRE 所支持的 K8s 运行时之一。你在这里执行的步骤有助于理解 K8s 的工作原理，但在实际环境中并非必需。了解了这一点，让我们看看如果通过 Docker\
+  \ 手动启动容器会发生什么。要启动容器，请运行 `docker run -it --rm httpd:2.4.46`，如图 2-4 所示。\n\n![](img/511560_1_En_2_Fig4_HTML.jpg)\n\
+  \n*图 2-4* Docker run\n\n如果你看到了类似于图 2-3 的内容，那么恭喜你，你已经成功启动了本书中的第一个容器。尽管它没有做太多事情，但这没关系。运行该命令可能还会控制你的终端。要收回控制权，请按下\
+  \ `Ctrl+C`，它就会优雅地退出并释放控制。`-it` 参数意味着容器的标准输入是你的键盘。另一方面，`-rm` 指的是在容器终止后将其移除（垃圾清理）。\n\
+  \n由于你不再需要该镜像，请通过 `docker rmi` 命令将其移除，如图 2-5 所示。\n\n![](img/511560_1_En_2_Fig5_HTML.jpg)\n\
+  \n*图 2-5* Docker rmi\n\n下面总结一下这些步骤。\n\n1.  确定要为 HTTPD 拉取的镜像名称。\n2.  从 Docker Hub\
+  \ 拉取镜像。\n3.  为该镜像创建一个容器。\n4.  终止容器。\n5.  由于不再需要，移除该镜像。\n\n哇，你在这里做了很多工作。拍拍自己的肩膀吧。:)\
+  \ 现在，让冠军 K8s 登场，用一个命令为你完成所有工作，抢尽风头。在 Kubernetes 上创建 HTTPD 容器/ Pod 的命令是 `kubectl\
+  \ run my apache --image=httpd:2.4.46`。\n\n一旦你运行此命令，你应该会看到类似 `Pod myapache created`\
+  \ 的信息。在进一步学习之前，让我们了解一下什么是 Pod，以及它与容器的区别。Pod 本质上是一组志同道合的容器的集合。容器内运行的进程有时可能需要一些帮助，可能是在其整个生命周期内，也可能是在其启动时。此外，可能会出现多个进程需要彼此紧邻并像在同一个主机上一样进行通信的情况。你可以将多个服务打包到一个\
+  \ Pod 中，每个服务在其自己的容器中运行，以提供此类功能。在不同容器内运行的每个服务都可以通过 localhost 进行通信。这难道不棒吗？\n\n现在，让我们转到检查\
+  \ Pod 状态的部分。要获取状态，请运行 `kubectl get pods myapache` 命令。你应该会得到类似于图 2-6 的输出。\n\n![](img/511560_1_En_2_Fig6_HTML.jpg)\n\
+  \n*图 2-6* 获取 Pod 状态\n\n**注意**\n\n如果你是 Kubernetes 新手，我建议你通读一下记录了 K8s 中所有常用命令的速查表。你可以在\
+  \ [`https://kubernetes.io/docs/reference/kubectl/cheatsheet/`](https://kubernetes.io/docs/reference/kubectl/cheatsheet/)\
+  \ 找到它。\n\n此命令的输出会告诉你 Pod 的简要状态。大多数输出不言自明。`RESTARTS` 列显示的是 Pod 到目前为止的重启次数。`AGE` 列表示\
+  \ Pod 创建以来经过的时间。让我们进入更详细的环节，通过 `kubectl describe pod myapache` 命令查看更多 Pod 的详细信息。你应该会看到类似于图\
+  \ 2-7（仅最后一部分）的输出。\n\n![](img/511560_1_En_2_Fig7_HTML.jpg)\n\n*图 2-7* 描述 Pod\n\n\
+  输出的其他部分将在本书后面介绍，但现在，我们关注最后一部分，它为你提供了 Pod 的事件。总结这些事件，K8s 执行了你之前手动执行的操作：选择一个运行 Pod\
+  \ 的节点，从 Docker Hub 拉取镜像，并启动容器。\n\n现在，让我们访问服务并检查它是否正常工作。让我们使用端口转发技术来访问 Pod。请注意，这种访问\
+  \ Pod 内运行服务的方式仅用于开发目的，不应用于生产环境。K8s 使用端口转发技术将所有来自 localhost（你的机器）的流量转发到容器。尝试运行 `kubectl\
+  \ port-forward myapache 8080:80` 命令，该命令会将所有来自你机器 8080 端口的流量转发到容器的 80 端口。打开你的浏览器并尝试访问服务器。你应该会看到类似于图\
+  \ 2-8 的输出。\n\n![](img/511560_1_En_2_Fig8_HTML.jpg)\n\n*图 2-8* Apache 服务器\n\n如果你看到了类似于图\
+  \ 2-7 的内容，恭喜你，你已成功访问了服务器。返回终端并按下 `Ctrl+C` 以优雅地退出 `kubectl` 的端口转发工具。最后，使用 `kubectl\
+  \ delete pod myapache` 删除你为本次练习创建的 Pod。\n\n\n\n## 创建一个基于 Java Tomcat WAR 的服务器\n\n\
+  现在你已经了解了 Kubernetes 如何创建一个 Pod，以及创建 Pod 所需执行的任务。K8s 为了让 Pod 进入运行状态而执行的任务对于理解至关重要，因为它们有助于调试\
+  \ Pod 可能崩溃且无法启动的场景。当你继续创建其他服务时，可以跳过之前通过 Docker 命令手动执行的步骤，因为这些仅用于学习目的，并非必需。\n\nTomcat\
+  \ 是另一种流行的 Java 应用服务器。它运行一个 Java 虚拟机（JVM），并提供基于 Java 的 Web 应用的渲染功能。与 HTTPD 一样，它的镜像可以在\
+  \ Docker Hub 上获得。本练习使用 `tomcat:10-jdk15` 镜像。让我们通过 `kubectl run mycat --image=tomcat:10-jdk15`\
+  \ 命令在 K8s 集群上部署一个 Tomcat 服务器。命令执行后，K8s 会使用命令中指定的镜像创建一个 Pod。\n\n根据网速的不同，Pod 可能需要一些时间才能进入运行状态，因为拉取镜像需要时间。如果你使用\
+  \ `kubectl get pods mycat`，可能会看到 `ContainerCreating` 状态，这意味着容器尚未启动。\n\n如果你好奇 K8s\
+  \ 正在做什么，可以尝试运行 `kubectl get events` 命令。由于这是一个全局范围的命令，你会获得大量信息，但目前请只关注输出底部看到的信息。你应该会看到类似于图\
+  \ 2-9 的内容。\n\n![](img/511560_1_En_2_Fig9_HTML.jpg)\n\n显示 Kubernetes 事件命令的屏幕。\n\n\
+  **图 2-9** Kubernetes 事件\n\n那么现在，根据这个输出，可以非常清楚地了解 K8s 当前正在做什么，以及每个步骤具体花费了多长时间。现在让我们让这个练习变得有趣一些。在上一个练习中，你运行了一个\
+  \ HTTPD 服务器，但并没有在上面托管任何内容，所以对于 Tomcat，让我们添加一个包含示例 Web 应用的 WAR（Web 应用归档）文件。你可以在 [`https://tomcat.apache.org/tomcat-7.0-doc/appdev/sample/sample.war`](https://tomcat.apache.org/tomcat-7.0-doc/appdev/sample/sample.war)\
+  \ 获取示例 WAR 文件。\n\n你可以下载 WAR 文件并将其放在本地机器的某个位置。请记下 WAR 文件在你机器上的存放位置。在继续之前，让我们讨论几个事情。\n\
+  \n1.  运行 Pod 的镜像是 Tomcat 服务器的原始镜像，不包含示例 WAR 应用。\n2.  你希望在此用例中，WAR 示例应用存在于容器内部。如何实现？\n\
+  \n解决这个问题的一种方法是创建一个包含 Tomcat 和示例应用 WAR 文件的新镜像。但如果需要更改 WAR 文件，或者你想在 Tomcat 上托管另一个应用（WAR\
+  \ 文件），那该怎么办？那时你需要再创建一个包含那个 WAR 文件的新镜像。显然，这种方法不具备可扩展性。\n\n为了解决这个问题，你可以利用 Kubernetes\
+  \ 中的卷（Volumes）概念。使用卷，你可以将所需的文件挂载到 Pod 上。这种方法将容器镜像与特定的应用文件解耦，因为镜像是标准的 Tomcat 服务器，而应用文件则通过卷挂载成为容器的一部分。\n\
+  \n让我们在 K8s 中创建一个卷，然后将其与 Pod 关联。首先，你必须在 K8s 中创建一个持久卷（PersistentVolume）。你可以通过一个类似如下的\
+  \ YAML 文件来做到这一点。\n\n```\napiVersion: v1\nkind: PersistentVolume\nmetadata:\n  name:\
+  \ local-vol\n  labels:\n    type: local\nspec:\n  storageClassName: manual\n  capacity:\n\
+  \    storage: 10Gi\n  accessModes:\n    - ReadWriteOnce\n  hostPath:\n    path:\
+  \ \"\"\n```\n\n这里你正在创建一个具有 `hostPath` 的持久卷（PV）。请注意，在测试和开发场景中，允许使用 `hostPath`，但它不适合用于生产环境。随着学习的深入，我也会解释\
+  \ PV 的来源。在 `path` 键中，值应该是你想要挂载的系统路径。现在运行 `kubectl create -f PV.yaml` 命令，其中 `PV.yaml`\
+  \ 是 YAML 文件的名称。PV 创建完成后，让我们创建一个声明（Claim）你刚刚创建的 PV 的持久卷声明（PersistentVolumeClaim）。\n\
+  \n这是一个 PVC YAML 示例。\n\n```\napiVersion: v1\nkind: PersistentVolumeClaim\nmetadata:\n\
+  \  name: local-pv-claim\nspec:\n  storageClassName: manual\n  accessModes:\n   \
+  \ - ReadWriteOnce\n  resources:\n    requests:\n      storage: 3Gi\n```\n\n如果你仔细观察，会发现\
+  \ PVC 中无需任何修改。你可以直接复制并创建它。K8s 负责寻找一个满足此 PVC 要求的 PV。这是通过匹配 `storageClassName` 字段来完成的。你可以通过\
+  \ `kubectl create -f PVC.yaml` 命令来创建此 PVC，其中 `PVC.yaml` 是包含相同内容的文件名。让我们检查一下新创建的\
+  \ PV 和 PVC 的状态。\n\n![](img/511560_1_En_2_Fig10_HTML.jpg)\n\n显示持久卷内容的屏幕。内容为名称、容量、访问模式、回收策略、状态、声明、存储类、原因和存在时间。\n\
+  \n**图 2-10** 持久卷\n\n*   `kubectl get PV local-vol`：在这段代码片段中，注意 STATUS 列的值为 Bound，这意味着某个\
+  \ PVC 已经声明了该 PV。图 2-10 展示了这一点。\n\n![](img/511560_1_En_2_Fig11_HTML.jpg)\n\n显示持久卷声明内容的屏幕。内容为名称、状态、卷、容量、访问模式、存储类和存在时间。这些内容的值分别是：local-pv-claim、Bound、local-vol、10Gi、RWO、manual\
+  \ 和 7m15s。\n\n**图 2-11** 持久卷声明\n\n*   `kubectl get PVC local-pv-claim`：在这段代码片段中，注意\
+  \ VOLUME 列的值为 `local-vol`，这表明 K8s 能够通过 STORAGECLASS 字段在 PV 和 PVC 之间建立链接。图 2-11 展示了这一点。\n\
+  \n你已经完成了为 K8s 集群设置一个指向本地系统 `hostPath` 的卷。让我们尝试将它挂载到你之前创建的 Tomcat Pod 上；但首先你必须学习另一个概念。使用\
+  \ YAML 文件来创建 Pod，就像你之前通过 YAML 文件（而非命令）创建 PV 和 PVC 一样。虽然使用命令听起来不错，但试想一下，当一个应用需要安装到数百个\
+  \ K8s 集群上时，每个集群上运行的应用都有不同的值和环境变量。那么，你将为每个环境创建不同的命令集，这就成了一个可扩展性问题。\n\n为了克服这个问题，你可以创建一组\
+  \ YAML 文件和一个利用 `sed` 和 `awk` 命令强大功能的脚本。这种组合可以根据环境在 YAML 文件中更改值。这样，你的部署系统再次变得可扩展。自己开发这样的模板系统是一种方法，另一种方法是使用另一个强大的工具，叫做\
+  \ Helm。\n\nHelm 是一个开源工具，它将应用 YAML 以图表的形式存储，这些图表的值在应用部署时提供。Helm 仓库包含大量图表，每个图表代表一个可以部署在\
+  \ Kubernetes 集群上的应用。Helm 自带自己的 CLI，其用法与 `kubectl` 非常相似。\n\n\n\nKubernetes 生态系统接受通过基于\
+  \ YAML 的文件来部署对象（如 Pod）。这些 YAML 文件是声明式的，部署实体（可以是 CI（持续集成）系统或工程师）在其中提供要部署的应用程序以及支持部署的其他必要参数。\n\
+  \nYAML 可以被模板化并具有可扩展性，提供给变量的值可以被解耦，并通过诸如`sed`或`awk`之类的字符串操作工具注入。你可以自由地为自定义应用程序维护\
+  \ YAML 文件，或为其创建 Helm Chart，并使用 Helm 框架进行模板化。\n\n**注意**：本章开头创建了一个示例 Tomcat Pod。在通过\
+  \ YAML 创建 Pod 之前，请使用`kubectl delete pod mycat`命令删除现有的 Pod。\n\n通过了解 YAML 在 K8s 生态系统中的使用方式，让我们为带有\
+  \ PVC 挂载的 Tomcat Pod 创建一个 YAML。\n\n```\napiVersion: v1\nkind: Pod\nmetadata:\n \
+  \ name: mycat\nspec:\n  volumes:\n  - name: war-files\n    persistentVolumeClaim:\n\
+  \      claimName: local-pv-claim\n  containers:\n  - name: mycat\n    image: tomcat:10-jdk15\n\
+  \    ports:\n    - containerPort: 8080\n      name: \"tomcat-server\"\n    volumeMounts:\n\
+  \    - mountPath: \"/usr/local/tomcat/webapps\"\n      name: war-files\n```\n\n\
+  以下描述了每个字段。\n\n- `apiVersion` 是找到此对象（Pod）所使用的 Kubernetes API 版本。\n- `kind` 是提供详细信息的对象类型。本例中为\
+  \ Pod。\n- `metadata` 包含诸如 Pod 名称等详细信息。它还可以包含 Pod 应在的命名空间（思考一下什么是命名空间）。这将在本书后面出现，所以现在不必担心这部分。:)\n\
+  - `spec` 是“实打实”的部分，描述了 Pod 的规格。`containers`部分必不可少，并且由于你想要挂载卷，因此也有该部分。\n    - `volumes`\
+  \ 包含需用作卷的 PVC 的详细信息。\n- `containers` 包含诸如创建容器所需的镜像名称等详细信息。`ports`部分指明了需要暴露哪个容器端口（Tomcat\
+  \ 运行在 8080 端口）。`volumeMounts`部分引用了你在`volumes`部分（第 4.a 点）定义的卷名称，而`mountPath`则指明了卷在容器内的挂载路径。由于\
+  \ Tomcat 从`/usr/local/tomcat/webapps`读取 WAR 文件，因此我们将卷挂载到了该目录。\n\n现在你已经了解了 Tomcat\
+  \ Pod 的 YAML，并且由于 PV 和 PVC 已在集群上创建好，让我们运行`kubectl create -f pod.yaml`命令，其中`pod.yaml`包含了\
+  \ Pod 的规格。\n\n将你之前下载的示例 WAR 应用程序复制到本地系统目录。请记住，此目录作为卷挂载到了容器上。一旦 Pod 状态显示为“运行中”，你就可以看到一切正常运作。让我们使用端口转发，通过`kubectl\
+  \ port-forward mycat 8080:8080`命令访问本地主机的 Tomcat 服务器。打开浏览器并输入`http://127.0.0.1:8080/sample/`。你应该会看到类似于图\
+  \ [2-12]（#511560_1_En_2_Chapter.xhtml#Fig12）的内容。\n\n![](img/511560_1_En_2_Fig12_HTML.jpg)\n\
+  \n一个显示 Tomcat 服务器的屏幕。显示的内容如下：Sample Hello World 应用程序。这是用于演示源代码的示例应用程序的主页。下面提供了用于执行\
+  \ JSP 页面和 Servlet 的链接。\n\n**图 2-12** 在 Tomcat 上运行的示例应用程序\n\n恭喜！你已经成功在运行于 K8s 的 Tomcat\
+  \ 服务器上托管了一个示例应用程序。\n\n可以认为，你现在已经知道如何在 Kubernetes 集群上部署应用程序，以及如何使用持久卷的概念为应用程序挂载卷。但是，当工作负载以容器形式运行时，不同的工作负载通常希望在彼此之间发送和接收信息。在原生编程语言中，这被称为进程间通信（IPC），即一个进程从另一个进程获取信息。与此类似，在容器世界中，当每个容器代表一个微服务时，它们可能需要相互通信以共享信息。对于这种情况，有\
+  \ RPC（远程过程调用），调用者发出请求，并从接收者那里得到包含某些数据的响应。gRPC 是一个功能强大、高效、语言无关且快速的 RPC 系统。\n\n\n\n\
+  ## 创建 gRPC 服务器\n\n在创建 gRPC 服务器之前，我们先讨论一下 gRPC 及其与基于 REST 的服务器的不同之处。gRPC 基于 proto\
+  \ 概念工作，用户必须创建一个文件来描述 RPC 以及 RPC 所需的输入和输出消息。\n\n可以把它看作是 RPC 开发者描述 RPC 名称和属性的蓝图。一旦开发者创建了\
+  \ proto 文件，protoc 编译器就可以用任何所需语言生成客户端和服务器。关于 RPC，可以总结如下几点：\n\n-   它与编程语言无关。\n-  \
+  \ 它抽象了代码生成过程，因为客户端/服务器是自动生成的。\n-   proto 文件是人类可读的，注释可以使其更加友好。\n\n客户端可以是 Python 库，服务器可以是\
+  \ Golang。gRPC 运行在 HTTP2 上，支持 TLS 进行安全通信，速度比 REST 快八倍。数据格式不是 JSON，而是协议缓冲区，它会转换为开发者在\
+  \ proto 中定义的消息。无论开发者为 RPC 创建何种消息，协议缓冲区都会相应地序列化/反序列化。此系统的一个缺点是，服务器无法通过像 `CURL` 这样的工具进行测试（而\
+  \ REST 服务器可以）。gRPC 服务器始终需要客户端库才能与之通信。图 2-13 概览了 gRPC。\n\n![](img/511560_1_En_2_Fig13_HTML.jpg)\n\
+  \ngRPC 概览示意图。公共的 proto 文件通过 protoc 生成两组自动生成的客户端库。Python gRPC 客户端通过请求 protobuf 消息连接到\
+  \ Go gRPC 服务器，从服务器到客户端的连接通过响应 protobuf 消息发生。\n\n**图 2-13** gRPC 概览\n\n了解了这些概念之后，让我们尝试创建一个基础的\
+  \ gRPC 服务器，其中包含一个 RPC，当客户端调用它时，该 RPC 会返回一条 \"Hello world\" 消息。此完整示例可从 GitHub 仓库克隆，地址为\
+  \ [`https://github.com/prateek2408/BookExamples/tree/main/gRPC`](https://github.com/prateek2408/BookExamples/tree/main/gRPC)。\n\
+  \n由于 proto 是一切的基础，让我们尝试创建一个包含以下内容的 proto 文件：\n\n```\nsyntax = \"proto3\";\npackage\
+  \ myfirstrpc;\n// 一个包含所有 RPC 的示例服务。\nService MyService{\n// RPC 的定义。\nrpc MyFunc()\
+  \ returns (StringMessage) {}\n// RPC 被调用时返回的消息。\nmessage StringMessage {\nstring\
+  \  reply = 1;\n}\n```\n\n这个 proto 很简单：创建一个服务。在该服务内部，创建一个名为 `MyFunc` 的 RPC，它不接受任何输入。当被调用时，它会返回一个\
+  \ `StringMessage`。\n\nproto 部分完成后，让我们为其创建一个服务器。对于服务器，我们使用 Golang。请记住使用 `protoc 编译器`将此\
+  \ proto 转换为 Golang 代码。由于本书专注于云实践，我们不浪费时间安装 protoc 及其依赖项。相反，我们使用一个已为您安装好所有内容的 Docker\
+  \ 镜像。假设在您的 `PWD`（当前工作目录）中有一个名为 `hello-world.proto` 的 proto 文件。`PWD` 是终端中的一个特殊环境变量。它包含用户当前指向的目录的绝对路径。运行以下命令：\n\
+  \n```\ndocker run -it --rm -v $PWD:/opt/helloworld -w /opt/helloworld prateek2408/protoc-go\n\
+  ```\n\n该镜像来自 Docker Hub，位于我的用户名下。如果您好奇此镜像包含什么，请前往 [`https://github.com/prateek2408/DockerImages/blob/main/protoc-go/Dockerfile`](https://github.com/prateek2408/DockerImages/blob/main/protoc-go/Dockerfile)\
+  \ 查看详情。运行此命令后，您会进入容器，您的 proto 文件会被挂载到 `/opt/` 目录。运行以下命令为 `hello-world.proto` 生成\
+  \ Go 库：\n\n```\nprotoc --go_out=. --go_opt=paths=source_relative --go-grpc_out=.\
+  \  hello-world.proto\n```\n\n此命令只需几秒钟；完成后，您会看到目录中创建了许多文件。protoc 部分已完成，您可以安全地关闭容器并通过输入\
+  \ `exit` 返回。\n\n![](img/511560_1_En_2_Fig14_HTML.jpg)\n\n协议缓冲区输出的命令内容展示。\n\n**图\
+  \ 2-14** 协议缓冲区输出\n\n图 2-14 显示创建的文件都包含相似的字符串 `pb`，它代表 *protocol buffer（协议缓冲区）*。\n\
+  \n在继续之前，关于 proto 有一件事需要注意：它并非与 gRPC 绑定。协议缓冲区可用于所有支持它的应用程序，gRPC 只是其中之一。这就是为什么您添加了包含\
+  \ gRPC 的标志，以告诉 protoc 生成特定的 gRPC 库。\n\n现在您已完成自动代码生成部分。让我们编写一个 `main.go` 文件来调用 gRPC\
+  \ 服务器并启动它。您可以从 GitHub 仓库获取 `main.go` 文件，地址为 [`https://github.com/prateek2408/BookExamples/blob/main/gRPC/server/main.go`](https://github.com/prateek2408/BookExamples/blob/main/gRPC/server/main.go)。\n\
+  \n这是一个基础示例，您尝试通过 protoc 创建的文件调用 gRPC 服务器，并在 2408 端口以不安全的方式启动它。如果您有 SSL 证书，则可以创建一个支持\
+  \ SSL 的 gRPC 服务器。现在让我们看看能否运行您创建的服务器。一个 Docker 镜像构建了 Go 代码。我们来运行它：\n\n```\ndocker\
+  \ run -it --rm -v $PWD:/opt/myrpc -w /opt/myrpc golang bash\n```\n\n由于您再次位于 Docker\
+  \ 容器 shell 中，让我们通过 `go build -o myserver server/main.go` 命令构建应用程序。命令完成后，您会在目录中获得一个名为\
+  \ `myserver` 的二进制文件。尝试通过 `./myserver` 执行它，看看是否工作。如果一切顺利，您会看到类似图 2-15 的内容。\n\n![](img/511560_1_En_2_Fig15_HTML.jpg)\n\
+  \nGolang 服务器的命令和内容展示。\n\n**图 2-15** Golang 服务器\n\n恭喜，您的服务器已经启动并运行。按 `Ctrl+C` 终止它，然后退出容器\
+  \ shell 并返回您的系统环境。您已经拥有了一个由 proto 创建的 gRPC 服务器。左侧部分展示了如何将其打包并在 K8s 中作为容器运行。现在是时候构建一个镜像了，为此，您需要创建一个\
+  \ Docker 实用程序能够理解的 Dockerfile。\n\n以下是 Dockerfile 的内容：\n\n```\nFROM golang\nADD .\
+  \ /opt/myrpc\nWORKDIR /opt/myrpc\nRUN  go build -o myserver server/main.go\nFROM\
+  \ ubuntu\nWORKDIR /myrpc/\nCOPY  --from=0 /opt/myrpc/myserver .\nEXPOSE 2408\nCMD\
+  \ [\"./myserver\"]\n```\n\n注意这里做了什么。它在 Dockerfile 中使用了多阶段构建。多阶段构建是一个过程，您在其中创建一个临时容器来构建您的项目。在此案例中，二进制文件是最终生成的产物。Golang\
+  \ 是一种低级编程语言，运行应用程序只需要二进制文件，而不需要源代码。这个临时 Docker 容器正在执行您之前手动构建二进制文件时所做的工作。\n\n一旦二进制文件构建完成，使用一个非常小且不包含其他任何内容的\
+  \ Ubuntu 镜像来承载该二进制文件。通过 `docker build -t myrpc -f Dockerfile` 命令构建此镜像。\n\n默认情况下，`docker\
+  \ build` 会在您的目录中搜索名为 `Dockerfile` 的文件。如果您的文件名不同，可以通过 `-f` 命令行参数指定它。指定文件名以确定构建镜像时使用的是哪个文件，这是一个好习惯。\n\
+  \n构建镜像可能需要一些时间。完成后，运行 `docker images` 命令，您应该能够看到如图 2-16 所示的镜像。\n\n![](img/511560_1_En_2_Fig16_HTML.jpg)\n\
+  \nDocker 镜像的展示。文本分成四组，如下所示：`myrpc`，`latest`，`2d8444f980e8` 和 `5`。\n\n**图 2-16**\
+  \ Docker 镜像\n\n\n\n如果你能够看到图 2-16 中所示的图片，那么恭喜你终于成功了。你已经亲手从零开始创建了本书中的第一个应用，并将其打包为\
+  \ Docker 容器。验证镜像总是一个好习惯，让我们通过 `docker run -d --name mycon myrpc` 命令来运行该镜像。这将在分离模式下创建一个容器，因此控制台会立即交还给你。让我们通过运行\
+  \ `docker logs mycon` 命令来查看容器的日志。你应该会看到类似于图 2-17 所示的日志。\n\n![](img/511560_1_En_2_Fig17_HTML.jpg)\n\
+  \nDocker 容器的显示。内容为：`root@dummy-machine:$ docker logs mycon`，gRPC 服务器在端口 `2408` 上启动。\n\
+  \n**图 2-17** Docker 容器\n\n这表明 gRPC 服务器已经在容器中启动并运行。由于验证已完成，让我们通过 `docker rm -f mycon`\
+  \ 命令删除容器。所有验证都已完成。接下来，让我们进入最核心的部分：将其作为 Pod 在 K8s 中运行。\n\n开始为其创建 YAML。该 YAML 可以在\
+  \ [`https://github.com/prateek2408/BookExamples/tree/main/gRPC/pod.yaml`](https://github.com/prateek2408/BookExamples/tree/main/gRPC/pod.yaml)\
+  \ 找到。\n\n在创建 Pod 之前，你应该做的第一件事是进行预演（dry run）。预演是一个模拟创建对象整个流程的过程，目的是确保 YAML 没有问题。在\
+  \ K8s 中创建对象之前进行预演是一个好习惯。要执行预演，只需在命令中添加 `--dry-run=client`，使其看起来像这样：`kubectl create\
+  \ --dry-run=client -f pod.yaml`。\n\n![](img/511560_1_En_2_Fig18_HTML.jpg)\n\n预演的部分截图。截图由多行代码组成。在第一条注释\
+  \ `cat pod.yaml` 之后（该注释列出了应用版本和元数据），显示了预演的命令行。命令如下：`kubectl create --dry-run=client\
+  \ -f pod.yaml`，输出为 `pod/myrpc created (dry run)`。\n\n**图 2-18** Kubectl 预演（Dry run）\n\
+  \n一切都很标准，但请注意，你已经将镜像拉取策略（`imagePullPolicy`）设置为 `IfNotPresent`。这是因为你指定容器的镜像已在系统上存在，因此\
+  \ K8s 不必在任何注册中心（本例中为 Docker Hub）中搜索该镜像。如果你不更改此设置，K8s 可能会提示在注册中心中未找到该镜像，因为这是你在本地创建的，不会存在于\
+  \ Docker Hub 中。\n\n让我们运行 `kubectl create -f pod.yaml` 命令，让 K8s 为其创建一个 Pod。通过 `kubectl\
+  \ get pods myrpc` 命令验证 Pod 的状态。一旦状态变为 `Running`，你可以通过 `kubectl logs myrpc` 命令查看日志，这些日志与你之前通过\
+  \ Docker 手动创建容器时看到的日志相同。\n\n![](img/511560_1_En_2_Fig19_HTML.jpg)\n\nKubernetes\
+  \ Pod 的部分截图。列标题分别是：`NAME`、`READY`、`STATUS`、`RESTARTS` 和 `AGE`。每列对应的值为：`myrpc`、`1/1`、`Running`、`0`、`16s`。\n\
+  \n**图 2-19** Kubernetes Pods\n\n你现在已经了解了 Docker 和 Kubernetes 及其各自的角色和职责。但旅程尚未结束。客户端还未创建。gRPC\
+  \ 客户端正在向此服务器在端口 `2408` 上发起请求，并收到 `hello-world` 作为响应。因此，我们现在进入客户端创建部分。\n\n要创建客户端，你需要再次使用\
+  \ `protoc`。运行 Docker 容器，并挂载 proto 文件所在的路径。\n\n```\ndocker run -it --rm $PWD:/opt/\
+  \ protoc bash\n```\n\n这一次的区别在于，你需要告诉 `protoc` 二进制文件生成 Python 库，而不是 Golang 库。以下是生成\
+  \ Python gRPC 文件的命令。\n\n```\npython3 -m grpc_tools.protoc -I.  --python_out=. --grpc_python_out=.\
+  \ hello-world.proto\n```\n\n你之前已经创建了许多 `pb` 文件，但这次文件扩展名为 `.py`，表明它们是 Python 文件。让我们创建一个简单的\
+  \ Python 文件，调用生成的客户端库，并将从 RPC 获取的内容打印为输出。一个示例 Python 客户端位于 [`https://github.com/prateek2408/BookExamples/tree/main/gRPC/client/client.py`](https://github.com/prateek2408/BookExamples/tree/main/gRPC/client/client.py)。\n\
+  \n既然你已经知道如何验证，那么我们来创建 `Dockerfile`，用于构建包含 Python gRPC 客户端的镜像。`Dockerfile` 位于 `Dockerbuild-client`\
+  \ 仓库下。通过以下命令为客户端构建 Docker 镜像。\n\n```\ndocker build -t myrpc-client -f Dockerbuild-client\n\
+  ```\n\n镜像已构建完成，接下来我们将其作为 Pod 托管到 K8s 中。让我们为客户端 Pod 创建另一个 YAML。\n\n```\napiVersion:\
+  \ v1\nkind: Pod\nmetadata:\n  name: client\nspec:\n  containers:\n  - name: client\n\
+  \    image: myrpc-client\n    env:\n    - name: SERVER_URL\n      value: \"CLUELESS\"\
+  \n```\n\n请注意 `SERVER_URL` 环境变量，它被设置为 `CLUELESS`，因为你现在还不清楚这里应该设置什么。:）别担心。让我们现在修复这个问题。要修复它，我们需要讨论一下\
+  \ K8s 中 Pod 之间如何进行通信。\n\n在 K8s 中，存在一个称为服务（Service）的概念。服务是你给 Pod 起的一个名称，你可以通过该服务名称从集群内部访问该\
+  \ Pod。每个 K8s 集群中都部署了 Kube-DNS 服务，它能够将服务名称解析为其内部 IP 地址。例如，如果你的服务名称是 `Mario`，那么它可以通过\
+  \ `Mario.svc.kubernetes.cluster.local` 访问。很简洁，对吧！但有一个问题：你从未为 gRPC 服务器 Pod 创建过服务。既然现在你知道了服务，那么让我们来创建一个。你的用例需要用到它。\n\
+  \n```\napiVersion: v1\nkind: Service\nmetadata:\n  name: mycat-service\nspec:\n\
+  \  selector:\n    app: mycat\n  ports:\n  - protocol: TCP\n    port: 80\n    targetPort:\
+  \ 9376\n```\n\n这个 YAML 为你的 Pod 在 K8s 集群中创建了一个服务，K8s 通过匹配标签（Labels）来映射一切。请注意，你已经设置了与服务器\
+  \ Pod 相同的标签，这样 K8s 就能匹配它并将此服务对象附加到该 Pod 上。听起来合理，对吧？让我们通过 `kubectl create -f mycat-service-svc.yaml`\
+  \ 命令创建服务 YAML。然后，运行 `kubectl get svc mycat-service` 查看服务的状态。根据你在 Pod 和服务 YAML 中指定的端口，TCP\
+  \ 协议的 `2408` 端口被暴露，K8s 的职责就是将到达该服务 `2408` 端口的流量路由到相应的容器。\n\n如果你有兴趣了解更多关于 K8s 中服务的信息，请访问\
+  \ [`https://kubernetes.io/docs/concepts/services-networking/service/`](https://kubernetes.io/docs/concepts/services-networking/service/)。\n\
+  \n现在回到 `CLUELESS` 这个问题上，因为你知道这里应该设置什么了。以下是更新后的 YAML。\n\n```\napiVersion: v1\nkind:\
+  \ Pod\nmetadata:\n  name: client\nspec:\n  containers:\n  - name: client\n    image:\
+  \ myrpc-client\n    env:\n    - name: SERVER_URL\n      value: \"mycat-service.svc.kubernetes.cluster.local\"\
+  \n```\n\n直接通过 `kubectl create -f python-hello-world.yaml` 命令创建此 Pod，并通过 `kubectl\
+  \ get pods python-client-hello-world` 命令检查其状态。如果它正在运行，使用 `kubectl logs python-client-hello-world`\
+  \ 命令查看日志。日志应该会显示 RPC 响应，如图 2-20 所示。\n\n![](img/511560_1_En_2_Fig20_HTML.jpg)\n\n\
+  `kubectl logs` 的截图。输出为：`root@dummy-machines:$ kubectl logs python-client-hello-world\
+  \ -- Hey there`。\n\n**图 2-20** kubectl logs\n\n恭喜你，你刚刚亲手用 Golang 创建了一个 gRPC 服务器，用\
+  \ Python 创建了一个客户端，并将它们托管到了你的集群上。你现在已经是个专家了！\n\n\n\n## 为 Kubernetes 创建应用的差异\n\n到目前为止，你已经在\
+  \ Kubernetes 上开发和部署了多个应用程序。如果你留意步骤和流程，就会发现所有应用都大同小异。但这并不意味着始终如此。让我们通过用例策略来理解这一点。在本章的上一节中，你创建了一个\
+  \ Python gRPC 客户端。该客户端一直运行，并每隔 5 秒持续向服务器发送请求。这意味着客户端持续要求从服务器获取结果。如果 Python 客户端只需要调用服务器一次，那会怎样呢？\n\
+  \n在 K8s 中，每个实体都被视为一个对象。Kubernetes 支持多种不同类型的对象。每个 YAML 中的 `Kind` 字段定义了要创建的对象类型。你已学习过的对象包括\
+  \ `Pods`、`Services`、`PV` 和 `PVC`。现在，让我们更深入地进入对象世界，看看有哪些可用对象以及它们的目的。\n\n![](img/511560_1_En_2_Fig21_HTML.png)\n\
+  \n**图 2-21** – 对象\n\n### 对象\n\n*   **Pod**：这是最基本的粒度单位，它可以包含一组需要托管在 K8s 集群上的容器。几乎所有其他对象都间接使用\
+  \ `Pod`，因为它是所有事物的核心。\n*   **Service**：该对象不创建容器，而是创建一个映射，以便通过为指定协议定义的端口上的名称来访问另一个对象。\n\
+  *   **ReplicaSets**：在旧版本的 K8s 中，用户创建 `ReplicationControllers` 来确保运行多个重复的 `Pod`，以处理故障转移并为应用程序提供弹性。`ReplicationControllers`\
+  \ 不再对用户暴露，而是作为 `Deployment` 的一部分。\n*   **Deployment**：该对象位于 `ReplicationController`\
+  \ (`RC`) 之上，用于创建 YAML 中定义的多个 `RC`。`RC` 在内部创建 `Pods`，因此概念仍然相同（即为 `Pod` 中运行的应用程序提供高可用性和弹性）。\n\
+  *   **PersistentVolume (PV)**：你在前面的子章节中创建了 `PV`，用于将主机系统上的路径作为卷挂载到 `Pod`。\n*   **PersistentVolumeClaim\
+  \ (PVC)**：要声明一个 `PV`，你使用 `PVC`，并且无论你在 `storage class` 字段中提供什么值，都会根据该值选择合适的 `PV`。\n\
+  *   **Job**：该对象创建一个 `Pod`，其目标是 `Pod` 内部的服务只需运行一次，类似于一次性任务。\n*   **CronJob**：类似于\
+  \ `Job`，但内置了 Linux cron 系统。它有助于在用户指定运行的时候运行该任务。当你希望每天或每小时调度 `Pod` 运行时，可以考虑使用它。\n\
+  *   **ConfigMap**：所有应用程序都需要一个配置或初始化文件来启动。这些文件包含特定于环境的内容，例如数据库详情、日志级别和应用特定标志。K8s\
+  \ 提供了一个内部系统来将你的应用配置存储在 `ConfigMap` 对象中。\n*   **Secrets**：敏感值应存储在加密系统中。为此，你可以使用 `Secrets`。（加密方式是\
+  \ base64，因此并非十分高级。如果信息高度敏感，建议改用外部 vault 服务。）\n*   **Namespaces**：这个 Kubernetes 对象会隔离为一个软件栈创建的所有对象。你可以使用\
+  \ `Namespaces` 来创建多个环境，例如预发布环境、开发环境和生产环境。你可以使用命名空间来隔离不同的部门。在一个组织中，部门可以是人力资源、行政、财务和研发，每个部门都可以有一个命名空间。可以基于角色访问控制（RBAC）在命名空间级别进行设置。如何使用完全由你决定，但核心概念是将所有相似的对象分组到一个命名空间中。\n\
+  \n所有重要的对象都已列出；如果试图列出所有可用的对象，那将是无穷无尽的列表。请记住，`Pod` 是 K8s 的构建块，因此你可能会在许多对象内部找到 `Pod`。既然你对对象有了一定了解，让我们回到问题陈述（即，是否可以为基于\
+  \ Python 的 gRPC 客户端选择更好的对象）。工程团队已决定，针对 Hello World 应用程序，Python gRPC 客户端只需运行一次，你需要做出更改。让我们创建一个不同类型的对象来满足我们的需求。\n\
+  \n基于你对对象的了解，最合适的是 `Job` 对象，因为它运行一个 `Pod`，其意图是执行一次性任务。让我们对 Python 客户端 YAML 进行如下修改。\n\
+  \n```yaml\napiVersion: v1\nkind: Job\nmetadata:\nname: client\nrestarts: 2\nspec:\n\
+  containers:\n- name: client\nimage: myrpc-client\nenv:\n- name: SERVER_URL\nvalue:\
+  \ \"mycat-service.svc.kubernetes.cluster.local\"\n```\n\n如你所见，对象种类现在已更改为 `Job`。此外，YAML\
+  \ 中的 `RestartCount` 指定了如果对象中指定的 `Pod` 失败，K8s 是否需要重试运行该任务。你将其设置为 6，这意味着如果 `Pod` 在执行期间崩溃，K8s\
+  \ 会重新启动它，但最多六次。之后，它将被标记为失败。另请注意，已经存在一个 `Pod`，因此让我们通过 `kubectl delete -f python-gRPC-client.yaml`\
+  \ 命令删除旧的。最后，通过 `kubectl create -f python-gGRPC-client-job.yaml` 命令创建一个 `Job` 对象。\n\
+  \n![](img/511560_1_En_2_Fig23_HTML.jpg)\n\n**图 2-23** – Pod 概况（运行中）\n\n![](img/511560_1_En_2_Fig22_HTML.jpg)\n\
+  \n**图 2-22** – Job 概况\n\n太棒了，现在全部完成了。通过 `kubectl get jobs python-grpc-client-job`\
+  \ 命令检查状态，你应该会看到类似于图 2-22 的内容。一切正常，因为 job 正处于运行阶段，但尚未完成。请记住，由于 job 内部会创建一个 `Pod`，因此当你使用\
+  \ `kubectl get pods` 时，你会看到该 job 对应的 Pod。但是当系统中有许多 `Pods` 时，如何确保哪个 `Pod` 代表你的 job\
+  \ 呢？让我们来建立映射关系。\n\n要开始将你的 job 与其对应的 `Pod` 进行映射，你必须像遍历树一样遍历系统，请遵循以下步骤。\n\n1.  运行\
+  \ `kubectl describe pod python-grpc-client` 命令。重点关注图 2-24 中显示的部分。\n\n这里显示的是附加到你创建的\
+  \ job 上的 `Pod`。\n\n1.  运行 `kubectl get pod` 命令并查看 `Pod` 的状态。\n\n![](img/511560_1_En_2_Fig24_HTML.jpg)\n\
+  \n**图 2-24** – Job 描述\n\n它正在运行，一切正常。\n\n既然你已经找到了这棵树，并确定了哪个 `Pod` 与该 job 相关联，那么让我们查看日志，看看应用程序在做什么。运行\
+  \ `kubectl logs python-grpc-client-job-4dvtm` 命令，你应该会看到类似于图 2-25 的内容。\n\n![](img/511560_1_En_2_Fig25_HTML.jpg)\n\
+  \n\n\n### Pod 日志与状态管理\n\n#### Pod 日志显示\n\n以下是 `kubectl logs` 命令的输出内容。第一行为 `user@my-machine:kubectl\
+  \ logs python-grpc-client-job-4dvtm`。在此行之后，文本 `Greeter client received: Hey there`\
+  \ 重复了 12 次。\n\n**图 2-25**\n\nPod 日志\n\n#### 问题分析与修复\n\n根据日志信息，客户端正在反复尝试获取响应，导致服务无限运行。回想一下，我们的工程团队要求修改客户端，使其仅获取一次响应。为实现此目标，您已将对象类型从\
+  \ `Pod` 改为 `Job`，但显然仅这样做是不够的。\n\n如果仔细检查代码，您会发现逻辑中存在一个循环，该循环不断尝试连接 `gRPC` 服务器。连接成功后，它会获取响应。该循环位于第\
+  \ 10 行，具体代码请参见 [`https://github.com/prateek2408/BookExamples/blob/main/gRPC/client/client.py#L10`](https://github.com/prateek2408/BookExamples/blob/main/gRPC/client/client.py%2523L10)。在\
+  \ `Pod` 对象中运行此代码完全正常。但对于 `Job` 对象而言，容器应执行指定任务并完成。在这种情况下，代码逻辑存在问题，因为进程会永远运行。为满足要求，您必须执行以下操作：\n\
+  \n1.  修改客户端代码，使其只运行一次，而不是无限循环。\n2.  使用更新后的代码构建镜像。\n\n#### 代码修改\n\n我们将客户端代码修改为如下所示：\n\
+  \n```\nserver_addr = os.getenv(\"SERVER_URL\")\nchannel = grpc.insecure_channel(server_addr)\n\
+  stub = hello_world_pb2_grpc.MyServiceStub(channel)\nresponse = stub.MyFunc(hello_world_pb2_grpc.Request())\n\
+  print(\"Greeter client received: \" + response.message)\n```\n\n您已从代码中移除了 `while`\
+  \ 循环，使客户端仅获取一次响应。现在使用 **`docker build -t <IMAGE_NAME> -f Dockerfile`** 命令构建镜像。\n\
+  \n#### 重新创建 Job\n\n镜像构建完成后，必须删除旧的 `Job` 并重新创建，以便使用最新镜像创建 `Pod`。运行以下命令以新镜像重新创建 `Job`：\n\
+  \n- **`kubectl delete -f PYTHON_CLIENT_JOB_gRPC.yaml`**\n- **`kubectl create -f\
+  \ PYTHON_CLIENT_JOB_gRPC.yaml`**\n\n好的，这确实需要一些操作。现在通过运行 **`kubectl get jobs`** 命令查看\
+  \ `Job` 状态。请注意，`Job` 状态显示为 `finished`，而 `Pod` 显示为 `completed`。现在您已明白，`Pod` 不会再无限运行，并且由于它是一个\
+  \ `Job`，`K8s` 将其标记为已完成。\n\n> **注意**：如果您没有修改代码，这将毫无意义，因为 `Job` 永远不会完成。这不仅仅是您选择何种\
+  \ `K8s` 对象的问题，应用程序本身也需要支持这种对象类型。\n\n#### 开发人员的职责\n\n作为开发人员和云系统设计人员，您必须了解哪些对象适用于哪些类型的应用程序，因为每个对象的工作方式不同。为\
+  \ 24/7 运行的应用程序创建 `Job` 是无用的，而为每天只运行一次的服务创建 `Deployment` 也没有意义。您的职责是架构集群上运行的服务，使一切协调一致。根据应用程序的性质和需求，在\
+  \ `K8s` 中创建适当的对象。\n\n当应用程序运行时，您始终需要考虑：如果它崩溃了会发生什么？应用程序崩溃是不可避免的，重新启动应用程序也必然会发生。开发人员总是以某种方式维护应用程序的状态。它可以是简单的平面文件，应用程序读取该文件以了解当前状态；也可以是数据库。在\
+  \ `K8s` 中，所有应用程序都托管在 `Pod` 中，这引出了另一个讨论问题：`Pod` 的状态是什么？当应用程序 `Pod` 重启时，它会得到相同的 `Pod`\
+  \ 吗？\n\n#### Pod 的状态\n\n默认情况下，`Pod` 及其内部的容器是无状态的。这意味着它们可以重启、崩溃，而没有任何与之关联的状态。此外，当\
+  \ `Pod` 重启时，它会使用相同的镜像创建，但容器 ID 和 IP 会更改。甚至它与其他服务建立的连接也是全新的。因此，如果您正在部署需要在集群中运行多个实例的有状态应用程序，且每个实例都有与之关联的状态，请记住，主机名和\
+  \ IP 等因素在其中起着至关重要的作用。为解决 `Pod` 内运行的应用程序需要状态的问题，`StatefulSets` 对象确保创建的 `Pod` 具有静态主机名，并且其\
+  \ IP 在重启时不会改变。\n\n`StatefulSets` 对象还为 `Pod` 提供身份标识。该标识与 `Pod` 绑定，无论它被（重新）调度到哪个节点。`StatefulSets`\
+  \ 对象的一个典型示例是在 `Kubernetes` 上以高可用性模式运行数据库软件系统。让我们看一下 `MySQL` 数据库，您希望创建多个数据库副本以实现高可用。由于是数据库，当您访问它时，需要一个主节点/副本提供输出，而所有其他副本之间进行数据同步。这可以通过使用\
+  \ `StatefulSets` 对象来实现。\n\n首先，我们先不使用 `StatefulSets` 对象来部署，看看效果如何。图 2-26 展示了未使用 `StatefulSets`\
+  \ 部署的 `MySQL` 集群。\n\n![](img/511560_1_En_2_Fig26_HTML.jpg)\n\n在 `Kubernetes` 中不同\
+  \ `MySQL` 的示意图。`Kubernetes` 服务分支为 `Pod abc`、`Pod def`、`Pod ghi`、`Pod xyz`。第一个和第三个\
+  \ `Pod` 属于同一类别，第二个和第四个 `Pod` 属于另一类别。\n\n**图 2-26**\n\n`MySQL` 在 `Kubernetes` 中\n\
+  \n这会创建一个 `MySQL` 的 `Deployment` 和一个用于访问该 `Deployment` 的 `Service`。最后，您将副本数增加到四个，以实现数据库的高可用。为了使应用程序以集群方式工作，每个实例都应能够唯一标识其他实例。但在这种情况下这是不可能的，因为如果\
+  \ `Pod-abc` 挂了，它会以不同的随机 ID 重新创建，例如 `Pod-jkl`。因此，这种 `Deployment` 无法工作。让我们使用 `StatefulSets`\
+  \ 重新创建 `MySQL` 部署，如图 2-27 所示。\n\n![](img/511560_1_En_2_Fig27_HTML.jpg)\n\n在 `Kubernetes`\
+  \ 中不同 `MySQL` 的示意图。`Kubernetes` 服务分支为 `mysql-0`、`mysql-1`、`mysql-3` 和 `mysql-4`。\n\
+  \n**图 2-27**\n\n`MySQL` 在 `Kubernetes` 中（`StatefulSets`）\n\n您会注意到一个显著的不同：现在每个 `Pod`\
+  \ 都有自己唯一的身份标识，并且永不改变。即使在 `Pod` 重启期间，例如 `mysql-0`，主机名也永不改变。`Kubernetes` 的这一特性使得像\
+  \ `MySQL` 这样的应用程序的部署成为可能，因为它们现在可以以集群方式运行。您可能会想，在这种情况下，数据库仍然位于 `Pod` 内部，并且在重启后，身份标识保持不变。那么数据呢？您还可以添加持久卷，并与\
+  \ `Pod` 建立一对一映射。图 2-28 展示了将 `PV` 添加到 `Pod` 的情景。\n\n![](img/511560_1_En_2_Fig28_HTML.jpg)\n\
+  \n在 `Kubernetes` 中不同 `MySQL` 的示意图。`Kubernetes` 服务分支为 `mysql-0` 连接到 `PV0`、`mysql-1`\
+  \ 连接到 `PV1`、`mysql-3` 连接到 `PV2` 和 `mysql-4` 连接到 `PV3`。\n\n**图 2-28**\n\n`MySQL`\
+  \ 在 `Kubernetes` 中（`StatefulSets`，`PVs`）\n\n#### 关键要点\n\n- 如果需要托管多个微服务到 `K8s` 上，那么需要识别每个微服务的性质，确定它们应放置在\
+  \ `K8s` 中的哪个位置，以及使用哪个对象类型。\n\n\n\n*   如果只有一个能完成所有功能的胖二进制文件，K8s 可能无法解决您的用例。在过渡阶段，请考虑创建低级设计（LLD）或高级设计（HLD），将单体应用转换为微服务，以利用\
+  \ K8s 及其潜力。\n\n*   在生产级服务中，微服务始终作为 `Deployment` 对象部署，该对象创建副本并充当 `Pod` 的管理器。\n\n\
+  *   应用需要与系统融合以发挥其全部潜力。开发应用时应始终考虑系统行为。\n\n集群中运行的应用需要被外界访问，这样最终用户才能利用其功能。想象一下，在您的\
+  \ K8s 集群中运行着数千个 `Pod`，但无人可以访问，或者系统没有内置任何方法让用户能够访问到它。这使得整个解决方案毫无用处。讨论 Kubernetes\
+  \ 如何让最终用户能够访问其应用非常重要。\n\n## Ingress Controller\n\n随着您在学习、创建服务以及了解 K8s 中可用对象方面的进步，您对系统越来越有信心，并掌握了关于事物如何运作的相当知识。但在您的学习旅程中，仍有一个关键环节尚未涉及：访问。作为开发者，您可以执行以下操作。\n\
+  \n1.  开发您的微服务。\n2.  构建一个 Docker 镜像。\n3.  部署到您的开发 K8s 集群。\n4.  使用 `port-forward`\
+  \ 工具访问应用来运行/测试它。\n5.  将应用镜像推送到公共或私有仓库。\n\n作为开发者的工作就完成了。\n\n现在让我问您一个问题。在实际场景中，如果\
+  \ K8s 集群上托管了一个 Web UI，它如何通过浏览器从公共世界被访问？您感到困惑，对吧？\n\n有一个我尚未涉及的组件：`ingress` 控制器。`Ingress`\
+  \ 控制器是所有入站流量到达的服务。一旦流量到达，它会根据规则被转发到相应的应用。\n\n![](img/511560_1_En_2_Fig29_HTML.jpg)\n\
+  \n一个 `ingress` 控制器中信息流的流程图。数据从用户流向浏览器，再到 `ingress` 控制器，到 Kubernetes 服务，最后到应用。\n\n\
+  **图 2-29** Ingress 控制器\n\n听起来很简单，对吧？让我们开始创建一个 `ingress` 控制器。我们坚持使用 Nginx `ingress`\
+  \ 控制器，它在这种情况下非常流行且被广泛使用。\n\n### 安装步骤\n\n`Ingress` 控制器基于域来路由流量。当一个 `ingress` 控制器启动时，它会绑定到一个域，比如\
+  \ `*.mario.com`，其中 `mario.com` 是一个域，而您是它的所有者。字段中的 `*` 是一个通配符，表示整个子域。这个通配符（`*`）是\
+  \ `ingress` 控制器的工作范围。因此，如果有一个请求到达 `app1.mario.com`，`ingress` 控制器会处理它。首先，它会检查是否为此地址配置了规则。如果找到规则，它会将流量转发到为\
+  \ `app1.mario.com` 配置的服务；否则，它会返回一个 `404 NOT FOUND` 错误。图 2-30 展示了这个流程。\n\n![](img/511560_1_En_2_Fig30_HTML.jpg)\n\
+  \n来自 `app1.mario.com` 网站的信息流算法图。数据从用户流向浏览器，再到 DNS 条目，到 `ingress` 控制器，到 Kubernetes\
+  \ 服务，最后到应用。\n\n**图 2-30** `app1.mario.com` 的流程\n\n让我们继续在您的集群上安装一个 `ingress` 控制器。本练习使用\
+  \ Nginx `ingress` 控制器，但如果您使用的是托管版本的 Kubernetes（如 GKE、AKS 和 EKS），您可以选择任何其他 `ingress`\
+  \ 控制器。要安装 Nginx `ingress` 控制器，请运行 `kubectl apply -f https://raw.githubusercontent.com/kubernetes/ingress-nginx/controller-v1.1.3/deploy/static/provider/cloud/deploy.yaml`\
+  \ 命令。如果您在 minikube 上运行所有内容，启用 `ingress` 就像运行 `minikube addons enable ingress` 命令一样简单。配置并启动一个\
+  \ `ingress` 控制器可能比较棘手，因为它大致涉及以下事项。\n\n1.  安装 `ingress` 控制器（简单的部分）。\n2.  将 `Controller`\
+  \ 服务对象公开到一个公共 IP（服务类型为负载均衡器）。\n3.  配置控制器以绑定到一个域（例如，`*.mario.com`）。\n4.  配置 DNS 提供商，添加一个条目将域映射到控制器的公共\
+  \ IP（即 `*.mario.com` 映射到 `17.5.7.8`）。\n\n一旦这些步骤完成，您的 `ingress` 控制器就应该启动并运行，准备好用于将外部流量路由到集群上运行的应用。如果您在启动\
+  \ `ingress` 控制器时遇到困难，我建议您坚持使用 minikube，因为它很简单。\n\n### 通过 Ingress 控制器访问应用\n\n安装完成后，根据您的\
+  \ K8s 环境，您会得到 `ingress` 控制器监听的 URL。\n\n既然 `ingress` 控制器作为一个 `Pod` 运行起来了，让我们看看是否可以创建一些规则并访问部署在集群中的应用。还记得您创建过一个\
+  \ Apache 服务器吗？我们在这里使用它。如果您删除了那个 `Pod`，别担心；您可以按照相同的步骤创建一个新的。\n\n假设您的 Apache 服务器正在运行，让我们首先通过以下\
+  \ YAML 为其创建一个服务。\n\n```\napiVersion: v1\nkind: Service\nmetadata:\n  name: apache-svc\n\
+  spec:\n  selector:\n    app: apache\n  ports:\n    - protocol: TCP\n      port:\
+  \ 8080\n      targetPort: 8080\n```\n\n通过 `kubectl create -f apache-svc.yaml` 命令创建服务。然后继续创建\
+  \ `ingress` 规则。以下是其 YAML。\n\n```\napiVersion: networking.k8s.io/v1\nkind: Ingress\n\
+  metadata:\n  name: apache\n  annotations:\n    nginx.ingress.kubernetes.io/rewrite-target:\
+  \ /\nspec:\n  ingressClassName: nginx-example\n  rules:\n  - http:\n      paths:\n\
+  \      - path: /\n        pathType: Prefix\n        backend:\n          service:\n\
+  \            name: apache-svc\n            port:\n              number: 8080\n```\n\
+  \n请注意，在 YAML 中，`ingress` 是一个对象（在 K8s 中，一切皆对象）。一旦创建了这个对象，`ingress` 控制器被告知：所有发往域 `apache.mario.com`\
+  \ 的流量都应被路由到 `apache-svc` 服务。就这样。您已经准备就绪。`Ingress` 控制器持续监听更新，并用新规则更新自身。前往您的浏览器，输入\
+  \ `http://apache.mario.com`。\n\n**注意**\n\n您可能会收到一个警告，因为 SSL 证书是自签名的。在实际场景中，证书由已知的权威机构签名，因此不会出现此警告。\n\
+  \n![](img/511560_1_En_2_Fig31_HTML.jpg)\n\nApache 2 Debian 默认页面的截图。Debian 标志位于标题左侧。它由四个部分组成，每个部分都有文字描述。第一部分标题为“It\
+  \ works!”，第二部分为“Configuration Overview”，第三部分为“Document Roots”，第四部分为“Reporting Problems”。部分文本被高亮强调。配置概述部分包含一个代码块，列出了\
+  \ Apache 2 Web 服务器安装的配置布局。\n\n**图 2-31** 通过 `ingress` 控制器访问 Apache 服务器\n\n万岁，您的应用流量正在从\
+  \ `ingress` 控制器路由到 `Pod`。是不是很酷？现在完全可以说，`ingress` 控制器（Nginx）充当了反向代理的角色。它正等待接收发往集群中所有已配置微服务的流量。它是处理所有入站流量的网关。\n\
+  \n\n\n## 总结\n\n本章主要讲解如何在 Kubernetes 集群上开发应用程序。你学习了如何从零开始启动一切、如何挂载卷、在哪里创建任务以及何时需要部署。本章还解释了入口控制器，演示了在生产级系统中如何访问应用程序，并为你运行在\
+  \ K8s 上的应用程序创建了入口规则。\n\n此前的内容忽略了软件生命周期中一个重要部分：测试。我们往往忽视它，但事实证明，每次向软件添加功能或代码时，都会引入错误。如果应用程序拥有合适的测试系统，且代码覆盖率超过\
+  \ 85%，那么软件中运行时错误的发现概率将大幅降低。你忽视测试的原因如下：\n\n*   测试是重复性的。\n*   编写测试用例很枯燥。\n*   测试耗时，而代码需要尽快合并。\n\
+  *   测试是手动的，且令人疲惫。\n\n原因可能多种多样，取决于工作和项目的性质。但我们必须承认，测试是必要的，并且应该成为软件开发生命周期（SDLC）的一部分。我之所以涵盖测试话题，是为了帮助你理解工程师绝不应忽视测试。由于测试本身就是一个大主题，本书未做展开。不过，在后续章节中会使用像\
+  \ `PyTest` 这样的框架来展示如何将单元测试集成到 CI（持续集成）流水线中，确保所有代码在推送前都经过测试。\n\n"
+- "# 3. CI/CD 系统\n\n在进入 CI/CD 之前，让我们先总结一下目前已学的内容。你从云计算的基础知识开始——它是什么，以及它与 Kubernetes\
+  \ 的联系。你还了解了 Kubernetes 集群的工作原理以及如何与之交互。你已经掌握了容器化、Docker 和镜像的概念，并且知道如何打包一个软件解决方案并在\
+  \ Kubernetes 集群上运行它。\n\n在上一章中，你手动执行了每一步操作，从打包应用程序（成镜像）到在 `K8s` 集群上运行它们。这样做是刻意为之，旨在帮助你更好地理解事情的运作方式。现在，学习自动化所扮演的角色变得至关重要。自动化是管理、运行和扩展大型复杂系统的关键。想象一个场景：有两百个应用程序需要处理。作为一名工程师，你接到的任务是更新\
+  \ Kubernetes 集群上运行的所有工作负载的镜像。手动完成这项任务平均至少需要一天时间。而在现实世界中，可能存在数百万个工作负载。没有自动化，管理这样的系统将变得不可能。CI/CD（持续集成/持续部署）是一种文化或方法，它定义了一套实践，使应用程序能够持续构建、部署和更新。自动化是任何\
+  \ CI/CD 方法的核心。流程中的每一步都通过工具或自动化脚本执行，这使得自动化成为 CI/CD 的灵魂。\n\n![](img/511560_1_En_3_Fig1_HTML.jpg)\n\
+  \n一个系统的架构示意图，其中 `C I` 或 `C D` 流水线分支进入一个 `q e t c d` 缓存容器的 Pod。该缓存容器与服务容器的 Pod 建立双向连接。服务容器又与其他三个\
+  \ Pod（分别为 React 容器、WebSocket 容器和自动设置容器）建立双向连接。\n\n图 3-1\nCI/CD 系统\n\n\n\n## 概述\n\
+  \n传统上，IT（信息技术）团队由开发人员和运维人员组成。开发人员负责编写系统代码，运维人员则确保这些系统可靠运行。然而，运维人员与开发人员的工作是割裂的，这常常导致一个著名的问题：开发人员说“在我机器上能跑”。如今，你们已进入一个时代，每个软件解决方案本质上都是一系列服务的集合，每个服务负责一项特定任务。这种架构被称为微服务架构。每个服务都是独立且隔离的，服务之间的交互通过一个接口进行，该接口可以是`REST`、`gRPC`、`xmlRPC`等。\n\
+  \n每个服务都有一个开发团队，代码通常托管在集中式平台上，例如`GitHub`、`GitLab`或`Bitbucket`。`GIT`已成为最佳的源代码保管工具，它驱动着所有的托管解决方案。此外，每个团队都采用敏捷业务模式，其中一系列任务被注册并显示在看板上。\n\
+  \n![](img/511560_1_En_3_Fig2_HTML.jpg)\n\n应用程序开发所涉及的步骤示意图。不同步骤包括：开发、构建和打包。中间一个区块标记为\
+  \ git。`GIT`包括代码仓库、`CI`平台和容器注册表。\n\n**图 3-2** 持续构建\n\n工作通过工单的形式分配给开发人员。所有的错误修复、功能开发和文档编写都是作为分配给开发人员的工单的一部分来完成的。开发人员的工作从工单开始，他们需要根据工单进行必要的代码更改来完成它。之后，工单的修复代码会进入特性分支，准备合并。但仍需进行以下步骤。\n\
+  \n1.  完成对因代码更改而修改的软件的测试。\n2.  通过代码覆盖率、代码检查（linting）和适当的注释来确保代码质量不会下降。\n3.  执行单元/功能测试。\n\
+  4.  将特性分支合并到暂存分支。\n5.  打包软件并将其发布到集中式位置。\n6.  更新在不同环境中运行的软件。\n7.  使用金丝雀发布和蓝绿部署技术来实现零停机，并在发生故障时进行回滚。\n\
+  \n所以，你可以看到，开发完成后还有许多任务需要完成，并且对于软件分支中的所有修复/增强，这些任务都是相同的。为了以自动化方式完成这些任务，CI/CD 应运而生。但在深入探讨\
+  \ CI/CD 是什么以及如何实现之前，让我们先看看没有它时系统是什么样子。\n\n![](img/511560_1_En_3_Fig3_HTML.jpg)\n\
+  \n开发后将产品部署到暂存环境的步骤示意图。步骤包括：Scrum Master 创建任务，任务分配给开发人员，开发人员读取并确认任务中的变更，更改代码并提交到`GIT`仓库。不同的环境包括开发环境、生产环境和暂存环境。\n\
+  \n**图 3-3** 开发人员工作流程\n\n在图 3-3 中，你可以看到遵循了一个恰当的流程：Scrum Master 创建一个任务并将其分配给开发人员。开发人员随后浏览任务，确认变更，最后将代码更改提交到`Git`仓库。但在此之后，测试、质量和部署到不同环境等方面仍然存在空白。为了填补这个空白，CI/CD\
+  \ 应运而生。\n\n`CI` 代表*持续集成*，`CD` 代表*持续部署*。这些名称完美地描述了各自的功能。`CI`包含由单元/模块/功能测试、代码覆盖率、代码检查组成的作业，而`CD`在`CI`之后运行，负责打包、部署和升级在不同环境中运行的软件。市场上有丰富的\
+  \ CI/CD 系统可供选择，例如`Jenkins`、`Travis`、`Concourse`、`GitLab`或`GitHub Actions`。\n\n无论你选择哪个`CI`，请始终记住，在核心层面，每个解决方案都运行着旨在测试、构建、打包和交付其所构建的软件解决方案的作业/任务/流水线。图\
+  \ 3-4 展示了完整的图景。\n\n![](img/511560_1_En_3_Fig4_HTML.jpg)\n\n从开发到暂存所涉及步骤的示意图。步骤包括：任务创建、任务分配给开发人员、领导确认变更、更改代码，以及`CI`/`CD`系统启动作业。`CD`在开发环境、生产环境和暂存环境中展示软件。\n\
+  \n**图 3-4** 使用 CI/CD 的开发人员工作流程\n\nCI/CD 系统提供了双赢的局面。\n\n-   开发人员很满意，因为他们可以专注于核心工作并创造更多价值。\n\
+  -   经理和 Scrum Master 很高兴，因为他们有一个仪表板可以查看一切运行情况。\n-   客户很满意，因为新功能上线生产的周期缩短了。一切都实现了自动化，只需点击按钮即可完成，无需任何停机时间。\n\
+  \n### 内部原理\n\n现在，让我们分别深入探究每个组件，以理解其角色并了解每个组件有何不同。\n\n#### 持续集成（CI）\n\n持续集成是一种实践，开发人员在此实践中将代码库的更改合并到特性分支（也称为主干或主分支）。合并的频率可以根据负载动态变化。一天之内可以合并\
+  \ 20 到 200 个功能。通常在冲刺模型中，当冲刺接近完成时，你会在一天内看到大量的合并操作。这些更改通过创建构建并针对该构建运行自动化测试来进行验证。如果这些测试未通过，则更改不会被合并，开发人员需要针对所报告的问题提供修复。一个典型的例子是，开发人员的代码更改降低了总的代码覆盖率。图\
+  \ 3-5 展示了如果关注`CI`会是怎样的情景。\n\n![](img/511560_1_En_3_Fig5_HTML.jpg)\n\n`CI`周期的示意图。涉及的不同步骤包括：规划、测试、构建和代码。这些步骤以循环方式重复。\n\
+  \n**图 3-5** CI 周期概览\n\n`CI`是一个循环过程，最适合用周期图来表示。当测试用例成功通过，并且`CI`系统生成的报告可接受时，该过程便结束。此过程是通用的，与领域和语言无关。无论你是在开发\
+  \ Web 应用程序还是系统级应用程序，无论你偏好使用哪种编程语言，这个过程都保持不变。由于问题在早期就被捕获，集成问题在发布前已解决，该过程也使得发布到生产环境的问题更少。\n\
+  \n\n\n#### 持续交付（CD）\n\n持续交付是持续集成的延伸，它通过自动化机制，在代码变更合并后，将所有变更部署到某个环境（开发环境、QA 环境、预发布环境、生产环境等）。通常，主分支或主干不会直接打包并部署到生产环境。无论应用程序的生态系统多么精简，至少会有一个环境用于暂存变更。预发布环境被视为一个演示环境，用于在变更进入生产环境前进行审查。\n\
+  \n制品或应用程序的打包二进制文件可能作为持续集成流程的一部分而构建。即使这些制品来自持续集成管道，其可信来源（代码仓库）也是可靠的。简而言之，在自动化测试流程之上，存在一个自动化的发布流程。开发人员只需点击一个按钮，或在持续集成完成后，即可部署他们的变更。现在你可能感到困惑：持续交付和持续部署有什么区别？别担心！在了解持续部署之后，我们将介绍这一点。图\
+  \ 3-6 展示了持续交付。\n\n![](img/511560_1_En_3_Fig6_HTML.jpg)\n\n持续集成循环包含以下步骤：计划、测试、构建和编码。测试步骤连接到\
+  \ 4 个用户系统，并通过点击进行部署。这些系统连接到开发阶段-生产环境周期的发布步骤。其他步骤包括部署、运维和监控。\n\n**图 3-6** 持续交付\n\n\
+  #### 持续部署（CD）\n\n持续部署比持续交付更进一步。在此流程中，所有通过了管道中各阶段验证步骤的变更都会被发布到生产环境。整个过程完全自动化，只有验证步骤失败才会阻止变更推送到生产环境。图\
+  \ 3-7 是概览图。\n\n![](img/511560_1_En_3_Fig7_HTML.jpg)\n\n持续集成循环包含以下步骤：计划、测试、构建和编码。测试步骤连接到自动部署。这些系统连接到开发阶段-生产环境周期的发布步骤。其他步骤包括部署、运维和监控。\n\
+  \n**图 3-7** 持续部署\n\n#### 设计持续交付与持续部署\n\n现在显而易见的是，持续交付与持续部署的区别在于部署的实现方式。在持续交付中，环境部署是手动的，由开发人员掌控，需要手动干预才能将构建提升到不同环境。在持续部署中，整个部署过程是自动化的，主要通过工具来完成。\n\
+  \n作为最佳实践，建议采用一种动态方法，根据具体的用例场景，灵活运用这两种技术。\n\n例如，持续集成阶段之后应补充一个持续交付阶段，开发人员可以在其中推动部署，并将软件升级到不同环境，如非生产环境、预发布环境或沙箱环境。但要记住，不要为开发人员提供将部署推送到生产环境的途径。最后，生产环境应采用持续部署这一自动化流程。自动检查以及智能部署技术（例如基于自动化监控和关键绩效指标、可回滚的金丝雀部署）应成为此部署流程的一部分。\n\
+  \n## 设计一个基础管道\n\n每个持续集成/持续交付系统的基础都是相同的。持续集成侧重于代码构建、测试和质量。持续交付侧重于打包、推送到仓库，并用新版本的软件刷新环境。\n\
+  \n在更细的粒度上，每个任务都可以称为一个作业，而多个作业则构成一个管道。你可能会听到类似“管道在 Jenkins、GitLab、Travis 上失败了”的说法，这取决于你的团队在持续集成/持续交付中使用的软件解决方案。通常，DevOps\
+  \ 工程师会调查管道失败的原因，施展一些“魔法”，然后管道就能重新正常工作。如果代码提交存在缺陷，开发者需要修复导致管道中某个作业失败的代码变更。\n\n这些作业是什么样的？你又该如何创建它们？让我们在\
+  \ Travis 系统中为 Python 软件构建一个示例作业。\n\n我们使用一个用 Python 编写并存储在 GitHub 上的应用程序。该应用程序用于生成短网址。它是一个简单的应用程序，没有任何持续集成系统。你需要创建一个使用\
+  \ PyTest 框架来测试该应用程序的作业。仓库地址为：[`https://github.com/prateek2408/magicurl`](https://github.com/prateek2408/magicurl)。\n\
+  \n\n\n### 创建测试用 CI 系统\n\n我们来为托管在 GitHub 上的同一个项目创建一个 CI。首先，在 GitHub 中创建一个仓库，名称随意。在本场景中，仓库名为\
+  \ `magicurl`，托管在 [`https://github.com/prateek2408/magicurl`](https://github.com/prateek2408/magicurl)。它包含一个\
+  \ Python 应用程序，用于为请求负载中收到的所有长 URL 生成短 URL。本次练习不会深入探讨应用程序的工作原理，因为这不是目的。该应用程序使用的 CI/CD\
+  \ 解决方案是 `Travis`。`Travis` 可以轻松与 GitHub 仓库集成，而且是免费的，因此你无需付费。对于需要组织使用自定义硬件来运行作业的复杂情况，`TravisPro`\
+  \ 可在客户硬件上提供专有版本的自定义部署。\n\n你需要登录 `Travis` 并使用 GitHub 账号登录，以集成你的项目。然后，导航到个人资料下的 `Settings`，点击\
+  \ **Sync account** 按钮，如图 3-8 所示。\n\n![](img/511560_1_En_3_Fig8_HTML.jpg)\n\n*显示\
+  \ Prateek 2408 账户窗口的内容包括：我的账户、同步账户按钮、Prateek 2408 的个人资料及用户名、仓库和设置选项。*\n\n图 3-8：Travis\
+  \ 用户界面\n\n在 `Repository` 部分，你应该能看到所有关联到你账户的 GitHub 仓库；默认情况下，所有仓库都是禁用的，这意味着 `Travis`\
+  \ 未对其启用。在本示例中，你使用 `magicurl` 仓库。通过切换滑块来启用它。无论你要集成哪个仓库，请确保同时也启用其与 `Travis` 的集成。\n\
+  \n接下来，点击已启用仓库右侧的 `Settings` 链接，这会带你进入 `Settings` 页面。你可以在此处进行如下配置。\n\n1.  为仓库中的所有分支运行\
+  \ CI。\n2.  为仓库中创建的所有 PR（拉取请求）运行 CI。\n3.  设置可创建的并发作业数量限制。\n4.  仅对分支的最新提交运行 CI，并取消旧提交上的\
+  \ CI 作业。\n5.  设置环境变量。\n    1.  所有应用特定的变量都可在此处导出。\n    2.  如果你的应用需要以 Docker 镜像的形式推送到\
+  \ `Artifactory` 或 `Docker Hub`，可以将凭据保存在此处。\n6.  管理 Beta 功能。\n\n针对这个 Python 应用程序运行一个简单的\
+  \ `Pylint` 作业，因此我们保持现有设置不变。如果你点击 `Travis` 界面上的 `dashboard`，应该会看到类似图 3-9 的内容。\n\n\
+  ![](img/511560_1_En_3_Fig9_HTML.jpg)\n\n*显示活动仓库的选项。在 Prateek 2408 下，选项为 magic curl。默认分支是\
+  \ main，但尚未被选中。默认分支旁的消息为：此仓库尚无构建。消息旁边有一个“触发构建”按钮。*\n\n图 3-9：Travis 界面中的仓库\n\n此图显示，你托管在\
+  \ GitHub 上的仓库尚未与 `Travis` 集成，已准备好创建作业和 CI 管道。如果你点击 **Trigger a build**（触发构建），什么也不会发生；因为用于告知\
+  \ `Travis` 作业信息的 YAML 文件并不存在于仓库中。让我们创建一个基本的 `Travis` YAML 文件，用于对 Python 应用程序进行 flake\
+  \ 测试。\n\n```\nlanguage: python\npython: 3.8\ninstall:\n- pip -r requirements.txt\n\
+  scripts:\n- pytest --flake8\n```\n\n将此文件作为 `.travis.yml` 添加到你的 GitHub 仓库中。\n\n让我们看看该文件执行的操作。\n\
+  \n- **language**：告知 `Travis` 作业应针对哪种语言运行。由于此应用程序 (`magicurl`) 是基于 Python 的，因此值为\
+  \ `Python`。\n- **version**：`Travis` YAML 提供了指定语言版本的选项。本示例使用 Python 版本 `3.8`。\n-\
+  \ **install**：在运行实际作业之前，可能需要安装一些依赖项。为此，你可以使用此部分。在本例中，你需要在 flake 测试之前安装 `requirements.txt`\
+  \ 中定义的所有模块。\n- **scripts**：在此部分中，你编写作业运行或测试的内容。你想要运行 flake 测试用例，因此在该部分中包含了相关命令。\n\
+  \n有一个小问题。我们有意在 `pip` 命令中注入了一个错误。注入错误是为了检查并识别 `Travis` 的操作流程。将其添加到你的仓库中，然后提交，或者回到仪表盘并手动触发构建。在这种情况下，构建会失败，并显示关于\
+  \ `pip` 命令的错误，如图 3-10 所示。\n\n![](img/511560_1_En_3_Fig10_HTML.jpg)\n\n*显示在选项中使用\
+  \ pip 命令时的提示。屏幕上的消息显示：命令 pip - r requirements.txt 失败，并在运行期间以退出码 2 终止。构建已停止。*\n\n\
+  图 3-10：构建概览\n\n让我们快速修复注入的问题，让 CI 通过。修复方法是，将 `pip` 命令从 `pip -r requirements.txt`\
+  \ 更正为 `pip install -r requirements.txt`。正确的 `Travis` 文件位于 [`https://github.com/prateek2408/magicurl/blob/main/.travis.yml`](https://github.com/prateek2408/magicurl/blob/main/.travis.yml)。\n\
+  \n一旦你更新了 `Travis` 文件，构建会自动针对提交启动。恭喜，你现在已经在 `Travis` 中为你的项目创建了一个 CI 作业。即使 CI 解决方案更换为\
+  \ `Jenkins`、`GitLab` 或 `Concourse`，请记住，概念保持不变。在概念层面上，每个 CI 的工作都是读取配置并运行配置中存在的所有作业。\n\
+  \n图 3-11 显示了 `Travis` 中一次提交所包含的内容。\n\n![](img/511560_1_En_3_Fig11_HTML.jpg)\n\n\
+  *显示失败提交的概览。内容包括：main - 添加 Travis 配置和 flake 测试用例。提交 ID：7 c e 5 e f a。分支：main。用户：Prateek\
+  \ 2408。环境：python 3.8，A M D 64。*\n\n图 3-11：导致失败的提交概览\n\n提交视图很有用，它包含以下信息：\n\n- 提交\
+  \ ID：显示谁提交到了仓库以及检入了哪些更改\n- 作业运行的环境\n- 作业所针对的分支\n\n### 应用特定的 CI\n\n尽管 CI 的流程与语言无关，但始终记住在创建特定\
+  \ CI 时，针对应用程序开发所用的语言应使用哪些工具，这总是好的做法。始终使用特定语言推荐的测试工具来测试应用程序，并确保管道尽可能精简且信息丰富。\n\n\
+  管道的设计应使其模块化，以便能够快速集成新的功能和更改。例如，人们常常根据应用程序的性质来构建管道，这使得管道以应用为中心且模块化程度较低。最佳实践是根据编程语言而非应用程序来创建管道。此外，在设计此类管道时，应使用特定于语言的测试工具。这样做的好处是，由于创建的管道是特定于语言的而非以应用为中心的，因此同一个管道可用于其他类似的应用程序。\n\
+  \n\n好的，作为高级文档工程师和翻译员，我将严格遵循您的注意事项和示例格式，为您提供精准的翻译。\n\n\n### 创建用于测试的 CD 系统\n\n类似于您为构建持续集成流水线所做的操作，让我们通过获取\
+  \ CI 步骤中构建的产物并将其部署到环境中，来添加一个持续部署流水线。在本例中，一个名为 `magicurl` 的示例应用在添加新提交之前会先经过一个 flake\
+  \ 测试任务。由于这仅用于演示目的，它只包含一个任务，但理想情况下还应包含构建阶段。测试成功后，会构建一个工件。工件的性质取决于最终目标以及您打包软件的方式。\n\
+  \n由于重点是容器化并在 Kubernetes 集群上运行所有内容，因此创建 Docker 镜像是有意义的。构建 Docker 镜像后，您可以将其托管在 Docker\
+  \ 容器注册表中。回顾一下，注册表充当容器镜像的仓库。在这个场景中，您使用 Docker Hub 注册表来托管镜像。`Dockerfile` 有助于为 `magicurl`\
+  \ 应用创建 Docker 镜像（参见 [`https://github.com/prateek2408/magicurl/blob/main/Dockerfile`](https://github.com/prateek2408/magicurl/blob/main/Dockerfile)）。\n\
+  \n您已经选择了要为其创建 CD 流水线的应用，并且拥有了创建镜像所需的 `Dockerfile`。现在，让我们从创建一个执行构建操作的简单流水线开始。使用 Travis\
+  \ 来构建 Docker 镜像。首先编辑 `.travis.yml` 文件。\n\n```\nservices:\n- docker\nbefore_install:\n\
+  - docker build -t prateek2408/magicurl\n- docker push prateek2408/magicurl.\n```\n\
+  \n在 YAML 文件中，您提供了一种让 Travis 构建 Docker 镜像并将其推送到 Docker Hub 注册表的方法。在推送镜像时，由于您尚未提供凭据，该步骤会失败。因此，请确保添加类似于\
+  \ `echo \"$DOCKER_PASSWORD\" | docker login -u \"$DOCKER_USERNAME\" --password-stdin`\
+  \ 的命令。\n\n下一次 CI 运行时，它会运行 flake 测试，一旦测试通过，就会构建并推送 Docker 镜像。镜像推送后，任何人都可以拉取它。您可以在\
+  \ [`https://hub.docker.com/repository/docker/prateek2408/magicurl/general`](https://hub.docker.com/repository/docker/prateek2408/magicurl/general)\
+  \ 查看页面。\n\n### 添加一个简单的 CD 系统阶段\n\n让我们再来制作一个 CI，不过这次使用 Jenkins，您可以在本地环境中设置 Jenkins。然后使用\
+  \ RBAC 插件来确保只有被分配了角色的用户才能触发 CI 任务。要设置 Jenkins，请在您的机器上运行以下命令。\n\n```\ndocker run\
+  \ -it --rm -p 8080:8080 jenkins/jenkins\n```\n\n由于容器没有作为守护进程运行，此命令会占用终端。另外，请注意复制终端上显示的*管理员密码*，如图\
+  \ 3-12 所示。\n\n![](img/511560_1_En_3_Fig12_HTML.jpg)\n\n一个显示用于安装 python、创建管理员用户并生成密码的窗口。\n\
+  \n图 3-12\n\nJenkins 启动日志\n\n在浏览器中，导航至 `http://localhost:8080/`。您应该会看到 Jenkins 页面要求输入管理员密码。使用上一步中复制的密码，然后进入下一页，并点击**安装建议的插件**。此步骤取决于您的互联网连接，因此可能需要一些时间，因为它会下载\
+  \ Jenkins 正常运行所需的所有插件。完成后，您应该会看到类似图 3-13 所示的屏幕。\n\n![](img/511560_1_En_3_Fig13_HTML.jpg)\n\
+  \n一个用于创建第一个管理员用户的屏幕。显示的内容包括用户名、密码、确认密码、全名和电子邮件地址。每个内容后面都有一个空白输入框。\n\n图 3-13\n\n\
+  Jenkins 中的用户设置\n\n填写表单并创建一个用户。您创建了一个名为 `test` 的用户和一个名为 `test` 的密码。继续执行后续步骤。完成后，您应该会看到\
+  \ Jenkins 主页，这表示您的本地 Jenkins 设置已启动并正在运行。对于 RBAC，您需要使用角色策略插件 ([`https://plugins.jenkins.io/role-strategy/`](https://plugins.jenkins.io/role-strategy/))。要安装该插件，请转到“设置”并打开“插件管理器”。点击“可选插件”选项卡并搜索\
+  \ `role`。这将为您提供一个匹配的插件列表。选择**基于角色的授权策略**插件，如图 3-14 所示。\n\n![](img/511560_1_En_3_Fig14_HTML.jpg)\n\
+  \n一个显示任务栏选项（更新、可选插件、已安装、高级）的屏幕。可选插件列表中的内容包括安装、名称、基于角色的授权策略和 CloudBees AWS 凭据。\n\n\
+  图 3-14\n\nJenkins 中的插件管理器\n\n点击**安装**按钮（不重启），在您的 Jenkins 服务器上安装该插件。一切正常后，点击**重启**按钮。您应该会看到\
+  \ Jenkins 主页，要求输入用户名和密码。提供初始步骤中创建的凭据并登录到 Jenkins 服务器。要启用该插件，请转到您刚安装的插件的全局安全设置，如图\
+  \ 3-15 所示。\n\n![](img/511560_1_En_3_Fig15_HTML.jpg)\n\n授权窗口的显示。列出的内容包括：任何用户可以做任何事、遗留模式、登录用户可以做任何事、基于矩阵的安全策略、基于项目的矩阵授权策略和基于角色的策略。\n\
+  \n图 3-15\n\nJenkins 中的 RBAC 系统\n\n点击**保存**按钮。然后，您应该会在“设置” ➤ “安全”下看到一个名为**管理和分配角色**的新选项。通过转到**管理角色**来创建一些角色。应该有四个角色，每个角色仅拥有构建、取消、创建或删除权限。创建角色后，您应该会看到类似于图\
+  \ 3-16 的内容。\n\n![](img/511560_1_En_3_Fig16_HTML.jpg)\n\n一个电子表格的显示，其中列条目包括角色、全局、凭据、代理和任务。角色作为行条目分配给每个个人。\n\
+  \n图 3-16\n\n在 Jenkins 中向用户分配角色\n\n\n\n### 步骤说明\n\n现在进入`分配角色`选项，并为你上一步创建的每个角色分配相应用户。由于用户尚未创建，点击`保存`后，用户旁可能会出现红色叉号图标。这并非问题，因为该警告会在你创建用户后自动消失。图\
+  \ 3-17 展示了角色分配情况。\n\n![](img/511560_1_En_3_Fig17_HTML.jpg)\n\n一张显示分配给每个用户的角色表格。列条目分别为：用户或组、管理员、角色\
+  \ 1、角色 2、角色 3 和角色 4。表格中列出了不同的用户个体。\n\n**图 3-17** 用户与角色矩阵\n\n最后，我们来创建用户。导航至`设置`下的`用户`，点击`创建用户`按钮。使用上一步分配角色时相同的用户信息。如果名称不匹配，后续阶段可能会遇到错误；请反复核对用户名是否一致。完成所有操作后，你应该会看到类似图\
+  \ 3-18 的界面。你可以自行选择用户名和凭据。\n\n![](img/511560_1_En_3_Fig18_HTML.jpg)\n\n显示不同用户配置文件的列表。列出的用户名包括`jerry`、`nigel`、`paul`、`text`和`tom`。\n\
+  \n**图 3-18** 用户概览\n\n接下来，我们为 Jenkins 配置一个源代码仓库，使其能在有提交推送到分支时运行流水线。这将使 Jenkins 的行为与之前探讨的\
+  \ Travis 非常相似。前往 Jenkins 仪表盘，创建一个自由风格的项目。为项目命名，例如`my-jenkins-pipeline`。进入项目后，前往设置页面，你应该会看到类似图\
+  \ 3-19 的界面。\n\n![](img/511560_1_En_3_Fig19_HTML.jpg)\n\nJenkins 仪表盘的截图。画面中的仓库 URL\
+  \ 详情和分支说明符已被隐藏。凭据数据属于 Jenkins。顶部显示信息已保存。\n\n**图 3-19** Jenkins 中的源代码管理\n\n选择`Git`作为源代码，并输入\
+  \ URL（`https://github.com/prateek2408/magicurl`）。在`凭据`字段中，提供用户名和 Jenkins 用于身份验证的`ApiKey`。指定你需要绑定流水线的分支。如果此框留空，流水线将在所有分支上运行。\n\
+  \n以上是使用 CI/CD 系统的几种方式。\n\n## 总结\n\n总的来说，可以说你已经对 CI/CD 实践和方法有了不错的了解。你还了解了可用于创建 CI/CD\
+  \ 系统并将其纳入软件开发周期的主流工具。始终建议遵循创建和设计 CI/CD 流水线时讨论的最佳实践。流水线越通用，其可扩展性就越强，也越能应用于许多同类应用中。\n\
+  \n有了这些概念，是时候更进一步，讨论基础设施即代码了。在前面的章节中，你手动完成了所有操作，包括创建 Kubernetes 集群、构建镜像和部署应用。手动操作是为了提供深入的理解。接下来，你将通过模板化和工具化系统完成所有操作。你只需声明所需的内容，工具就会确保对象被创建。\n\
+  \n让我们进入下一章。\n\n"
+- "# 4. 基础设施即代码与服务网格\n\n你已经通过实践学习了如何在 Kubernetes 上运行不同应用，并通过 CI/CD 系统管理自动化部署。你还了解了其他\
+  \ Kubernetes 对象，并学习了如何挂载卷来为 Pod 或容器中运行的应用提供持久化存储。换句话说，你已经掌握了在 Kubernetes 上工作的基础知识，如果给你一个应用，你能够将其迁移到\
+  \ K8s 环境中。如果你对这些方面还不够自信，请暂停并复习前面的章节和主题。\n\n为什么需要了解基础设施即代码（IaC）？IaC 在整个拼图中处于哪一块？在云计算中，与传统计算非常不同的一点是基础设施的配置方式。在基础设施即服务（IaaS）产品中，用户提供运行应用的虚拟机。这与传统计算截然不同，因为在传统模式下，用户需要联系基础设施团队来分配服务器运行应用。\n\
+  \n现在，云上基础设施的配置已交由工程团队负责。这适用于云上所有类型的产品。例如，即使用户想为虚拟机挂载一个磁盘，也必须通过控制台或命令行界面（CLI）等接口在云上配置该磁盘，然后最终将其连接到虚拟机。IaC\
+  \ 正是通过代码在云上创建和管理基础设施来实现这一点的。\n\n\n\n## 概述\n\n在您深入理解云和 Kubernetes 细节的旅程中，有一件您经常依赖或使用的东西，那就是基于\
+  \ CLI 的工具。您依靠许多 CLI 来执行操作，包括 `kubectl`、`docker`、`gcloud` 以及标准的 Linux 命令。这是一种良好的实践，使用\
+  \ CLI 来执行任务没有问题，但试想一下，您必须执行以下任务。\n\n* 部署三个相同的 Kubernetes 集群：环境 A、B 和 C。\n* 在每个 Kubernetes\
+  \ 环境中部署应用程序时，您需要更改镜像名称。\n\n如果您通过 CLI 执行此操作，则必须为不同的环境编写相同的命令。想象一下，在部署完所有内容后，您的管理层要求您更改环境\
+  \ A 中某个资源的名称。由于依赖关系是基于树的，因此无法更改名称。在某些情况下，您可能必须删除子资源才能重命名父资源。\n\n![](img/511560_1_En_4_Fig1_HTML.jpg)\n\
+  \n一个标签为“基础设施即代码”的圆柱体。一个带有问号的虚线箭头从圆柱体指向右侧的三个上下排列的方框。这些方框的标签分别是“开发”、“预发布”和“生产”。\n\n\
+  **图 4-1** 概述\n\n通过这个示例，您很快意识到主要问题是可扩展性和管理。当您想要将解决方案扩展到多个环境，或者想要更改资源的属性时，通过 CLI 执行可能会很复杂。它也更缺乏组织性，并且依赖树需要手动管理。这意味着，如果您编写了一个脚本来创建/管理资源，作为工程师，您需要按顺序排列命令。为了解决这些问题并整齐地管理一切，您需要一个解决方案，使资源的创建变得有组织、基于模板、可定制，并通过状态来控制。IaC\
+  \ 解决了这些问题。\n\n在当今世界，每个人都想采用或迁移到云端。越来越多的组织遵循云原生方法，要么从一开始就基于云端，要么正在转换其工作负载以在云端运行。即使对于那些不愿迁移到公有云的公司，也仍然在向私有云转变。简而言之，云计算将工程和技术提升到了一个新的水平，并影响着各行各业。\n\
+  \n无论是公有云还是私有云，只要用户需要，他们就会使用云中的产品或服务。例如，如果用户需要一台 Linux 服务器，他们就需要云上的虚拟机，这属于 IaaS（基础设施即服务）模型。云提供商的主要角色是向用户提供各种各样的服务，以满足他们的需求和条件。现在，假设用户选择了使用\
+  \ X 种云服务，为简单起见，我们假设云提供商是 GCP（谷歌云平台）。要获得这些服务，用户必须执行以下操作。\n\n1. 从目录中选择合适的服务。\n2. 为用户用例所需的每项服务创建一个实例。\n\
+  3. 配置服务的实例。\n4. 准备根据需要微调/修改配置。\n\n现在想象一下，用户的需求增加了，他们需要以下内容。\n\n* 为不同的环境（例如开发、预发布等）重新创建所有服务。\n\
+  * 该解决方案支持多云并创建类似的服务（例如 AWS、Azure 等）。\n* 增加环境 A 中为服务 Y 分配的资源，并使其在开发环境中保持最低限度。\n\n\
+  正如您在此示例中所看到的，在管理和可扩展性方面存在同样的问题。有一种解决方案可以解决此类问题，它属于 IaC 模型。\n\n## IaC 解决方案\n\nIaC\
+  \ 模型意味着，无需手动完成所有操作，而是创建一组代码/脚本，这些代码/脚本也可以称为模板。这些脚本可以创建用户在云上运行所需工作负载/应用程序所需的所有服务。每个云提供商都开发了\
+  \ IaC 解决方案，例如 GCP 云部署管理器、Azure ARM 模板、OpenStack Heat 和 AWS CodeDeploy。\n\n`Terraform`\
+  \ 是一种 IaC 产品，具有以下优势。\n\n* **无关性**：它云无关，几乎可以支持所有流行的云提供商。\n* **状态**：它可以存储已创建的基础设施在云上的状态，工作负载正在这些基础设施上运行。\n\
+  * **资源树映射**：它内部维护一个图模式，指示哪些资源是相互依赖的，从而使用户免于映射资源的任务。\n* **可扩展性**：TF（`Terraform`）的功能是可扩展的，这意味着用户可以创建自己的模块和提供商。\n\
+  * **增量更新**：TF 分析用户对脚本所做的所有更改，并且只应用这些更改。\n* **平台无关性**：TF 是一个小型 CLI 实用程序，安装在 Windows、OS\
+  \ X 或 Linux 上，甚至可以作为 Docker 容器运行。\n* **安全性**：它通过 API 密钥或基于令牌的身份验证安全地连接到已配置的云提供商。在\
+  \ GCP 中，也支持服务账号。\n\nTerraform 并非由任何云提供商开发。Terraform 旨在支持所有云。它非常流行，并作为首选的 IaC 解决方案被广泛使用。您已经有一个正在试验的\
+  \ K8s 集群。请执行以下操作以熟悉 Terraform。\n\n1. 删除您的 K8s 集群。\n2. 删除您为 K8s 集群创建的所有资源。\n3. 使用\
+  \ Terraform 创建所有资源。\n4. 观察通过 Terraform 完成集群创建过程的变化。\n\n我使用 GCP 作为云提供商，因此命令可能与您的有所不同；这取决于您选择的云提供商。运行以下命令将删除您为此练习创建的资源。\n\
+  \n* `gcloud container clusters delete my-cluster`\n* `gcloud compute networks delete\
+  \ my-network`\n\n接下来的部分是通过 Terraform 创建所有这些资源。它是一个模板库，因此您在编写创建资源的代码时从不指定值。所有值都来自动态变量，可以在运行时或通过变量文件进行选择。通过\
+  \ Terraform 创建资源有四个主要步骤。\n\n1.  **身份验证。** Terraform 需要连接到云提供商以创建资源。在 GCP 中，推荐的方法是创建一个服务账号\
+  \ (SA)，然后将其提供给 Terraform。之所以推荐这样做，是因为您可以分配特定的角色。这可以防止对不使用的资源进行访问。服务账号使用基于密钥的身份验证，JSON\
+  \ 文件存储密钥，然后与 GCP 云进行通信。服务账号的基本声明如下所示。\n\n```\nresource \"google_service_account\"\
+  \ \"default\" {\n    account_id = \"service-account-id\"\n    display_name = \"\
+  Service Account\"\n}\n```\n\n2.  **资源定义。** 无论您想创建什么资源，都必须提供资源类型，并在代码块中定义不同的属性，例如名称、位置和类型。每个资源都有不同的属性，通常在文档中描述。在\
+  \ GCP 中，托管的 K8s 解决方案是 GKE，因此您需要创建一个 GKE 资源。以下是 GKE 的示例片段。\n\n```\nresource \"google_container_cluster\"\
+  \ \"primary\" {\n    name = \"my-gke-cluster\"\n    location = \"us-central1\"\n\
+  \    initial_node_count = 1\n}\n```\n\n在此示例中，定义了属性值。但在实际场景中，您使用变量而不是值，使其看起来像一个通用模板，可以创建任意数量的\
+  \ GKE。您甚至可以通过构建模块来扩展它，这更高级。这将在后续章节中介绍。\n\n\n\n3. **规划你的基础设施。** 无论你在任何云上创建什么资源，请始终记住这都会产生成本。最好确保验证你的模板，并反复核对你在云上创建的资源。这被称为*规划阶段*，在此阶段\
+  \ Terraform 会向你展示对基础设施所做的更改。Terraform 会维护其所有操作的状态，因此如果你修改了资源中的某些内容并重新运行规划，它会自动找出增量更改并仅执行这些更改。该命令是\
+  \ `terraform plan -o myplan`，其中 `myplan` 是规划文件名。\n\n4. **应用更改。** 这是最后一步，在第 3 步中创建的规划会在已配置的云提供商上执行更改。一旦更改被应用，任务即完成，资源也已成功创建。执行此操作的命令是\
+  \ `terraform apply \"myplan\"`，其中 `myplan` 是在规划阶段构建的规划文件名。\n\n现在你已经了解了 Terraform\
+  \ 的基础知识及其工作原理。\n\n让我们创建一个后续练习所需的 K8s 集群。接下来是一个我在 GCP 上获取 GKE 集群时使用过的 Terraform 脚本的工作示例。\n\
+  \n### 使用 Terraform\n\n让我们使用示例脚本来创建一个 GKE 集群。在进入模板部分之前，首先了解如何部署一个简单的 GKE 集群。你需要了解以下内容。\n\
+  \n*   `VPC network` 是创建 GKE 的网络\n*   `node pool` 包含构成集群数据平面的节点。\n*   `service account`\
+  \ 会附加到集群的节点上。\n*   `Node config` 指的是每个节点在 CPU、内存、RAM、硬盘等方面的资源配置。\n*   `location`\
+  \ 是集群部署的区域。（由于这是用于测试目的，你部署的是单区域集群而非多区域集群。在生产环境中，建议使用多区域集群。）\n\n了解了这些之后，现在让我们看下面的模板。\n\
+  \n```\n===========================================================\nresource \"\
+  google_service_account\" \"default\" {\naccount_id   = \"service-account-id\"\n\
+  display_name = \"Service Account\"\n}\nresource \"google_compute_network\" \"vpc_network\"\
+  \ {\nname = \"vpc-network\"\n}\nresource \"google_container_cluster\" \"primary\"\
+  \ {\nname               = \"mycluster\"\nlocation           = \"us-central1-a\"\n\
+  initial_node_count = 3\nNetwork = vpc_network.id\nnode_config {\nservice_account\
+  \ = google_service_account.default.email\noauth_scopes = [\n\"https://www.googleapis.com/auth/cloud-platform\"\
+  \n]\nlabels = {\nfoo = \"bar\"\n}\ntags = [\"foo\", \"bar\"]\n}\ntimeouts {\ncreate\
+  \ = \"30m\"\nupdate = \"40m\"\n}\n}\n===========================================================\n\
+  ```\n\n如果仔细观察这段代码，你会注意到通过 CLI 完成的操作与此相同，但这次不是运行命令，而是将基础设施定义在一个文件中。在底层，Terraform\
+  \ 调用的 API 与 `gcloud` CLI 调用的相同。只是现在这个接口使用户能够以更具编程性和组织性的方式来完成所有操作。\n\n其强大之处不在于脚本本身，而在于你能对其进行多大的定制。例如，让我们看另一个代码片段，其中的值已被替换为\
+  \ Terraform 中的变量。\n\n```\n===========================================================\n\
+  resource \"google_service_account\" \"default\" {\naccount_id   = \"service-account-id\"\
+  \ndisplay_name = \"Service Account\"\n}\nresource \"google_compute_network\" \"\
+  vpc_network\" {\nname = var.network_name\n}\nresource \"google_container_cluster\"\
+  \ \"primary\" {\nname               =  var.cluster_name\nlocation           =  \
+  \ var.location\ninitial_node_count = var.node_count\nNetwork            = vpc_network.id\n\
+  node_config {\nservice_account = google_service_account.default.email\noauth_scopes\
+  \ = [\n\"https://www.googleapis.com/auth/cloud-platform\"\n]\nlabels = var.labels\n\
+  tags = var.tags\n}\ntimeouts {\ncreate = \"30m\"\nupdate = \"40m\"\n}\n}\n===========================================================\n\
+  ```\n\n此模板中唯一的区别是没有提供具体值；而是将变量赋值给值字段。还有一个名为 `terraform.tfvars` 的文件，内容如下。\n\n```\n\
+  ===========================================================\nnetwork_name = \"test\"\
+  \ncluster_name = \"mycluster\"\nlocation = \"us-west1-c\"\nnode_count  = 3\nlabels\
+  \ = {\nfoo: \"bar\"\n}\ntags = [\"foo\", \"bar\"]\n===========================================================\n\
+  ```\n\n这使你能够创建通用的代码来创建 GKE 集群，然后根据环境提供变量文件。这使得代码具有可扩展性，并且是管理基础设施的更简洁的方式。\n\n###\
+  \ 状态管理\n\n一旦 Terraform 创建了基础设施，它会在本地创建一个状态文件，该工具使用此文件来确定云上存在的基础设施以及要创建/删除的内容。状态文件非常重要，Terraform\
+  \ CLI 在启动时会用到它。假设有一个工程师团队负责维护和管理基础设施，而状态文件是在本地创建的。\n\n为了解决这个问题，Terraform 支持将状态文件保存在云提供商的对象存储中，例如\
+  \ GCS 和 S3 存储桶。每当 Terraform 运行时，它会从后端（可以是云存储中的一个存储桶）获取状态文件。为了启用此功能，你的项目中应该有一个 `bucket.tf`\
+  \ 文件。一个典型的 `backend.tf` 文件看起来像下面这样。\n\n```\n===========================================================\n\
+  terraform {\nbackend \"gcs\" {\nbucket  = \"tf-state-prod\"\nprefix  = \"terraform/state\"\
+  \n}\n}\n===========================================================\n```\n\n这里后端是\
+  \ Google Cloud Storage (GCS)，存储桶名称是 `tf-state-prod`。每当 CLI 运行时，它会从这个存储桶中获取状态文件。\n\
+  \n## 服务网格\n\n现代系统通常构建为分布式微服务集合，每个微服务提供特定的业务功能。服务网格是一种专用的基础设施层，可以将其集成到你的应用中。它允许你向代码添加可观测性、流量管理和安全等功能，而无需更改代码。\n\
+  \n术语*服务网格*指的是你用来实现这种设计的软件，以及由此产生的安全或网络域。\n\n![](img/511560_1_En_4_Fig2_HTML.jpg)\n\
+  \n两个标有服务 A 和 B 的方框。一个 envoy 代理从左到右穿过这两个方框，两个服务都作用于该代理。这两个服务框图通过指标作用于下方的第三个方框（标有\
+  \ Istio 控制平面），而反向通信通过发现配置证书进行。\n\n**图 4-2** Istio 的控制平面\n\n当分布式服务部署（例如基于 Kubernetes\
+  \ 的系统）在规模和复杂性上扩展时，理解和管理的难度会增加。一些需求包括：服务发现、负载均衡、故障恢复、指标收集和监控。服务网格通常能解决更复杂的运维需求，如\
+  \ A/B 测试、金丝雀部署、速率限制、访问控制、加密和端到端认证。\n\n## 总结\n\n本章广泛讨论了如何编写代码来创建基础设施，而不是使用 CLI。你还了解了为什么\
+  \ IaC 很重要以及它试图解决的问题。除此之外，你实践了 Terraform，并逐步了解了 Terraform 的功能。另一方面，Helm chart 仅在\
+  \ Kubernetes 上部署应用时才提供帮助。服务网格是一种特殊的解决方案，用于解决微服务之间的网络问题。它帮助你理解、隔离、扩展和保护微服务之间流量的流入和流出。\n\
+  \n接下来，我们将探讨任何应用中最重要的方面之一：安全性和监控。\n\n\n\n"
+- "# 5. 安全与监控\n\n总结关键要点，您现在已掌握在`Kubernetes`集群上工作、从零开始开发和部署应用、以及将 CI/CD 实践集成到软件开发生命周期（SDLC）中的实用知识。同时，您还学会了如何使用\
+  \ IaC 模板使基础设施具备可扩展性和条理性。锦上添花的是，所有这些知识都与编程语言无关，无论您的软件采用何种语言、特性或领域，都可以应用。但是，应用和系统的旅程如果没有安全和监控，就永远不算完整。一旦软件进入发布阶段并接受安全与运维团队的审计，工程团队就会面临以下问题。\n\
+  \n- 如何保护面向公众的应用？\n- 系统的安全性可能如何受到破坏？\n- 如何确保应用数据永不泄露？\n- 如何检查应用服务的健康状态？\n- 认证是如何进行的？\n\
+  \n问题清单可能无穷无尽，但作为工程师，您必须确保部署应用的运行环境以最佳方式得到保护。请记住，安全是重中之重，不容忽视。当应用部署在公有云上时，使用所有策略和最佳实践来保护应用/服务变得极其重要。在探讨如何保护和监控`Kubernetes`集群上运行的应用之前，让我们先讨论相关概念。理解概念非常重要。这告诉您，尽管云系统使安全与监控成为一项共同责任，但其基础原理是相同的。\n\
+  \n![](img/511560_1_En_5_Fig1_HTML.jpg)\n\n图 5-1：云中的安全\n\n## 传统应用\n\n安全与监控的概念在计算领域通常保持不变，但如何应用以及在哪里应用则因应用运行的系统而异。举例说明，假设作为一名开发者，您构建了一个单体应用。该应用的性质是面向公众的，用户通过网址`https://mymonilithicapp.com`进行访问。该应用提供一个聊天系统，所有登录用户可以通过交换消息相互通信。图\
+  \ 5-2 展示了该应用的基本视图。\n\n![](img/511560_1_En_5_Fig2_HTML.jpg)\n\n图 5-2：基础聊天应用（单体）\n\
+  \n我不会深入探讨网络、数据中心位置或路由等概念，因为目标是聚焦于安全与监控。作为单体传统应用，以下是应用开发的一部分：\n\n- **身份认证与授权**：并非所有人都应能访问聊天控制台。首先，检查用户是否存在于数据库中。\n\
+  - **访问控制**：仅允许部分用户访问应用。例如，可以有管理员、普通用户、群组用户、审计员等角色。\n- **证书管理**：接口是一个 URL，客户端通过浏览器访问应用。在这种情况下，没有人喜欢访问未加密的基于\
+  \ HTTP 的地址。因此，应用需要绑定 SSL 证书，并检查证书是否有效以及是否由受信任的证书颁发机构（CA）签名。\n- **网络攻击**：互联网上的公共地址可以被全球任何人访问。即使您将应用开放给特定区域，该\
+  \ URL 仍可在全球范围内访问。从应用角度看，可以通过检查客户端区域并显示“服务不可用”的横幅。这是一种非常常见的做法，例如，如果 Netflix 在您所在区域不可用，您仍然可以打开\
+  \ URL，但 Netflix 会根据您的区域提示服务不可用。\n\n由于聊天应用具有公开性质，它持续面临分布式拒绝服务（DDoS）、跨站脚本攻击和 SQL 注入等攻击威胁。开发人员有一个标准文档，称为`OWASP\
+  \ Top 10`。它列出了针对 Web 应用的十种最严重的安全风险。所有这些都必须在应用本身中处理。从数据中心角度来看，某些安全功能可能会在负载均衡器级别提供，但软件仍必须处理这些风险。\n\
+  \n- **健康状态**：当用户之间存在大量流量和消息流转时，这成为一个关注点。软件必须向运维团队提供的系统报告 CPU、内存、硬盘和网络方面的高资源使用情况。运维团队可以增加更多服务器，以便更好地分发和处理负载。\n\
+  \n如您所见，有许多因素需要在聊天应用中进行大量开发，因为它是以独立方式运行的。如果没有人构建单体软件，为什么还要讨论这种情况？这又如何与云环境相关联？聊天应用在概念层面上做了以下事情：\n\
+  \n- 访问管理\n- 基于角色的访问控制机制\n- 通过配置证书启用 TLS\n- 威胁处理\n- 监控和报告应用状态\n\n您可能会惊讶地听到，即使那个聊天应用是单体的，它在安全与监控方面试图实现的关键内容，在您的应用运行于云端时，概念上仍然保持不变。为了说明这一点，让我们构建相同的聊天应用，但这次采用现代化的方式，一切都基于云原生。\n\
+  \n\n\n## 云端应用\n\n让我们在云端构建一个基于聊天的 Web 应用。由于其性质和受众保持不变，因此你可以直接深入了解其在架构层面的样貌。图 5-3\
+  \ 展示了该应用在云端运行时的视图。\n\n![](img/511560_1_En_5_Fig3_HTML.jpg)\n\n云端聊天应用示意图。用户 X 和 Y\
+  \ 连接到任务管理器，任务管理器与 `O Auth 2 代理` 相连，后者与入口控制器和 `聊天 API` 双向连接。聊天选项通过管理功能连接到 Kubernetes\
+  \ 集群。\n\n图 5-3\n云端聊天应用\n\n你注意到的第一个不同点在于，相比传统应用，这里的组件数量众多。在此架构中，聊天应用只是系统的一部分，且应用本身被拆分为多个微服务，每个服务都有其特定职责。例如，`Chat-UI`\
+  \ 是一个从 `Chat-API` 获取数据的动态网站。但由于重点在于安全性和监控，让我们来看看具体有哪些变化。\n\n*   **威胁处理**：如果你留意，流量首先会抵达一个名为*流量管理器*的组件。它充当入口点，负责将流量路由到正确的端点。同时，该组件必须遵循\
+  \ OWASP 十大安全标准。一个很好的例子是集成了 Google Cloud Armor 的 GCP L7 HTTP 负载均衡器；负载均衡器负责路由流量，而\
+  \ Cloud Armor 则负责防范网络攻击。\n\n*   **授权与访问**：流量经过流量管理器后，会到达 `OAuth2 代理`。`OAuth2` 是一种行业标准的授权协议。`OAuth2\
+  \ 代理` 是一个开源软件，可以像即插即用组件一样接入系统。其作用是通过一系列受支持的身份提供商对用户进行授权，并提供一个包含用户详细信息（如名、姓和头像）以及用户所属用户组的\
+  \ `JWT`（JSON Web Token）。\n\n*   **监控与告警**：Kubernetes 集群支持与多种监控和告警系统集成。`Prometheus`\
+  \ 和 `Grafana` 就是这样的系统。它们的工作很简单：监控集群上运行 Pod 的资源使用情况，并在图形用户界面（GUI）中展示使用情况的可视化视图。`Prometheus`\
+  \ 具体负责收集指标，而 `Grafana` 负责 GUI 可视化和仪表盘。利用系统自带的这些工具，可以创建规则，根据规则对 Pod 进行垂直或水平伸缩，以应对突发的负载高峰。图\
+  \ 5-4 展示了一个示例 `Grafana` 仪表盘，其中显示了 Kubernetes Pod 的状态。\n\n![](img/511560_1_En_5_Fig4_HTML.jpg)\n\
+  \n一个网页在 Grafana 中显示集群容量，下方是其各自的图表。测量到的组件包括集群 Pod 使用量、`集群 CPU 使用量`、集群内存使用量和集群磁盘使用量。`CPU`\
+  \ 使用量最高，而磁盘使用量的详细信息显示为“不可用”。部署详情已隐藏。\n\n图 5-4\n`Grafana` 示例仪表盘\n\n在讨论以上所有要点时，我忽略了聊天应用本身，因为这些方面都是在应用外部处理的。这正好说明了“云端安全是共同责任”这句话的真正含义。\n\
+  \n## Kubernetes 中的安全\n\n`Kubernetes` 及其丰富的插件生态让工程师的工作变得简单。但是，由于必须遵循诸多最佳实践，配置 `K8s`\
+  \ 有时会颇具挑战且繁琐。更复杂的是，每个云提供商都提供托管的 `K8s` 解决方案，并且每个提供商都有自己的一套部署工程师应遵循的最佳实践。但在核心层面，它们都是同一个\
+  \ `K8s` 集群，因此存在一些最佳实践，可以确保无论你选择哪种解决方案，甚至是自己在本地环境中部署和管理集群，你的集群都是安全的，其上运行的应用也能免受攻击。\n\
+  \n`Kubernetes` 是一个复杂的平台，需要广泛的配置和管理。为了确保 `Kubernetes` 工作负载的安全，特别是在生产环境中，你必须通过实施安全最佳实践来应对关键的架构漏洞和平台依赖性。为简化理解，可以将安全分为两部分：集群级别和应用级别。如果你想边阅读边实践，请确保你可以访问你的\
+  \ `Kubernetes` 集群并且 `kubectl` 命令可以正常工作。同时，确保你对集群拥有完全访问权限，因为在学习过程中可能会运行一些管理员命令。明确了这些，让我们从集群级别开始。\n\
+  \n### 集群级实践\n\n#### 版本升级\n\n`K8s` 是由 API、调度器、控制器和许多插件组成的软件，因此定期更新 `Kubernetes` 集群本身至关重要。其中控制平面是最重要的部分，因为你是通过控制平面来连接和管理集群的。\n\
+  \n每季度的更新不仅包含错误修复，还会添加新的安全特性。为了利用这些新特性，你应该运行最新的稳定版本。最佳做法是运行最新版本并应用其最新的补丁。如果你自己管理\
+  \ `K8s` 集群，那么这部分内容对你很重要；而云提供商提供的托管式 `K8s` 服务会自动处理这些。尽管如此，作为工程师，即使不是亲自操作，你也应该了解这一点。\n\
+  \n![](img/511560_1_En_5_Fig5_HTML.jpg)\n\n插图：一个身穿盔甲的骑士，手持一面刻有锁形图案的盾牌。\n\n图 5-5\n\
+  安全 `K8S`\n\n需要提醒一点：如果你自己管理 `K8s` 集群并定期为其打补丁/升级，请务必确保控制平面处于高可用模式，因为在升级过程中，控制平面会进入维护模式，甚至可能崩溃并停止工作。此外，存在一个升级阶梯，这意味着你不能从任意版本直接升级。升级阶梯由社区维护并发布在\
+  \ [`https://kubernetes.io/releases/version-skew-policy/`](https://kubernetes.io/releases/version-skew-policy/)。\n\
+  \n另外，有一点要注意：你应该始终备份所有资源，例如通常位于 `/etc/kubernetes/manifests` 目录下的清单文件。除了清单文件，还要记住\
+  \ `K8s` 的数据库是 `etcd`，因此备份该数据库的模式和数据变得极其重要。我建议你对 `etcd` 有充分的了解，以便能够自行连接到 `etcd` 并查看\
+  \ `K8s` 集群中存储的数据。再次强调，这仅对于自己管理 `K8s` 集群且未使用任何托管服务解决方案的用户是必要的。\n\n\n\n#### 命名空间的使用\n\
+  \n由于 K8s 是一个节点集合，其规模可以从几个节点到数千个节点不等，单个集群中可以承载运行在这些节点上的数千个服务。集群上的每个服务都是唯一的，并且有其自身的需求。通常，当应用程序部署在\
+  \ K8s 上时，它由许多服务组成。在上一章中，您创建了一个 SaaS 书店，其中包含四五个服务，每个服务都运行在一个 K8s 集群上。所有这些服务都有一些配置和网络策略。从扩展角度来看，它有一些规则来处理流量高峰，以及一个配额，用于指定最大扩展量。\n\
+  \n单个应用程序就需要大量配置。想象一个承载了数千个应用程序的 K8s 集群。对于监控和运维团队来说，管理这样的集群将变得杂乱无章，简直是一场噩梦。这时，命名空间就派上用场了。命名空间提供了一个隔离区域，您可以在其中托管所有配置、服务、机密以及最终的所有\
+  \ K8s 对象。这并不意味着每个命名空间都有一个专用的节点，但它使事情变得井井有条，更易于管理运行在 K8s 上的众多应用程序。当不同类型的工作负载部署在不同的命名空间中时，应用网络策略等安全控制也会容易得多。\n\
+  \n### 特殊工作负载\n\n有时，某些应用程序/工作负载由于安全原因或不同的需求（如 GPU 或硬件架构）而具有特殊要求。也可能是特定于操作系统的，即您的应用程序只能在特定的操作系统上运行。在这种情况下，您需要专用的硬件/节点来运行您的工作负载/应用程序。\n\
+  \n除了命名空间，您还可以使用污点、容忍度和节点亲和性来确保此类工作负载始终在专用主机上运行。您还可以配置 K8s 亲和性规则，以便普通工作负载无法被调度到此类专用节点上。\n\
+  \n### 容器镜像仓库\n\nK8s 上运行的一切都是以容器的形式存在的。这意味着所有应用程序都打包在容器中。然后，这些打包应用程序的镜像被存储在容器镜像仓库中，当应用程序在\
+  \ K8s 集群上运行时，会拉取这些镜像。此镜像的内容取决于它是为哪种类型的应用程序准备的。例如，React 应用程序拥有 Node.js 库以及应用程序运行所需的模块。\n\
+  \n类似地，如果您有一个 Golang/C/C++ 应用程序，它包含一个二进制文件，而镜像可以是一个 busybox，因为所有内容都捆绑在应用程序的二进制文件中。组织需要制定强有力的治理策略，规定如何构建镜像并将其存储在受信任的镜像仓库中。您必须确保容器镜像是使用安全且经过批准的（且定期扫描的）基础镜像构建的。在您的\
+  \ Kubernetes 环境中，只允许使用来自许可列表上镜像仓库的镜像来启动容器。\n\n![](img/511560_1_En_5_Fig6_HTML.jpg)\n\
+  \n一组插图。插图中有一只花栗鼠，一个八边形内的轮子，以及下方不同程序的徽标，例如 My S Q L 和 J W T。\n\n图 5-6\n\n容器镜像\n\n\
+  漏洞扫描至关重要，因为如果镜像中存在恶意软件，最终会导致它在 K8s 上运行工作负载，这不仅会影响应用程序，还会影响集群。\n\n### RBAC\n\n基于角色的访问控制是一种机制，通过为用户或其所属组分配的角色来限制用户的访问权限。给予应用程序开发者对所有命名空间的访问权限是没有意义的。开发者可以看到他正在开发的应用程序，以及运行在集群上的系统服务和其他应用程序。建议始终向用户提供命名空间级别的访问权限，使他们只能管理在其分配的命名空间内运行的内容。任何系统命令都不被允许，用户会收到\
+  \ `403 Forbidden` 错误。\n\n在 Kubernetes 1.6 及更高版本中（对于某些托管提供商来说可能更晚），`RBAC` 通常是默认启用的。但是，如果您从那时起进行了升级且未更改配置，则需要仔细检查您的设置。由于\
+  \ Kubernetes 授权控制器组合的方式，您必须同时启用 `RBAC` 并禁用基于属性的旧版访问控制（`ABAC`）。\n\n一旦强制实施了 `RBAC`，您仍然需要有效地使用它。通常应避免使用集群范围的权限，而应使用特定于命名空间的权限。避免授予任何人集群管理员权限，即使是用于调试——根据具体情况按需授予权限要安全得多。您可以使用\
+  \ `kubectl get clusterrolebinding` 或 `kubectl get rolebinding --all-namespaces`\
+  \ 来探索集群角色和角色。\n\n\n\n#### 网络策略\n\n由于 K8s 是一个单一的集群，可以承载数千个应用，如果一个应用变得行为异常，并与位于其他命名空间中的应用通信，就会成为问题。同样，如果某个工作负载被黑客入侵或由于某些问题从公共互联网拉取大量数据，可能会堵塞你的整个网络带宽。\n\
+  \n基于这些情况，这里涉及了与网络相关的两个主要方面：授权/限制访问，即一个服务只能与它应该通信的那些服务进行通信；以及在访问互联网时，要么允许访问，要么设置\
+  \ QoS 策略来限制分配给每个服务的带宽。\n\n![](img/511560_1_En_5_Fig7_HTML.jpg)\n\n集群节点的示意图。不同的分支在用户带汇聚于\
+  \ cilium，然后分支进入内核中的 e B P F。\n\n**图 5-7**\n\n#### 流量控制\n\n即使你没有安装像 Istio 这样的插件来进行高级网络配置和管理，K8s\
+  \ 也提供了丰富的网络策略可供应用。尽管 Kubernetes 始终支持对 `NetworkPolicy` 资源的操作，但如果没有实现它的插件，仅仅创建该资源是无效的。示例插件包括\
+  \ Calico、Cilium、Kube-router、Romana 和 Weave Net。\n\n网络策略应用于 Pod 级别，要应用网络策略，你需要指定\
+  \ `podSelector` 字段。每个网络策略指定一个允许的（入站和出站）连接列表。当网络策略被创建时，它所应用的所有 Pod 都被允许发起或接受列表中指定的连接。换句话说，网络策略本质上是一个允许连接的列表；如果至少有一个应用于该\
+  \ Pod 的网络策略允许该连接，那么与该 Pod 之间的连接就是被允许的。\n\n最佳方法是遵循最小允许原则，即关闭所有可能的入口，只允许合法的连接。如果你在正在运行的集群上执行此操作，那么集群中的所有应用很可能会停止运行。不要惊慌，因为一开始这可能听起来像个糟糕的计划，但当你了解哪个服务需要什么连接以及为什么需要时，这会让你对你的集群及其应用有更深入的理解。\n\
+  \n你可以首先为所有 Pod 完全移除来自互联网的 `ingress` 或入站流量。应用一个 `default-deny-all` 网络策略。以下策略规范的效果是隔离\
+  \ *所有* Pod，这意味着只允许由其他网络策略明确列出的连接。\n\n```\napiVersion: networking.k8s.io/v1\nkind:\
+  \ NetworkPolicy\nmetadata:\n  name: default-deny-all\nspec:\n  podSelector: {}\n\
+  \  policyTypes:\n  - Ingress\n```\n\n此策略的另一个优点是它不应用于 K8s 上的特定 Pod 或对象。你可以将其视为一个通配策略，这意味着即使一个\
+  \ Pod 被删除或创建，此策略也不受影响，并默认应用于所有 Pod。\n\n> **注意：** 由于网络策略是命名空间范围内的资源，你需要为每个命名空间创建此策略。你可以通过为每个命名空间运行\
+  \ `kubectl -n <namespace> create -f <filename>` 来实现。\n\n#### 允许互联网访问\n\n一旦应用了这个策略，任何\
+  \ Pod 都无法从互联网获取流量。如何让某些 Pod 能够访问互联网呢？答案很简单：为特定的 Pod 创建另一个网络策略。同时，请注意这会移除 Pod 之间的连接，因此即使是那些需要相互通信的服务也会中断。\n\
+  \nK8s 中的一条金科玉律就是标签系统。理解哪个对象与哪个其他对象映射或关联的关键在于标签。在网络策略中，你创建策略来允许 Pod 访问互联网，不是通过显式提供每个\
+  \ Pod 的名称，而是通过创建一个标签，并确保所有需要访问的 Pod 都拥有该标签。以下是一个允许互联网访问的网络策略。\n\n```\napiVersion:\
+  \ networking.k8s.io/v1\nkind: NetworkPolicy\nmetadata:\n  name: internet-access\n\
+  spec:\n  podSelector:\n    matchLabels:\n      networking/allow-internet-access:\
+  \ \"true\"\n  policyTypes:\n  - Ingress\n  ingress:\n  - {}\n```\n\n需要注意的一点是创建的标签：`allow-internet\
+  \ access`。这意味着所有带有此标签的 Pod 都会附加此网络策略。这是 K8s 的一个强大功能，使得整个系统能够大规模扩展。你并不是通过逐个添加来对项目进行分组，而是通过给它们贴上简单易记的名称标签来分组。\n\
+  \n#### Pod 间通信\n\n现在让我们转向另一种场景：你想要允许 Pod 之间相互通信。有两种方法可以实现。基本的一种是，你不知道哪些 Pod 在相互通信。在这种情况下，你可以创建另一个通配策略，为整个命名空间启用\
+  \ Pod 间通信。示例如下。\n\n```\napiVersion: networking.k8s.io/v1\nkind: NetworkPolicy\n\
+  metadata:\n  name: allow-same-namespace\nspec:\n  podSelector: {}\n  policyTypes:\n\
+  \  - Ingress\n  ingress:\n  - from:\n    - podSelector: {}\n```\n\n`podSelector`\
+  \ 被设置为 `{}`，这意味着所有 Pod 都被接受。没有特定的过滤条件来限定命名空间中哪些 Pod 需要访问其他 Pod。这种方法很简单，但缺乏细粒度，因为如果一个命名空间中有\
+  \ *x* 个 Pod，那么所有这些 Pod 都可以相互通信。\n\n现在让我们转向一种你明确知道哪个 Pod 需要与哪个 Pod 通信的情况。假设有一个 Apache\
+  \ Kafka 服务器正在运行。它被许多其他以独立 Pod 形式运行的服务使用；所以这是一个多对一或中心辐射型系统，其中 Kafka 是中心，所有服务都需要连接到它。确保你的\
+  \ Kafka Pod 上有一个类似 `app=kafka` 的标签，然后你可以通过让 Pod 拥有一个类似 `networking/allow-kafka-access=true`\
+  \ 的标签来允许它们访问 Kafka。你的策略应该类似于下面这样。\n\n```\napiVersion: networking.k8s.io/v1\nkind:\
+  \ NetworkPolicy\nmetadata:\n  name: allow-db-access\nspec:\n  podSelector:\n   \
+  \ matchLabels:\n      app: \"db\"\n  policyTypes:\n  - Ingress\n  ingress:\n  -\
+  \ from:\n    - podSelector:\n        matchLabels:\n          networking/allow-db-access:\
+  \ \"true\"\n```\n\n以下是关于网络策略的关键点：\n\n*   默认阻止所有流量。\n*   确定哪个 Pod 需要什么连接以及为什么需要。\n\
+  *   创建标签并将其附加到 Pod。\n*   使用这些标签来创建网络策略。\n*   使用不附加到特定 Pod 的全局策略，这样当 Pod 被删除时，它们不会被移除。\n\
+  \n\n\n#### 运行时用户与组\n\n容器在隔离的命名空间中运行应用程序，并共享宿主操作系统的底层内核。容器内运行的应用程序是一个使用用户和组 ID 运行的进程。如果你创建了一个容器镜像并运行应用程序，你很可能会以\
+  \ `root` 用户身份运行它，这是默认行为。\n\n这一点经常被忽略，如果应用程序以 `root` 用户身份运行，那么该应用程序有时几乎可以做任何事情，甚至可以在集群级别进行操作。其中一个漏洞是脏写时复制（dirty\
+  \ copy-on-write），它虽然与 `root` 用户没有直接关系，但说明了如果容器用户是 `root`，即使挂载卷被设置为只读模式，也允许向它写入数据。更多信息请参阅\
+  \ [`https://blog.aquasec.com/dirty-cow-vulnerability-impact-on-containers`](https://blog.aquasec.com/dirty-cow-vulnerability-impact-on-containers)。\n\
+  \n尽管从可伸缩性的角度来看这很重要，但你无法定期检查正在运行的 `Pod` 中是否有一个容器是以非 `root` 用户身份运行的。K8s 中有一个称为准入控制器（admission\
+  \ controllers）的功能来解决这个问题。使用准入控制器，你可以创建每个 `Pod` 在被允许进入集群之前必须满足的特定要求。你可以设置类似于只有当 `UID/GID`\
+  \ 在 `10` 到 `1000` 之间时才允许 `Pod` 运行，这样任何试图以 `root` 用户身份运行的 `Pod` 都会因为无法满足集群的准入要求而无法启动。\n\
+  \n## Kubernetes 中的监控\n\n创建和部署应用程序仅仅是 DevOps 中 CI/CD 流程的一个方面。应用监控对于确保你的应用程序持续在线并正常运行至关重要。有效的应用监控会收集有关程序的全面数据以及与操作系统相关的指标，例如\
+  \ CPU、内存使用率和存储消耗，以持续检查应用程序及底层基础设施的状况。\n\n`Prometheus` 是一个开源的应用监控系统，它使用简单的基于文本的指标格式来帮助你快速管理海量数据。你可以使用强大的查询语言来展示数据和管理告警。`Prometheus`\
+  \ 与 `Grafana` 集成以实现图形化仪表盘，并与 `PageDuty` 和 `Slack` 集成以实现告警通知等。`Prometheus` 支持的产品包括数据库、服务器应用程序、`Kubernetes`\
+  \ 和 Java 虚拟机等。\n\n本节演示了如何在云环境中使用 `Docker` 和 `Helm` 来解决 `Spring Boot` 应用程序的应用监控问题。`Prometheus`\
+  \ 不会默认安装在标准的 `Kubernetes` 集群中。首先，让我们来设置 `Prometheus`。\n\n### 设置 Prometheus\n\n1.\
+  \  使用以下命令创建一个名为 `monitoring` 的新命名空间。\n\n    `kubectl create namespace monitoring`\n\
+  \n2.  创建一个名为 `clusterRole.yaml` 的文件，并复制以下 `RBAC` 角色。\n\n    ```\n    apiVersion:\
+  \ rbac.authorization.k8s.io/v1\n    kind: ClusterRole\n    metadata:\n    name:\
+  \ prometheus\n    rules:\n    - apiGroups: [\"\"]\n    resources:\n    - nodes\n\
+  \    - nodes/proxy\n    - services\n    - endpoints\n    - pods\n    verbs: [\"\
+  get\", \"list\", \"watch\"]\n    - apiGroups:\n    - extensions\n    resources:\n\
+  \    - ingresses\n    verbs: [\"get\", \"list\", \"watch\"]\n    - nonResourceURLs:\
+  \ [\"/metrics\"]\n    verbs: [\"get\"]\n    ---\n    apiVersion: rbac.authorization.k8s.io/v1\n\
+  \    kind: ClusterRoleBinding\n    metadata:\n    name: prometheus\n    roleRef:\n\
+  \    apiGroup: rbac.authorization.k8s.io\n    kind: ClusterRole\n    name: prometheus\n\
+  \    subjects:\n    - kind: ServiceAccount\n    name: default\n    namespace: monitoring\n\
+  \    ```\n\n3.  使用以下命令创建角色。\n\n    `kubectl create -f clusterRole.yaml`\n\n4.  通过以下命令创建一个\
+  \ `ConfigMap`。\n\n    `kubectl create -f` [`https://raw.githubusercontent.com/bibinwilson/kubernetes-prometheus/master/config-map.yaml`](https://raw.githubusercontent.com/bibinwilson/kubernetes-prometheus/master/config-map.yaml)\n\
+  \n5.  该 `ConfigMap` 包含了所有用于动态发现 `Kubernetes` 集群中运行的 `Pod` 和服务的配置。\n\n6.  通过以下命令创建一个\
+  \ `Prometheus` 部署。\n\n    `kubectl create -f` [`https://raw.githubusercontent.com/prateek2408/BookExamples/main/prometheus-deployment.yaml`](https://raw.githubusercontent.com/prateek2408/BookExamples/main/prometheus-deployment.yaml)\n\
+  \n7.  使用以下命令检查部署。\n\n    `kubectl get deployments --namespace=monitoring`\n\n  \
+  \  如果你启用了 Kubernetes 仪表盘，你也可以选择 `monitoring` 命名空间，它将展示类似于图 5-8 所示的内容。\n\n![](img/511560_1_En_5_Fig8_HTML.jpg)\n\
+  \n一个展示工作负载的屏幕。左侧显示集群选项菜单、监控和工作负载。屏幕中央显示部署、Pod 和副本集。\n\n**图 5-8** Prometheus 部署\n\
+  \n1.  要访问 `Prometheus` UI，你需要通过一个服务来暴露该部署。运行以下命令来完成此操作。\n\n    `kubectl create -f`\
+  \ [`https://raw.githubusercontent.com/prateek2408/BookExamples/main/prometheus-service.yaml`](https://raw.githubusercontent.com/prateek2408/BookExamples/main/prometheus-service.yaml)\n\
+  \n2.  假设 `Kubernetes` 正在本地运行，在浏览器中访问 `http://localhost:30000` 即可打开 `Prometheus`\
+  \ UI，如图 5-9 所示。\n\n![](img/511560_1_En_5_Fig9_HTML.jpg)\n\n一个显示 `Prometheus` UI\
+  \ 的屏幕。菜单栏上的选项是告警、图形、状态和帮助。执行字段、元素字段和添加图形选项。\n\n**图 5-9** Prometheus UI\n\n### 配置应用程序\n\
+  \n通常，将数据发送到 `Prometheus` 无需进行修改。由于监控系统会自动发现命名空间中运行的 `Pod`，因此像有多少请求发送到应用程序这样的指标会自动被获取。资源使用情况（如\
+  \ CPU、内存、硬盘和网络）也会在 `Pod` 级别被记录，因此无需在应用程序级别进行修改。然而，一些框架（如 Java 中的 `Spring Boot`）提供了添加对\
+  \ `Prometheus` 支持的方法。\n\n如果你查阅 `Prometheus` 文档，你会发现 `Prometheus` 建议向基于 Java 的应用程序添加\
+  \ `JMX Exporter`。此示例通过以下步骤添加 `JMX Exporter`。\n\n1.  创建一个名为 `logging.properties`\
+  \ 的文件，内容如下。\n\n    ```\n    ============================================\n    handlers=java.util.logging.ConsoleHandler\n\
+  \    java.util.logging.ConsoleHandler.level=ALL\n    io.prometheus.jmx.level=ALL\n\
+  \    io.prometheus.jmx.shaded.io.prometheus.jmx.level=ALL\n    ============================================\n\
+  \    ```\n\n2.  启动应用程序时，像下面这样在标志中提供该文件。\n\n    ```\n    ============================================\n\
+  \    -Djava.util.logging.config.file=/path/to/logging.properties\n    ============================================\n\
+  \    ```\n\n这使得 Java 应用程序能够感知到 `Prometheus`，并且应用程序框架开始将日志导出到 `Prometheus`。请记住，与\
+  \ `Prometheus` 的集成是特定于语言和框架的，不过，即使没有集成，你仍然可以获得有关应用程序的基本指标。但如果你想获得非常精细的指标，请查看你的语言和框架的支持情况。例如，如果你想将\
+  \ `Prometheus` 集成到用 `React` 开发的前端应用中，`@cabify/prom-react` 可以让你获得诸如每秒每页请求率之类的指标。\n\
+  \n\n\n"
+- '# 摘要
+
+
+  安全性和监控是帮助您以可扩展的方式保护并运行应用程序的两大支柱。在当今世界，应用程序的开发与未来不仅由工程团队决定，还受数据驱动。诸如每秒点击量、跳出率、独立访客数量、遇到的错误以及流量来源地区等数据，有助于做出未来的判断。无论您的应用程序多么先进或能解决多少问题，如果其安全性不够，就没有人会信任它。例如，假设有一个应用程序存储用户的个人信息和饮食习惯，并生成用户认为极其有用的饮食图表。该应用的用户正在增长，这本来是件好事，但突然发生数据泄露，所有用户数据都遭到外泄。
+
+
+  此次泄露对应用程序而言将是巨大的损失，因为即使应用安全漏洞得以修复，也再没有人会信任它。此外，危及应用程序的安全攻击会留下难以抹去的污点。因此，始终将应用程序的安全性放在首位是明智之举。如果您在开发阶段就开始考虑安全问题，就能使应用程序更严密，不易遭受攻击。
+
+
+  牢记这一点，让我们进入下一章，您将从头开始构建一个基于 SaaS 的解决方案。您将运用在下一章中学到的所有知识来创建此应用程序。它将是一个云原生应用，用户可以在其中查看书籍的评论。
+
+
+  '
+- "# 构建 SaaS 解决方案\n\n前几章已经介绍了安全、监控、部署、存储、网络和计算等方面的构建块模块。本章将整合所有模块，从零开始构建一个 SaaS 解决方案。您从本书中学到的所有内容都将在此得到检验，因为您将解决一个实际用例：设计、开发、测试、部署和发布一个基于\
+  \ SaaS 的软件方案。在此过程中，请充分利用云服务提供的功能，仅构建那些能为产品增加价值的组件。云的核心是避免重复造轮子，专注于核心创意或业务逻辑，使您的产品成为一个易于部署、集成、扩展且成本效益高的真正的云原生解决方案。\n\
+  \n![](img/511560_1_En_6_Fig1_HTML.jpg)\n\n一个被分为四部分的圆形示意图。中心写着\"云原生\"，四个部分分别标注着\"\
+  DevOps\"、\"持续交付\"、\"容器\"和\"微服务\"。\n\n**图 6-1** 云原生实践\n\n## 概述\n\n首先，我们来讨论什么是 SaaS\
+  \ 解决方案。SaaS 代表 *软件即服务*，是云服务的一种形式。Office 365 就是微软提供的一个基于 SaaS 的解决方案示例，用户只需使用一个瘦客户端，就能在全球任何地方使用其任何服务。在基于\
+  \ SaaS 的模式中，整个软件及其服务都在云端运行。用户需要一个客户端来访问并使用该软件。计费通常基于使用量或订阅模式，并且软件本身是多租户的，以便多个组织可以使用同一解决方案。提供该解决方案的组织负责处理隐私、数据保护、授权和备份等事务。升级、正常运行时间和维护等基本功能也属于拥有该解决方案的组织职责范围。用户除了使用软件服务外，几乎无需操心其他任何事情。\n\
+  \n![](img/511560_1_En_6_Fig2_HTML.jpg)\n\n一幅插画，中间写着 \"SaaS\"，周围有电脑、工具、图表等各种涂鸦。\n\
+  \n**图 6-2** SaaS 解决方案\n\n由于 SaaS 解决方案几乎消除了最终用户的所有障碍，因此设计一个 SaaS 解决方案是复杂且具有挑战性的。它必须涵盖从计算到安全的几乎所有方面。设计\
+  \ SaaS 解决方案需要谨慎的步骤和时间。工程师们必须进行头脑风暴，找出解决方案中所有可能的情况，避免遗漏任何环节。疏忽可能在长远来看造成重大障碍或损失。想象一下，一个\
+  \ SaaS 解决方案虽然非常安全且符合几乎所有标准，但速度太慢，那也行不通。\n\n![](img/511560_1_En_6_Fig3_HTML.jpg)\n\
+  \n一幅插画，一个云朵内写着 \"SaaS\"，云朵分出分支指向清单、圆柱体、消息图标、计量图标、图表等图示。\n\n**图 6-3** SaaS 解决方案的类型\n\
+  \n## 阶段开发\n\n请记住，在运行解决方案时，不可能设计出一个完美无缺的方案。总会有在设计阶段未曾发现的新情况。通常，初期会进行*概念验证*来缩小这些情况的范围，然后可以通过修改用于创建\
+  \ POC 的设计来加以纠正。通常，只有少数工程师会尝试以最小的投入搭建解决方案，并模拟验证其可行性。POC 是一个重要阶段，因为它能在紧凑的时间内将您的设计变为现实，帮助您重新设计以使其更健壮。如果设计不可行且\
+  \ POC 失败，则可以决定放弃该用例或重新设计。经验法则是，用初步设计进行 POC 来验证它，并且通常不要让整个团队都参与，因为这只是概念阶段，此时一切都不确定。\n\
+  \n![](img/511560_1_En_6_Fig4_HTML.jpg)\n\n一幅插画，圆圈内写着 \"POC\"，下方注明 \"概念验证\"。\n\n\
+  **图 6-4** 应用程序的 POC 阶段\n\n一旦 POC 通过且设计保持不变，就可以着手将其产品化。随后组建开发团队。采用敏捷业务模型，创建史诗、用户故事、任务和子任务。Scrum\
+  \ Master 通常与设计软件解决方案的架构师进行同步。产品开发是启动 SDLC 流程的阶段，工程师们在此阶段了解他们要构建的内容。测试团队也会在高层次上参与进来，了解他们要测试的产品。产品开发阶段风险相对较低，但耗时较长，因为创建工作流程、让所有人了解情况以及启动项目都需要时间。\n\
+  \n## 产品概览\n\n现在您应该了解了工作流程，那么让我们开始进入构建 SaaS 解决方案的阶段。对于这个案例，您的任务是开发一个 SaaS 解决方案：一个书店，任何用户都可以通过支付月度服务费来阅读书籍。这个\
+  \ SaaS 解决方案允许任何用户访问 Web 应用的主页、注册、支付服务费用，然后开始使用门户网站打开商店中的任意书籍。作家可以上传他们的书籍到书店供人阅读。管理员可以从图书馆中删除书籍。以下列出了关键项。\n\
+  \n-   用于运营在线书店的 SaaS 解决方案\n-   用户可以是三种类型\n    -   阅读书籍的 **读者**\n    -   在门户上发布书籍的\
+  \ **作家** (有年龄限制)\n    -   管理书店的 **管理员**\n-   用户可以注册并每月付费来阅读书籍。\n\n让我们开始该解决方案的逐步设计阶段。第一件事是划分每个领域。\n\
+  \n\n\n### 认证与授权\n\n这是入口阶段，用户需要登录或注册才能进入门户，因此需要一定的认证机制。你还需要为多种类型的用户设置角色：读者、作者和管理员。随着解决方案的发展，不同类型的读者、作者和管理员还可以拥有子类别，例如超级管理员、图书管理员，甚至是图书内容审核员。这些用户可以作为系统中的角色存在，每个用户携带一个角色，用于标识进入系统的是哪种类型。如果系统中出现了新型用户，你可以为他们创建新的角色。\n\
+  \n`IAM`，即*身份访问管理*，是几乎所有云服务商都提供的服务，并且非常适合此用例。还有一些其他身份访问提供商，例如`Auth0`，它负责访问管理部分，需要通过插件集成到系统中。`IAM`是云平台提供的一项服务，因此每个云服务商（如\
+  \ GCP、AWS、Azure 或 IBM）都有不同的实现方式。从云服务商目录中选择`IAM`有助于分解授权、认证和`RBAC`工作，从而更专注于应用程序的核心业务价值。\n\
+  \n### 存储\n\n该产品涉及到存储书籍，并让用户在图书馆中点击书籍时进行阅读。因此，产品主要保存书籍，而对象存储非常适合此用例，因为它专为多媒体文件设计，而书籍通常采用\
+  \ PDF 和 Word 格式。在存储模块中，你还拥有元数据，其中包含作者、出版日期等信息。元数据用于书籍的索引和搜索。会存储一个示例 PDF，用于展示书籍的预览片段。所有云服务商都提供块存储服务，因此你可以直接使用该服务来存储数据。\n\
+  \n你需要一个数据库来处理应用存储（如图书馆），包括书籍数量和商店中显示的标题。让我们使用一个简单的`MySQL`数据库，每个云服务商都将其作为一项服务提供。使用托管服务而不是创建单独的数据库实例更好，因为云服务商会负责扩展、备份和升级等事宜。在与应用程序集成时，你需要依赖数据库`SDK`，因为解决方案应始终保持云无关性。\n\
+  \n### 计算\n\n业务逻辑应用程序，包括 UI、`API`以及组成该解决方案的其它一些服务，都可以放在独立的容器中，以便你采用微服务架构。微服务架构的优势之一是每个服务都可以独立开发。此外，这也提供了一个好处：如果某个组件出现故障，可以单独处理。如果需要新功能，可以在同一系统中添加一个新组件作为新的微服务。还需要复制、负载均衡、回滚和蓝绿部署等功能。因此，你使用`Kubernetes`集群进行计算。此外，由于每个组件都是独立的服务，它们之间通过`gRPC`进行通信。\n\
+  \n### 基础设施\n\n为了将整个基础设施部署到云上，我们使用`Terraform`，因为它与云平台无关，并为你提供一个`IaC`接口，该接口可以像代码一样存储，然后复用来创建环境（例如开发、测试、生产等）。最后，为了将应用程序部署到\
+  \ Kube 集群上，你可以创建一个 Helm Chart 并将其添加到`CI/CD`管道中。\n\n### 监控\n\n`Prometheus`和`Grafana`为`K8s`集群构建了一个强大的监控系统。利用`Grafana`仪表盘来显示资源消耗、使用率和延迟指标。如果某个服务出现问题，可以设置仪表盘和告警。通知可以根据偏好发送到\
+  \ Slack 频道，甚至发送到邮箱。\n\n### 备份\n\n请注意以下产品数据。\n\n*   应用程序\n    *   配置文件\n    *   代码库\n\
+  \    *   元数据\n    *   日志\n*   用户数据\n    *   书籍\n    *   用户信息\n\n运行应用程序的 Pod 是无状态的，因此配置可以来自\
+  \ Kube 对象的`configMap`。PV 卷的备份由云服务商提供。我们使用`GitHub`托管代码库，因为可以确保代码库得到备份并全天候可用。对于日志备份，同样可以利用云服务商的内置服务。请注意，应用程序会将日志转储到文件或`stdout`中，云服务商需要负责抓取这些记录。我们不会修改代码库来适配云平台，因为目标是尽可能使应用程序保持云无关性。\n\
+  \n\n\n### Security\n\nTLS is enabled by default for each microservice. Communication\
+  \ between microservices is always secure. Security is paramount, right? To start\
+  \ a service with TLS enabled, you need certificates. This means if you have ten\
+  \ services, you need ten certificates, as it's a one-to-one mapping. This approach\
+  \ to running applications is not scalable because you have to manage these certificate\
+  \ mappings, leading to operational difficulty and complexity. You've already learned\
+  \ about the `Istio` and `mTLS` systems, so let's use them to enable TLS for communication.\
+  \ Additionally, from a frontend perspective, end users access the application via\
+  \ an address, and you use the `ingress` controller in K8s, which listens only on\
+  \ port 443 and does not support non-HTTPS traffic.\n\nFrom an application and use-case\
+  \ perspective, you are trying to traverse every computing domain and address the\
+  \ system's behavior and characteristics in that specific domain. For example, you\
+  \ now know to use the `RBAC` system from an identity perspective, while the authentication\
+  \ protocol is `OAuth2`. Similarly, all storage needs use block storage services,\
+  \ and all computing needs to happen on containers, with Kubernetes as the *container\
+  \ orchestration engine* (`COE`). This exercise helps you identify the tools, technologies,\
+  \ and mechanisms involved in building this SaaS solution. Let's gather this information\
+  \ to create the content shown in Figure 6-5.\n\n![](img/511560_1_En_6_Fig5_HTML.jpg)\n\
+  \nThe flow diagram starts with Source Code, followed by Docker Registry containing\
+  \ Application Images, a box containing KBS, UI, gRPC, and API, with MySQL pointing\
+  \ to the API of another box containing KBS, UI, and gRPC. The user is at the bottom\
+  \ left, pointing to Auth0, which then points to the UI of the first box.\n\n**Figure\
+  \ 6-5** Digital Book Store\n\nEverything I've discussed is shown in Figure 6-5.\
+  \ Creating a diagram is very important because it tells you what's missing from\
+  \ the system. The diagram includes two K8s clusters. Multiple clusters are used\
+  \ to handle situations where, if one Availability Zone in a region fails, another\
+  \ site has a replica. Thus, traffic can be migrated from Environment A to Environment\
+  \ B. Setting up disaster recovery can be used for Blue-Green deployment techniques.\
+  \ In a failure scenario, if the application is not functioning correctly in Environment\
+  \ A, traffic can be switched to Environment B. All this is done via a `CI/CD` pipeline.\
+  \ You can build the pipeline using tools like `Travis` and `Jenkins`, and deploy\
+  \ the infrastructure using `Terraform` and `Helm`. Source code comes from GitHub,\
+  \ and releases are created based on branches and tags.\n\nIn a real-world scenario,\
+  \ there would be many discussions and reviews, which is beneficial as it helps handle\
+  \ all possible edge cases that might be missed. Then, these comments are incorporated\
+  \ into the product design, creating a new version of the design document. For example,\
+  \ the Docker Registry was not mentioned in the initial discussion but was added\
+  \ to Figure 6-5 to simulate the scenario.\n\nLet's simulate a review. Suppose someone\
+  \ on the team points out that from a storage perspective, the Registry was not considered.\
+  \ Adopt that review comment and add a Docker Registry.\n\nNow that the design phase\
+  \ is complete, let's move on to implementation. In a real scenario, there is a POC\
+  \ (Proof of Concept) phase, which is skipped in this book. A POC is similar to the\
+  \ implementation phase but with less time invested in quality; its goal is to turn\
+  \ the design into reality as quickly as possible. The goal of a POC is to verify\
+  \ if the solution works, not to ensure everything is developed sequentially.\n\n\
+  If you skip the POC phase in a real scenario, you might encounter major pitfalls\
+  \ during the implementation phase. For example, changing the design during the implementation\
+  \ phase is not a good idea because the entire team needs to understand the new design\
+  \ changes. Modifying the design causes confusion and can degrade the quality of\
+  \ development.\n\n## Implementing the Book Store\n\nNow, let's move to the implementation\
+  \ phase, step by step. First, you need to create the infrastructure on the cloud\
+  \ provider of your choice. For this chapter, I have chosen `GCP`, but you are free\
+  \ to choose any provider. To create resources on the cloud, you use `Terraform`,\
+  \ adopting the `IaC` (Infrastructure as Code) pattern for all operations. The scripts\
+  \ for creating the resources are located in the `tf` directory of the git repository\
+  \ and are suitable for `GCP`. If you use a different cloud, these scripts may not\
+  \ work directly without some modifications. IaC code link: [`https://github.com/prateek2408/BookExamples/tree/main/tf`](https://github.com/prateek2408/BookExamples/tree/main/tf).\n\
+  \nTo make the application run, you need the following resources.\n\n*   **Kubernetes\
+  \ Cluster**: A cluster on which the application runs in a microservices architecture.\
+  \ In `GCP`, the managed K8s cluster service is called `GKE` (Google Kubernetes Engine).\
+  \ This use case will utilize this managed service.\n\n*   **Container Registry**:\
+  \ A registry to store all container images. Since all microservices running on the\
+  \ K8s cluster are containers, you need this service. `GCR` (Google Container Registry)\
+  \ is a service that can store all container images. `GCP` also has `Artifact Registry`,\
+  \ which is the evolved version of `GCR`.\n\n*   **Database**: You need a database\
+  \ to store all user-related data and book information. `GCP` provides a managed\
+  \ service called `Cloud SQL` for hosting `MySQL` databases.\n\nNow that you know\
+  \ the required resources, let's start creating them using `Terraform`. First, use\
+  \ `terraform init`, `plan`, and `apply` to create the resources on the cloud. The\
+  \ code for creating the resources is located at [`https://github.com/prateek2408/BookExamples/tree/main/tf`](https://github.com/prateek2408/BookExamples/tree/main/tf).\n\
+  \nOnce `terraform apply` succeeds, you should see output similar to the following\
+  \ block.\n\n```\n=====================================================================\n\
+  google_sql_database_instance.mysql: Still creating... [10m30s elapsed]\ngoogle_sql_database_instance.mysql:\
+  \ Still creating... [10m40s elapsed]\ngoogle_sql_database_instance.mysql: Still\
+  \ creating... [10m50s elapsed]\ngoogle_sql_database_instance.mysql: Creation complete\
+  \ after 10m57s [id=book-store-db]\nApply complete! Resources: 1 added, 1 changed,\
+  \ 0 destroyed.\n=====================================================================\n\
+  ```\n\nAssuming the resources have been created on the cloud, next, connect to the\
+  \ K8s cluster from the `kubectl` CLI. First, you need the `kubeconfig` file, which\
+  \ can be obtained from the cloud provider via various interfaces like CLI or UI.\
+  \ Since you are using `GCP`, you can get it via the `gcloud` CLI. The steps will\
+  \ differ if you use a different cloud provider, but once you have the `kubeconfig`\
+  \ file, the subsequent operations are the same.\n\nThe command in `GCP` to generate\
+  \ a `kubeconfig` via the CLI is `gcloud container clusters get-credentials <K8S_CLUSTER_NAME>\
+  \ --region <REGION> --project <PROJECT_NAME>`.\n\nOnce you have the `kubeconfig`\
+  \ file, you can create the deployment on the K8s cluster. But before proceeding\
+  \ further with that, let's discuss what this deployment consists of.\n\n*   **UI\
+  \ (User Interface)**: This is the frontend part, hosting the web-based user interface.\
+  \ It is developed using the React framework, and the codebase is hosted at [`https://github.com/prateek2408/BookExamples/bookStore/UI`](https://github.com/prateek2408/BookExamples/bookStore/UI).\n\
+  \n*   **API (Application Programming Interface)**: The `API` is a server that listens\
+  \ for incoming requests and performs the operations expected for the bookstore.\
+  \ These operations can be creating, listing, managing books, etc.\n\n\n\n整个应用程序托管在\
+  \ [`https://github.com/prateek2408/BookApplication`](https://github.com/prateek2408/BookApplication)\
+  \ 上。通过使用 `Helm chart`，该应用程序被部署在 `Kube` 集群上。一旦应用程序进入运行状态，您将看到类似于图 6-6 所示的界面。\n\n\
+  ![桌面截图，显示书架照片和一本插入中间的书本插图。照片下方是各种书籍的图片、书名、价格以及“加入购物车”按钮。](img/511560_1_En_6_Fig6_HTML.jpg)\n\
+  \n**图 6-6**——样例书店\n\n## `BookInfo` 应用\n\n让我们来看另一个例子并部署一个轻量级应用程序。部署此应用程序的目的是展示如何在\
+  \ `Kubernetes` 中使用服务网格。\n\n此示例部署了一个样例应用程序，它由四个独立的微服务组成，用于演示 `Istio`（服务网格）的各种功能。\n\
+  \n该应用程序显示一本图书的信息，类似于在线书店的单一目录条目。页面上展示的是图书描述、图书详情（`ISBN`、页数等）以及一些图书评论。\n\n`BookInfo`\
+  \ 应用程序被划分为四个独立的微服务。\n\n*   `productpage`：`product page` 微服务调用 `details` 和 `reviews`\
+  \ 微服务来填充页面。\n*   `details`：此微服务包含图书信息。\n*   `reviews`：此微服务包含图书评论。它同时也会调用 `ratings`\
+  \ 微服务。\n*   `ratings`：`ratings` 微服务包含伴随图书评论的图书评分信息。\n\n`reviews` 微服务有三个版本。\n\n*\
+  \   `v1` 版本不调用 `rating` 服务。\n*   `v2` 版本调用 `rating` 服务，并将每个评分显示为一到五颗黑色星星。\n*   `v3`\
+  \ 版本调用 `rating` 服务，并将每个评分显示为一到五颗红色星星。\n\n应用程序的端到端架构如图 6-7 所示。\n\n![流程图从指向包含产品页面的\
+  \ Python 服务的请求开始，该产品页面分支出包含 reviews-v1、v2 和 v3 的 Java 服务以及包含 details 的 Ruby 服务。reviews-v2\
+  \ 和 v3 包含四颗星，标记为 ratings。](img/511560_1_En_6_Fig7_HTML.jpg)\n\n**图 6-7**——应用程序概览\n\
+  \n此应用程序使用多种语言编写。值得注意的是，这些服务对 `Istio` 没有依赖性，但构成了一个令人兴奋的服务网格示例。这是因为 `reviews` 服务包含多种服务、语言和版本。\n\
+  \n### 安装 `Istio`\n\n按照以下步骤在您的集群上部署 `Istio`。这些步骤来自于 `Istio` 的官方文档：[`https://istio.io/latest/docs/setup/getting-started/`](https://istio.io/latest/docs/setup/getting-started/)。\n\
+  \n### 部署应用程序\n\n要运行此 `Istio` 示例，无需对应用程序本身进行任何更改。相反，您只需在启用了 `Istio` 的环境中配置并运行服务，并在每个服务旁边注入\
+  \ `Envoy` 边车。最终的部署结果如图 6-8 所示。\n\n![流程图从请求和入口网关 envoy 开始，指向包含产品页面的 Python 服务，该产品页面分支出包含\
+  \ reviews-v1、v2 和 v3 的 Java 服务以及包含 details 的 Ruby 服务。reviews-v2 和 v3 包含四颗星，标记为 ratings。所有这些框内都有一个标记为\
+  \ envoy 的细长矩形。](img/511560_1_En_6_Fig8_HTML.jpg)\n\n**图 6-8**——应用程序流量流\n\n#### 边车魔法\n\
+  \n所有微服务都与一个 `Envoy` 边车打包在一起，该边车拦截服务的传入和传出调用，提供必要的钩子，以便通过 `Istio` 控制平面从外部控制路由、遥测收集以及整个应用程序的策略执行。\n\
+  \n#### 启动应用程序服务\n\n如果您使用 `GKE`，请确保您的集群至少包含四个标准 `GKE` 节点。如果您使用 `minikube`，请确保您至少有\
+  \ 4 GB 的内存。\n\n切换到 `Istio` 安装的根目录。\n\n默认的 `Istio` 安装使用自动边车注入。将托管应用程序的命名空间标记为 `istio-injection=enabled`。\n\
+  \n```bash\n$ kubectl label namespace default istio-injection=enabled\n```\n\n使用\
+  \ `kubectl` 命令部署您的应用程序。\n\n```bash\n$ kubectl apply -f https://raw.githubusercontent.com/istio/istio/release-1.13/samples/bookinfo/platform/kube/bookinfo.yaml\n\
+  ```\n\n该命令启动 `BookInfo` 应用程序架构图中显示的所有四个服务。`reviews` 服务的所有三个版本（`v1`、`v2` 和 `v3`）都已启动。\n\
+  \n在实际部署中，新的微服务版本会随着时间的推移而部署，而不是同时部署所有版本。\n\n确认所有服务和 `Pod` 均已正确定义并正在运行。\n\n**图 6-9**\n\
+  \n![一个 4 列 5 行的表格。列标题为：名称、类型、集群 IP 和外部 IP。名称列下包含 details、ratings、reviews 等信息，其他列填写了相应的信息。](img/511560_1_En_6_Fig9_HTML.jpg)\n\
+  \n**图 6-10**\n\n![一个 5 列 6 行的表格。列标题为：名称、就绪、状态、重启次数和年龄。名称列下包含 details、ratings、reviews\
+  \ 等信息，其他列填写了相应的信息。](img/511560_1_En_6_Fig10_HTML.jpg)\n\n要确认 `BookInfo` 应用程序正在运行，请从某个\
+  \ `Pod`（例如从 `ratings`）通过 `curl` 命令向其发送请求。\n\n```bash\n$ kubectl exec \"$(kubectl\
+  \ get pod -l app=ratings -o jsonpath='{.items[0].metadata.name}')\" -c ratings --\
+  \ curl -sS productpage:9080/productpage | grep -o \".*\"\nSimple Bookstore App\n\
+  ```\n\n#### 应用默认目标规则\n\n`Istio` 中的目标规则有助于将流量从一个微服务路由到另一个微服务。\n\n以下是定义 `BookInfo`\
+  \ 应用程序目标规则的示例 `YAML`。\n\n```yaml\napiVersion: networking.istio.io/v1alpha3\nkind:\
+  \ DestinationRule\nmetadata:\n  name: productpage\nspec:\n  host: productpage\n\
+  \  subsets:\n  - name: v1\n    labels:\n      version: v1\n---\napiVersion: networking.istio.io/v1alpha3\n\
+  kind: DestinationRule\nmetadata:\n  name: reviews\nspec:\n  host: reviews\n  subsets:\n\
+  \  - name: v1\n    labels:\n      version: v1\n  - name: v2\n    labels:\n     \
+  \ version: v2\n  - name: v3\n    labels:\n      version: v3\n---\napiVersion: networking.istio.io/v1alpha3\n\
+  kind: DestinationRule\nmetadata:\n  name: ratings\nspec:\n  host: ratings\n  subsets:\n\
+  \  - name: v1\n    labels:\n      version: v1\n  - name: v2\n    labels:\n     \
+  \ version: v2\n---\napiVersion: networking.istio.io/v1alpha3\nkind: DestinationRule\n\
+  metadata:\n  name: details\nspec:\n  host: details\n  subsets:\n  - name: v1\n \
+  \   labels:\n      version: v1\n  - name: v2\n    labels:\n      version: v2\n```\n\
+  \n通过目标规则，您可以指定当流量到达某个微服务（例如 `ratings`）时，如何在 `rating` 服务的多个版本（即 `v1`、`v2`）之间进行选择。\n\
+  \n\n\n### 访问应用\n\n最后，到了通过 Istio 网关访问应用的时候了。在安装 Istio 时，您也启用了网关，它充当着入口控制器。此入口控制器允许访问书店。\n\
+  \n网关通常用于处理入站流量，但也可用于管理出站流量。出口网关允许您为离开网格的流量配置一个独立的出口节点，限制哪些服务可以访问外部网络，或提供对出口流量的安全控制，以增强网格安全性。\n\
+  \n网关还可用于设置内部代理。\n\n运行以下命令来查找入口主机和端口。\n\n```\nexport INGRESS_HOST=$(kubectl -n istio-system\
+  \ get service istio-ingressgateway -o jsonpath='{.status.loadBalancer.ingress[0].ip}')\n\
+  export INGRESS_PORT=$(kubectl -n istio-system get service istio-ingressgateway -o\
+  \ jsonpath='{.spec.ports[?(@.name==\"http2\")].port}')\nexport SECURE_INGRESS_PORT=$(kubectl\
+  \ -n istio-system get service istio-ingressgateway -o jsonpath='{.spec.ports[?(@.name==\"\
+  https\")].port}')\nexport TCP_INGRESS_PORT=$(kubectl -n istio-system get service\
+  \ istio-ingressgateway -o jsonpath='{.spec.ports[?(@.name==\"tcp\")].port}')\n```\n\
+  \n最后，访问应用，您应该会看到类似于图 6-11 的内容。\n\n![](img/511560_1_En_6_Fig11_HTML.jpg)\n\n一张桌面屏幕截图，标题为《错误的喜剧》。左侧列出了书籍详细信息，如类型、页数和语言，右侧是书评。右上角有一个登录按钮。\n\
+  \n**图 6-11** 书籍信息页面\n\n## 总结\n\n天下没有不散的筵席，这本书《Kubernetes 应用程序开发者》也是如此。我尽力将所有细节汇集于一处，并希望它能增进您的理解。从云计算基础入门到成为\
+  \ Kubernetes 的高级开发者，您已经走过了很长的路。云计算是一个快速发展的、不断变化的领域，因此本书的内容可能很快就会过时，但其核心概念保持不变。\n\
+  \n本书的主要内容灵感来源于开源工具文档，主要是 Kubernetes、Istio、Docker 和其他社区。我希望您能够运用通过本书传授给您的知识和经验。正如我所说，如果您阅读的是电子书版本，那么您已经是一个活跃的云用户了。:)\
+  \ 因为这是我的第一本书，任何建议或反馈都深受欢迎。我希望未来能编写更多与云和一般计算相关的书籍。\n\n**索引**\n\nA\n- Amazon Elastic\
+  \ Kubernetes Service (EKS)\n- Apache 2.0\n- Apache HTTP 服务器\n- `apache.mario.com`\n\
+  - Apache 服务器\n- 应用监控\n- 应用程序，Kubernetes（ConfigMap，CronJob，部署，Job，命名空间，PVC，Pod，Python\
+  \ 客户端，YAML，ReplicaSets，secrets，服务）\n- 基于属性的访问控制（ABAC）\n- 认证\n- 授权\n- Azure Kubernetes\
+  \ Service (AKS)\n\nB\n- Bitbucket\n- 蓝绿部署技术\n- BookInfo 应用程序（应用服务，书评，目标规则，详情，端到端架构，网关，微服务，产品页面，评分微服务，版本书评微服务）\n\
+  - Borg\n- 业务逻辑应用\n\nC\n- 资本支出（CAPEX）\n- 聊天应用\n- Chat-UI，安全与监控（授权与访问，监控与告警，威胁处理）\n\
+  - 基于 CLI 的工具\n- 基于云的聊天应用\n- 云计算（FaaS，无故障技术，IaaS，iPaaS，Kubernetes 赋能，PaaS，SaaS，存储服务）\n\
+  - 云系统\n- 集群级实践，K8s 安全（允许互联网访问，应用程序/工作负载，容器镜像仓库，Pod 间通信，命名空间，网络策略，RBAC，运行时，用户与组，版本升级）\n\
+  - 集群范围的权限\n- 命令行界面（CLI）\n- 计算设备\n- ConfigMap\n- 容器镜像\n- 容器化\n- 容器编排引擎（COE）\n- 容器镜像仓库\n\
+  - 容器运行时环境（CRE）\n- 持续集成（CI）（特定应用 CI，持续交付 CI 周期，创建测试系统，流程冲刺）\n- 持续集成/持续部署（CI/CD）（自动化基础，持续交付（CD）*与*\
+  \ 持续部署（CD）的对比，创建持续交付系统用于测试，流程与开发者系统，Travis，双赢方案）\n- 控制平面\n- CronJob\n- 网络攻击\n\n\
+  D\n- 设计阶段，SaaS 解决方案（认证与授权，PV 卷的备份，计算，基础设施，监控，安全，存储）\n- 数字书店\n- 分布式拒绝服务（DDoS）\n-\
+  \ Kubernetes 发行版（AKS，Amazon EKS，DKS，GKE，IBM Cloud Kubernetes Service，Rancher，Red\
+  \ Hat OpenShift）\n- Docker\n- Dockerfile\n- Docker Hub\n- Docker Kubernetes Service\
+  \ (DKS)\n- Docker 镜像仓库\n- `Docker rmi` 命令\n\nE\n- Envoy 边车\n\nF\n- 函数即服务（FaaS）\n\
+  \nG\n- 网关\n- `gcloud` CLI\n- GitHub\n- GitLab\n- Golang/C/C++ 应用\n- Google Cloud\
+  \ Platform (GCP)\n- Google Cloud Storage (GCS)\n- Google Container Registry (GCR)\n\
+  - Google Kubernetes Engine (GKE)\n- Grafana 仪表板\n- gRPC 服务器\n\nH\n- HTTP 服务器\n\n\
+  I\n- IBM Cloud Kubernetes Service\n- 身份与访问管理（IAM）\n- 基础设施即服务（IaaS）\n- 基础设施即代码（IaC）\n\
+  - 入口控制器（访问应用，安装步骤）\n- 集成平台即服务（iPaaS）\n- 互联网\n- Pod 间通信\n- 进程间通信（IPC）\n- Istio\n\n\
+  J\n- Java Tomcat WAR 基础服务器\n- Java 虚拟机（JVM）\n- Jenkins（为用户分配角色，插件管理器，RBAC 系统，源代码管理，启动日志，用户设置）\n\
+  \nK\n- K8s 集群（API 服务器，集群存储，仪表板，kubeadm，kubectl，托管的 Kubernetes 集群，主节点，minikube，节点控制器，NodeX，调度器，kubectl）\n\
+  - Kube-DNS 服务\n- kubelet\n- Kubernetes (K8s)（`apiVersion`，应用，架构，CLI 命令，云计算，集群与配置，集群环境，容器编排引擎，CRE，仪表板，发行版，Docker\
+  \ 生态系统，Google，高可用模式，MySQL，开源软件解决方案，镜像仓库，传统应用，原生版本）\n\nL\n- Linux cron 系统\n\nM\n\
+  - Magicurl 应用\n- 元数据\n- 微服务架构\n- 微服务\n- Kubernetes 中的监控（告警系统，应用监控，配置应用，Prometheus，安全，设置\
+  \ Prometheus）\n- 单体应用（访问控制，认证与授权，证书管理，网络攻击，健康检查）\n- MySQL 部署\n\nN\n- 命名空间\n- 网络策略\n\
+  - Nginx 入口控制器\n- 节点配置\n\nO\n- OAuth2 代理\n- Office 365\n- 在线库存管理软件\n- 运营支出（OPEX）\n\
+  \nP, Q\n- 平台即服务（PaaS）\n- 持久卷（PV）\n- 持久卷声明（PVC）\n- Pod\n- 私有镜像仓库\n- 产品开发\n- 生产级服务\n\
+  - Prometheus（与应用框架，与 Grafana 的部署，特定语言和框架，开源应用监控系统，Prometheus UI）\n- 概念验证（POC）\n\
+  - Protocol Buffers\n- `PVC.yaml` 命令\n\nR\n- Rancher\n- Red Hat OpenShift\n- 镜像仓库\n\
+  - 基于角色的访问控制（RBAC）\n- 角色策略插件\n\nS\n- SaaS 解决方案（在线书店，分步设计阶段）\n- 安全（云系统，集群级，监控）\n-\
+  \ 安全攻击\n- 服务网格\n- 软件即服务（SaaS）\n- 软件开发生命周期（SDLC）\n- SSL 证书\n- 启用 SSL 的 gRPC 服务器\n\
+  - StatefulSets 对象\n\nT, U\n- Terraform (TF)（与平台无关，执行 \"myplan\" 命令，CLI，云提供商，可扩展，增量升级，基于密钥的认证，节点池，规划阶段，平台无关，资源定义，资源树映射，安全服务账户，状态，`terraform.tfvars`，VPC\
+  \ 网络）\n- Tomcat Pod\n- Tomcat 服务器\n- 流量管理器\n- Travis\n- Travis UI\n\nV, W, X, Y,\
+  \ Z\n- VPC 网络\n- 漏洞扫描\n"

@@ -1,0 +1,3254 @@
+- "\n![](img/978-1-4842-5343-4_CoverFigure.jpg)\n\nISBN 978-1-4842-5342-7  \n电子版 ISBN\
+  \ 978-1-4842-5343-4  \n[`doi.org/10.1007/978-1-4842-5343-4`](https://doi.org/10.1007/978-1-4842-5343-4)\n\
+  \n本文档为美国政府作品，在美国不受版权保护；境外版权保护可能适用 © Jeffrey Palermo 2019。本作品受版权保护。出版商保留所有权利，无论涉及材料的全部或部分，具体包括翻译、重印、插图复用、朗诵、广播、微缩胶片复制或任何其他物理形式、以及电子传输或信息存储与检索、电子改编、计算机软件、或现今已知或日后开发的类似或不同方法。本书中可能出现的商标名称、标识及图像。对于商标名称、标识或图像，我们仅在编辑风格中使用，以维护商标所有人权益，并无侵犯商标权之意。本出版物中使用的商品名称、商标、服务标志及类似术语，即便未作明确标识，也不应视为对其是否受所有权保护的表述。尽管本书中的建议和信息在出版时被认为是真实准确的，但作者、编辑及出版商均不对可能存在的任何错误或遗漏承担法律责任。出版商对本书所含内容不作任何明示或暗示的担保。\n\
+  \n本书通过全球图书贸易由 Springer Science+Business Media New York 发行，地址：233 Spring Street,\
+  \ 6th Floor, New York, NY 10013。电话：1-800-SPRINGER，传真：(201) 348-4505，电子邮件：`orders-ny@springer-sbm.com`，或访问\
+  \ `www.springeronline.com`。Apress Media, LLC 是一家加利福尼亚有限责任公司，其唯一成员（所有者）是 Springer\
+  \ Science + Business Media Finance Inc (SSBM Finance Inc)。SSBM Finance Inc 是一家特拉华州公司。\n\
+  \n*献给我亲爱的妻子莉安娜。*\n\n*感谢你的帮助、你的微笑，以及在我完成最后一章时，你把孩子们挡在办公室外。*\n\n"
+- '# 引言
+
+
+  这本书是长期愿景、关键领导力以及行业事件汇集的结晶。近 15 年前，作者便怀揣热情，希望帮助开发者成功，化繁为简，并找出能适用于 80%场景的经验法则。由于软件世界选择过多，且充斥着大量“看情况而定”的答案，整个行业一直渴望能“按部就班”地做事。本书旨在提供这样一份文本，让
+  .NET 开发者能够宣称：“我正在按部就班地使用 .NET 和 Azure 进行 DevOps。”如此一来，人们就能清楚了解使用了哪些模型和模式，以及该环境应达到怎样的预期。
+
+
+  本书发布时，`.NET Core 3` 仍处于预览状态；因此，本书的版本也应被视为预览版。示例主要使用了 `Visual Studio 2019` 预览版。不过，代码本身和
+  `Azure DevOps Services` 管道在 `.NET Core 2.2` 上同样运行完美，并可立即用于实施应用程序。作者计划按照微软的发布日程，推出与
+  `.NET Core 3` 对齐的版本。
+
+
+  本书全程使用的示例配置，可通过线上公共项目和源代码仓库获取，地址为 [`https://dev.azure.com/clearmeasurelabs/Onion-DevOps-Architecture`](https://dev.azure.com/clearmeasurelabs/Onion-DevOps-Architecture)。
+
+
+  '
+- '# 致谢
+
+
+  首先，我必须感谢上帝及其子耶稣，赐予我思考与写作的能力。其次，我要感谢我美丽的妻子莉安娜，她工作出色，并给予我灵活性，让我能长时间专心写作本书。家中有三个孩子，她是位出色的母亲和主妇，没有她的专业付出，这本书就无法问世。感谢我的孩子们：格温妮丝·罗斯、赞德·杰弗里-鲍里斯和安妮卡·诺埃尔。也要感谢我的父母彼得和罗斯玛丽·帕勒莫，是他们从小培养了我对书籍和学习的热爱。我还要感谢我在德州农工大学的大学教授迈克·纳特，他通过编程课程、商业指导以及持续的友谊，一直是我的人生导师。此外，我要感谢杰克·韦尔奇，我是他
+  MBA 课程的毕业生。从他本人、他的书籍及课程中，我学会了在展示想法和信息时使用更少的文字。
+
+
+  感谢史蒂夫·希克曼，你是我最早也是任职时间最长的软件导师。史蒂夫是我的第一位老板。22 年前，他雇佣我担任第一个编程职位。如今，他指导着 Clear Measure,
+  Inc. 的软件工程师和架构师。在形成如何简化 .NET 平台上软件工程这一愿景方面，他起到了关键作用。
+
+
+  感谢梅根·布特勒，感谢你持续不断的鼓励。梅根在 Clear Measure 工作超过五年，一直是我鼓励和积极能量的源泉。她能让身边的每个人都心情愉悦。
+
+
+  感谢 Clear Measure, Inc. 的工程师和架构师们，他们正在开辟更好的 .NET 软件方法以及本书中阐述的 DevOps 路径。如果没有从众多客户项目中汲取的经验，本书的指导方向将不复存在。感谢雷恩·富尔顿、托尼·福斯、尼克·贝克尔、斯科特·威尔逊、特洛伊·文森、丹尼·范德格里夫、弗拉德·塞拉菲莫夫、埃里克·弗莱明、科林·皮尔、科里·凯勒、凯尔·努内里、埃里克·威廉姆斯、迈克·阿尔珀特、迈克·西格斯沃思、齐尚·安萨里、乔·洛克鲍姆、瓦莱丽·古尔卡、哈莉·阿克丘林、崔西·波莱、埃里克·法尔、理查德·哈特尼斯、莫妮卡·普里查德、吉姆·华莱士、贾斯汀·贝辛格以及克里斯·托马斯。
+
+
+  感谢斯科特·格思里，他在微软的领导不仅体现在 .NET 上，也体现在 Azure 平台上，使其成为全球领先的计算平台。自 2006 年起我就视斯科特为朋友。2017
+  年，我在他办公室与其会面近一小时，讨论了本书所涉及的问题：即大多数 .NET 开发者面临过多选项、过多零散工具，以及 .NET 和 Azure 的 DevOps
+  环境未能以连贯、简洁的方式被定义。斯科特鼓励我构建一个模型，向开发者展示如何将所有要素整合在一起。
+
+
+  感谢负责微软 .NET 平台的斯科特·亨特。我与斯科特在 2018 年年中共进午餐时讨论了本书，反复思考开发者在选择如何整合微软平台不同元素，以创建一个能带来“成功之坑”的环境时所面临的复杂性——在这个环境中，由于一切整合得当，事情自然水到渠成。感谢你，斯科特，作为本书的赞助人。
+
+
+
+  '
+- '# 致谢
+
+
+  最后，我想提一些有影响力的人，在我的职业生涯中，他们有意或无意地教会了我一些关键技能和习惯。他们每个人对本书中的想法和模式的综合都有直接或间接的影响。
+
+
+  首先，感谢`Robbie McDonald`，他冒险接受了一份来自戴尔的实习生的冷门简历。通过他给我的机会，我在职业生涯的早期就接触到了非常复杂、精密和大规模的计算机系统。
+
+
+  接下来，`Eric Brand`是我与之共事的第一位架构师。当时，我不理解软件开发者与软件架构师之间的区别。`Eric`很有耐心，善于鼓励，并且总有时间回答问题。在他的项目下，我变得非常精通`.NET`运行时和`SQL
+  Server`，远远超过以前的水平。
+
+
+  2003 年伊拉克战争开始时，我的陆军预备役部队被征召，连续在伊拉克服役了 15 个月。我和`Brett Rogers`在我们的`HET`坦克运输连中搭档担任副卡车指挥官。`Brett`也是一位`.NET`开发者。谢谢你，`Brett`，在伊拉克沙漠中进行了令人欢迎的`.NET`结对编程。
+
+
+  接下来，我要感谢`Steve Donie`。`Steve`教会了我持续集成以及构建脚本的机制。本书中的构建脚本改编自他多年前使用`Ant`和`NAnt`编写的构建脚本。
+
+
+  此外，`Jeremy Miller`教会了我依赖管理和测试驱动开发。作为`StructureMap`的作者，`Jeremy`给了我一个为该开源项目做贡献的机会，并在一些复杂的软件项目中应用它进行深度学习。
+
+
+  `Paul Leury`对本书中的一些模式也起到了关键作用。`Paul`聘用我担任我的第一个管理职位。我在`Paul`领导下管理的团队构建了一个重要的原生 Windows
+  桌面应用程序。在那个项目中，我对集线器和辐条架构以及应用程序总线的理念得以巩固。该项目中的学习内容最终进入了`MvcContrib`开源库中的应用程序总线模式，以及一些为`Jimmy
+  Bogard`的`Mediatr`库做出贡献的项目。此示例应用程序中的代码改编自这两个开源项目。
+
+
+  接下来，我必须感谢`Eric Hexter`和`Stephen Balkum`，他们聘请我作为独立顾问，为他们的团队架构师之一`Blake Caraway`提供建议，他至今仍是我的好朋友。通过这项工作，团队工作流程和流程的指导方针得以形成。此外，`Eric`一直是部署自动化和生产运维方面的思想领袖。我从他那里学到了很多这些领域的知识。作为`MvcContrib`开源项目的联合创始人，以及与我合作撰写之前“`ASP.NET
+  MVC in Action`”系列书籍的合著者，他是一位了不起的资产。他的一些工作在本书中被引用。
+
+
+  此外，我感谢我先前各种书籍的合著者。与他们合作，我变得更擅长撰写长篇作品。感谢`Ben Scheirman`、`Jimmy Bogard`、`Jeremy Skinner`、`Matt
+  Hinze`和`Eric Hexter`。
+
+
+  最后，感谢微软`MVP`项目中的所有优秀人士。从 2006 年至今，在我参与该项目期间，我从你们每个人身上都学到了东西。特别感谢`Carl Franklin`，感谢他帮助我启动了`Azure
+  DevOps Podcast`以及我们的友谊。
+
+
+  ## 最终致谢
+
+
+  我的最终致谢要给予`Kevin Hurwitz`。我们几乎在同一时间完成了从开发者到架构师的转变。`Kevin`在我与他共同开发一些项目，形成本书中的一些想法时，起到了一个很好的共鸣板、挑战者和同行专业人士的作用。尤其值得一提的是，`Kevin`向我介绍了`SQL`模式迁移模式，该模式现已成为行业标准，并被多个库和产品实现。他教给我的这个模式现已被整个`DevOps`社区认可，并收录在本书中。`Kevin`还为本书中的许多其他想法做出了贡献。谢谢你，`Kevin`，感谢你的创意、创新以及我们多年的友谊。
+
+
+  ## 关于作者
+
+
+  '
+- "# 1. 引言\n\n你，亲爱的读者，正在踏上卓越之路。通过拿起这本书，你正在展示你的领导力和决心，以装备你的开发组织，使其成为世界一流的，能够与地球上任何其他开发团队竞争。你正在主动出击。你是一位软件领导者。你正在直面挑战。这本书就是为你准备的。\n\
+  \n本书是一套实践、工具和流程的综合体，它们结合在一起，能够装备一个软件组织，使其快速行动并交付最高质量的软件。在本章中，我们将介绍我们行业面临的常见相关问题、该问题的解决方案，以及如何为你的团队实施该方案。本文档与一个完全实现的示例相辅相成，该示例可在[`https://dev.azure.com/clearmeasurelabs/Onion-DevOps-Architecture`](https://dev.azure.com/clearmeasurelabs/Onion-DevOps-Architecture)公开获取。\n\
+  \n## 问题所在\n\n每天，全球有数百万开发者使用`.NET`为世界各地的组织构建和运营关键任务的软件系统。无论是在本地还是在`Azure`中，`Visual\
+  \ Studio`、`.NET`和`Windows Server`都提供了惊人的能力，使任何类型的软件成为可能。市场上有大量的书籍、在线课程和教程，教授每一种技术框架和语言特性。微软自己的在线文档既广泛又全面。\n\
+  \n微软平台，连同其市场、扩展和包，为你所能想象的一切提供了构建块。但是，如何将所有这些构建块以恰到好处的方式组合起来，以适应**你的**环境，则完全取决于你自己。本书旨在改变这一现状。\n\
+  \n\n\n### 爆炸式增长的挑战\n\n无论以何种标准衡量，专业开发者的数量在过去十年中都呈现爆炸式增长，其速度超过了前一个十年。如图 1-1 所示，根据\
+  \ Stack Overflow 2018 年的调查，超过一半的专业开发者是在过去五年内进入该行业的。\n\n![../images/488730_1_En_1_Chapter/488730_1_En_1_Fig1_HTML.jpg](img/488730_1_En_1_Fig1_HTML.jpg)\n\
+  \n图 1-1\n\n超过一半的开发者拥有五年或更短的专业编码经验——Stack Overflow\n\n如果你的开发经验超过 20 年，那么你已跻身行业经验最丰富的\
+  \ 5.2% 之列。我们可以看到 6-8 年经验与 3-5 年经验之间存在一个转折点。目前尚不清楚这种增长将持续多久，或者商业需求是否会开始饱和。无论未来增长如何，我们行业都面临着一个由劳动力爆炸式增长带来的挑战。请考虑以下类比：你正在开设一家新的汽车修理店。图\
+  \ 1-2 取自维基共享资源网站^(¹)\n\n![../images/488730_1_En_1_Chapter/488730_1_En_1_Fig2_HTML.jpg](img/488730_1_En_1_Fig2_HTML.jpg)\n\
+  \n图 1-2\n\n汽车修理店的布局必须有助于实现质量和速度\n\n你在一个主干道上购买了一个绝佳的位置，靠近其他商业中心。你为修建店铺不惜工本。你联系了当地的汽车修理职业学校，并声明希望雇佣即将毕业班中成绩排名前\
+  \ 7% 的学生。你已经为招聘这些刚刚接受培训成为新机械师的最优秀、最聪明的人才预留了足够的薪酬预算。\n\n毕业典礼那天到了，接下来的一周，你准备开业。你召集员工在店铺前集合，旁边堆放着刚送达的工具和设备货盘。你向新员工做简报，兴奋地说：“让我们把店铺准备好，迎接开业。下周我们就要开始为客户服务了。”听到这里，员工们的兴奋变成了恐惧，眼睛睁得大大的。你的盛大开业成了一场灾难，你纳闷自己到底遗漏了什么。\n\
+  \n这位经理雇佣了经过维修保养汽车培训的员工。他们聪明、有技能、积极性高。他们在配置精良的环境中接受培训。可惜的是，课程并没有包括如何为自己搭建一个新环境。\n\
+  \n不幸的是，不少团队领导和管理者都经历过类似的情况。这些团队的开发者知道如何应用他们的培训和练习。但在所有需要动手打造的行业中，工作场地或环境都对团队效率有着深远的影响。常见的课程存在一些空白，而这正是其中之一。本书旨在填补课程中的这一空白。本书将教你如何为团队构建一个高效的\
+  \ DevOps 环境。\n\n### 缺乏端到端的参考实现\n\n除了文档、开源项目和示例之外，目前还没有任何可用的、完整的 DevOps 环境端到端演示。许多人都在寻找这样一个参考实现。有了参考实现，团队可以模仿所展示的模式，进行配置，而不是在这一领域进行研发。虽然存在教程和在线视频，但它们仅演示了部分解决方案，并且不提供任何可供评估和复制的功能性实现。本书将改变这一状况。\n\
+  \n## 解决方案\n\n当使用微软技术栈时，本书提供了一个世界级 DevOps 环境的模型。虽然工具、语言或需求的差异会改变所需的实现方式，但本书中分享的 DevOps\
+  \ 模型就是为你的团队搭建工作环境的架构。你可以根据实际情况修改其中的部分内容，但这个架构将使你所有的团队和所有的应用都能提升性能，并在未来十年中不断前进。\n\
+  \n在作者超过 22 年的软件工程职业生涯中，过去 13 年里，他一直在努力综合研究、模式、方法、流程和工具，旨在为开发团队创造最佳环境。通过早期的敏捷转型（包括\
+  \ Scrum、极限编程、看板方法、精益软件和其他方法论），我们可以看到，仅靠方法论并不能保证软件成功。同样，仅靠工具也无法消除项目中的所有风险。只有将现有的一切优秀元素结合起来，我们才能创造出一个失败比成功更难的环境。本书描述的\
+  \ DevOps 环境旨在从所有可用的现有技术中汲取好想法，并以一种独特的方式将它们结合起来，使得任何团队都能落地实施。本书作者相信，任何团队只要配备了合适的环境、工具和流程，都能成为世界级团队。\n\
+  \n本书是为开发领导者撰写的。无论你是软件架构师、首席工程师、经理、高管，还是开发团队中充满热情的领导者，本书的写作目的都是让你能够采取行动，通过为团队的成功赋能来服务他们。我们的目标读者是那些致力于让他人能够高效地交付令客户满意的优秀软件的人。要开始这条道路，我们首先来介绍\
+  \ DevOps 环境的架构。\n\n## DevOps 架构\n\n在设计软件（或者任何事物）时，必须绘制出将要构建的内容。在软件世界中，我们阐述软件相关架构的最佳方法是\
+  \ Philippe Kruchten 的 4+1 模型。他在 IEEE 的论文《架构蓝图——软件架构的“4+1”视图模型》^(²)中对此进行了阐述。在这个用于涌现式和迭代式架构的模型中，Kruchten\
+  \ 先生定义了四个层来阐述架构，以及一个场景列表，这些场景是架构所支持的选定用例。所需的能力驱动着架构。就像房屋蓝图会包含楼层平面图、电路图和管道图等图层一样，这个软件架构模型中的四个层是：\n\
+  \n- 逻辑视图\n- 过程视图\n- 物理视图\n- 开发视图\n\n\n\n#### 逻辑视图\n\n让我们来看看那个非常流行的、已成为 DevOps 代名词的标志。图\
+  \ 1-3 取自维基共享资源网站。^(³)\n\n![../images/488730_1_En_1_Chapter/488730_1_En_1_Fig3_HTML.png](img/488730_1_En_1_Fig3_HTML.png)\n\
+  \n图 1-3\n\n常见的 DevOps 标志仍未将开发与运维融合\n\n关于 DevOps，有许多大同小异的描绘版本，但笔者相信，这些版本从根本上就是错误的。它没能统一开发与运维。它依然将两者视为独立的个体。而且，如果存在两个必须紧密协作的个体，那么人们就会质疑：“产品管理在哪里？”或者“质量保证在哪里？”一旦加上这些其他团队，我们得到的组织仍然停留在孤岛模式上。不，一个更好的\
+  \ DevOps 逻辑视图应该是下面的图 1-4。\n\n![../images/488730_1_En_1_Chapter/488730_1_En_1_Fig4_HTML.jpg](img/488730_1_En_1_Fig4_HTML.jpg)\n\
+  \n图 1-4\n\n从逻辑上讲，DevOps 旨在通过一个统一的组织来驱动快速的周期时间\n\n一个更恰当的 DevOps 视图会将横向的“8”字形扭转成一个统一的循环。这个统一团队的目标是在尽可能短的时间内完成一个循环。该循环包括：\n\
+  \n*   计划\n*   编码\n*   集成\n*   打包\n*   发布\n*   运维\n*   学习\n\n为了促进该循环的持续加速，我们定义了一个中心枢纽，这个循环可以围绕它旋转。这个枢纽就是自动化的\
+  \ DevOps 管道。在此基础上，我们还需要为团队构建几个能力层。每一层都需要：\n\n*   **策略**: 决定做什么以及如何做\n*   **执行**:\
+  \ 持续且有胜任力地忠实执行策略\n*   **度量**: 检查并验证策略的执行是否达到了预期目标\n\n在这个模型中，团队的六个能力层是：\n\n*   **自动化\
+  \ DevOps 管道**: 一种将代码自动转化为生产软件的方法。\n*   **最佳实践**: 选择并适当实施那些被认为最适合软件和团队实际情况的实践。\n\
+  *   **缺陷移除**: 选择缺陷预防和缺陷移除技术，并加以应用。\n*   **团队工作流**: 完全了解团队正在做的所有工作，并能快速发现瓶颈。\n* \
+  \  **架构蓝图**: 定义、维护并审查软件的当前清晰蓝图以及下一个迭代的软件蓝图。\n*   **云运维**: 软件在生产环境中的运行、监控方式以及客户支持方式。\n\
+  \n这就是团队 DevOps 环境的逻辑模型。在评估这些层次时，你会发现没有适合每个团队的通用模板化实现，但每个团队都必须解决这些能力层中的每一个问题。当你为你的团队分析这个模型时，如果你的具体情况需要，请不要犹豫，添加额外的能力层。\n\
+  \n请记住，这个逻辑架构中最重要的元素是循环。一切都从属于持续加速团队从计划一个想法到学习预期结果是否实现这一循环的能力。在软件系统中被优先处理的创意中，只有大约三分之一最终能产生预期的积极效果。微软\
+  \ `Azure DevOps` 产品线的产品负责人萨姆·古肯海默在 2018 年的播客采访中分享了他对相关行业研究的分析。^(⁴) 在采访的第 15 分 43\
+  \ 秒，古肯海默先生提到了“三分之一法则”，即：\n\n*   三分之一的优先特性产生了预期的积极效果。\n*   三分之一的优先特性效果中立。\n*   三分之一的优先特性产生了负面影响，应立即撤销。\n\
+  \n如果连最优秀、最复杂的公司也受制于这个普遍法则，那么软件组织必须能够非常快速地执行软件循环。能够缩短循环时间的公司将在市场上获得持续的竞争优势。\n\n####\
+  \ 过程视图\n\n在 4+1 架构中，过程视图遵循事物完成的顺序。此视图及其结构将指导许多其他实现决策，例如工具集成和方法选择。如图 1-5 所示，这是本书将阐述的\
+  \ DevOps 模型的端到端过程视图。\n\n![../images/488730_1_En_1_Chapter/488730_1_En_1_Fig5_HTML.jpg](img/488730_1_En_1_Fig5_HTML.jpg)\n\
+  \n图 1-5\n\nDevOps 架构过程视图\n\nDevOps 环境的过程不仅仅包含自动化构建和部署。它从对整个价值链进行建模开始，这个价值链涵盖了从某个想法被讨论到该想法作为一项新软件能力交付到客户手中的整个过程。甚至在触碰代码之前，就必须对一个特性执行四种不同类型的设计，以便开发人员知道如何实现它。一些小型团队不会将他们的过程跟踪到这种粒度。相反，他们依靠与产品负责人（如在\
+  \ Scrum 中）的对话来解答疑问。这在规模较小时可以很好地运作，但高性能的过程会枚举必须执行的每一种不同类型的工作，并按顺序将它们分开。这允许测量每个工作中心的工作进行中和吞吐量。本书将引用的现代\
+  \ DevOps 书籍都将其关于流动概念的思考归功于《目标：持续改进的过程》一书的作者艾利·高德拉特。^(⁵) 他也是畅销书《约束理论》的作者。^(⁶) 这种类似于制造工厂的流动概念，促使我们设计流程，以便可视化任何给定工作阶段的工作量，并确保其中任何一个都不会成为整个流程的瓶颈。从数学上讲，始终会有一个步骤是瓶颈，因此我们为了追求更快的周期时间而进行的持续过程改进，将针对当前阻碍进一步吞吐率的工作阶段。\n\
+  \n#### 物理视图\n\n软件系统的物理视图旨在表示其在运行时组成的项目。由于虚拟已成为新的物理，而云已成为新的虚拟，我将把这个视图简化为拥有自己内存空间的组件。如果你要描述生产环境中应用程序的物理视图，你可能会画一个单一的虚拟机，但这对于小型应用程序来说描述性不强。更好的方法是把虚拟机画成一个容器，并说明可能在该虚拟机上运行的不同进程及其相互依赖关系。对于我们正在描述的\
+  \ DevOps 环境，请参见图 1-6。\n\n![../images/488730_1_En_1_Chapter/488730_1_En_1_Fig6_HTML.jpg](img/488730_1_En_1_Fig6_HTML.jpg)\n\
+  \n图 1-6\n\n.NET DevOps 环境的物理视图\n\n我们 DevOps 架构的物理视图显示了必须在线并相互连接以实现 DevOps 环境的产品。随着你添加产品和其他工具，架构的这个视图将会增长。\n\
+  \n这是一个高级别的物理视图，因为在本地视图中看到的三个环境在此视图中仅由一个 Azure 图标表示。如果我们想为我们的环境指定不同的区域，那么将其拆分出来是合适的。在最高层面上，这就是我们的物理视图。\n\
+  \n\n\n### 开发视图\n\n在您的 4+1 架构中，开发视图描绘了开发人员工作站及其周边资源的结构，以便实现该架构所描述的系统。如图 1-7 所示。\n\
+  \n![../images/488730_1_En_1_Chapter/488730_1_En_1_Fig7_HTML.jpg](img/488730_1_En_1_Fig7_HTML.jpg)\n\
+  \n**图 1-7**  \n本书所述的 DevOps 环境的开发视图\n\n为了打造适合您团队的世界级 DevOps 环境，您需要本书附带的公共`Azure\
+  \ DevOps Services`项目、示例应用程序的`Git`仓库，以及本书（并能够访问其他书籍和本文脚注中引用的资料）。本书并非独立存在。它是一份指南，引导您通过`Git`和公共`Azure\
+  \ DevOps Services`项目，实现书中提供的完整`.NET` DevOps 方案。\n\n现在我们已经回顾了 DevOps 环境的四个架构视图，接下来让我们看看该架构将支持的一些场景。\n\
+  \n### 场景\n\n4+1 架构中包含的场景旨在阐明该架构的能力。在最简单的形式下，场景可以是用例，甚至只是架构提供的能力列表。对于复杂的场景，通过绘图来展示某人使用系统某项功能时数据如何在系统中流转，会很有帮助。对于我们正设计的\
+  \ DevOps 环境这个系统而言，一份能力清单就足够了：\n\n* 团队成员可以通过浏览项目面板，了解哪些功能正处于不同的设计状态。\n* 开发人员可以从一个处于“开发中”状态的功能工作项创建新的功能分支。\n\
+  * 开发人员可以在本地运行私有构建，无需外部依赖，以验证是否已准备好进行提交/推送。\n* 开发人员可以在将代码推送到团队的`Git`仓库之前，在本地执行单元测试和集成测试，以验证更改。\n\
+  * 开发人员可以在持续集成构建中看到新推送的代码被构建，并知晓新更改与其他团队成员的更改能够良好协作。\n* 开发人员会收到在完全部署环境中运行的全套自动化系统测试的通过或失败通知。\n\
+  * 任何团队成员都可以访问任何成功构建的应用程序组件的带版本号的候选发布包。\n* 开发人员可以提交拉取请求，以便让同事审查与该分支工作项关联的一组更改。\n\
+  * 拉取请求审查者可以在执行拉取请求审查清单时，查看成功的 CI 构建、部署、全系统测试运行以及静态分析结果和测试代码覆盖率指标。\n* 利益相关者可以按需请求将新构建自动部署到某个环境，并快速查看包括数据库在内的所有内容部署完毕。\n\
+  * 团队成员可以查询任何环境中的集中式日志，以诊断通过配置的警报报告的问题。\n\n每个团队的 DevOps 环境都应包含这些基础功能。许多团队可能还需要更多功能。本书将使您能够设计并实现一个包含上述能力的\
+  \ DevOps 环境。对此，作者希望您感到兴奋！如果您的团队工作环境包含了所有这些列举的能力，那么您为客户交付成果的速度是更快还是更慢？凭借上述能力，您是能产出更高质量还是更多缺陷？毫无疑问，任何团队拥有这些能力都会变得更好。\n\
+  \n### DevOps 方法论\n\n在我们开始讨论如何实现 DevOps 环境的架构之前，让我们回顾一下行业中 DevOps 方法论的状态。在 Gene Kim\
+  \ 的畅销书 [*《凤凰项目：一个关于 IT、DevOps 和帮助...的传奇》*](https://www.amazon.com/Phoenix-Project-DevOps-Helping-Business-ebook/dp/B00AZRBLHO)\
+  \ ^(⁷) 中，他列举了 DevOps 的三个指导原则。他将其称为“三个要点”。它们分别是：\n\n1.  第一要点：系统思考\n2.  第二要点：强化反馈循环\n\
+  3.  第三要点：持续实验与学习的文化\n\n这些原则非常抽象，但在我们实现上述 DevOps 场景时需留意它们。我们行业内对 DevOps 存在许多误解。DevOps\
+  \ 仅在 2010 年左右被正式命名，之后便被商业化并推向市场。您会看到“DevOps 工程师”的职位招聘。这类似于 2005 年前后出现的“高级敏捷工程师”职位。DevOps\
+  \ 是一种思维方式。它是一种心态。有许多实践与 DevOps 思维方式非常契合，就像测试驱动开发与敏捷思维方式非常契合一样。让我们简要阐述一下 DevOps 的三个要点。\n\
+  \n#### 第一要点：系统思考\n\nDevOps 方法论基于被称为“三个要点”的原则。第一要点是系统思考，如图 1-8 所示。\n\n![../images/488730_1_En_1_Chapter/488730_1_En_1_Fig8_HTML.jpg](img/488730_1_En_1_Fig8_HTML.jpg)\n\
+  \n**图 1-8**  \n第一要点是系统思考\n\nDevOps 的这第一项原则蕴含着丰富的思想。它涵盖了创建从开发人员的想象到客户积极使用的、顺畅且可预测的工作软件流的能力。在我们的世界里，无论职位描述或头衔如何，如果你参与构建或更改软件，你就属于开发方。如果你是软件的最终使用者、消费者或依赖者，那么你属于运维方。其他不包括用户的\
+  \ DevOps 定义将面临巨大风险。\n\n#### 第二要点：强化反馈循环\n\n根据这一原则，我们需要创建一个环境，让使用我们软件（例如，使用我们的软件运营其业务或部门）的人能够持续向运营、开发和更改软件的人提供反馈，如图\
+  \ 1-9 所示。\n\n![../images/488730_1_En_1_Chapter/488730_1_En_1_Fig9_HTML.jpg](img/488730_1_En_1_Fig9_HTML.jpg)\n\
+  \n**图 1-9**  \n那些使用我们软件运营其部门的人，会持续向更改软件的人提供反馈\n\n我们可以通过如下方式翻译这些关键词，来建立正确的 DevOps\
+  \ 思维模式：\n\n*   **开发方**：包括所有为支持、构建、更改和改进软件或系统而工作的人员。\n*   **运维方**：包括所有依赖该软件来运营其业务或部门的人员。\n\
+  \n如果我们的公司有诸如`IT 运维`、`支持`或`数据中心运维`等部门，切记不要将这些群体与我们的客户混淆。他们并不使用软件。他们只是我们开发能力（即向客户交付有价值软件的能力）的一部分，以便客户能够使用该软件并体验其价值。\n\
+  \n\n\n#### 第三种方式：持续实验与学习的文化\n\n如果说前两种方式关乎以精简高效的方式完成一个软件发布周期，那么第三种方式则是关于让这个周期变得更快，如图\
+  \ 1-10 所示。\n\n![../images/488730_1_En_1_Chapter/488730_1_En_1_Fig10_HTML.jpg](img/488730_1_En_1_Fig10_HTML.jpg)\n\
+  \n图 1-10\n\n第三种方式在周期内引入了更小的循环\n\n诸如 `Netflix` 这样的公司向我们展示，软件不仅可以每日发布，还可以每天发布多次，且没有停机时间或缺陷（或接近理想状态）。第三种方式促使我们以这个目标为导向进行思考，解决任何会阻碍我们实现这一能力的挑战。即使客户不需要以这种节奏发布软件，这种思维方式也能让我们掌握这种能力，以便随时准备好按现状发布软件——始终稳定、始终可用、始终无缺陷。这种思维方式也鼓励我们不再将软件发布视为一项盛大的仪式。在接下来的章节中，我们将看到如何让团队具备发布大小变更的能力。我们将看到，当每个小变更都沿着\
+  \ `DevOps` 管道完成一次旅程后，适用于小变更的同一流程对于大变更也同样有效。既然我们已经涵盖了 `DevOps` 的架构和理念，现在来看看如何开始。\n\
+  \n## 如何开始\n\n示例应用程序及其 `Azure DevOps Services` 配置可在线获取，作为一个公共项目提供。\n\n[`https://dev.azure.com/clearmeasurelabs/Onion-DevOps-Architecture`](https://dev.azure.com/clearmeasurelabs/Onion-DevOps-Architecture)\n\
+  \n在阅读本书的过程中，请随时访问示例应用程序和 `Azure DevOps` 项目。这个可运行的示例旨在演示所有功能的协同工作。没有哪个示例应用程序能充分说明开发世界中的每一种场景，但就\
+  \ `DevOps` 环境而言，我们选择了当前最常见的应用程序类型。在回顾示例应用程序之前，我们先来将常见的应用程序组件映射到它们的运行时组件上。\n\n###\
+  \ 应用程序运行时架构\n\n你正在使用 `Visual Studio` 构建软件。无论你选择何种库或框架，可供选择的运行时架构是有限的。目前流行的是 Web\
+  \ 架构，它由一个 `ASP.NET` Web 应用程序和一个 `SQL Server` 数据库组成。或者你可能有一个桌面 `WPF` 应用程序，与 `ASP.NET\
+  \ Web API` 服务通信，后者再使用一个 `SQL Server` 数据库。如果你有 iPhone 应用，它可能会连接到你的 `Web API` 服务。无论你采用何种运行时组合，Microsoft\
+  \ 平台提供的选择是有限的，而 Azure 云为每种运行时提供了多种必须部署到云中的运行方式。\n\n![../images/488730_1_En_1_Chapter/488730_1_En_1_Fig11_HTML.jpg](img/488730_1_En_1_Fig11_HTML.jpg)\n\
+  \n图 1-11\n\n涵盖多种应用程序架构的 Azure 运行时小示例\n\n虽然这张表格远未完备，但我们可以看到，通过 Web 应用程序、离线作业和关系数据库，我们覆盖了实际应用中很大一部分类型。`WPF`、`Winforms`\
+  \ 以及原生 iOS 和 Android 应用也通过少量选项得到支持。对于这些应用程序类型，我们可以选择从 `基础设施即服务 (IaaS)` 到 `平台即服务\
+  \ (PaaS)` 的全方位运行时选项。\n\n在设计 `DevOps` 能力时需要考虑的架构要点是，要意识到在实施第一种方式时，我们**不**需要为每个团队或应用程序提供独特的配置。一旦我们理解了如何将某种带有\
+  \ `SQL` 数据库的 Web 应用程序交付到 Azure，我们有多少应用程序得到了覆盖？大部分。亲爱的读者们，我敢猜测，你们大多数应用程序都使用了这些架构组件。然后我们再为离线作业（如\
+  \ Windows 服务和计划任务）增加一项能力，就能很好地弥补剩下的差距。一旦我们覆盖了这些应用程序类型，你会发现再覆盖原生移动应用和 Windows 桌面应用就轻松多了。\n\
+  \n### 必要的工具\n\n为了建立一个面向 Azure 的专业 `DevOps` 环境，你需要准备几个关键工具：\n\n*   Azure 订阅\n*  \
+  \ `Visual Studio`（2019 或 `VSCode`）\n*   `Azure DevOps Services` 组织账户\n\n这些工具只是起点，在整本书中，我们将集成来自微软、其他供应商以及开源仓库的更多工具、库和框架。请记住，`DevOps`\
+  \ 是一种思维方式，旨在实现更短的交付周期、更短的循环时间和更少的中断。在本书中，我们将逐一整合所有这些碎片。\n\n如果你是 Azure 或 `Azure DevOps\
+  \ Services` 的新手，请不要跳过第 2 章。它将以一种交互方式快速介绍一些基本功能，无需你编写任何脚本。但不要止步于此。第 2 章中展示的步骤仅为这些工具的首次使用者而设计。这些技术并不适用于长期的可维护性。要了解建立\
+  \ `DevOps` 环境的专业方法，请继续阅读第 3 章及后续章节，我们将详细探讨每个领域。\n\n\n\n### 示例应用程序\n\n虽然示例程序往往要么过于简单，要么不必要地复杂，但本书使用了一个配置了\
+  \ SQL Server 数据库的 ASP.NET Core Web 应用程序，并使用 Entity Framework Core 作为对象关系映射器（ORM）。该应用程序被恰当地分解为多个逻辑层，以控制对关键依赖项的访问。该应用程序只做一件事，即公开一个用于检索费用报告记录的\
+  \ Web API。我们的核心对象模型只有一个实体 `ExpenseReport`，并且我们的 SQL Server 数据库架构也只有一个表 `ExpenseReport`。为了避免用通用的编码实践使本书内容庞杂，这个示例提供了一些结构上的指导，并具有足够的覆盖面来展示所有必要的\
+  \ DevOps 技术。它并非旨在阐明编码模式或框架。\n\n![../images/488730_1_En_1_Chapter/488730_1_En_1_Fig12_HTML.jpg](img/488730_1_En_1_Fig12_HTML.jpg)\n\
+  \n**图 1-12** 示例应用程序的解决方案结构\n\nVisual Studio 解决方案确实遵循了洋葱架构^(⁸)依赖管理模型，它将关键依赖项隔离到它们自己的程序集中，并将应用程序和业务逻辑集中在一个名为\
+  \ `Core` 的无依赖程序集中。\n\n*   `AcceptanceTests`：全系统验收测试位于此项目中。它们作为配置了 Selenium 的 NUnit\
+  \ 测试运行，并驱动 Chrome 浏览器对应用程序的已完全部署实例执行测试。\n\n*   `Core`：此项目没有 NuGet 包依赖项，也没有项目依赖项。最好将其实现为\
+  \ .NET Standard 类库，并且它应包含纯 C# 对象。此库的价值在于，它所包含的任何代码都被验证为可移植到任何应用程序类型，因为生成的程序集除了基类库和\
+  \ C# 语言功能之外没有其他依赖项。\n\n*   `Core.AppStartup`：此项目用于引导应用程序、启动控制反转（IoC）容器，并实例化应用程序可能需要的任何全局资源或缓存。一些开发人员将此逻辑放在\
+  \ UI 项目中，因为它是应用程序的启动点，但由于 IoC 与提供网页服务无关，我们已将其分解到它自己非常小的项目中。\n\n*   `DataAccess`：此项目负责配置和使用\
+  \ Entity Framework Core 依赖项。它包含将我们的类映射到 SQL Server 架构的逻辑。它还包含需要使用 EFCore API 的任何逻辑。此项目外部的任何代码都不知道存在\
+  \ EFCore 包。\n\n*   `Database`：数据库项目包含我们的 SQL Server 架构迁移工具和迁移脚本，这些脚本对于数据库架构和非用户数据的增量式自动化更改是必需的。\n\
+  \n*   `IntegrationTests`：此项目包含我们的 L1 测试，即集成测试。这在第 7 章中有更详细的描述。\n\n*   `Job`：此项目包含一个按计划时间间隔运行的普通后端作业。\n\
+  \n*   `UI`：这是一个 ASP.NET Core 项目，它提供我们的 `ValuesController` 服务，并返回所有 `ExpenseReport`。它利用了\
+  \ `Core` 项目的功能。\n\n*   `UnitTests`：此项目包含 L0 测试，即我们代码的单元测试。\n\n这个应用程序已经尽可能简单了。然而，Visual\
+  \ Studio 解决方案是以一种也适用于大型应用程序或服务的方式分解的。希望这个示例可以作为您自己应用程序的起点，而提供一个只包含单个项目且没有逻辑分离或依赖隔离的示例是不现实的。\n\
+  \n## 关于本书\n\n使用前面描述的完整 DevOps 环境模型，本书的每一章都详细阐述了如何思考每个领域。将首先介绍相关原则以及如何实现环境的那一部分。虽然某些细节会在章节中强调，但本书大量引用了其他书籍、文章和\
+  \ Microsoft 文档。为了避免重复其他作品和文档（这些作品的更新速度可能快于本书），我们使用脚注来引导您找到正确的资源。此外，您可以使用示例应用程序和公共\
+  \ Azure DevOps Services（此后有时缩写为 `AzDO`）来跟随学习，并按自己的需要深入探索。建立完整 DevOps 环境所需集成和设置的数量可能令人生畏。这就是本书需要出版的原因。虽然在实际操作中无法在正文中发布每一个设置和脚本文件，但您可以利用随附的、针对公共\
+  \ `AzDO` 项目的视频录制演练，来详细了解所有从默认值更改过的设置。\n\n在拥有完整的 DevOps 环境之前，请“按部就班”。一旦所有内容都上线并正常运行，您可以随意定制、更改和改进。\n\
+  \n现在您已经了解了我们这个行业面临的挑战以及本书将要实现的 DevOps 模型，让我们回顾一下在阅读各章节时将会涉及的内容。\n\n第 2 章面向那些不熟悉\
+  \ Azure DevOps 和 Azure 的读者。它将介绍如何设置基础知识，以便您能跟上本书其余部分的内容。如果您已经是 `AzDO` 和 Azure 的用户，可以快速浏览本章节然后继续。\n\
+  \n第 3 章超越了快速入门和在线教程，描述了专业级的开发环境以及您应该使用的工具。\n\n第 4 章深入探讨了 DevOps 流程中的第一阶段工作，即工作追踪。您将学习如何自定义自己的项目面板，以便所有工作都可见。\n\
+  \n第 5 章教授如何使用 Azure Repos 跟踪代码。更重要的是，它教授了如何以适用于自动化 DevOps 管道初期阶段的方式，将应用程序自然地划分到\
+  \ Git 仓库中的规则。\n\n第 6 章构建代码。本章涵盖了不同类型的构建以及何时使用每种构建。在介绍了每种构建类型应包含的步骤后，将引导读者完成 Azure\
+  \ Pipelines 中持续集成构建的配置。\n\n第 7 章是质量控制章节，阐述了如何在 DevOps 环境中思考代码验证。本章介绍了相关的质量研究以及在任何\
+  \ DevOps 环境中实施三种必需缺陷移除方法的经验法则。\n\n第 8 章创建了带有版本号、可部署的发布候选版本。本章展示了如何确定应用程序打包的边界、应该拥有多少个包，以及如何以可部署的格式创建它们并将其存储在\
+  \ Azure Artifacts 中。\n\n第 9 章负责在 Azure 中预配和配置环境，并部署我们的发布候选版本。本章涵盖了三种不同类型的环境、它们之间的区别，以及如何使用\
+  \ PowerShell、Azure 资源管理器（ARM）模板和 Azure Pipelines 动态创建每种环境。它还将引导读者完成三种环境类型所需的部署步骤，以及\
+  \ Azure Pipelines 中允许完全控制软件发布时间和方式的配置设置。\n\n\n\n"
+- '# 第 10 章
+
+
+  `第 10`章为本书画上句号，内容涵盖如何监控和维护已部署到生产环境的软件。本章展示了如何实现并集中管理日志和其他诊断信息，以便使用 Azure Monitor
+  进行主动警报分析，同时也支持按需调查。
+
+
+  ## 总结
+
+
+  这是你软件团队新时代的开端。请运用本书中的方法和示例，持续加速团队的周期时间。分析流程中任何导致延迟或瓶颈的环节，并将这些问题一一消除。现在，让我们开始阅读本书吧！
+
+
+  '
+- "# 2. 60 分钟从零掌握 Azure\n\n——由 Cam Soper 和 Scott Addie 贡献，© Microsoft\n\n“我非常感谢本章对本书的贡献。亲爱的读者，如果你是微软平台、Azure\
+  \ 或 Visual Studio 的新手，本章将帮助你理解我们将在本书中使用的构建基块。如果你从未以任何方式使用过 Azure DevOps Services，本章将向你介绍该产品系列。我感谢微软文档团队成员\
+  \ Cam Soper 和 Scott Addie 为本书贡献了本章。”——Jeffrey Palermo\n\n为了让你初步了解 ASP.NET Core 开发者在\
+  \ Azure 上可用的能力，让我们快速浏览一下 Azure App Service 和 Azure DevOps。\n\n## 将应用部署到应用服务\n\n\
+  [Azure 应用服务](https://docs.microsoft.com/azure/app-service/)是 Azure 的 Web 托管平台。将\
+  \ Web 应用部署到 Azure 应用服务可以通过手动或自动化流程完成。本指南的这一部分讨论了可手动触发、通过命令行脚本触发或通过 Visual Studio\
+  \ 手动触发的部署方法。\n\n在本节中，你将完成以下任务：\n\n* 下载并构建示例应用。\n* 使用 Azure Cloud Shell 创建 Azure\
+  \ 应用服务 Web 应用。\n* 使用 Git 将示例应用部署到 Azure。\n* 使用 Visual Studio 部署对应用的更改。\n* 为 Web\
+  \ 应用添加一个过渡槽位。\n* 将更新部署到过渡槽位。\n* 交换过渡槽位和生产槽位。\n\n### 下载并测试应用\n\n本指南中使用的应用是一个预构建的\
+  \ ASP.NET Core 应用，[简单订阅源阅读器](https://github.com/Azure-Samples/simple-feed-reader/)。这是一个\
+  \ Razor Pages 应用，它使用 `Microsoft.SyndicationFeed.ReaderWriter` API 来检索 RSS/Atom 订阅源，并以列表形式显示新闻条目。\n\
+  \n你可以随意查看代码，但重要的是要理解这个应用并没有什么特别之处。它只是一个用于说明目的的简单 ASP.NET Core 应用。\n\n在命令 shell 中，下载代码、构建项目并运行它，如图\
+  \ 2-1 所示。\n\n### 注意\n\nLinux/macOS 用户应对路径进行适当更改，例如，使用正斜杠 (`/`) 而不是反斜杠 (`\\`)。\n\n\
+  1.  将代码克隆到本地机器上的一个文件夹中。\n\n    ```\n    git clone https://github.com/Azure-Samples/simple-feed-reader/\n\
+  \    ```\n\n2.  将工作文件夹更改为所创建的 `simple-feed-reader` 文件夹。\n\n    ```\n    cd .\\simple-feed-reader\\\
+  SimpleFeedReader\n    ```\n\n3.  还原包并构建解决方案。\n\n    ```\n    dotnet build\n    ```\n\
+  \n4.  运行应用。\n\n    ![../images/488730_1_En_2_Chapter/488730_1_En_2_Fig1_HTML.jpg](img/488730_1_En_2_Fig1_HTML.jpg)\n\
+  \n    图 2-1\n\n    命令提示符 - `dotnet run`\n\n    ```\n    dotnet run\n    ```\n\n\
+  5.  `dotnet run` 命令执行成功。\n\n6.  打开浏览器并导航到 **http://localhost:5000**。该应用允许你输入或粘贴一个订阅源\
+  \ URL 并查看新闻条目列表。参考图 2-2。\n\n    ![../images/488730_1_En_2_Chapter/488730_1_En_2_Fig2_HTML.jpg](img/488730_1_En_2_Fig2_HTML.jpg)\n\
+  \n    图 2-2\n\n    简单订阅源阅读器\n\n7.  应用显示了 RSS 订阅源的内容。\n\n8.  确认应用运行正常后，在命令 shell\
+  \ 中按 `Ctrl+C` 将其关闭。\n\n## 创建 Azure 应用服务 Web 应用\n\n要部署应用，你需要创建一个应用服务 [Web 应用](https://docs.microsoft.com/azure/app-service/app-service-web-overview)。创建\
+  \ Web 应用后，你将使用 Git 从本地机器部署到它。\n\n1.  登录到 [Azure Cloud Shell](https://shell.azure.com/bash)。注意：首次登录时，Cloud\
+  \ Shell 会提示你为配置文件创建一个存储帐户。接受默认设置或提供一个唯一的名称。\n\n2.  使用 Cloud Shell 执行以下步骤：\n    *\
+  \   声明一个变量来存储你的 Web 应用名称。该名称必须在默认 URL 中使用，且必须唯一。使用 `$RANDOM` Bash 函数来构造名称可保证唯一性，其格式为\
+  \ `webappname99999`。\n    *   创建一个资源组。资源组提供了一种聚合 Azure 资源以便作为组进行管理的方法。\n\n     \
+  \   ```\n        webappname=mywebapp$RANDOM\n        ```\n\n        ```\n      \
+  \  az group create --location centralus --name AzureTutorial\n        ```\n\n  \
+  \  *   `az` 命令调用 [Azure CLI](https://docs.microsoft.com/cli/azure/)。CLI 可以在本地运行，但在\
+  \ Cloud Shell 中使用它可以节省时间和配置。\n    *   在 S1 层创建一个应用服务计划。应用服务计划是一组共享相同定价层的 Web 应用。S1\
+  \ 层并非免费，但过渡槽位功能需要它。\n\n        ```\n        az appservice plan create --name $webappname\
+  \ --resource-group AzureTutorial --sku S1\n        ```\n\n    *   使用同一资源组中的应用服务计划创建\
+  \ Web 应用资源。\n\n        ```\n        az webapp create --name $webappname --resource-group\
+  \ AzureTutorial --plan $webappname\n        ```\n\n    *   设置部署凭据。这些部署凭据适用于你订阅中的所有\
+  \ Web 应用。用户名中不要使用特殊字符。\n\n        ```\n        az webapp deployment user set --user-name\
+  \ REPLACE_WITH_USER_NAME --password REPLACE_WITH_PASSWORD\n        ```\n\n    *\
+  \   配置 Web 应用以接受来自本地 Git 的部署，并显示 Git 部署 URL。记下此 URL 以供日后参考。\n\n        ```\n   \
+  \     echo Git deployment URL: $(az webapp deployment source config-local-git --name\
+  \ $webappname --resource-group AzureTutorial --query url --output tsv)\n       \
+  \ ```\n\n    *   显示 Web 应用 URL。浏览此 URL 以查看空白 Web 应用。记下此 URL 以供日后参考。\n\n        ```\n\
+  \        echo Web app URL: http://$webappname.azurewebsites.net\n        ```\n\n\
+  3.  在本地机器的命令 shell 中，导航到 Web 应用的项目文件夹（例如 `.\\simple-feed-reader\\SimpleFeedReader`）。执行以下命令以设置\
+  \ Git 推送到部署 URL：\n    *   将远程 URL 添加到本地仓库。\n    *   将本地 master 分支推送到 `azure-prod`\
+  \ 远程仓库的 master 分支。\n\n        ```\n        git remote add azure-prod GIT_DEPLOYMENT_URL\n\
+  \        ```\n\n        ```\n        git push azure-prod master\n        ```\n\n\
+  \    *   系统会提示你输入之前创建的部署凭据。观察命令 shell 中的输出。Azure 会远程构建 ASP.NET Core 应用。\n\n4.  在浏览器中，导航到\
+  \ *Web 应用 URL*，注意应用已构建并部署。可以使用 `git commit` 将其他更改提交到本地 Git 仓库。这些更改通过前面的 `git push`\
+  \ 命令推送到 Azure。\n\n## 使用 Visual Studio 进行部署\n\n\n\n### 说明\n\n本部分仅适用于 **Windows**\
+  \ 系统。Linux 和 macOS 用户应执行下方步骤 2 中描述的更改。保存文件，并使用 `git commit` 将更改提交到本地仓库。最后，按照第一部分所述，使用\
+  \ `git push` 推送更改。\n\n应用程序已通过命令外壳部署。现在，我们将使用 Visual Studio 的集成工具来部署应用更新。在后台，Visual\
+  \ Studio 实现的功能与命令行工具相同，但操作是在 Visual Studio 熟悉的用户界面中完成的。\n\n1.  在 Visual Studio 中打开\
+  \ `SimpleFeedReader.sln`。\n2.  在解决方案资源管理器中，打开 `Pages.cshtml`。将 `<h2>Simple Feed\
+  \ Reader</h2>` 更改为 `<h2>Simple Feed Reader - V2</h2>`。\n3.  按 `Ctrl` + `Shift` +\
+  \ `B` 生成应用程序。\n4.  在解决方案资源管理器中，右键单击项目，然后单击**发布**，如图 2-3 所示。\n    ![../images/488730_1_En_2_Chapter/488730_1_En_2_Fig3_HTML.jpg](img/488730_1_En_2_Fig3_HTML.jpg)\n\
+  \    **图 2-3** 右键单击，选择发布\n5.  Visual Studio 可以创建新的应用服务资源，但本次更新将发布到现有部署上。在**选择发布目标**对话框中，从左侧列表选择**应用服务**，然后选择**现有**。单击**发布**。\n\
+  6.  在**应用服务**对话框中，确认右上角显示的是用于创建 Azure 订阅的 Microsoft 帐户或组织帐户。如果不是，请单击下拉菜单并添加该帐户。\n\
+  7.  确认已选择正确的 Azure **订阅**。对于**视图**，请选择**资源组**。展开 **AzureTutorial** 资源组，然后选择现有的 Web\
+  \ 应用。单击**确定**。请参考图 2-4。\n    ![../images/488730_1_En_2_Chapter/488730_1_En_2_Fig4_HTML.jpg](img/488730_1_En_2_Fig4_HTML.jpg)\n\
+  \    **图 2-4** 发布应用服务对话框\n\nVisual Studio 会生成并部署应用程序到 Azure。浏览到 Web 应用 URL，验证 `<h2>`\
+  \ 元素的修改是否生效。请参考图 2-5。\n\n![../images/488730_1_En_2_Chapter/488730_1_En_2_Fig5_HTML.jpg](img/488730_1_En_2_Fig5_HTML.jpg)\n\
+  \n**图 2-5** 标题已更改的应用\n\n## 部署槽\n\n部署槽支持在不影响生产环境运行的应用的情况下进行更改的过渡。一旦过渡版本的应用通过质量保证团队验证，就可以交换生产槽和过渡槽。通过这种方式，过渡中的应用被提升到生产环境。以下步骤创建一个过渡槽，向其部署一些更改，并在验证后将过渡槽与生产槽交换。\n\
+  \n1.  登录到 [Azure Cloud Shell](https://shell.azure.com/bash)（如果尚未登录）。\n2.  创建过渡槽。\n\
+  \    *   创建一个名为 `staging` 的部署槽。\n        ```\n        az webapp deployment slot\
+  \ create --name $webappname --resource-group AzureTutorial --slot staging\n    \
+  \    ```\n    *   配置过渡槽以使用本地 Git 进行部署，并获取**过渡**部署 URL。**请注意此 URL，以备后用**。\n     \
+  \   ```\n        echo Git deployment URL for staging: $(az webapp deployment source\
+  \ config-local-git --name $webappname --resource-group AzureTutorial --slot staging\
+  \ --query url --output tsv)\n        ```\n    *   显示过渡槽的 URL。浏览该 URL 以查看空的过渡槽。**请注意此\
+  \ URL，以备后用**。\n        ```\n        echo Staging web app URL: http://$webappname-staging.azurewebsites.net\n\
+  \        ```\n3.  在文本编辑器或 Visual Studio 中，再次修改 `Pages/Index.cshtml`，使 `<h2>` 元素变为\
+  \ `<h2>Simple Feed Reader - V3</h2>`，然后保存文件。\n4.  使用 Visual Studio 的 `Team Explorer`\
+  \ 选项卡中的**更改**页面，或通过在本地机器的命令外壳中输入以下命令，将文件提交到本地 Git 仓库：\n    ```\n    git commit -a\
+  \ -m \"upgraded to V3\"\n    ```\n5.  使用本地机器的命令外壳，将过渡部署 URL 添加为 Git 远程仓库，并推送已提交的更改：\n\
+  \    *   将过渡的远程 URL 添加到本地 Git 仓库。\n    *   将本地 `master` 分支推送到 `azure-staging` 远程仓库的\
+  \ `master` 分支。\n    ```\n    git remote add azure-staging\n    ```\n    ```\n  \
+  \  git push azure-staging master\n    ```\n    等待 Azure 生成和部署应用。\n6.  要验证 V3 是否已部署到过渡槽，请打开两个浏览器窗口。在一个窗口中，导航到原始\
+  \ Web 应用 URL。在另一个窗口中，导航到过渡 Web 应用 URL。生产 URL 提供应用的 V2 版本。过渡 URL 提供应用的 V3 版本。请参考图\
+  \ 2-6。\n    ![../images/488730_1_En_2_Chapter/488730_1_En_2_Fig6_HTML.jpg](img/488730_1_En_2_Fig6_HTML.jpg)\n\
+  \    **图 2-6** 比较浏览器窗口\n7.  在 Cloud Shell 中，将已验证/预热完成的过渡槽交换到生产环境。\n    ```\n   \
+  \ az webapp deployment slot swap --name $webappname --resource-group AzureTutorial\
+  \ --slot staging\n    ```\n8.  通过刷新两个浏览器窗口来验证交换是否发生。请参考图 2-7。\n    ![../images/488730_1_En_2_Chapter/488730_1_En_2_Fig7_HTML.jpg](img/488730_1_En_2_Fig7_HTML.jpg)\n\
+  \    **图 2-7** 交换后比较浏览器窗口\n\n## 总结\n\n在本部分中，完成了以下任务：\n\n*   下载并生成了示例应用。\n*   使用\
+  \ Azure Cloud Shell 创建了 Azure 应用服务 Web 应用。\n*   使用 Git 将示例应用部署到 Azure。\n*   使用 Visual\
+  \ Studio 部署了对应用的更改。\n*   为 Web 应用添加了过渡槽。\n*   将更新部署到过渡槽。\n*   交换了过渡槽和生产槽。\n\n在下一部分中，您将学习如何使用\
+  \ Azure Pipelines 构建 DevOps 管道。\n\n### 补充阅读\n\n*   [Web Apps 概述](https://docs.microsoft.com/azure/app-service/app-service-web-overview)\n\
+  *   [在 Azure App Service 中构建 .NET Core 和 SQL 数据库 Web 应用](https://docs.microsoft.com/azure/app-service/app-service-web-tutorial-dotnetcore-sqldb)\n\
+  *   [为 Azure App Service 配置部署凭据](https://docs.microsoft.com/azure/app-service/app-service-deployment-credentials)\n\
+  *   [在 Azure App Service 中设置过渡环境](https://docs.microsoft.com/azure/app-service/web-sites-staged-publishing)\n\
+  \n## 持续集成与部署\n\n在上一章中，您为 Simple Feed Reader 应用创建了一个本地 Git 仓库。在本章中，您将把该代码发布到 GitHub\
+  \ 仓库，并使用 Azure Pipelines 构建一个 Azure DevOps Services 管道。该管道支持应用的持续构建和部署。对 GitHub\
+  \ 仓库的任何提交都会触发构建并部署到 Azure Web 应用的过渡槽。\n\n在本部分中，您将完成以下任务：\n\n*   将应用代码发布到 GitHub。\n\
+  *   断开本地 Git 部署。\n*   创建 Azure DevOps 组织。\n*   在 Azure DevOps Services 中创建团队项目。\n\
+  *   创建构建定义。\n*   创建发布管道。\n*   将更改提交到 GitHub，并自动部署到 Azure。\n*   检查 Azure Pipelines\
+  \ 管道。\n\n\n\n### 将应用程序代码发布到 GitHub\n\n1. 打开浏览器窗口，导航至 [`github.com`](https://github.com)。\n\
+  2. 点击页眉中的 `+` 下拉菜单，选择**新建仓库**（参考图 2-8）：\n\n   ![../images/488730_1_En_2_Chapter/488730_1_En_2_Fig8_HTML.jpg](img/488730_1_En_2_Fig8_HTML.jpg)\n\
+  \n   图 2-8 – GitHub 新建仓库选项\n\n3. 在**所有者**下拉菜单中选择您的账户，并在**仓库名称**文本框中输入 `simple-feed-reader`。\n\
+  4. 点击**创建仓库**按钮。\n5. 打开本地机器的命令行界面。导航至存储 `simple-feed-reader` Git 仓库的目录。\n6. 将现有的\
+  \ `origin` 远程仓库重命名为 `upstream`。执行以下命令：\n\n   ```\n   git remote rename origin upstream\n\
+  \   ```\n\n7. 添加一个新的 `origin` 远程仓库，指向您在 GitHub 上的仓库副本。执行以下命令：\n\n   ```\n   git\
+  \ remote add origin https://github.com//simple-feed-reader/\n   ```\n\n8. 将本地 Git\
+  \ 仓库发布到新创建的 GitHub 仓库。执行以下命令：\n\n   ```\n   git push -u origin master\n   ```\n\n\
+  9. 打开浏览器窗口，导航至 [`github.com/<GitHub_ 用户名>/simple-feed-reader/`](https://github.com/%253cGitHub_username%253e/simple-feed-reader/)。验证您的代码是否出现在该\
+  \ GitHub 仓库中。\n\n### 断开本地 Git 部署\n\n通过以下步骤移除本地 Git 部署。Azure Pipelines（一项 Azure DevOps\
+  \ 服务）将替代并增强该功能。\n\n1. 打开 [Azure 门户](https://portal.azure.com/)，导航至 `staging (mywebapp<唯一编号>/staging)`\
+  \ Web 应用。通过在门户搜索框中输入 `staging`，可以快速定位该 Web 应用（参考图 2-9）：\n\n   ![../images/488730_1_En_2_Chapter/488730_1_En_2_Fig9_HTML.jpg](img/488730_1_En_2_Fig9_HTML.jpg)\n\
+  \n   图 2-9 – 暂存 Web 应用搜索词\n\n2. 点击**部署选项**。将出现一个新面板。点击**断开连接**以移除上一章添加的本地 Git 源代码管理配置。通过点击**是**按钮来确认移除操作。\n\
+  3. 导航至 `mywebapp` 应用服务。提醒一下，可以使用门户的搜索框快速定位该应用服务。\n4. 点击**部署选项**。将出现一个新面板。点击**断开连接**以移除上一章添加的本地\
+  \ Git 源代码管理配置。通过点击**是**按钮来确认移除操作。\n\n### 创建 Azure DevOps 组织\n\n1. 打开浏览器，导航至 [Azure\
+  \ DevOps 组织创建页面](https://go.microsoft.com/fwlink/%253FLinkId%253D307137)。\n2. 在**选择一个易记的名称**文本框中输入一个唯一的名称，以形成访问您的\
+  \ Azure DevOps 组织的 URL。\n3. 选择 **Git** 单选按钮，因为代码托管在 GitHub 仓库中。\n4. 点击**继续**按钮。稍等片刻后，将创建一个账户和一个名为\
+  \ `MyFirstProject` 的团队项目。参考图 2-10：\n\n   ![../images/488730_1_En_2_Chapter/488730_1_En_2_Fig10_HTML.jpg](img/488730_1_En_2_Fig10_HTML.jpg)\n\
+  \n   图 2-10 – Azure DevOps 组织创建页面\n\n5. 打开确认电子邮件，其中表明 Azure DevOps 组织和项目已准备就绪。点击**启动您的项目**按钮（参考图\
+  \ 2-11）：\n\n   ![../images/488730_1_En_2_Chapter/488730_1_En_2_Fig11_HTML.jpg](img/488730_1_En_2_Fig11_HTML.jpg)\n\
+  \n   图 2-11 – 启动您的项目按钮\n\n6. 浏览器会打开 `<账户名称>.[visualstudio.com](http://visualstudio.com)`。点击\
+  \ `MyFirstProject` 链接，开始配置项目的 DevOps 管道。\n\n### 配置 Azure Pipelines 管道\n\n需要完成三个不同的步骤。依次完成以下三部分中的步骤，即可得到一个可运行的\
+  \ DevOps 管道。\n\n#### 授予 Azure DevOps 对 GitHub 仓库的访问权限\n\n1. 展开**或从外部仓库构建代码**折叠面板。点击**设置生成**按钮（参考图\
+  \ 2-12）：\n\n   ![../images/488730_1_En_2_Chapter/488730_1_En_2_Fig12_HTML.jpg](img/488730_1_En_2_Fig12_HTML.jpg)\n\
+  \n   图 2-12 – 设置生成按钮\n\n2. 在**选择源代码**部分选择 **GitHub** 选项（参考图 2-13）：\n\n   ![../images/488730_1_En_2_Chapter/488730_1_En_2_Fig13_HTML.jpg](img/488730_1_En_2_Fig13_HTML.jpg)\n\
+  \n   图 2-13 – 选择源代码 – GitHub\n\n3. 在 Azure DevOps 能够访问您的 GitHub 仓库之前，需要先进行授权。在**连接名称**文本框中输入\
+  \ `GitHub connection`，如图 2-14 所示。例如：\n\n   ![../images/488730_1_En_2_Chapter/488730_1_En_2_Fig14_HTML.jpg](img/488730_1_En_2_Fig14_HTML.jpg)\n\
+  \n   图 2-14 – GitHub 连接名称\n\n4. 如果您的 GitHub 账户启用了双重身份验证，则需要一个个人访问令牌。在这种情况下，请点击**使用\
+  \ GitHub 个人访问令牌进行授权**链接。如需帮助，请参阅 [GitHub 官方个人访问令牌创建说明](https://help.github.com/articles/creating-a-personal-access-token-for-the-command-line/)。仅需\
+  \ `repo` 范围的权限。否则，请点击**使用 OAuth 进行授权**按钮。\n5. 根据提示登录您的 GitHub 账户。然后选择“授权”，以授予您的\
+  \ Azure DevOps 组织访问权限。如果成功，将创建一个新的服务终结点。\n6. 点击**仓库**按钮旁边的省略号按钮。从列表中选择 `/simple-feed-reader`\
+  \ 仓库。点击**选择**按钮。\n7. 从**手动和计划生成的默认分支**下拉菜单中选择 `master` 分支。点击**继续**按钮。模板选择页面将出现。\n\
+  \n\n\n#### 创建生成定义\n\n1. 在模板选择页面的搜索框中，输入 `ASP.NET Core`，如图 2-15 所示：\n\n   ![../images/488730_1_En_2_Chapter/488730_1_En_2_Fig15_HTML.jpg](img/488730_1_En_2_Fig15_HTML.jpg)\n\
+  \n   图 2-15: 在模板页面上搜索 `ASP.NET Core`\n\n2. 模板搜索结果随即出现。将鼠标悬停在 `ASP.NET Core` 模板上，并点击\
+  \ `Apply` 按钮。\n\n3. 生成定义的 `Tasks` 选项卡会显示出来。点击 `Triggers` 选项卡。\n\n4. 勾选 `Enable continuous\
+  \ integration` 复选框。在 `Branch filters` 部分，确认 `Type` 下拉菜单已设置为 `Include`。将 `Branch\
+  \ specification` 下拉菜单设置为 `master`，如图 2-16 所示：\n\n   ![../images/488730_1_En_2_Chapter/488730_1_En_2_Fig16_HTML.jpg](img/488730_1_En_2_Fig16_HTML.jpg)\n\
+  \n   图 2-16: 启用持续集成设置\n\n   这些设置将使得任何更改被推送到 GitHub 仓库的 `master` 分支时，都会触发一次生成。持续集成将在“向\
+  \ GitHub 提交更改并自动部署到 Azure”部分进行测试。\n\n5. 点击 `Save & queue` 按钮，并选择 `Save` 选项，如图 2-17\
+  \ 所示：\n\n   ![../images/488730_1_En_2_Chapter/488730_1_En_2_Fig17_HTML.jpg](img/488730_1_En_2_Fig17_HTML.jpg)\n\
+  \n   图 2-17: 保存按钮\n\n6. 出现如下所示的模态对话框，如图 2-18 所示：\n\n   ![../images/488730_1_En_2_Chapter/488730_1_En_2_Fig18_HTML.jpg](img/488730_1_En_2_Fig18_HTML.jpg)\n\
+  \n   图 2-18: 保存生成定义 – 模态对话框\n\n   使用默认文件夹 `\\*`，并点击 `Save` 按钮。\n\n#### 创建发布管道\n\n\
+  1. 点击团队项目的 `Releases` 选项卡。点击 `New pipeline` 按钮。请参考图 2-19：\n\n   ![../images/488730_1_En_2_Chapter/488730_1_En_2_Fig19_HTML.jpg](img/488730_1_En_2_Fig19_HTML.jpg)\n\
+  \n   图 2-19: 发布选项卡 – 新建定义按钮\n\n   模板选择窗格随即出现。\n\n2. 在模板选择页面的搜索框中，输入 `App Service`，如图\
+  \ 2-20 所示：\n\n   ![../images/488730_1_En_2_Chapter/488730_1_En_2_Fig20_HTML.jpg](img/488730_1_En_2_Fig20_HTML.jpg)\n\
+  \n   图 2-20: 发布管道模板搜索框\n\n3. 模板搜索结果随即出现。将鼠标悬停在 `Azure App Service Deployment with\
+  \ Slot` 模板上，并点击 `Apply` 按钮。发布管道的 `Pipeline` 选项卡会显示出来，如图 2-21 所示：\n\n   ![../images/488730_1_En_2_Chapter/488730_1_En_2_Fig21_HTML.jpg](img/488730_1_En_2_Fig21_HTML.jpg)\n\
+  \n   图 2-21: 发布管道选项卡\n\n4. 点击 `Artifacts` 框中的 `Add` 按钮。`Add artifact` 面板随即出现，如图\
+  \ 2-22 所示：\n\n   ![../images/488730_1_En_2_Chapter/488730_1_En_2_Fig22_HTML.jpg](img/488730_1_En_2_Fig22_HTML.jpg)\n\
+  \n   图 2-22: 发布管道 – 添加项目面板\n\n5. 从 `Source type` 部分选择 `Build` 磁贴。此类型允许将发布管道链接到生成定义。\n\
+  \n6. 从 `Project` 下拉菜单中选择 `MyFirstProject`。\n\n7. 从 `Source (Build definition)` 下拉菜单中选择生成定义名称\
+  \ `MyFirstProject-ASP.NET Core-CI`。\n\n8. 从 `Default version` 下拉菜单中选择 `Latest`。此选项将使用生成定义最近一次运行产生的项目。\n\
+  \n9. 将 `Source alias` 文本框中的文本替换为 `Drop`。\n\n10. 点击 `Add` 按钮。`Artifacts` 部分会更新以显示更改。\n\
+  \n11. 点击闪电图标以启用持续部署，如图 2-23 所示：\n\n    ![../images/488730_1_En_2_Chapter/488730_1_En_2_Fig23_HTML.jpg](img/488730_1_En_2_Fig23_HTML.jpg)\n\
+  \n    图 2-23: 发布管道项目 – 闪电图标\n\n    启用此选项后，每次有新的生成可用时，都会执行一次部署。\n\n12. 右侧会出现一个 `Continuous\
+  \ deployment trigger` 面板。点击切换按钮以启用该功能。无需启用 `Pull request trigger`。\n\n13. 在 `Build\
+  \ branch filters` 部分，点击 `Add` 下拉菜单。选择 `Build Definition’s default branch` 选项。此过滤器将使得发布仅针对来自\
+  \ GitHub 仓库 `master` 分支的生成触发。\n\n14. 点击 `Save` 按钮。在随后出现的保存模态对话框中点击 `OK` 按钮。\n\n\
+  15. 点击 `Environment 1` 框。右侧会出现一个 `Environment` 面板。将 `Environment name` 文本框中的 `Environment\
+  \ 1` 文本更改为 `Production`，如图 2-24 所示：\n\n    ![../images/488730_1_En_2_Chapter/488730_1_En_2_Fig24_HTML.jpg](img/488730_1_En_2_Fig24_HTML.jpg)\n\
+  \n    图 2-24: 发布管道 – 环境名称文本\n\n16. 点击 `Production` 框中的 `1 phase, 2 tasks` 链接，如图\
+  \ 2-25 所示：\n\n    ![../images/488730_1_En_2_Chapter/488730_1_En_2_Fig25_HTML.jpg](img/488730_1_En_2_Fig25_HTML.jpg)\n\
+  \n    图 2-25: 发布管道 – 生产环境链接\n\n    环境的 `Tasks` 选项卡会显示出来。\n\n17. 点击 `Deploy Azure\
+  \ App Service to Slot` 任务。其设置会出现在右侧的面板中。\n\n18. 从 `Azure subscription` 下拉菜单中选择与\
+  \ App Service 关联的 Azure 订阅。选择后，点击 `Authorize` 按钮。\n\n19. 从 `App type` 下拉菜单中选择 `web\
+  \ app`。\n\n20. 从 `App service name` 下拉菜单中选择 `mywebapp/`。\n\n21. 从 `Resource group`\
+  \ 下拉菜单中选择 `AzureTutorial`。\n\n22. 从 `Slot` 下拉菜单中选择 `staging`。\n\n23. 点击 `Save` 按钮。\n\
+  \n24. 将鼠标悬停在默认的发布管道名称上。点击铅笔图标进行编辑。使用 `MyFirstProject-ASP.NET Core-CD` 作为名称，如图 2-26\
+  \ 所示：\n\n    ![../images/488730_1_En_2_Chapter/488730_1_En_2_Fig26_HTML.jpg](img/488730_1_En_2_Fig26_HTML.jpg)\n\
+  \n    图 2-26: 发布管道名称\n\n25. 点击 `Save` 按钮。\n\n\n好的，作为一名高级文档工程师和翻译员，我将遵循您的注意事项和示例，将给定的英文文本翻译成中文。\n\
+  \n\n### 将更改提交到 GitHub 并自动部署到 Azure\n\n1.  在 Visual Studio 中打开 `SimpleFeedReader.sln`。\n\
+  \n2.  在解决方案资源管理器中，打开 `Pages.cshtml`。将 `<h2>Simple Feed Reader - V3</h2>` 更改为 `<h2>Simple\
+  \ Feed Reader - V4</h2>`。\n\n3.  按 `Ctrl`+`Shift`+`B` 生成应用。\n\n4.  将文件提交到 GitHub\
+  \ 仓库。可以使用 Visual Studio 的 `Team Explorer` 选项卡中的**更改**页面，或使用本地机器的命令 shell 执行以下命令：\n\
+  \n    ```\n    git commit -a -m \"upgraded to V4\"\n    ```\n\n5.  将 `master` 分支中的更改推送到\
+  \ GitHub 仓库的 `origin` 远程库：\n\n    ```\n    git push origin master\n    ```\n\n \
+  \   该提交会出现在 GitHub 仓库的 `master` 分支中，如图 2-27 所示：\n\n    ![../images/488730_1_En_2_Chapter/488730_1_En_2_Fig27_HTML.jpg](img/488730_1_En_2_Fig27_HTML.jpg)\n\
+  \n    图 2-27\n\n    master 分支中的 GitHub 提交\n\n    由于在生成定义的**触发器**选项卡中启用了持续集成，因此会触发生成，如图\
+  \ 2-28 所示：\n\n    ![../images/488730_1_En_2_Chapter/488730_1_En_2_Fig28_HTML.jpg](img/488730_1_En_2_Fig28_HTML.jpg)\n\
+  \n    图 2-28\n\n    启用持续集成\n\n6.  导航到 Azure DevOps Services 中 **Azure Pipelines**\
+  \ ➤ **Builds** 页面的 **Queued** 选项卡。排队等待的生成会显示触发该生成的分支和提交，如图 2-29 所示：\n\n    ![../images/488730_1_En_2_Chapter/488730_1_En_2_Fig29_HTML.jpg](img/488730_1_En_2_Fig29_HTML.jpg)\n\
+  \n    图 2-29\n\n    排队等待的生成\n\n7.  生成成功后，会部署到 Azure。在浏览器中导航到应用。注意标题中显示“V4”文本，如图\
+  \ 2-30 所示：\n\n    ![../images/488730_1_En_2_Chapter/488730_1_En_2_Fig30_HTML.jpg](img/488730_1_En_2_Fig30_HTML.jpg)\n\
+  \n    图 2-30\n\n    更新后的应用\n\n### 检查 Azure Pipelines 管道\n\n#### 生成定义\n\n创建了一个名为\
+  \ `MyFirstProject-ASP.NET Core-CI` 的生成定义。生成完成后，会生成一个包含要发布资产的 `.zip` 文件。发布管道会将这些资产部署到\
+  \ Azure。\n\n生成定义的**任务**选项卡列出了正在使用的各个步骤。共有五个生成任务，如图 2-31 所示。\n\n![../images/488730_1_En_2_Chapter/488730_1_En_2_Fig31_HTML.jpg](img/488730_1_En_2_Fig31_HTML.jpg)\n\
+  \n图 2-31\n\n生成定义任务\n\n1.  **恢复 (Restore)**：执行 `dotnet restore` 命令以恢复应用的 NuGet 包。使用的默认包源是\
+  \ [nuget.​org](http://nuget.org)。\n\n2.  **生成 (Build)**：执行 `dotnet build --configuration\
+  \ release` 命令来编译应用的代码。使用此 `--configuration` 选项来生成代码的优化版本，该版本适合部署到生产环境。例如，如果需要调试配置，可以在生成定义的**变量**选项卡上修改\
+  \ `BuildConfiguration` 变量。\n\n3.  **测试 (Test)**：执行 `dotnet test --configuration\
+  \ release --logger trx --results-directory <local_path_on_build_agent>` 命令来运行应用的单元测试。单元测试在与\
+  \ `*/*Tests/*.csproj` 通配符模式匹配的任何 C# 项目中执行。测试结果保存在由 `--results-directory` 选项指定位置的\
+  \ `.trx` 文件中。如果有任何测试失败，则生成失败且不会部署。\n\n    **注意** 若要验证单元测试是否有效，请修改 `SimpleFeedReader.Tests.cs`\
+  \ 以故意破坏其中一个测试。例如，在 `Returns_News_Stories_Given_Valid_Uri` 方法中，将 `Assert.True(result.Count\
+  \ > 0);` 更改为 `Assert.False(result.Count > 0);`。提交并将更改推送到 GitHub。生成被触发并失败。生成管道状态更改为\
+  \ **failed**。还原更改，再次提交并推送。生成成功。\n\n4.  **发布 (Publish)**：执行 `dotnet publish --configuration\
+  \ release --output <local_path_on_build_agent>` 命令来生成一个包含要部署工件的 `.zip` 文件。`--output`\
+  \ 选项指定了 `.zip` 文件的发布位置。该位置通过传递一个名为 `$(build.artifactstagingdirectory)` 的[预定义变量](https://docs.microsoft.com/vsts/pipelines/build/variables)来指定。该变量会在生成代理上展开为本地路径，例如\
+  \ `c:\\work`。\n\n5.  **发布工件 (Publish Artifact)**：发布由**发布**任务生成的 `.zip` 文件。该任务接受\
+  \ `.zip` 文件位置作为参数，即预定义变量 `$(build.artifactstagingdirectory)`。`.zip` 文件作为名为 `drop`\
+  \ 的文件夹发布。\n\n单击生成定义的**摘要**链接以查看使用该定义的生成历史记录，如图 2-32 所示：\n\n![../images/488730_1_En_2_Chapter/488730_1_En_2_Fig32_HTML.jpg](img/488730_1_En_2_Fig32_HTML.jpg)\n\
+  \n图 2-32\n\n生成定义历史记录\n\n在结果页面上，单击对应于唯一生成编号的链接，如图 2-33 所示：\n\n![../images/488730_1_En_2_Chapter/488730_1_En_2_Fig33_HTML.jpg](img/488730_1_En_2_Fig33_HTML.jpg)\n\
+  \n图 2-33\n\n生成定义摘要页面\n\n将显示此特定生成的摘要。单击**工件**选项卡，注意列出了生成产生的 `drop` 文件夹，如图 2-34 所示：\n\
+  \n![../images/488730_1_En_2_Chapter/488730_1_En_2_Fig34_HTML.jpg](img/488730_1_En_2_Fig34_HTML.jpg)\n\
+  \n图 2-34\n\n生成定义工件 – drop 文件夹\n\n使用 **下载** 和 **浏览** 链接来检查已发布的工件。\n\n\n\n#### 发布管道\n\
+  \n创建一个名为 `MyFirstProject-ASP.NET Core-CD` 的发布管道，如图 2-35 所示：\n\n![../images/488730_1_En_2_Chapter/488730_1_En_2_Fig35_HTML.jpg](img/488730_1_En_2_Fig35_HTML.jpg)\n\
+  \n图 2-35\n\n发布管道概览\n\n发布管道的两个主要组件是 `Artifacts` 和 `Environments`。 点击 `Artifacts`\
+  \ 部分中的框会显示以下面板，如图 2-36 所示：\n\n![../images/488730_1_En_2_Chapter/488730_1_En_2_Fig36_HTML.jpg](img/488730_1_En_2_Fig36_HTML.jpg)\n\
+  \n图 2-36\n\n发布管道项目\n\n`Source (Build definition)` 值表示此发布管道链接到的生成定义。 生成定义成功运行后生成的\
+  \ `.zip` 文件被提供给 `Production` 环境，用于部署到 Azure。 点击 `Production` 环境框中的 `1 phase, 2 tasks`\
+  \ 链接以查看发布管道任务，如图 2-37 所示：\n\n![../images/488730_1_En_2_Chapter/488730_1_En_2_Fig37_HTML.jpg](img/488730_1_En_2_Fig37_HTML.jpg)\n\
+  \n图 2-37\n\n发布管道任务\n\n发布管道包含两个任务：`Deploy Azure App Service to Slot` 和 `Manage Azure\
+  \ App Service – Slot Swap`。 点击第一个任务会显示以下任务配置，如图 2-38 所示：\n\n![../images/488730_1_En_2_Chapter/488730_1_En_2_Fig38_HTML.jpg](img/488730_1_En_2_Fig38_HTML.jpg)\n\
+  \n图 2-38\n\n发布管道部署任务\n\n部署任务中定义了 Azure 订阅、服务类型、Web 应用名称、资源组和部署槽位。 `Package or folder`\
+  \ 文本框包含要提取并部署到 `mywebapp<unique_number>` Web 应用的 `staging` 槽位的 `.zip` 文件路径。\n\n\
+  点击槽位交换任务会显示以下任务配置，如图 2-39 所示：\n\n![../images/488730_1_En_2_Chapter/488730_1_En_2_Fig39_HTML.jpg](img/488730_1_En_2_Fig39_HTML.jpg)\n\
+  \n图 2-39\n\n发布管道槽位交换任务\n\n已提供订阅、资源组、服务类型、Web 应用名称和部署槽位详细信息。 `Swap with Production`\
+  \ 复选框被选中。 因此，部署到 `staging` 槽位的二进制文件将被交换到生产环境中。\n\n### 补充阅读\n\n- 使用 Azure Pipelines\
+  \ 创建你的第一个管道\n- 构建 .NET Core 项目\n- 使用 Azure Pipelines 部署 Web 应用\n\n## 监控与调试\n\n部署应用并构建\
+  \ DevOps 管道后，了解如何监控和排查应用问题至关重要。\n\n在本节中，你将完成以下任务：\n\n- 在 Azure 门户中查找基本的监控和故障排除数据。\n\
+  - 了解 Azure Monitor 如何深入查看所有 Azure 服务的指标。\n- 将 Web 应用与 Application Insights 连接以进行应用分析。\n\
+  - 开启日志记录并了解在哪里下载日志。\n- 实时流式传输日志。\n- 了解在哪里设置警报。\n- 了解远程调试 Azure App Service Web 应用。\n\
+  \n### 基本监控与故障排除\n\nApp Service Web 应用可以轻松地实时监控。 Azure 门户以易于理解的图表形式呈现指标。\n\n- `Http\
+  \ 5xx`：服务器端错误计数，通常是 ASP.NET Core 代码中的异常。\n- `Data In`：进入 Web 应用的数据流入量。\n- `Data\
+  \ Out`：从 Web 应用流向客户端的数据流出量。\n- `Requests`：HTTP 请求计数。\n- `Average Response Time`：Web\
+  \ 应用响应 HTTP 请求的平均时间。\n\n1. 打开 [Azure 门户](https://portal.azure.com)，然后导航到 `mywebapp<unique_number>`\
+  \ App Service。\n2. `Overview` 选项卡显示有用的“概览”信息，包括显示近期指标的图表，如图 2-40 所示。\n\n   ![../images/488730_1_En_2_Chapter/488730_1_En_2_Fig40_HTML.jpg](img/488730_1_En_2_Fig40_HTML.jpg)\n\
+  \n   图 2-40\n\n   概述面板\n\n此页面还提供多个用于故障排除和优化的自助工具，如图 2-41 所示。\n\n![../images/488730_1_En_2_Chapter/488730_1_En_2_Fig41_HTML.jpg](img/488730_1_En_2_Fig41_HTML.jpg)\n\
+  \n图 2-41\n\n自助工具\n\n- `Diagnose and solve problems` 是一个自助故障排除程序。\n- `Application\
+  \ Insights` 用于分析性能和应用行为，本节稍后将进行讨论。\n- `App Service Advisor` 提供优化应用体验的建议。\n\n###\
+  \ 高级监控\n\n[Azure Monitor](https://docs.microsoft.com/azure/monitoring-and-diagnostics/)\
+  \ 是用于监控所有指标并在 Azure 服务间设置警报的集中服务。 在 Azure Monitor 中，管理员可以精细地跟踪性能并识别趋势。 每个 Azure\
+  \ 服务都向 Azure Monitor 提供自己的一组指标。\n\n\n\n### 使用 Application Insights 分析应用\n\n[Application\
+  \ Insights](https://docs.microsoft.com/azure/application-insights/app-insights-overview)\
+  \ 是一项 Azure 服务，用于分析 Web 应用的性能和稳定性，以及用户的使用方式。Application Insights 提供的数据比 Azure Monitor\
+  \ 更广泛、更深入。这些数据可为开发人员和管理员提供改进应用的关键信息。无需更改代码即可将 Application Insights 添加到 Azure 应用服务资源中。\n\
+  \n1. 打开 [Azure 门户](https://portal.azure.com)，然后导航到 `mywebapp<unique_number>` 应用服务。\n\
+  \n2. 在“**概述**”选项卡中，单击“**Application Insights**”磁贴，如图 2-42 所示。\n\n   ![../images/488730_1_En_2_Chapter/488730_1_En_2_Fig42_HTML.jpg](img/488730_1_En_2_Fig42_HTML.jpg)\n\
+  \n   图 2-42\n\n   Application Insights 磁贴\n\n3. 选择“**创建新资源**”单选按钮。使用默认的资源名称，并为 Application\
+  \ Insights 资源选择位置。该位置不需要与你的 Web 应用的位置匹配，如图 2-43 所示。\n\n   ![../images/488730_1_En_2_Chapter/488730_1_En_2_Fig43_HTML.jpg](img/488730_1_En_2_Fig43_HTML.jpg)\n\
+  \n   图 2-43\n\n   Application Insights 设置\n\n4. 对于“**运行时/框架**”，选择“**ASP.NET Core**”。接受默认设置。\n\
+  \n5. 选择“**确定**”。如果提示确认，请选择“**继续**”。\n\n6. 创建资源后，单击 Application Insights 资源的名称以直接导航到\
+  \ Application Insights 页面，如图 2-44 所示。\n\n   ![../images/488730_1_En_2_Chapter/488730_1_En_2_Fig44_HTML.jpg](img/488730_1_En_2_Fig44_HTML.jpg)\n\
+  \n   图 2-44\n\n   新的 Application Insights 资源已就绪\n\n随着应用的使用，数据会不断累积。选择“**刷新**”以使用新数据重新加载边栏选项卡，如图\
+  \ 2-45 所示。\n\n![../images/488730_1_En_2_Chapter/488730_1_En_2_Fig45_HTML.jpg](img/488730_1_En_2_Fig45_HTML.jpg)\n\
+  \n图 2-45\n\nApplication Insights 概述选项卡\n\nApplication Insights 无需额外配置即可提供有用的服务器端信息。若要充分利用\
+  \ Application Insights，请[使用 Application Insights SDK 检测你的应用](https://docs.microsoft.com/azure/application-insights/app-insights-asp-net-core)。配置得当后，该服务可在\
+  \ Web 服务器和浏览器之间提供端到端监视，包括客户端性能。有关详细信息，请参阅 [Application Insights 文档](https://docs.microsoft.com/azure/application-insights/app-insights-overview)。\n\
+  \n### 日志记录\n\n在 Azure 应用服务中，Web 服务器和应用日志默认是禁用的。请按照以下步骤启用日志：\n\n1. 打开 [Azure 门户](https://portal.azure.com)，并导航到\
+  \ `mywebapp<unique_number>` 应用服务。\n\n2. 在左侧菜单中，向下滚动到“**监视**”部分。选择“**诊断日志**”，如图 2-46\
+  \ 所示。\n\n   ![../images/488730_1_En_2_Chapter/488730_1_En_2_Fig46_HTML.jpg](img/488730_1_En_2_Fig46_HTML.jpg)\n\
+  \n   图 2-46\n\n   诊断日志链接\n\n3. 开启“**应用程序日志记录(文件系统)**”。如果提示，请单击该框以安装扩展，从而在 Web 应用中启用应用日志记录。\n\
+  \n4. 将“**Web 服务器日志记录**”设置为“**文件系统**”。\n\n5. 输入“**保留期**”(以天为单位)。例如，`30`。\n\n6. 单击“**保存**”。\n\
+  \n将为 Web 应用生成 ASP.NET Core 和 Web 服务器(应用服务)日志。可以使用显示的 FTP/FTPS 信息下载这些日志。密码与本指南前面创建的部署凭据相同。可以使用\
+  \ PowerShell 或 Azure CLI 将日志直接流式传输到本地计算机。也可以在 Application Insights 中查看日志。\n\n###\
+  \ 日志流\n\n可以通过门户实时流式传输应用和 Web 服务器日志。\n\n1. 打开 [Azure 门户](https://portal.azure.com)，并导航到\
+  \ `mywebapp<unique_number>` 应用服务。\n\n2. 在左侧菜单中，向下滚动到“**监视**”部分，然后选择“**日志流**”，如图\
+  \ 2-47 所示。\n\n   ![../images/488730_1_En_2_Chapter/488730_1_En_2_Fig47_HTML.jpg](img/488730_1_En_2_Fig47_HTML.jpg)\n\
+  \n   图 2-47\n\n   日志流链接\n\n日志也可以通过 Azure CLI 或 Azure PowerShell 进行流式传输，包括通过 Cloud\
+  \ Shell。\n\n### 警报\n\nAzure Monitor 还提供基于指标、管理事件和其他条件的[实时警报](https://docs.microsoft.com/azure/monitoring-and-diagnostics/insights-alerts-portal)。\n\
+  \n> **注意**  \n> 目前，仅“警报(经典)”服务中提供对 Web 应用指标的警报功能。\n\n可以在 Azure Monitor 中或应用服务设置的“**监视**”部分下找到[警报(经典)服务](https://docs.microsoft.com/azure/monitoring-and-diagnostics/monitor-quick-resource-metric-alert-portal)，如图\
+  \ 2-48 所示。\n\n![../images/488730_1_En_2_Chapter/488730_1_En_2_Fig48_HTML.jpg](img/488730_1_En_2_Fig48_HTML.jpg)\n\
+  \n图 2-48\n\n警报(经典)链接\n\n### 实时调试\n\n当日志无法提供足够信息时，可以使用 Visual Studio 远程调试 Azure 应用服务。但是，远程调试要求应用使用调试符号进行编译。除非万不得已，否则不应在生产环境中进行调试。\n\
+  \n## 总结\n\n在本部分中，你完成了以下任务：\n\n* 在 Azure 门户中查找基本的监视和故障排除数据。\n* 了解 Azure Monitor 如何提供对所有\
+  \ Azure 服务指标的更深入了解。\n* 将 Web 应用与 Application Insights 连接以进行应用分析。\n* 启用日志记录并了解在哪里下载日志。\n\
+  * 实时流式传输日志。\n* 了解在哪里设置警报。\n* 了解远程调试 Azure 应用服务 Web 应用。\n\n### 延伸阅读\n\n* [在 Azure\
+  \ 应用服务上排查 ASP.​NET Core 问题](https://docs.microsoft.com/aspnet/core/host-and-deploy/azure-apps/troubleshoot)\n\
+  * [Azure 应用服务和 IIS 与 ASP.​NET Core 的常见错误参考](https://docs.microsoft.com/aspnet/core/host-and-deploy/azure-iis-errors-reference)\n\
+  * [使用 Application Insights 监视 Azure Web 应用性能](https://docs.microsoft.com/azure/application-insights/app-insights-azure-web-apps)\n\
+  * [在 Azure 应用服务中为 Web 应用启用诊断日志记录](https://docs.microsoft.com/azure/app-service/web-sites-enable-diagnostic-log)\n\
+  * [使用 Visual Studio 排查 Azure 应用服务中 Web 应用的问题](https://docs.microsoft.com/azure/app-service/web-sites-dotnet-troubleshoot-visual-studio)\n\
+  * [在 Azure Monitor 中为 Azure 服务创建经典指标警报 – Azure 门户](https://docs.microsoft.com/azure/monitoring-and-diagnostics/insights-alerts-portal)\n\
+  \n## 总结\n\n借助 Azure 应用服务和 Azure DevOps，ASP.NET Core 开发人员拥有功能强大且专业的工具来构建关键业务应用程序。\n\
+  \n\n\n"
+- '# 3. 专业级 DevOps 环境
+
+
+  为团队配备专业级环境时，我们需要一个模型来识别尚缺的要素。该模型描绘了为 DevOps 成功而搭建的完整环境，其名称为**洋葱型 DevOps 架构**，如图
+  3-1 所示。
+
+
+  ![../images/488730_1_En_3_Chapter/488730_1_En_3_Fig1_HTML.png](img/488730_1_En_3_Fig1_HTML.png)
+
+
+  图 3-1
+
+
+  完整 DevOps 环境的洋葱型 DevOps 架构模型
+
+
+  可以看到，自动化 DevOps 管道处于洋葱的中心——即模型的核心。其外围包裹的层次是团队所具备的渐进式能力。每种能力都包含策略、执行方法和度量方法。一旦具备所有能力，流程将以极短的周期运行，并预期随成熟度提升而加速。本书后续章节将深入探讨洋葱型
+  DevOps 架构。在继续定义专业级 DevOps 环境时，反思 DevOps 在行业中的当前状态颇具意义。
+
+
+  ## DevOps 的现状
+
+
+  多个组织正持续研究 DevOps 方法在整个行业的演进。Puppet 和 DORA 是其中两家突出的机构。微软赞助了 DORA 的《DevOps 现状报告》。Sam
+  Guckenheimer 是微软所有 Azure DevOps 产品的产品负责人，并为该报告做出了贡献。他还在近期接受 Azure DevOps 播客采访时谈及此事，采访内容可访问
+  [`http://azuredevopspodcast.clear-measure.com/sam-guckenheimer-on-testing-data-collection-and-the-state-of-devops-report-episode-003`](http://azuredevopspodcast.clear-measure.com/sam-guckenheimer-on-testing-data-collection-and-the-state-of-devops-report-episode-003)。
+
+
+  DORA《DevOps 现状报告》的一项关键发现是：精英表现者充分利用了自动化。从构建、测试到部署，甚至安全配置变更，精英表现者的变更失败率低七倍，故障恢复速度快两千倍以上。
+
+
+  其他引领行业定义 DevOps 的关键文献是一系列书籍，它们均包含 Jez Humble 的贡献。建议按以下顺序阅读：
+
+
+  *   《凤凰项目：一个 IT 运维的传奇故事》，作者：Kim、Spafford 和 Behr^(⁹)
+
+  *   《持续交付：发布可靠软件的系统方法》，作者：Farley 和 Humble^(¹⁰)
+
+  *   《DevOps 实践指南》，作者：Kim、Humble 和 Debois^(¹¹)
+
+
+  如果你刚开始接触 DevOps，请不要气馁。行业本身也仍在探索其定义，但现在已有大量成功案例可供学习。
+
+
+  ### 消除 DevOps 的模糊性
+
+
+  在大型企业软件组织的社区中，许多人将 DevOps 定义为开发与运维从开发阶段到运维阶段协同工作。很多组织可能确实如此，但我希望提出一种视角：当你 20 年后回顾这个时代，且你的世界观不再被当今问题所局限时，DevOps
+  可能会呈现出的样子。
+
+
+  20 世纪 50 年代还没有操作系统。因此，计算机无法同时运行多个程序。一个程序员编写的程序不可能干扰另一个程序。那时根本不需要运维这个概念。编写程序的人同时负责加载程序，运行程序并评估其输出。
+
+
+  快进到终端大型机服务器时代。在这个时代，程序员加载的程序可能会给大型机的其他用户带来问题。因此，确保大型机为不断增长的用户群体稳定运行成为某人的工作职责。即使你从未为大型机编程，或许还记得使用
+  Pine 收发邮件的情景。这在 20 世纪 90 年代的大学中很流行。如果你对那个时代没有印象，可参见图 3-2。
+
+
+  ![../images/488730_1_En_3_Chapter/488730_1_En_3_Fig2_HTML.jpg](img/488730_1_En_3_Fig2_HTML.jpg)
+
+
+  图 3-2
+
+
+  Pine 是 20 世纪 90 年代流行的 Unix 大型机电子邮件客户端（图片来源：维基百科 [`https://upload.wikimedia.org/wikipedia/en/c/ce/PineScreenShot.png`](https://upload.wikimedia.org/wikipedia/en/c/ce/PineScreenShot.png)）
+
+
+  我认为 DevOps 运动是对始于大型机时代的软件文化问题的修正。由于多用户计算机（很快被称为服务器）被越来越多的人依赖，公司必须确保其持续运行。这促使数据处理部门转变为
+  IT 部门。所有 IT 资产都需要平稳运行。那些试图改变服务器上运行内容的群体被称为开发者——尽管我仍称自己为计算机程序员。而那些负责生产环境中软件稳定运行的人则被称为运维人员，由
+  IT 专业人员、系统工程师等构成。
+
+
+  我相信，当你回顾 DevOps 时代时，会发现它并非你正在创造的新事物，而是在纠正过去二三十年里犯下的一个巨大而昂贵的错误。你不会看到两个部门协同工作，而是这两个截然不同的部门将被消除，取而代之的是一种角色：软件工程师。顺便提一下，小型公司并不认同所有关于开发和运维协同工作的讨论，因为它们从一开始就从未进行过这种拆分。成千上万的软件组织一直负责运营自己构建的内容。而借助
+  Azure 云，任何基础设施操作都变得像电力和电话服务一样，公司始终可以依赖外部供应商来提供。
+
+
+  微软已按照这种方式重组了其 Azure DevOps 部门。那里不存在两个部门协同工作的概念。他们通过设立一个配备两种角色的部门消除了鸿沟：
+
+
+  *   项目经理
+
+  *   工程师
+
+
+  我相信这种整合将席卷整个行业。尽管在非常狭窄的领域总需要专家，但软件组织将要求计算机程序员能够执行所有必要的任务，以便在构建和运维过程中交付他们设想的产品。
+
+
+
+
+  ## 专业级 DevOps 愿景
+
+
+  当你审视自己的组织时，你可能属于追求更高质量与更快速度的那一派。你对质量的理解或许是更少的缺陷，或许是生产环境中更少的问题，或许是更高的系统运行时间，抑或是更好地应对用户负载峰值。谈及速度，你可能想到的是开发新功能的速度；而企业高管们则可能更关注从资助一项战略计划到发布支持该计划的软件之间的前置时间缩短。
+
+
+  无论具体问题如何，最终似乎总是归结为质量与速度。这时，你就需要行业领先的软件研究统计学家卡珀斯·琼斯（Capers Jones）了。在他近期的著作《软件工程最佳实践》中，他展示的研究证明了两个要点：
+
+
+  -   优先追求速度会导致走捷径，进而引发缺陷，缺陷又导致返工，最终反而消耗了速度。因此，优先追求速度既得不到速度，也得不到质量。
+
+  -   优先追求质量会减少缺陷，缺陷减少则返工减少，从而将所有工作能力都投入到下一个功能上。因此，优先追求质量同样能获得速度。
+
+
+  你需要设计一个能在整个过程中挤出缺陷的 DevOps 环境。这可以通过将重复性任务自动化、使其脱离人工来实现。人类不擅长重复性任务，而计算机在这方面要擅长得多。但人类非常擅长解决问题，计算机却不擅长“跳出固有思维模式”。
+
+
+  以下能力是我对专业级 DevOps 环境的愿景：
+
+
+  -   私有构建
+
+  -   持续集成构建
+
+  -   静态代码分析
+
+  -   发布候选版本管理与打包
+
+  -   环境预配与配置
+
+  -   至少三层的部署管道
+
+  -   由开发团队管理的生产诊断
+
+  -   通过以上步骤实现极短的周期时间
+
+
+  要实现这一切，你并不需要像 Netflix 那样的基础设施。事实上，你甚至可以在为一个新应用编写第一个功能或界面之前，就通过一个骨架架构将其搭建起来。你同样可以将现有软件改造到这样的环境中。要牢记
+  80/20 法则，在初次迭代中，既要获得这些新能力，又不要增加过多范围或试图“一口吃成个胖子”。
+
+
+  ## DevOps 架构
+
+
+  让我们逐步了解 DevOps 环境所管理的流程。图 3-3 展示了 DevOps 环境的逻辑结构。全尺寸图片可从 [`https://jeffreypalermo.com/2018/08/applying-41-architecture-blueprints-to-continuous-delivery/`](https://jeffreypalermo.com/2018/08/applying-41-architecture-blueprints-to-continuous-delivery/)
+  下载。
+
+
+  ![../images/488730_1_En_3_Chapter/488730_1_En_3_Fig3_HTML.jpg](img/488730_1_En_3_Fig3_HTML.jpg)
+
+
+  **图 3-3** DevOps 环境的逻辑架构层
+
+
+  在逐步讲解时，我将逐一分析各个阶段。
+
+
+  ### 版本控制
+
+
+  首先，你必须正确配置版本控制系统。在当今世界，你使用的是 `Git`。所有属于应用程序的内容都应存储在源代码控制中——这是指导原则。数据库架构脚本应存放在那里，用于配置环境的
+  `PowerShell` 脚本也应存放在那里，概述如何开始开发应用程序的文档同样应存放在那里。
+
+
+  一旦你接受了这一原则，就可以后退一步，确定哪些例外情况适用于你的具体场景。例如，由于 `Git` 处理二进制文件差异的效果不佳，你可能选择不存储大量巨型 Visio
+  文件的众多版本。如果你迁移到 `.NET` Core，连框架本身都变成了 `NuGet` 包，你可能选择不存储像在 `.NET Framework` 应用程序中那样可能会存放的
+  `/packages` 文件夹。但 `Git` 仓库是版本控制的基本单位，因此，如果你需要回溯到上个月的状态，你需要确保从 `Git` 仓库拉取时，上个月的所有内容都是正确的。
+
+
+  所有属于应用程序的内容都应存储在源代码控制中——这是指导原则。数据库架构脚本应存放在那里。
+
+
+  ### 私有构建
+
+
+  接下来要正确配置的步骤是私有构建。它应在本地工作站上运行自动化单元测试和组件级集成测试。只有私有构建运行正常并通过测试后，你才能提交并将更改推送到 `Git`
+  服务器。私有构建是持续集成构建的基础，因此你希望它能在尽可能短的时间内运行完成。业界广泛接受的指导原则是不超过 10 分钟。对于刚刚起步的新应用程序，45 秒是正常水平，这也能表明你走在正确的轨道上。这段时间应包括运行两个级别的自动化测试套件：单元测试和组件级集成测试。
+
+
+  ### 持续集成构建
+
+
+  持续集成构建通常缩写为“CI 构建”。此构建首先会运行私有构建中的所有步骤。它在单独的服务器上运行，远离本地开发工作站上的配置差异。它运行在具有团队为软件应用程序确定的必要配置的服务器上。如果在此阶段失败，团队成员就会知道需要撤销自己的更改并重试。
+
+
+  有些团队会允许“我忘记提交一个文件”导致的构建失败。在这种情况下，开发人员有一次机会重新提交并修复构建。如果无法立即完成，则撤销这次提交，以便构建再次正常运行。这样做没有任何弊端，因为在
+  `Git` 中，你实际上永远不会丢失任何一次提交。导致构建失败的开发者可以检出他们上次正在处理的提交，并在问题修复后重试。
+
+
+  持续集成构建是第一道集中式的质量门禁。之前引用的卡珀斯·琼斯的研究^((12))也得出结论：三种质量控制技术能够可靠地将团队的缺陷移除效率（DRE）提升至 95%。这三种质量控制技术分别是测试、静态代码分析和审查。审查将在后面关于拉取请求的讨论中涉及，但静态代码分析应包含在持续集成构建中。可选的工具很多，并且这些工具可以非常容易地与
+  `Azure DevOps Services` 集成。
+
+
+
+
+  ### 静态代码分析
+
+
+  静态代码分析是一种通过对编译后代码或源代码形式运行自动化分析器来发现缺陷的技术。这些缺陷可能是不符合既定标准，也可能是业内已知会导致运行时错误的模式。通过分析已知的代码模式或存在已发布漏洞的库版本使用情况，还可以发现安全缺陷。一些较为流行的静态代码分析工具包括：
+
+  - Visual Studio 代码分析（`https://docs.microsoft.com/en-us/visualstudio/code-quality/code-analysis-for-managed-code-overview?view=vs-2017`）
+
+  - ReSharper 命令行工具（`www.jetbrains.com/resharper/download/index.html#section=resharper-clt`）
+
+  - Ndepend（`https://marketplace.visualstudio.com/items?itemName=ndepend.ndependextension`）
+
+  - SonarQube（`https://marketplace.visualstudio.com/items?itemName=SonarSource.sonarqube`）
+
+
+  持续集成构建还会在 10 分钟内运行尽可能多的自动化测试。通常，所有单元测试和组件级集成测试都可以包含在内。这些集成测试并非全系统测试，而是用于验证应用程序中一两个组件功能的测试，这些测试需要调用
+  `.NET AppDomain` 外部的代码。例如，依赖数据库往返的代码，或将数据推送到队列或文件系统的代码。这种跨越 `AppDomain` 或进程边界的代码，其速度比仅停留在
+  `AppDomain` 内存空间中的代码慢几个数量级。这种测试组织方式会严重影响持续集成构建时间。
+
+
+  持续集成构建还负责生成带有版本号的候选发布包。无论您是将应用程序组件打包到 `NuGet` 包中还是 zip 文件中，都需要有条理的打包方式。每个包都需要以构建版本号进行命名和编号。由于无论部署到多少个环境，您只构建一次，因此该包必须包含在后续环境中部署、配置和安装应用程序组件所需的一切内容。请注意，这不包括凭据或环境特定设置。此包中的每个程序集都必须带有构建编号。确保在编译时使用正确的命令行参数，以便所有生成的程序集都能获得构建编号。以下代码片段展示了使用
+  `PowerShell` 变量配置参数的示例：
+
+  ```
+
+  dotnet build $source_dir\$projectName.sln -nologo
+
+  --no-restore -v $verbosity -maxcpucount
+
+  --configuration $projectConfig --no-incremental
+
+  /p:Version=$version
+
+  ```
+
+
+  ### 包管理
+
+
+  由于您正在生成候选发布包，因此需要一个合适的存储位置。您可以使用文件系统或 `Azure DevOps` 的简单工件功能，但使用 `NuGet` 坚实可靠的包管理基础架构是目前存储这些包的最佳方法。此方法为下游部署和其他工具（如
+  `Octopus Deploy`）提供了 API 接口。
+
+
+  `Azure DevOps Services` 提供了一个内置的 `NuGet` 服务器，即 `Azure Artifacts`。凭借您的 `MSDN` 或 `Visual
+  Studio Enterprise` 订阅，您已经拥有此服务的许可配置，建议您使用它。它允许您使用标准的 `*.nupkg`（发音为 nup-keg）包格式，该格式包含名称和版本号的位置，其他工具可以通过编程方式读取这些信息。它还会保留候选发布版，以便始终可用于部署。当您需要回溯到某个时间点进行热修复部署或重现客户问题时，始终可以找到所有版本。
+
+
+  ### 测试驱动开发环境（TDD 环境）
+
+
+  `DevOps` 流水线中三种环境类型中的第一种是 `TDD` 环境。如果您采用了验收测试驱动开发，您也可以称之为 `ATTD` 环境。这是一个不允许人类介入的环境。一旦您的流水线部署了最新的候选发布版，全自动全系统测试套件就会在此环境中运行。全系统测试的一些示例包括：
+
+  - 使用 `Selenium` 进行的 Web UI 测试
+
+  - 依赖队列的长时间运行的全系统测试
+
+  - `ADA` 可访问性测试
+
+  - 负载测试
+
+  - 耐久性测试
+
+  - 安全扫描测试
+
+
+  `TDD` 环境可以是单个实例，也可以创建并行实例以便同时运行多种类型的测试套件。这是一种独特的环境类型，构建版本会自动部署到该类型环境中。它不适用于人类，因为它会在每次连续构建后自动销毁并重建自身，包括
+  `SQL Server` 数据库和其他数据存储。这种环境类型让我们确信，您可以在需要时随时为应用程序重建一个环境。在进行灾难恢复规划时，这种信心是一个巨大的优势。
+
+
+  `TDD` 环境是一种独特的环境类型，构建版本会自动部署到该类型环境中。它不适用于人类。
+
+
+  ### 手动测试环境
+
+
+  这是一种环境类型，而非单个环境。组织通常拥有许多此类环境。`QA`、`UAT` 和预发布环境都是此类环境的常见名称，其存在是为了对候选发布版进行手动验证。您会自动配置和部署到此环境，但依赖人工进行检查并提供报告，说明候选发布版本是存在问题还是通过了验证。此类环境是可供人类测试的第一个环境，如果您需要
+  `Demo` 环境，它也属于此类型。它使用与生产环境规模相近的完整数据集。请注意，不应使用生产数据，因为这样做可能会将敏感数据暴露给更多人员，从而增加数据泄露的风险。数据的规模和复杂度应与生产环境大致相当。在此类环境的部署过程中，不会每次都重新加载数据，会自动对现有数据库运行数据库架构迁移并保留数据。这种配置确保了当数据库部署过程最终应用到生产环境时也能正常工作。并且，由于此类环境的配置特性，它适合在后台运行一些非功能性测试套件。例如，在团队成员进行常规手动验证的同时，在此环境上持续运行一组负载测试会很有用。这可以创建一种经验性的体验，让参与的人员从感知角度判断系统是否显得缓慢。最后，此类环境应配置与生产环境类似的规模规格，包括监控和报警。尤其是在
+  Azure 中，将环境扩展到与生产环境完全一样并不划算，因为环境可能会随时关闭。计算资源占 `Azure` 成本的绝大部分；即使环境的其余部分被拆除，数据集也可以以极低的成本保留。
+
+
+
+
+  #### 生产环境
+
+
+  大家对这种环境类型都很熟悉，它在过去获得了所有关注。这种环境使用的部署步骤与手动环境类型完全相同。显然，你会保留所有数据集，而不会从头创建它们。监控告警阈值的配置会有其自身的调整，来自此环境的告警会通过所有沟通渠道传递；而之前的环境在应用组件宕机时，不会在半夜发出“叫醒电话”式的告警。在此环境中，你需要确保不进行任何新的操作。你绝不想对发布候选版本进行任何首次尝试。如果你的软件需要零停机部署，那么之前的环境也应该采用这种方法，以确保没有任何步骤是在生产环境中首次测试的。如果一个离线任务被关闭，并且需要让事务排队一段时间，直到该进程恢复，那么之前的环境应该包含这种场景，以确保你在生产环境运行之前已验证了该进程的设计。简而言之，如果所有必要的能力都已在上游环境中经过测试，那么部署到生产环境应该完全是平淡无奇的。这就是目标。
+
+
+  如果所有必要的能力都已在上游环境中经过测试，那么部署到生产环境应该完全是平淡无奇的。
+
+
+  ### 生产监控与诊断
+
+
+  生产监控与诊断并非一个独立的状态，而是一个需要应用于所有环境的主题。在 Azure 中监控和运维你的软件并非单一主题。你需要一套分类方法来预防事件。最近，Eric
+  Hexter 向 Azure DevOps 用户组做了关于此主题的演讲^(¹³)，该视频录像可以在 [`https://youtu.be/6O-17phQMJo`](https://youtu.be/6O-17phQMJo)
+  找到。Eric 介绍了不同类型的诊断方法，包括指标、集中式日志、错误状况、告警和心跳检测。
+
+
+  ## 专业 DevOps 环境的工具
+
+
+  既然你已经了解了专业 DevOps 环境所需具备的各项能力，接下来让我们讨论如何使用 Microsoft 及市场提供的工具。图 3-4 展示了此环境的物理（运行时）视图。
+
+
+  ![../images/488730_1_En_3_Chapter/488730_1_En_3_Fig4_HTML.jpg](img/488730_1_En_3_Fig4_HTML.jpg)
+
+
+  图 3-4
+
+
+  此视图显示了 DevOps 基础设施各组件在何处运行
+
+
+  在图 3-4 中，你选择了一些示例性的市场工具来补充 Azure DevOps Services。Visual Studio 和 Azure 市场提供了大量功能强大的产品，你需要选择并集成那些适合你软件架构的产品。在此配置中，你将看到开发者通过与
+  Azure DevOps Services 交互的方式，包括从他们的工作站提交代码、修改工作项以及执行拉取请求。你指定将拥有自己的虚拟机作为构建代理，以加快构建过程的速度。你还会将
+  Azure DevOps 中的发布中心与 Octopus Deploy 结合使用，作为你的部署能力。尽管 Azure Pipeline 正在扩大其对各种部署架构的支持范围，但
+  Octopus Deploy 是 .NET 生态系统最初的部署服务器，其支持目前在行业内是无与伦比的。你展示了在代表每个环境的服务器上部署代理，这些代理回连到部署服务器，而不是让部署服务器通过防火墙直接连入每个服务器。然后，你指定
+  Stackify 作为 APM 工具，从每个环境收集日志、遥测数据和指标。你的开发者随后可以访问这些信息。显然，此架构显示的是一个对 PaaS 使用非常轻量级的环境。虽然新应用可以轻松地大量使用
+  PaaS，我们也鼓励这样做，但你们大多数读者可能还拥有一个现有系统，需要投入大量工作才能将架构转变，使其摆脱基于虚拟机的环境。专业 DevOps 并不仅适用于绿地应用，它可以应用于所有应用程序。
+
+
+  ### Azure DevOps Services
+
+
+  2018 年 9 月 10 日，Microsoft 发布了一个重大版本，其中包括对其热门产品 Visual Studio Team Services (VSTS)
+  的拆分。该产品被拆分为五个独立产品，并将这一系列产品命名为 Azure DevOps。这五个新产品是：
+
+
+  *   **Azure Pipelines**：支持持续集成构建和自动化部署
+
+  *   **Azure Repos**：为 TFVC 仓库和任意数量的 Git 仓库提供源代码托管
+
+  *   **Azure Boards**：通过结合使用待办事项列表、看板和工作仪表盘来组织工作和项目范围
+
+  *   **Azure Test Plans**：与 Azure Boards 和 Azure Pipelines 紧密集成，支持自动化和手动的全系统测试，并提供一些非常有价值的利益相关者反馈工具
+
+  *   **Azure Artifacts**：提供使用 NuGet、Maven 或 npm 为你团队配置自己的包源的能力
+
+
+  自 9 月初以来，获得闪电般快速采用率的独立服务是 Azure Pipelines。特别是随着 GitHub 的收购，为存储在 GitHub 中的代码库设置构建的体验变得简单而快捷。
+
+
+
+
+  ### Azure 订阅
+
+
+  若要搭建 DevOps 环境，你需要一个 Azure 订阅。即使你的所有服务器都在本地数据中心，Azure DevOps 服务也需要连接到你的 Azure 订阅才能运行，哪怕仅用于计费和
+  Azure Active Directory。另外，使用你的 Visual Studio Enterprise 订阅时，你还会获得每月预算来试用 Azure 功能，因此不妨充分利用它。
+
+
+  Azure 订阅是一个重要的边界。如果你要将应用程序部署到 Azure，那么确实需要认真思考订阅和资源组的架构。你永远不会只使用一个订阅。事实上，即使你试图将所有应用程序都放在单个订阅中，也会很快发现订阅并非为此而设计。订阅是安全性、计费和环境分层的强边界。关于何时创建新的订阅或资源组，可以参考以下经验法则：
+
+
+  *   承载某系统生产环境的订阅，不应同时包含安全控制级别较低的环境。订阅的安全性将取决于其安全级别最低的资源组和访问控制列表。
+
+  *   预生产环境可以归集到同一个订阅中，但应放在不同的资源组里。
+
+  *   单个团队可以拥有并使用多个 Azure 订阅，但单个订阅不应被多个团队共用。
+
+  *   应创建和销毁资源组，而非资源组内的单个资源。
+
+  *   不要以为上了云就不会意外产生"宠物"资源组；只有在你用作临时试验田的个人订阅中，才可以通过 Azure 门户创建资源。请参阅 Jeffrey Snover
+  的《宠物 vs. 牲畜》文章：[`http://cloudscaling.com/blog/cloud-computing/the-history-of-pets-vs-cattle/`](http://cloudscaling.com/blog/cloud-computing/the-history-of-pets-vs-cattle/)。
+
+  *   资源组非常适合将同生共死的资源归组。不应通过手动方式创建资源。"宠物 vs. 牲畜"的类比同样适用于那些资源由人工命名和维护、而非通过流程或自动化系统来管理的"宠物
+  Azure 订阅"。
+
+
+  Azure 订阅是一个重要的边界。如果你要将应用程序部署到 Azure，那么确实需要认真思考订阅和资源组的架构。你永远不会只为所有应用程序使用一个订阅。
+
+
+  ### Visual Studio 2019
+
+
+  你当然可以从 Visual Studio Community 开始，但在专业的 DevOps 环境中，你需要使用的是 Visual Studio Enterprise。你需要做的不仅仅是编写
+  C# 代码，还需要一套全面的工具集来管理软件。例如，来自 Redgate 的行业领先数据库自动化工具 SQL Change Automation 可直接安装到
+  Visual Studio Enterprise 中，这使得创建自动化数据库迁移脚本变得轻而易举。此外，你还需要从 Visual Studio 市场为 IDE
+  安装一些扩展。当然，JetBrains 的 ReSharper 是首选。
+
+
+  ## 以 DevOps 为中心的应用程序
+
+
+  一旦我们为团队创建了工具和实践环境，就必须将注意力转向应用程序。你可能有许多现有应用程序需要现代化改造，但本书将从头构建一个应用程序，让你了解我们如何在真实世界中应用所有概念。我们从架构入手，并讨论如何在概念上构建任何
+  .NET 应用程序——无论该应用程序是系统中的唯一应用，还是基于微服务系统的众多应用之一。
+
+
+  ### 使用洋葱架构赋能 DevOps
+
+
+  你已经了解了 Azure DevOps 系列产品如何赋能专业的 DevOps 环境。你已经了解了如何使用 Azure Repos 妥善存储应用程序源代码。你使用
+  Azure Boards 使所有工作变得可见，并通过设计每个阶段的质量控制检查，对工作跟踪流程进行建模，从而在每个步骤中融入质量。你使用 Azure Pipelines
+  创建了快速的自动化循环，以便将单一构建部署到任意数量的环境中，同时部署应用程序组件和数据库。你使用 Azure Artifacts 打包了发布候选版本。并且，你让利益相关者能够测试可运行的软件，并通过
+  Azure Test Plans 提供探索性反馈。
+
+
+  上述每个领域都需要新的、版本化的工件，如果 DevOps 自动化不是流程的一部分，这些工件就并非必需。例如，你有构建脚本、Azure ARM 模板，以及新的 PowerShell
+  脚本。从架构角度来看，你必须确定这些工件应存放在何处。谁拥有这些新的工件？
+
+
+
+
+  ## 什么是洋葱架构？
+
+
+  洋葱架构是我在 2008 年首次提出的一种架构模式。你可以在[`https://jeffreypalermo.com/2008/07/the-onion-architecture-part-1/`](https://jeffreypalermo.com/2008/07/the-onion-architecture-part-1/)找到原文。洋葱架构有四个关键原则：
+
+
+  - 应用程序围绕一个独立的**对象模型**构建。
+
+  - 内层定义**接口**，外层实现接口。
+
+  - 耦合方向指向**中心**。
+
+  - 所有应用程序核心代码可以独立于基础设施进行编译和运行。
+
+
+  图 3-5 展示了洋葱架构的扩展模型，该模型代表了为 DevOps 世界扩展的架构模式。
+
+
+  ![../images/488730_1_En_3_Chapter/488730_1_En_3_Fig5_HTML.jpg](img/488730_1_En_3_Fig5_HTML.jpg)
+
+
+  图 3-5 – 洋葱架构可针对 DevOps 世界进行扩展
+
+
+  核心层是熟悉的，包含实体、值类型、命令、查询、事件和领域服务。核心层还定义了必须由基础设施类型实现的接口。核心层中的接口是 C#接口或抽象类型。该模型的组成部分如下：
+
+
+  - **领域模型对象**位于最中心。它们代表业务世界中的真实事物。它们应该非常丰富且复杂，但应避免任何关于外部层的概念。
+
+  - **命令、查询和事件**可以围绕核心领域模型定义。使用 CQRS 模式实现这些通常非常方便。
+
+  - **领域服务和接口**通常是洋葱架构中核心层的边缘。这些服务和接口知晓领域模型支持的所有对象和命令，但它们仍然没有与人类或存储基础设施交互的概念。
+
+  - **核心层**意味着应用程序的大部分内容应以内聚的方式存在，且对与外部接口技术一无所知。在 Visual Studio 中，这由一个名为`Core`的项目表示。这个项目可能会变得相当大，但由于不允许引用基础设施，它仍然是完全可管理的。严格来说，不允许引用数据访问或用户界面技术。洋葱架构的核心层应该可以完美地在许多不同的技术栈中使用，并且应该基本可移植于
+  Web 应用程序、Windows 应用程序甚至 Xamarin 移动应用等技术之间。由于该项目摆脱了大多数依赖项，它可以针对.NET Standard (`netstandard2.x`)进行开发。
+
+  - **人类接口**位于核心层之外。这包括 Web 技术和任何 UI。它是数据访问的同级层，它可以了解朝向中心的层，但不能了解同层共享的代码。也就是说，它不能引用数据访问技术。这违反了洋葱架构。更具体地说，ASP.NET
+  MVC 控制器不允许在控制器操作中直接使用`DbContext`。这会导致直接引用，从而违反了洋葱架构。
+
+  - **数据接口**实现核心层中的抽象类型，并通过 IoC（控制反转）或提供程序注入。通常，数据接口层中的代码能够处理在核心层中定义的查询。这些代码依赖于 SQL
+  Server 或 ORM 类型来满足查询需求并返回适当的对象。
+
+  - **API**是另一种接口技术，通常需要大量的框架依赖。它们调用核心层中的类型，并将该功能暴露给其他调用它的应用程序。
+
+  - **单元测试**执行核心层的所有功能，并且不允许调用堆栈跳出当前的`AppDomain`。由于核心层不依赖任何框架，洋葱架构中的单元测试非常快，并且覆盖了应用程序功能中惊人的高比例。
+
+  - **集成测试**和其他**全系统测试**可以集成多个外层，目的是在完全配置其依赖项的情况下执行应用程序。这一测试层有效地执行了整个应用程序。
+
+  - **DevOps 自动化**。这部分的代码或脚本集将应用程序作为一个整体来了解，包括其测试套件，并编排应用程序代码以及测试套件中的例程，这些例程用于设置特定目的的配置或数据集。该层的代码负责设置和执行全系统测试。另一方面，全系统测试对其执行的环境一无所知，因此必须进行编排才能运行并生成测试报告。
+
+
+  以上是对洋葱架构及其过去十年发展情况的更新。这些原则已被证明是有效的，世界各地的团队都已实现了它。它适用于专业 DevOps 环境中的应用程序，上述模型展示了
+  DevOps 资产如何相对于其余代码进行组织。
+
+
+  ## 在.NET Core 中实现洋葱架构
+
+
+  在.NET Core 中实现洋葱架构的 Visual Studio 解决方案看起来与用于.NET Framework 应用程序的结构非常相似。图 3-6 显示了
+  Visual Studio 中的解决方案资源管理器。
+
+
+  ![../images/488730_1_En_3_Chapter/488730_1_En_3_Fig6_HTML.jpg](img/488730_1_En_3_Fig6_HTML.jpg)
+
+
+  图 3-6 – 洋葱架构围绕一个核心项目（Core）构建
+
+
+  Visual Studio 解决方案中最大的项目应该是核心项目（Core）。该项目将包含你的大部分类和大部分业务逻辑。通过严格阻止该项目引用额外的框架依赖项，你可以长期保证代码的安全。你可以防止业务逻辑和领域模型与特定于
+  Web 框架、ORM、或读写文件和队列消息的代码纠缠在一起。所有这些后者往往变化迅速。如果你让代码与它们耦合，你的应用程序将使用寿命短暂。亲爱的读者，你可能接触过这样一种应用程序：如果移除所有用户界面和数据访问代码，那么将不会有任何代码剩余。这是因为这些依赖项纠缠在一起。这被称为意大利面条式代码——逻辑和依赖项纠缠成一团。与此形成鲜明对比的是，图
+  3-7 展示了洋葱架构实现中依赖关系的方向。
+
+
+  ![../images/488730_1_En_3_Chapter/488730_1_En_3_Fig7_HTML.jpg](img/488730_1_En_3_Fig7_HTML.jpg)
+
+
+  图 3-7 – 核心项目（Core）不引用其他任何项目
+
+
+  请特别注意`DataAccess`程序集。注意它依赖于核心程序集，而不是反过来。太多的时候，当用户访问代码引用领域模型，且领域模型直接引用数据访问代码时，传递依赖会助长意大利面条式代码。使用这种结构，不可能存在抽象，只有最有纪律的超人类软件工程师才有可能防止依赖项侵入领域模型。
+
+
+
+
+  ### 集成 DevOps 资产
+
+
+  为了支持自动化构建和部署，需要准备一些新文件。这些文件需要随应用程序一同进行版本控制。下面我们来讨论这些文件是什么，以及它们适合放在哪里。你之前已经了解了构建脚本
+  `build.ps1`。接下来，让我们逐一介绍每项新的 DevOps 资产及其路径：
+
+
+  - `/build.ps1`：包含你的私有构建脚本
+
+  - `/src/Database/DatabaseARM.json`：包含用于在 Azure 中创建 SQL Server 数据库的 ARM 模板
+
+  - `/src/Database/UpdateAzureSQL.ps1`：包含你的自动化数据库迁移命令
+
+  - `/src/Database/scripts/Update/*.sql`：包含一系列数据库架构变更脚本，这些脚本按顺序运行，以在任何环境中生成正确的数据库架构
+
+  - `/src/UI/WebsiteARM.json`：包含用于在 Azure 中创建应用服务和网站的 ARM 模板
+
+
+  要获取这些文件的完整源代码，你可以通过本文附带的代码链接找到它们。在专业的 DevOps 环境中，每个预生产环境和生产环境都必须通过代码来创建和更新。这些 DevOps
+  资产实现了专业 DevOps 环境中所需的构建和环境自动化。
+
+
+  ### DevOps 的必要性
+
+
+  DevOps 的出现是为了应对软件开发生命周期（SDLC）中根深蒂固的功能失调，即使在使用敏捷方法的团队中也是如此。自从第一台带有网络终端的多用户大型机出现以来，组织一直难以平衡保持系统稳定运行与不断更改系统以满足更多业务需求这两者。在随后的几十年里，行业将承担这些职责的人员角色正式划分开来。最初的计算机程序员被分为了软件开发人员和系统管理员。作为这种划分的一个例子，微软的旗舰技术会议曾经（有时现在仍然）分为面向“开发者”和面向“IT
+  专业人员”的环节。如今，每个角色都有独立的职位描述，甚至独立的部门。许多大型公司整合了 IT 专业人员，以便在努力运营稳定、可靠的计算系统时，保持标准、一致性和成本效益。他们在此过程中认识到，这一目标与开发人员的使命（即快速行动、更改系统并为用户提供新功能）本质上存在冲突。由于现代公司使用定制软件应用程序直接与客户连接，这使得软件成为战略创收的一部分。因此，速度比以往任何时候都更加重要。
+
+
+  ## 总结
+
+
+  既然你已经了解了本书将要使用的技术，以及一个完整的、专业的 DevOps 环境所包含的元素，下一章将更详细地深入探讨流程的开端，从以推动高性能 DevOps 周期的方式跟踪工作开始。
+
+
+  '
+- '# 4. 跟踪工作
+
+
+  既然你已经了解了专业 DevOps 环境的功能以及可以作为其中一部分的各种工具，我们将深入探讨 Azure DevOps 系列中的每个产品，并以正确的方式对其进行设置。你当然可以自定义配置，但我们建议的配置在
+  80% 的情况下都运行良好。如果你已经读过 Kim、Spafford 和 Behr 合著的《凤凰项目》一书，你会认出我们在本章中实现的原则。你可能想创建一个新项目，以便在阅读时测试不同的配置。创建好
+  Azure DevOps 项目后，请查看一下你的项目设置，并选择你想要启用的产品。
+
+
+  在图 4-1 中，你可以看到我已启用了所有产品。对于你的团队，你需要为他们配备 Visual Studio Enterprise 订阅（以前称为 MSDN Premium），以便他们拥有所有产品的许可证。你会需要这些许可证的。“包”是如果你使用免费或较低级别许可证时首先会缺失的功能。随着我们阅读本书的深入，你将使用到
+  Azure DevOps 系列中的所有产品。
+
+
+  ![../images/488730_1_En_4_Chapter/488730_1_En_4_Fig1_HTML.jpg](img/488730_1_En_4_Fig1_HTML.jpg)
+
+
+  图 4-1
+
+
+  你可以启用或禁用 Azure DevOps 系列中的任一产品。
+
+
+
+
+  ## 更改你的流程模板
+
+
+  这一节的标题并非"选择你的流程模板"。你确实需要选择模板，但你的组织有其工作流程，你必须捕获该流程，并使流程模板忠实地模拟它。在 DevOps 的第一种方法中，有一条原则是"让工作可视化"。`Azure
+  Boards` 是用于塑造工作形态的首选工具。`Azure Boards` 使用工作项来跟踪一个工作单元。一个工作项可以是任何类型，并具有一个状态以及你希望的任何其他字段。在思考工作层级结构时，不要立即使用内置的示例层级结构来创建工作项。相反，应思考你已经在做的工作，以及某些工作类型之间的父子关系。例如，在营销部门中，图
+  4-2 所示的结构可能是合适的。
+
+
+  ![../images/488730_1_En_4_Chapter/488730_1_En_4_Fig2_HTML.jpg](img/488730_1_En_4_Fig2_HTML.jpg)
+
+
+  图 4-2：一个营销部门将营销活动分解为单个项目
+
+
+  该营销部门决定他们只需要三个层级的工作。一个 `Campaign`（营销活动）可以有多个 `Campaign Items`（营销活动项）或 `Product Backlog
+  Items`（产品待办项）。一个 `Campaign Item` 和一个 `Product Backlog Item` 可以有多个任务。在最高层级，他们可以在
+  `Campaigns` 层级或 `Execution`（执行）层级进行跟踪。单个迭代或冲刺通过任务来跟踪。如果你需要更高级别的分组，你可以拥有任意数量的更高级别的组合待办项。即使内置的流程模板包含了
+  `Epic`（史诗）➤ `Feature`（功能）➤ `Product Backlog Item`（产品待办项），你也会很快发现它不够用，因为它与你的组织不匹配。你需要禁用大多数内置的工作项类型，并创建你自己的类型，以便你可以为它们命名，并且只放入那些在你的团队环境中合理的字段和状态进展。
+
+
+  为了让创造力涌现，以捕捉你组织世界的模型，你可以考虑以下工作类型。注意，我没有说"设计模型"。你的模型已经存在。你需要捕获你现有现实中的名词和动词，并让 `Azure
+  Boards` 呈现已经存在的东西。如果你捕获了错误的模型，它将不匹配，你的同事将很难跟踪他们的工作，因为那根本说不通。因此，请考虑以下类型：
+
+
+  - 业务计划
+
+  - 可上市的功能
+
+  - 可规划的工作（用于预算、调度和资金）
+
+  - 需要完成的单个任务
+
+
+  这将成为你未来使用 `Azure Boards` 的基础。你永远不会想到从一个使用 `Northwind` 或 `AdventureWorks` 数据库模式的新应用程序开始。那些表是由别人选择的。那个模式根本不匹配你试图存储的数据的性质。同样地，内置流程模板的模式也不会匹配你的组织。你需要加载你自己的模型。一旦你有了自己的模型，你需要指定每个主要实体（工作项）的流程。例如，如果你正在写一篇文章或一本书，你可能会创建一个
+  `chapter`（章节）工作项，并在看板上指定其状态进展，如图 4-3 所示。
+
+
+  ![../images/488730_1_En_4_Chapter/488730_1_En_4_Fig3_HTML.jpg](img/488730_1_En_4_Fig3_HTML.jpg)
+
+
+  图 4-3：这些列都映射到工作项的一个状态，并且每一列都可以分配一个"完成"定义
+
+
+  通过提前确定将某个级别的工作项从创建到完成的流程，你可以组织你的团队。每个状态或看板泳道都应由一种特定的角色类型负责。例如，如果你有一个利益相关者被指定为在屏幕草图开发之前给出批准的人，那么该利益相关者应该有一个他们负责其中工作的列。每个工作项在看板上都由一张可视卡片表示，并且他们所在列的卡片就是他们要处理的工作。如果利益相关者什么都不做，卡片就会堆积在该列中，由于该列的瓶颈，一切开发都会停滞。仪表板报告可以每天揭示这一点，确保没有一列积压过多的工作。利益相关者的工作要么是批准屏幕草图，要么是发起对话来修正它。在任何情况下，你都不希望一个糟糕的屏幕被编码实现。那会更糟糕。通过创建足够数量的列（映射到工作项的状态），你可以让工作在一个已知流程中流转，在该流程中，每一列都有一种角色类型负责执行一组已知的工作，然后将进行中的工作
+  (WIP) 转发到下一列。从质量控制的角度来看，每个开始工作的人都有责任检查 WIP，以确定工作是否已经准备好交给他们处理。如果缺少某些东西，你就停止流水线，并在错误进一步向下游传播之前将其纠正。
+
+
+  对于软件团队而言，无论是 Scrum 流程模板中预置了 `Product Backlog Items`（产品待办项）的待办项层级，还是敏捷流程模板中预置了 `User
+  Stories`（用户故事）的待办项层级，都是适合进行分支创建、拉取请求以及设计测试用例的层级（稍后你会在文章中看到）。可以使用该层级的工作项来规划迭代或冲刺。然后，可以有机地创建、完成或销毁任务。通常，基于最低级别的待办项制定计划，然后在冲刺期间根据实际需要将这些计划临时分解成任务，是一个不错的做法。
+
+
+
+
+  ## 工作项类型
+
+
+  根据创建项目时选择的流程模板，你的看板将预置一组工作项类型、状态和泳道。由于仅内置了三个流程模板且都非常基础，你应当对它们进行修改。除非项目非常简单，否则不要指望不经自定义就能直接使用。启动项目时，你有三个流程模板可供选择。如果你已创建项目并想选择不同的流程模板，那你就没那么走运了——需要创建一个新项目。如果时机早已错过，也别担心。你可以将任一项目模板塑造成你想要的任何形态。
+
+
+  可供选择的项目模板有 `CMMI`、`Agile` 和 `Scrum`。在本书撰写时，`Scrum` 模板可能使用最广泛，也是维护最频繁的模板。但 `Basic`
+  模板是新增的，已简化为仅包含基础内容。如果你不知道使用哪个流程模板，也不清楚它们之间的区别，请选择 `Basic` 模板^(¹⁴)，并在此基础上进行修改。该模板预定义程度最低，你可以添加任何你喜欢的内容。
+
+
+  你会看到内置流程模板存在一些相似点和差异点，但它们的共同点多于不同点。图 4-4 中的表格展示了这些模板的配置。
+
+
+  ![../images/488730_1_En_4_Chapter/488730_1_En_4_Fig4_HTML.jpg](img/488730_1_En_4_Fig4_HTML.jpg)
+
+
+  图 4-4
+
+
+  内置流程模板附带一组旨在进行自定义的工作项类型
+
+
+  你可以看到这些流程模板的相似程度，并且应该逐一审视以获取一些思路，因为每个工作项都配置了一定数量的字段，而这些字段很可能无法满足你的需求。就像数据库模式一样，如果你继续使用未用到的表和列，最终数据集会产生许多空值，这会导致报告混乱。如果你不打算使用某个字段，请自定义模板将其移除，或从工作项中隐藏它。简单即美。
+
+
+  你可能认为上述流程如此相似，以至于从哪个开始都无关紧要，但需求级别的工作项类型可能会帮你做出决定。以下是开箱即用的该关键工作项类型中的字段，如图 4-5 所示。
+
+
+  ![../images/488730_1_En_4_Chapter/488730_1_En_4_Fig5_HTML.jpg](img/488730_1_En_4_Fig5_HTML.jpg)
+
+
+  图 4-5
+
+
+  每个流程模板的主要工作项类型结构
+
+
+  正如你所见，流程模板从这一点开始出现分歧。你可以隐藏内置工作项类型的字段，但无法删除它们。从工作跟踪数据模型更清晰的角度来看，添加自定义字段比隐藏大部分内置字段更好。
+
+
+  ## 自定义你的流程
+
+
+  与任何项目管理工具一样，使用 Azure DevOps 你可以自定义工作的状态。你面临的任务是确保对工作完成所需经历的所有状态进行建模。许多工具都提供类似于此图
+  4-6 的看板。
+
+
+  ![../images/488730_1_En_4_Chapter/488730_1_En_4_Fig6_HTML.jpg](img/488730_1_En_4_Fig6_HTML.jpg)
+
+
+  图 4-6
+
+
+  每个看板都以简单状态开始
+
+
+  这个流程对于处理家务待办清单来说没问题，但无法支持任何严肃的软件开发项目。软件开发生命周期中固有的活动要多得多。无论你的团队想使用 Scrum、看板还是其他方法论，你都需要确定工作在任何给定时刻可能处于的独特状态。以下是你可以选择的一组非常常见的状态列表。每个状态都会作为一列显示在你的看板上。请注意，我使用了通用术语“卡片”来替代工作项、问题、产品待办项、用户故事等。在建模你的看板时，每一项工作都将表现为数字看板上的一张数字索引卡片。我们建议了卡片处于相应状态时的典型所有者。请注意，在大多数情况下，所有权在产品管理和工程团队之间来回切换。我们在此未对角色做更具体的说明。对于已采用《凤凰项目》^(¹⁵)
+  中概述的 DevOps 方式的团队来说，只有发起工作和交付工作的人。除此之外的任何组织安排都由团队自行决定，这与《敏捷软件开发宣言》^(¹⁶) 是一致的。
+
+
+  ![../images/488730_1_En_4_Chapter/488730_1_En_4_Fig7_HTML.jpg](img/488730_1_En_4_Fig7_HTML.jpg)
+
+
+  图 4-7
+
+
+  软件开发项目中常见状态的代表性看板结构
+
+
+  如果你独自工作，上图 4-7 中所示的状态可能显得太多，但当你的团队有三名或更多开发人员时，你会庆幸能够看到工作的进度。没有这种结构，你会忘记是什么阻碍了每张工作卡片的推进。让我们简化这些状态，以便看到不同的视图：
+
+
+  计划
+
+
+  *   构思/待办项
+
+
+  *   定义
+
+
+  *   设计
+
+
+  *   测试规格
+
+
+  构建
+
+
+  *   实现
+
+
+  检查
+
+
+  *   审查
+
+
+  *   测试
+
+
+  *   稳定
+
+
+  *   发布
+
+
+  有趣的是，我们将代表“构建”的状态夹在两边各四个状态之间。如果你在没有恰当计划的情况下直接开始构建，会有四类决策给你带来麻烦：
+
+
+  1.  构思：关于构建什么的概念有误
+
+  2.  定义：分析缺口或构建范围不清晰
+
+  3.  设计：构建所需的技术/架构/模式决策
+
+  4.  测试规格：如何知道你已经构建了所有需要构建的内容
+
+
+  同样，如果你是一个一两个人的团队在构建软件，你可以简化这个过程，因为你们沟通频繁，可以随时处理这些事情。对于更大的团队，无论你决定将状态或列命名为什么，你都需要以某种形式具备这些概念。
+
+
+  ## 处理流程
+
+
+  既然你已经为组织确定了多少阶段或泳道是合适的，你需要将版本控制系统与 Azure Boards 集成，以便能够跟踪与卡片（或在 Azure Boards 中为工作项）相关联的每次代码或资产变更。
+
+
+  虽然组织版本控制系统将在本书后面讨论，但我们现在将介绍集成这些变更所需执行的基本操作。微软于 2018 年收购的 GitHub，^(¹⁷) 在战略上旨在成为微软未来首选的
+  Git 源代码控制产品。相关工作正在今年进行以实现这一目标：微软 AD 登录、自动拉取请求链接等。如果你的代码已经在 GitHub 中，在撰写本文时你可以进行一些链接操作。在你的
+  Azure DevOps 项目设置中，你可以连接你的 GitHub 帐户。参见图 4-8。
+
+
+  ![../images/488730_1_En_4_Chapter/488730_1_En_4_Fig8_HTML.jpg](img/488730_1_En_4_Fig8_HTML.jpg)
+
+
+  图 4-8
+
+
+  导航到项目设置 ➤ 看板 ➤ GitHub 连接，以开始此过程
+
+
+
+
+  ### 链接提交
+
+
+  如果你还不是 GitHub 用户，你完全可以在 Azure Repos 内部使用 Git 源代码管理。在图 4-9 中，我们正在 Visual Studio 中直接向
+  Azure Repos 的 Git 仓库执行一次提交。
+
+
+  ![../images/488730_1_En_4_Chapter/488730_1_En_4_Fig9_HTML.jpg](img/488730_1_En_4_Fig9_HTML.jpg)
+
+
+  **图 4-9** 从 Visual Studio 提交时，通过包含 `#{工作项 ID}` 可以自动链接到工作项
+
+
+  要将提交与 Azure Boards 中的工作项关联起来，只需在提交消息的开头加上工作项编号即可。即使你是独立工作，也应该每次都这样做。这样做不仅能让工作项所需的变更具有更好的可追溯性，还能鼓励团队控制范围，只针对当前工作项进行更改，从而保持专注。
+
+
+  ### 保持工作流顺畅
+
+
+  *作为一名开发者，在浏览代码时很容易分心，因为你可能会看到重构的机会，并想让代码变得更好。常常会发生这种情况：忙碌了一个小时的编码工作后，你才意识到自己甚至不是在处理最初打算完成的任务。通过设定一个团队规则，要求始终将提交与工作项关联，你可以让自己和团队成员每天都保持在最高效的工作路径上。*
+
+
+  无论你选择使用哪种 Git 工具，只要在提交消息的开头加上当前工作项的编号，Azure Boards 就会自动创建链接。
+
+
+  ![../images/488730_1_En_4_Chapter/488730_1_En_4_Fig10_HTML.jpg](img/488730_1_En_4_Fig10_HTML.jpg)
+
+
+  **图 4-10** Azure Boards 会自动将工作项与相关的 Git 提交和构建关联起来
+
+
+  在图 4-10 中，你可以看到工作项 `#412` 已与两个 Git 提交以及包含这些提交的两个最终构建关联。如果你标记了提交但没有看到自动关联，请在 Azure
+  Repos 设置中检查是否有团队成员关闭了此功能。对于新项目，此功能默认开启，但对于从外部源导入的仓库，可能不会默认开启。在这种情况下，你需要为新仓库启用该功能。
+
+
+  ### 从 Azure Boards 创建分支
+
+
+  在 Azure Boards 中处理任何类型的工作项时，你都想在整个过程中不断完善它们。当你分析所需的变更并创建屏幕模拟图或其他文档时，可以将文档附加上去，或者将其包含在
+  Git 仓库本身中。当你准备好开始编码时，就创建一个分支。如果你知道如何组织分支，那么你就已经领先一步了。如果你正在考虑选择哪种分支策略，那么请保持简单，直接使用普通的特性分支，而不是使用“features”命名空间。要了解更多关于可用分支策略的信息，请参阅微软的《分支组织》文档^(¹⁸)。
+
+
+  当开始处理一个工作项的编码时，让 Azure Boards 为你代劳。在图 4-11 中，你可以看到我们可以直接从面板上创建特性分支。
+
+
+  ![../images/488730_1_En_4_Chapter/488730_1_En_4_Fig11_HTML.jpg](img/488730_1_En_4_Fig11_HTML.jpg)
+
+
+  **图 4-11** 点击菜单图标，我们可以为工作项的开发创建一个新分支
+
+
+  从这里开始，我们需要维护团队的分支命名约定。
+
+
+  ![../images/488730_1_En_4_Chapter/488730_1_En_4_Fig12_HTML.jpg](img/488730_1_En_4_Fig12_HTML.jpg)
+
+
+  **图 4-12** 将工作项编号放在分支名称中，以便保持组织有序
+
+
+  你可以创建任何你能想到的分支方案，所以请保持简单。将工作项编号放在开头，这样你就能轻松找到自己的分支。然后，全部使用小写字母并用短横线连接。分支名称中不能使用空格。在分支名称中包含工作项编号还有一个额外的好处，那就是它能**不断提醒你保持专注**，只对当前工作做出必要的更改。
+
+
+  现在你有了工作项的分支，请前往 Visual Studio，通过团队资源管理器签出新分支，如图 4-13 所示。
+
+
+  ![../images/488730_1_En_4_Chapter/488730_1_En_4_Fig13_HTML.jpg](img/488730_1_En_4_Fig13_HTML.jpg)
+
+
+  **图 4-13** 使用团队资源管理器查看分支
+
+
+  你所有的后续提交都将保留在这个新分支上。如果你将特性分解为用户故事和任务，请记得将提交消息标记到当前正在处理的最具体的工作项上。为了便于记录，你会有一个对应于你的特性（或问题、用户故事）的分支，然后会有单个的提交标记到它或其任何你处理过的子项上。
+
+
+  当你完成工作并准备将分支合并回去时，可以创建一个拉取请求。
+
+
+  ### 使用拉取请求进行合并
+
+
+  在 Azure DevOps 中，有几个地方可以创建拉取请求。虽然你也可以在不使用拉取请求的情况下进行 Git 合并，但使用拉取请求可以让你的团队集成一个正式的审查流程，这是一种经过验证的、能够发现并防止缺陷交付给客户的方法。
+
+
+  ![../images/488730_1_En_4_Chapter/488730_1_En_4_Fig14_HTML.jpg](img/488730_1_En_4_Fig14_HTML.jpg)
+
+
+  **图 4-14** 在工作项界面内，你可以创建拉取请求
+
+
+  在图 4-14 中，我们可以看到为工作项创建的分支。当我们完成工作项所代表的特性构建后，可以创建一个拉取请求，以便团队可以将更改合并回主分支。
+
+
+  ![../images/488730_1_En_4_Chapter/488730_1_En_4_Fig15_HTML.jpg](img/488730_1_En_4_Fig15_HTML.jpg)
+
+
+  **图 4-15** 你可以选择个人或群组作为拉取请求的审查者
+
+
+  创建拉取请求后，你的团队将收到通知。他们可以查看和浏览你带来的更改。他们可以对更改发表评论，甚至在必要时进行来回讨论。这为代码合并到主分支之前进行任何修改提供了机会。如果需要任何修改，只需在分支上进行更改即可。拉取请求会自动更新。拉取请求在分支级别（而非提交级别）起作用。因此，如果你需要做更多工作并提交更多内容，你的拉取请求不会被作废。当获得批准后，你可以完成拉取请求并监控自动合并过程，如图
+  4-16 所示。
+
+
+  ![../images/488730_1_En_4_Chapter/488730_1_En_4_Fig16_HTML.jpg](img/488730_1_En_4_Fig16_HTML.jpg)
+
+
+  **图 4-16** 审批者标记为已批准后，即可完成拉取请求
+
+
+
+
+  ## 总结
+
+
+  在使用 `Azure Boards` 管理软件项目时，你可以受益于它与 `Azure DevOps` 家族其他成员的自动集成。本章展示了一些出色的功能，但仅触及了
+  `Azure Boards` 强大功能的皮毛。本书的目的并非成为 `Azure DevOps` 的全面功能指南。如需深入了解 `Azure Boards`，请参阅官方文档。^(¹⁹)
+
+
+  我们带你走过了定制工作板的微观工作流，并通过你定制的流程处理了一个软件变更。图 4-17 展示了这个简单示例中捕获的细节程度。当你在工作板上跟踪工作项时，它们将包含更丰富的信息。
+
+
+  ```
+
+  ![../images/488730_1_En_4_Chapter/488730_1_En_4_Fig17_HTML.jpg](img/488730_1_En_4_Fig17_HTML.jpg)
+
+  ```
+
+
+  图 4-17
+
+
+  只需在 `Azure Boards` 上跟踪你的工作项，它就会变得信息丰富
+
+
+  有了这个工具，你就拥有了世界一流的项目跟踪能力，可以专注于你的代码。在下一章中，我们将介绍 `Azure Repos`，但更重要的是，如何成功设置你的 `Git`
+  仓库。
+
+
+  '
+- "# 5. 跟踪代码\n\n版本控制系统（`VCS`）在过去 20 年中已完全成熟，而 `Git` 版本控制系统已成为软件领域的实际标准。事实上，全球最大的活跃源代码仓库——`Microsoft\
+  \ Windows` 源代码，已经迁移到了 `Git`。像 `Subversion` 和 `Team Foundation Version Control`（`TFVC`）这样的集中式源代码控制系统，已经让位于\
+  \ `Mercurial` 和 `Git`。在这两者中，`Git` 已成为所有现代平台开发者首选的版本控制工具。在 `Git` 版本控制中跟踪代码是现代 `DevOps`\
+  \ 流程的一部分。在整个行业中，从业者会互换使用版本控制、源代码控制、`VCS` 和 `SCM` 这些同义词。\n\n`Azure Repos` 是 `Azure\
+  \ DevOps` 家族中的版本控制系统。它支持旧的 `TFVC` 源代码控制格式，以及数量不限的私有或公共 `Git` 仓库。其中有用于将现有代码仓库迁移到\
+  \ `Azure Repos` 的导入工具，因此无论你的代码现在在哪里，你都可以迁移过来。`Azure Repos` 不仅可与 `Visual Studio`\
+  \ 配合使用，还可与任何其他 `Git` 客户端配合使用，例如 `TortoiseGit`，它是我的最爱之一，可实现 `Windows Explorer` 的“右键单击”集成。在本章及本书的大部分内容中，我们将把\
+  \ `Azure Repos` 等同于 `Git` 版本控制。尽管 `TFVC` 在接下来的十多年内仍将得到支持，但任何新的投入都应使用 `Git` 技术。\n\
+  \n## 需要多少仓库？\n\n要以专业的方式设置你的 `Git` 仓库，需要牢记一些原则。首先，你的团队可能拥有多个仓库，除非你只交付一个产品。你的软件架构将与仓库设计的粒度有关。例如，如果你将整个系统一起部署，且架构不支持仅部署系统的子集，那么你很可能将整个系统放入一个\
+  \ `Git` 仓库中。作为一个组织，你可能拥有多个软件团队。图 5-1 是一个实体关系图，可帮助你理解如何将系统分解为 `Git` 仓库。\n\n```\n\
+  ![../images/488730_1_En_5_Chapter/488730_1_En_5_Fig1_HTML.jpg](img/488730_1_En_5_Fig1_HTML.jpg)\n\
+  ```\n\n图 5-1\n\n设计 `Git` 仓库时的关系规则\n\n你的团队将拥有你的 `Git` 仓库。单个 `Git` 仓库不能由多个团队拥有或开发。在过去使用集中式版本控制系统时，这是可能的，仅仅因为这些系统支持子级分支。这些系统托管了不同类型的仓库。对“仓库”一词的重复使用导致\
+  \ `TFVC` 和 `Subversion` 的用户产生了一些混淆，它们可以轻松地托管多个软件系统，同时允许在子级进行分支。尽管合并常常很困难，但这些工具确实支持。`Git`\
+  \ 的仓库设计则不同。克隆和分支仅在顶级进行。因此，要管理多个软件片段，你需要创建多个 `Git` 仓库。在 `Azure Repos` 中，单个项目可以拥有无限数量的\
+  \ `Git` 仓库，因此你确实有办法维护相关 `Git` 仓库的分组。\n\n既然我们明白了团队必须拥有专用的 `Git` 仓库，下一个关系便是软件应用本身。无论软件应用的大小如何，都应当只有一个。你的应用可以是一个仅包含\
+  \ `Azure Function` 的小型微服务，也可以是一个非常大的应用。如果它维护独立的版本控制并能独立部署，那么它必须位于自己拥有版本控制概念的 `Git`\
+  \ 仓库中。如果你是阅读此文的 `Git` 和构建专家，你或许能发明一种违反此规则的自定义范例，但对我们其他人来说，此规则是成立的。让我们考虑一些例子：\n\n\
+  1.  你有一个超大型的 `Visual Studio` 解决方案，对应一个已有 10 多年历史的软件系统。它包含几个 Web 应用、一些 `Windows`\
+  \ 服务、一些计划任务和一个 `SQL Server` 数据库。要问的问题是：“它的任何部分是否能独立于其他部分进行构建或版本控制？”如果答案是否定的，那么所有部分都应属于同一个\
+  \ `Git` 仓库。如果你有时对网站进行了更改，然后决定不将其他部分部署到生产环境，也无需担心。这与独立版本控制不同。\n\n2.  你设计了一个包含独立应用或微服务的系统。每个应用都拥有自己的小型数据库，这些部分通过队列异步通信。每个部分都可以以完全不同的节奏进行更改和部署。在这种情况下，你应该将每个部分分别放入自己的\
+  \ `Git` 仓库，以保持版本独立性的能力。\n\n在某些例子中，你可能拥有一个分解成大部分独立应用的系统，但希望将它们保留在同一个 `Git` 仓库中。`Azure\
+  \ DevOps` 本身就是一个完美的例子。这种划分是为了受益于部署架构，而不是版本独立性。`Azure DevOps` 产品由数十项服务组成，但它们都位于同一个\
+  \ `Git` 仓库中，并由一个（尽管庞大）团队在 `Git` 中进行开发。整个系统一起构建，并以统一的版本号一起部署。你可以在线了解更多关于 `Azure DevOps`\
+  \ 团队如何进行 `DevOps` 的信息。^(²⁰) 总结出一条经验法则：将你当前的 `Visual Studio` 解决方案放入它自己的 `Git` 仓库。\n\
+  \n\n\n## 你的 Git 仓库中应包含什么\n\n关于在应用程序的 Git 仓库中应存储哪些内容，常常存在讨论。简短的答案是“存储你能存储的一切”。绝对正确的说法从来不存在。（除了前面这句话。）不过，你确实应该将几乎所有内容都存入\
+  \ Git 仓库，包括：\n\n- 数据库架构迁移脚本\n- Azure 资源管理器（ARM）JSON 文件\n- PowerShell 脚本\n- 测试\n\
+  - 构建脚本\n- 图片\n- 内容资源\n- Visio 架构蓝图\n- 文档\n- 依赖项，包括来自包管理器之外的库和工具\n\n鉴于有些例外情况无法提交到版本控制系统（VCS），我将介绍开发软件时需要的、但不存储在\
+  \ Git 仓库中的几项内容。你可以看到，列表中的这些项目实际存储起来已经不太现实。虽然从技术上讲，存储其中某些项目是可能的，但由此带来的麻烦开始使风险权衡变得得不偿失。\n\
+  \n- Windows，这是最明显的。\n- Visual Studio 或 VSCode，即使可以直接从磁盘运行。\n- 环境特定的数据和配置；这些不属于软件，而属于环境。\n\
+  - 机密信息；既然是机密的，你本就不该知道它们。\n- 变化非常频繁的大型二进制文件，例如来自 AutoCAD 和 Revit 等 Autodesk 产品的文件。\n\
+  \n我想专门谈谈 .NET Core，因为 .NET Framework 的架构在这里存在一些根本性差异。对于 .NET Framework 应用程序，框架版本作为操作系统本身的组件安装在计算机上。因此，显然你不会将其签入。你只签入应用程序所依赖的库。如果你需要\
+  \ 7Zip 或 Log4Net，你会获取这些库并将其签入 Git 仓库，因为你依赖于它们的特定版本。随着包管理器的出现，关于何时不应签入来自 `npm` 或\
+  \ `NuGet` 的包的争论一直很激烈。这场争论尚无定论，但对于 .NET Framework 应用程序，我的建议是签入所有依赖项，包括包。\n\n而 .NET\
+  \ Core 的架构则从根本上改变了这一点。对于 .NET Core，框架并非作为操作系统组件安装。该框架由 `NuGet` 传递到运行构建过程的计算机上。此外，打包为\
+  \ `NuGet` 组件的 .NET Core 库已提升到框架的状态，并以与 .NET Core SDK 组件相同的方式传递。因此，对于 .NET Core 应用程序，我的建议是保留默认设置，不要将\
+  \ `dotnet.exe restore` 过程的结果提交到 Git 仓库。在积极开发过程中，这种 SDK 组件与其他 `NuGet` 包的组合会频繁变化。一旦系统趋于成熟，变化速度放缓，为了锁定这种依赖项组合，可能适合移动并提交\
+  \ `packages` 文件夹，因为包管理器并不能绝对保证下个月或明年仍能恢复相同的依赖项组合。如果你想自行评估并确定自己的风险承受能力，可以通过在解决方案中添加一个包含以下配置的\
+  \ `Nuget.config` 文件，轻松地按应用程序检查这些包：\n\n```\n<configuration>\n  <config>\n    <add\
+  \ key=\"repositoryPath\" value=\".\\packages\" />\n  </config>\n</configuration>\n\
+  ```\n\n## Git 仓库的结构\n\n我们已经讨论了如何确定系统需要多少个 Git 仓库。现在，我们需要恰当地分解单个应用程序。无论应用程序的架构如何，我们与版本控制系统（VCS）的关系都始于\
+  \ Visual Studio 解决方案。该解决方案可以包含一个你称之为应用程序的大型代码库，也可以包含一个你可能称之为微服务的小型代码库。就本指南而言，这两种情况是相同的。\n\
+  \n如果你是一位经验丰富的开发人员，你或许能够设计出适用于布局 Git 仓库的不同结构；然而，如果你希望获得关于 Git 中所有内容应放置位置的规范性指导，请考虑以下建议。图\
+  \ 5-2 在 Azure Repos 中展示了一个结构良好的 Git 仓库的顶层。\n\n![../images/488730_1_En_5_Chapter/488730_1_En_5_Fig2_HTML.jpg](img/488730_1_En_5_Fig2_HTML.jpg)\n\
+  \n**图 5-2** – 无论你正在开发何种类型的 Visual Studio 软件，Git 仓库的顶层都可以相当标准化。\n\n你可以在顶层看到一些目录和一些脚本文件。注意，你在顶层看不到\
+  \ Visual Studio 解决方案。这是有意为之。让我们看看一个组织良好的 Git 仓库所需的目录和文件：\n\n- `/src/`：应用程序代码位于此目录中，以解决方案文件开头。这是多种编程平台上的常见约定。\n\
+  - `/tools/`：构建过程所需的任何工具都放在此目录中。常见需求包括 7Zip、`Octo.exe` 等。\n- `/build.ps1`：这是私有构建脚本。无论你是否这样命名，你都需要在顶层目录中放置私有构建脚本。\n\
+  - `/click_to_build.bat`：一个对鼠标/键盘友好的辅助工具，为构建脚本添加了“& pause”，以便控制台窗口保持打开状态，供检查构建输出。\n\
+  - `/open.bat`：一个对鼠标/键盘友好的辅助工具，可通过双击或按 Enter 键打开 Visual Studio 解决方案。\n- `/build/`：此目录由构建脚本自动创建和销毁。它不应提交到源代码管理。这是用于测试/发布输出的临时目录。\n\
+  \n前面的实现是我们本书的示例应用程序。更一般地说，结构应如左图所示。这种结构既适用于小型微服务，也适用于拥有数百个界面和功能的超大型应用程序。注意，这种结构仅深入到\
+  \ Visual Studio 解决方案级别以及该解决方案内的文件夹。Visual Studio 项目内的划分则会有所不同。\n\n以下是一些规则：\n\n1.\
+  \ Git 仓库的顶部将包含你的私有构建资产。这包括实际的私有构建脚本、辅助函数，以及用于在本地工作站上运行私有构建的任何资产/快捷方式。\n2. Git 仓库需要一些关于其包含内容以及如何构建这些内容的基本文档。`Readme.md`\
+  \ 就派上了用场。你可以使用 `.txt` 或 `.docx`，但 Azure Repos、GitHub 和许多其他工具对 Markdown 格式支持良好，并可以将此文件显示为仪表板页面。\n\
+  3. “build”目录是一个临时目录，将包含由构建脚本生成的内容。你可以随意命名，但此文件夹不会提交到 Git。请确保将其添加到 `.gitignore` 文件中。无论是测试输出还是通过运行“publish”命令创建的工件，请在本地私有构建过程和在线持续集成构建中，都使用此文件夹存放生成输出。\n\
+  4. “tools”目录可以包含构建过程所需的任何工具，包括你选择使用的构建框架。使用 .NET Core，构建过程已简化。许多开发者喜欢 `psake` 等构建工具。\n\
+  \n\n\n### 5. `src` 目录\n\n`src` 目录（源代码）包含 Visual Studio 解决方案和应用程序的所有代码。Visual Studio\
+  \ 解决方案文件应位于此文件夹内。\n\nVisual Studio 解决方案中的每个项目/程序集都将拥有自己的文件夹。请注意将这些文件夹与 Visual Studio\
+  \ 解决方案文件置于同一目录层级。\n\n无论应用程序类型如何，请将代码嵌套在 `/src` 文件夹中（包括 `.NET Framework`、`.NET Core`、`Xamarin`、`TypeScript`\
+  \ 等）。将仓库的顶层目录保留给构建资产，如图 5-3 所示。\n\n![../images/488730_1_En_5_Chapter/488730_1_En_5_Fig3_HTML.jpg](img/488730_1_En_5_Fig3_HTML.jpg)\n\
+  \n**图 5-3.**\n\n### 选择分支模式\n\n如果你正在按顺序阅读这些章节，我们在第 4 章中讨论了在处理工作项时的分支与合并。由于分支是一种将相关代码变更分组的手段，请确保对应用程序的每一次变更都使用分支。这条经验法则可能会引发更多问题。谷歌、Facebook\
+  \ 以及负责 `Azure DevOps` 系列产品的微软团队都使用“主干开发”（trunk-based development）模式。^((21)) 你也可以查阅微软的分支文档，研究其他可用的分支策略。^((22))\n\
+  \n请使用主干开发模式。在主干开发中，主分支（`master`）像树干一样构建，比分支更粗并不断增长。分支的生命周期非常短暂且规模很小，其存在是为了促进经过审查的拉取请求流程。目标是每天合并分支。\n\
+  \n“主干开发”这个说法可能会让你认为采用它意味着不需要分支。完全不是这样。每种分支策略都包含分支。分支是将提交分组并最终归入主代码线（Git 中的 `master`）的一种非常有效的方式。如第\
+  \ 4 章所述，`pull request` 是您与团队一起审查对产品的一组变更的方法。当 `pull request` 获得批准后，分支会被合并到 `master`\
+  \ 并删除。在分支的 `pull request` 获得批准之前，这些提交会保留在分支上，确保不会破坏 `master` 的稳定性。通过这个审查过程，团队共同保持\
+  \ `master` 分支的稳定。以下是有效使用分支的一些规则：\n\n- **让分支的生命周期极短**：不要试图在单个分支上添加大量新功能。如果你的用户故事小而独立，你应该能够在\
+  \ 24 小时内完成分支的创建/拉取请求/合并/删除。分支存活到第二天是一个危险信号，应该引发团队讨论。\n- **将分支与工作项关联**，这样分支上的每次变更都与该工作项相关。\n\
+  - **避免在其他人的分支处于开放状态时进行大规模应用程序重构**——如果违反此规则，预计会出现痛苦的合并冲突。\n- **配置你的 DevOps 管道以在所有分支上运行**，以便获得构建和首次部署的好处。如果你的变更在\
+  \ `pull request` 之后才首次部署，那么你将把更多缺陷带入 `master`。\n\n### Azure Repos 配置中的有用提示\n\n因为\
+  \ `Azure Repos` 集成在 `Azure DevOps` 项目中，所以你需要了解名称和 URL 是如何构建的。一个项目旨在容纳多个 Git 仓库。因此，项目名称会包含在\
+  \ Git URL 中。请考虑这个项目名称。\n\n```\nMy Clunky Project\n```\n\nAzure Repos 将为初始克隆生成如下\
+  \ URL：\n\n```\nhttps://clearmeasurelabs@dev.azure.com/clearmeasurelabs/My%20Clunky%20Project/_git/My%20Clunky%20Project\n\
+  ```\n\n请注意，项目名称中的空格在 URL 中被转换为 `%20`。虽然这可以正常工作，但某些自动化场景和工具可能无法正确处理 URL 中的 `%20`。如果创建项目时你可以控制，那么只需避免在项目名称中使用空格。本书使用的公共\
+  \ `Azure DevOps` 项目就是这种技巧的一个很好的例子：\n\n```\nhttps://dev.azure.com/clearmeasurelabs/Onion-DevOps-Architecture\n\
+  ```\n\n这将生成如下 GIT URL：\n\n```\nhttps://clearmeasurelabs@dev.azure.com/clearmeasurelabs/Onion-DevOps-Architecture/_git/Onion-DevOps-Architecture\n\
+  ```\n\n当你在同一个项目中创建第二个 Git 仓库时，注意避免使用空格，以便获得干净的 URL：\n\n```\nhttps://clearmeasurelabs@dev.azure.com/clearmeasurelabs/Onion-DevOps-Architecture/_git/My-New-Repository\n\
+  ```\n\n### GitHub 如何融入其中？\n\n微软于 2018 年收购了 GitHub。^((23)) GitHub 旨在成为微软生态系统中 Git\
+  \ 版本控制系统托管的旗舰产品。在撰写本文时，`Azure Repos` 是全面集成的 Git 托管产品。因此，它支持客户所需的所有企业级场景，包括与 Office\
+  \ 365 和 Active Directory 账户的无缝身份管理和登录。GitHub 在路线图中包含了这一集成，并将变得像 `Azure Repos` 一样无缝集成，但截至撰写本文时，这项工作尚未完成。如果你的代码已经在\
+  \ GitHub 上，请不要迁移它。将其保留在原处，并集成 `Azure DevOps` 系列产品的功能。如果你的代码已经在 `Azure Repos` 中，请不要迁移它。\n\
+  \n## 总结\n\n在本章中，我们介绍了如何在实施合适的 DevOps 环境时正确跟踪代码。我们讨论了如何确定 Git 仓库的大小和范围以及应该拥有多少个仓库。我们探讨了应该和不应该提交到版本控制系统中的内容。我们分析了仓库内部的结构以及如何思考和使用分支。在你创建或现代化源代码时，遵循这些指导方针就不会出错。当你遇到复杂的场景时，在制定调整计划时要牢记核心原则。\n\
+  \n现在我们了解了如何在 .NET DevOps 环境中正确地组织和管理代码，请继续阅读第 6 章，你将在其中学习如何设计和配置构建流程。\n\n"
+- "# 6. 构建代码\n\n在第 5 章中，你学习了如何正确组织 Git 仓库以准备 DevOps 自动化。在本章中，你将学习如何构建代码。你将了解私有构建和集成构建（通常称为持续集成构建或\
+  \ CI 构建）之间的区别。并且你将学习如何在 `Azure DevOps Services` 中配置你的 CI 构建。如果你正在跟随代码进行操作，请确保你已经克隆了示例应用程序。\n\
+  \n```\nhttps://clearmeasurelabs@dev.azure.com/clearmeasurelabs/\nOnion-DevOps-Architecture/_git/\n\
+  Onion-DevOps-Architecture\n```\n\n## 构建的结构\n\n2007 年，Paul Duvall、Steve Matyas 和\
+  \ Andrew Glover 出版了一本书，名为《持续集成：提高软件质量并降低风险》。^((24)) 当时，持续集成是一个新话题，业界正在进行广泛的讨论。这本书记录了持续集成实践领域经过验证的结构。书中清晰地定义了两种类型的构建：\n\
+  \n- **私有构建**\n- **集成构建**\n\n私有构建仅在单个开发者工作站上运行，它是一种用来了解即时变更是否破坏了应用程序稳定性的工具。集成构建在共享服务器上运行，属于整个团队。它构建来自众多开发者的代码。随着分支模型的普及，集成构建已被调整用于特性分支以及\
+  \ `master` 分支。在我们继续讨论如何实施构建之前，让我们先回顾一下构建过程的结构和流程。\n\n\n\n### 功能分支上的构建流程\n\n在讨论私有构建或\
+  \ CI 构建的具体步骤之前，我们先从宏观层面看一下。当你开始处理一个用户故事或软件变更时，无论采用何种分支策略，你都会创建一个分支。请记住，在第 4 章中，你了解到即使是采用主干开发方法的人，仍然会使用短期分支。图\
+  \ 6-1 展示了在功能分支上工作时发生的构建活动流程。\n\n![../images/488730_1_En_6_Chapter/488730_1_En_6_Fig1_HTML.jpg](img/488730_1_En_6_Fig1_HTML.jpg)\n\
+  \n**图 6-1** 功能分支上代码的构建流程跨越三个环境\n\n当你修改代码时，你会在每个暂停点运行私有构建。这能保护你的安全。如果你不小心破坏了某些东西，你会立刻发现。由于你使用的是\
+  \ Git 这种去中心化的版本控制系统，你会进行许多短小精悍的提交。这让你可以非常轻松地撤销更改。根据你的判断，你会在本地运行私有构建。在我们的应用中，这是一个\
+  \ PowerShell 脚本，本章后面会详细介绍。当你决定将更改推送到团队的 Git 服务器时，CI 构建会检测到这些更改，并在团队的构建服务器上运行集成构建流程。成功后，构建会将生成的构件归档，很可能是在\
+  \ Azure Artifacts（一个 NuGet 仓库）中。然后，一个自动化部署脚本会触发，将这些构建的构件部署到一个专用于持续集成流程的环境。这个环境的最佳名称是“TDD\
+  \ 环境”。此环境的目的是验证：(1) 新版本的软件可以部署；(2) 新版本的软件仍然通过所有验收测试。这确实要求你的代码库中有全系统验收测试。如果没有，那么开始开发它们也很容易。在验收测试成功并且你确定你的更改已经完成后，作为开发人员，你将创建一个拉取请求，以便你的团队知道你相信你的分支上的工作已经完成，并且代码已准备好接受审查以纳入主分支。\n\
+  \n### 主分支上的构建流程\n\n一旦拉取请求被批准，你的分支会自动合并到主分支。无论你使用的是 GitHub 还是 Azure Repos，情况都是如此。负责监控更改的\
+  \ CI 构建将会启动。成功后，构建构件将作为 NuGet 包存储在 Azure Artifacts 中。然后，构建将被部署到 TDD 环境，以验证可部署性并运行自动化的全系统验收测试。一旦这些验收测试成功完成，该构建就被视为一个有效的发布候选版本。也就是说，它是一个带有编号的潜在发布候选版本，可以在手动测试环境（甚至其他自动化测试环境）中进行进一步验证，并沿着流水线部署到生产环境。图\
+  \ 6-2 展示了主分支构建的生命周期。\n\n软件构建的可部署包可以简单到只是一个 zip 文件，但在 .NET 中，NuGet 包是标准格式，它们旨在被归档到\
+  \ Azure Artifacts 中。\n\n![../images/488730_1_En_6_Chapter/488730_1_En_6_Fig2_HTML.jpg](img/488730_1_En_6_Fig2_HTML.jpg)\n\
+  \n**图 6-2** 主分支上更改的构建流程以产生新的发布候选版本结束\n\n### 构建的步骤\n\n在我们详细讨论如何在你自己的工作站和 Azure Pipelines\
+  \ 中配置构建之前，让我们先回顾一下私有构建和 CI 构建必须包含的步骤。\n\n![../images/488730_1_En_6_Chapter/488730_1_En_6_Fig3_HTML.jpg](img/488730_1_En_6_Fig3_HTML.jpg)\n\
+  \n**图 6-3** 私有构建和 CI 构建有许多共同步骤\n\n私有构建在开发人员工作站上运行。CI 构建在共享的团队构建基础设施上运行，无论是一台完整的服务器还是在\
+  \ Azure Pipelines 中。测试驱动开发（25）（TDD）引入了 Arrange、Act、Assert 的验证概念。流程如下：\n\n1.  **Arrange（安排）**：在任何验证中，无论是自动化测试、手动测试、静态分析还是\
+  \ CI 构建，验证过程都负责设置一个可以运行的环境。\n2.  **Act（执行）**：在这一步，你执行一个过程，运行一些代码，启动一个程序，等等。\n3.\
+  \  **Assert（断言）**：最后，你查看结果。你检查以确保实际发生的情况与你预期发生的情况一致。如果实际发生的情况满足了预期，那么你的验证就成功了。如果它没有满足预期，你的验证就失败了。\n\
+  \n就像在 TDD 中一样，构建过程是一种正式的验证。你需要在构建脚本中添加步骤，为构建运行设置环境（Arrange），运行从源文件到可执行形式的转换（Act），并尽可能多地检查项目（Assert）。在图\
+  \ 6-3 中，你可以看到既存在于我们私有构建中也存在于我们 CI 构建中的活动类型。让我们逐一了解：\n\n*   **启动（Start）**：私有构建将由开发人员按需触发。CI\
+  \ 构建将由 Git 仓库上的监视器触发——当有新的提交发生时触发。\n*   **清理（Clean）**：删除所有临时目录或文件，并清除以前构建的所有残留物。\n\
+  *   **版本设定（Version）**：将构建号注入到所需输入的任何区域，以便最终的可执行软件印上构建的版本号。私有构建通常使用硬编码的版本，例如`0.0.0`或`9.9.9`，这样任何观察到的人都能立即知道该构建来自私有构建。在\
+  \ Azure Pipelines 中，构建号将来自一个环境变量，构建脚本应该将这个号推送到相关位置，例如.NET Framework 的`AssemblyInfo.cs`文件或.NET\
+  \ Core 的`dotnet.exe`命令行。如果省略此步骤，生成的.NET 程序集将不会正确标记构建号。\n*   **数据库迁移（Migrate Database）**：此步骤代表应用程序正常运行所需的任何环境性内容。大多数应用程序存储数据，因此需要创建一个数据库并将其迁移到当前架构，为后续的构建步骤做准备。本书中，我们展示的示例使用的是\
+  \ SQL Server 关系数据库架构。\n*   **编译（Compile）**：此步骤将源文件转换为程序集，并执行任何编码、转译（26）、压缩等操作，以将源代码转换为适合在目标运行时环境中执行的形式。\n\
+  *   **单元测试（Unit Tests）**：这是属于 Assert 类别的第一步。既然我们有了可以验证的软件形式（假设编译步骤成功），我们从最快类型的验证开始。单元测试执行那些不跨进程调用的类和方法。在.NET\
+  \ 中，这指的是`AppDomain`，它是一个内存空间的边界。因此，单元测试速度极快。\n\n\n\n*   **集成测试**：这些测试确保应用程序的各个组件能够相互集成。最常见的是我们的数据访问代码能够与\
+  \ SQL Server 数据库架构集成。这些测试执行的代码会跨越多个进程（.NET AppDomain，通过网络栈，到达 SQL Server 进程），以验证功能。这些测试很重要，但它们的运行速度比单元测试慢若干个数量级。随着应用程序的增长，单元测试与集成测试的比例预期约为\
+  \ 10:1。\n*   **私有构建成功**：完成这些步骤后，会执行一次私有构建。开发人员工作站上无需执行其他操作即可运行。\n*   **静态代码分析**：无论是\
+  \ FxCop 系列分析器、Ndepend 或 SonarQube 等产品，还是 JavaScript 代码检查工具，CI 构建都应在其验证列表中包含静态代码分析。它们易于运行，并能发现自动化测试无法发现的错误。Capers\
+  \ Jones 在其研究中将其列为三大缺陷检测方法之一。^(²⁷)\n*   **发布测试结果**：此时，CI 构建已成功，需要输出构建产物。每种应用程序类型都有一个流程，以适合打包的方式输出产物，这是下一步。\n\
+  *   **打包**：在 .NET 中，这是将每个可部署的应用程序组件进行压缩，并打包成带有名称和版本号的 NuGet 包的操作，例如，UI（ASP.NET 网站）、数据库（SQL\
+  \ Server 架构迁移资源）、`BatchJob`（Windows 服务、Azure 函数等）和验收测试（可在 DevOps 流水线后续阶段运行的可部署测试）。这些\
+  \ NuGet 包将被推送到 Azure Artifacts。虽然也可以使用 zip 文件，但 NuGet 是 .NET 的标准包格式。\n*   **发布**：将打包好的\
+  \ NuGet 文件推送到 Azure Artifacts，以便通过 NuGet 源使用它们。\n*   **CI 构建成功**：持续集成构建现已完成，并且可以报告成功。\n\
+  \n你的私有构建和 CI 构建的实现可能与本书中的示例有所不同，但请注意，务必以适合你应用程序的方式包含上述每个步骤。既然你已经了解了构建的结构，接下来我们来介绍如何在\
+  \ .NET 环境中配置和运行它们。\n\n## 使用 .NET Core 和 Azure Pipelines 进行构建\n\nAzure Pipelines\
+  \ 正被广泛采用，因为它能够轻松地与任何地方的软件应用程序兼容并搭建自动化的持续交付流水线。无论是 GitHub、Azure Repos，还是你自己的 Git\
+  \ 仓库，Azure Pipelines 都可以提供构建和部署流水线。根据 2010 年出版的《持续交付：通过构建、测试和部署自动化实现可靠的软件发布》一书的描述^(²⁸)，持续交付包含四个阶段。这些阶段是：\n\
+  \n*   提交\n*   自动化验收测试\n*   手动验证\n*   发布\n\n提交阶段包括私有构建和持续集成构建。自动化验收测试阶段包括你的 TDD 环境以及代表验收测试的测试套件。UAT\
+  \ 环境，或你选择的任何名称，代表适合进行手动验证的已部署环境。然后，最后的发布阶段进入生产环境，你的市场会在此为你创造的价值提供反馈。让我们来看看私有构建和\
+  \ Azure Pipelines 的配置，以及如何启用持续交付的提交阶段。\n\n### 启用持续交付的提交阶段\n\n在配置 Azure Pipelines\
+  \ 之前，你必须先拥有你的私有构建。在没有这个基础的情况下尝试创建 CI 构建，只会浪费时间并导致后续返工。在本章附带的源代码中，你将找到一个名为 `./build.ps1`\
+  \ 的 PowerShell 构建脚本。该文件的完整列表在章末。你可以随意将其用作自己 .NET Core 应用程序的构建脚本。它包含了前面叙述的所有必要步骤，并将成为你\
+  \ CI 构建的良好开端。此构建脚本包含还原、编译、创建本地数据库和运行测试的步骤。你第一次克隆仓库时，会看到相当多的 NuGet 还原活动，后续构建中不会看到，因为这些包已被缓存。图\
+  \ 6-4 显示了 `dotnet.exe restore` 的输出，你只会在点击 `click_to_build.bat` 后第一次看到。\n\n![../images/488730_1_En_6_Chapter/488730_1_En_6_Fig4_HTML.png](img/488730_1_En_6_Fig4_HTML.png)\n\
+  \n**图 6-4**  \n私有构建首次运行时，你会看到比正常情况下更多的来自“还原”步骤的输出\n\n`Click_to_build.bat` 是一个简单的辅助文件，通过添加\
+  \ `& pause` 命令，使得从 Windows 资源管理器使用键盘或鼠标调用时，命令窗口保持打开状态，从而让运行私有构建变得简单方便。在正常的开发过程中，你会反复运行私有构建，以确保所做的每个更改都是坚实、稳定的进步。你将要使用本地\
+  \ SQL Server 实例，构建脚本会在每次运行时销毁并重新创建你的本地数据库。单元测试将针对你的代码运行。组件级集成测试将确保数据库架构和 ORM 配置协同工作，以持久化和实例化领域模型中的对象。图\
+  \ 6-5 显示了启用“安静”详细级别的完整构建脚本执行情况。\n\n![../images/488730_1_En_6_Chapter/488730_1_En_6_Fig5_HTML.jpg](img/488730_1_En_6_Fig5_HTML.jpg)\n\
+  \n**图 6-5**  \n私有构建的输出可以容纳在一个屏幕内，运行时间不到 1 分钟\n\n这是一个简单的私有构建脚本，但无论你在解决方案中添加多少代码，或在这些测试套件中添加多少测试，它都能随之扩展。实际上，即使你不断向\
+  \ SQL Server 数据库添加表格，此构建脚本也无需更改。过去 13 年间，这个构建脚本模式已在多个团队、数百个客户端以及从 CruiseControl.NET\
+  \ 到 Jenkins、Bamboo、TeamCity、VSTS 再到 Azure Pipelines 的构建服务器迁移历程中得到了充分测试。虽然某些部分可能会略有变化，但请使用这个构建脚本作为你自己构建脚本的模型。其结构是久经考验的。\n\
+  \n现在你已经有了基础的构建脚本，就可以开始创建你的 Azure Pipeline CI 构建了。作为概述，图 6-6 展示了你将使用的步骤，包括将你的候选发布包推送到\
+  \ Azure Artifacts。\n\n![../images/488730_1_En_6_Chapter/488730_1_En_6_Fig6_HTML.jpg](img/488730_1_En_6_Fig6_HTML.jpg)\n\
+  \n**图 6-6**  \n当你从私有构建脚本这个基础开始，Azure Pipelines 的构建配置会非常简单\n\n\n\n许多默认设置适用于 CI 构建，无需自定义。我们来仔细看看其中重要的部分。首先，你需要选择代理池。我选择了\
+  \ Visual Studio 2019 的托管代理。为了便于说明，这里使用的是构建设计器而非 YAML 选项。Azure 管道中的所有构建和发布定义正在被转换为\
+  \ YAML 格式。在撰写本文时，YAML 工具、编辑器和市场集成尚未部署。因此，设计器提供了完整的编辑体验。预计 YAML 体验将很快得到增强。待其完全成熟后，你将能够把\
+  \ CI 构建配置保存为 YAML 文件，并直接存放在 Git 仓库中你的应用程序旁。你应该这样做，因为任何未与代码一起进行版本管理的逻辑都可能破坏管道——鉴于只存在一个版本的构建配置，它本质上与分支不兼容。\n\
+  \n继续探讨 CI 构建配置，你需要设置环境来执行 PowerShell 构建脚本，该脚本包含与我们私有构建共享的步骤。这意味着我需要一个 SQL Server\
+  \ 数据库。鉴于托管构建代理上没有安装 SQL Server，我需要另寻他法。你可以使用 ARM 脚本在你的 Azure 订阅中预配一个数据库，以便你的集成测试拥有用于测试数据访问层的基础设施。相关的\
+  \ ARM 脚本是示例应用程序的一部分。创建好可供集成测试使用的数据库后，你需要确保编译步骤正确处理版本控制。毕竟，此构建的目的是生成一个候选发布版本。候选发布版本必须正确进行版本控制和打包，然后在投产前通过一系列严格的验证。当你调用\
+  \ PowerShell 构建脚本时，使用以下参数来执行命令：\n\n```\n./build.ps1 ; CIBuild\n```\n\n尽管上述命令只有一个显式参数，但所有构建变量均可作为环境变量供任何脚本使用。图\
+  \ 6-7 展示了为此构建配置的变量。\n\n![../images/488730_1_En_6_Chapter/488730_1_En_6_Fig7_HTML.jpg](img/488730_1_En_6_Fig7_HTML.jpg)\n\
+  \n**图 6-7** 构建变量可作为环境变量供构建步骤使用\n\n定义变量时，利用其他变量来构建恰当的值。你会发现，一旦创建了几个 CI 构建配置和变量集，这些模式在不同的应用程序之间具有很强的可移植性。务必使变量值多样化，以便多个构建能够并行运行。接下来你将看到如何配置构建以支持特性分支上的并行构建。另一个非常重要的配置是构建编号，它为我们的构建提供版本信息。在本章末尾展示的构建脚本中，我们有一些\
+  \ PowerShell 变量从 CI 构建配置中拉取变量值。构建配置和版本信息在此处被捕获：\n\n```\n$projectConfig = $env:BuildConfiguration\n\
+  $version = $env:Version\n```\n\n通过这种方式，你可以调用`dotnet.exe`，以便每个 DLL 都能被正确标记。参见编译解决方案时使用的命令行参数：\n\
+  \n```\nFunction Compile{\nexec {\n& dotnet build $syource_dir\\$projectName.sln\n\
+  -nologo --no-restore -v $verbosity\n-maxcpucount --configuration $projectConfig\n\
+  --no-incremental /p:Version=$version\n/p:Authors=\"Clear Measure\"\n/p:Product=\"\
+  Onion DevOps Architecture\"\n}\n}\n```\n\n该构建脚本还会运行测试，并输出`*.trx`文件，以便 Azure 管道能够随着时间的推移，在测试重复运行时显示和追踪测试结果：\n\
+  \n```\nFunction UnitTests{\nPush-Location -Path $unitTestProjectPath\ntry {\nexec\
+  \ {\n& dotnet test -nologo -v $verbosity --logger:trx\n--results-directory $test_dir\
+  \ --no-build\n--no-restore --configuration $projectConfig\n}\n}\nfinally {\nPop-Location\n\
+  }\n}\n```\n\n我们使用 NUnit 作为此应用程序的自动化测试框架。请注意，我们在构建命令时很少硬编码具体值。这是为了使我们的构建脚本更易于维护。同时，由于差异仅存在于文件顶部的属性中，该脚本也可以在团队和其他应用程序之间实现一定程度的标准化。请特别注意参数`--no-restore`和`--no-build`。默认情况下，任何对`dotnet.exe`的调用都会重新编译你的代码并执行\
+  \ NuGet 包还原。你应避免这样做，因为这会浪费宝贵时间，并在测试前创建新的程序集。\n\n构建脚本完成后，我们可以运行静态分析工具，然后将应用程序及其各个组件作为`*.nupkg`文件推送到\
+  \ Azure 制品库。这些文件本质上是`*.zip`文件，但存在一些特定差异。\n\n除了构建步骤的配置外，还有一些其他选项需要从默认设置进行更改。第一个是构建编号。默认情况下，版本编号中嵌入了日期。这当然可以作为默认设置，但若要使用\
+  \ SemVer²⁹（语义化版本控制）模式（ `https://semver.org/` ），则必须将“构建编号格式”更改为以下内容：\n\n```\n1.0.$(Rev:r).0\n\
+  ```\n\n此外，当你启用持续集成时，系统会询问应监视哪些分支。默认是主分支，但你需要将其更改为所有分支。当你创建分支以开发待办项或用户故事时，你希望该分支上的提交也能触发管道。一次成功的构建、部署以及全套自动化测试将让你有信心发起拉取请求。此设置不太直观且容易忽略。当你点击“分支规范”时，需要输入一个星号（`*`）并按回车键。图\
+  \ 6-8 展示了应有的效果。\n\n![../images/488730_1_En_6_Chapter/488730_1_En_6_Fig8_HTML.jpg](img/488730_1_En_6_Fig8_HTML.jpg)\n\
+  \n**图 6-8** 配置持续集成构建，使其在每次提交到所有分支时触发\n\n一旦你的 CI 构建启动并运行，请将图 6-9 中所示的“构建历史记录”小组件添加到你的项目仪表板。\n\
+  \n![../images/488730_1_En_6_Chapter/488730_1_En_6_Fig9_HTML.jpg](img/488730_1_En_6_Fig9_HTML.jpg)\n\
+  \n**图 6-9** 在仪表板上查看构建情况可以提醒你注意构建时间的增长\n\n请注意，构建时间超过 4 分钟。这只是一个简单的应用程序，但你的构建时间已经达到了\
+  \ 4 分 38 秒。然而，你的私有构建在本地运行大约只需 1 分钟。这是因为托管构建代理的架构所致。一旦构建稳定下来，你就需要开始进行调优。你可以进行的首项性能优化之一是附加自己的构建代理，这样你就能控制处理能力以及构建环境所需的缓存级别。虽然托管构建代理未来肯定会改进，但为了实现快速迭代所需的短周期时间，你必须使用私有构建代理。在撰写本文时，使用托管代理所产生的\
+  \ 3 分钟开销并不适合团队追求短周期的需求。\n\n在撰写本文时，微软内部团队为了在复杂项目中获得所需的性能和控制力，使用私有构建代理。使用托管代理来稳定新的构建配置。然后进行测量和调优，以决定是否需要预配自己的私有代理。\n\
+  \n\n\n## 总结\n\n在本章中，你已经学习了如何构建你的代码。你了解了构建的结构、类型以及如何设置每一项。你看到了构建在特性分支和主分支上的流程，以及步骤之间的差异。你还学习了如何在\
+  \ Azure Pipelines 上为 .NET Core 解决方案实现构建，如代码清单 6-1 所示。\n\n```\n. .\\BuildFunctions.ps1\n\
+  $startTime =\n$projectName = \"OnionDevOpsArchitecture\"\n$base_dir = resolve-path\
+  \ .\\\n$source_dir = \"$base_dir\\src\"\n$unitTestProjectPath = \"$source_dir\\\
+  UnitTests\"\n$integrationTestProjectPath = \"$source_dir\\IntegrationTests\"\n$acceptanceTestProjectPath\
+  \ = \"$source_dir\\AcceptanceTests\"\n$uiProjectPath = \"$source_dir\\UI\"\n$jobProjectPath\
+  \ = \"$source_dir\\Job\"\n$databaseProjectPath = \"$source_dir\\Database\"\n$projectConfig\
+  \ = $env:BuildConfiguration\n$framework = \"netcoreapp2.2\"\n$version = $env:Version\n\
+  $verbosity = \"m\"\n$build_dir = \"$base_dir\\build\"\n$test_dir = \"$build_dir\\\
+  test\"\n$aliaSql = \"$source_dir\\Database\\scripts\\AliaSql.exe\"\n$databaseAction\
+  \ = $env:DatabaseAction\nif ([string]::IsNullOrEmpty($databaseAction)) { $databaseAction\
+  \ = \"Rebuild\"}\n$databaseName = $env:DatabaseName\nif ([string]::IsNullOrEmpty($databaseName))\
+  \ { $databaseName = $projectName}\n$databaseServer = $env:DatabaseServer\nif ([string]::IsNullOrEmpty($databaseServer))\
+  \ { $databaseServer = \"localhost\\SQL2017\"}\n$databaseScripts = \"$source_dir\\\
+  Database\\scripts\"\nif ([string]::IsNullOrEmpty($version)) { $version = \"9.9.9\"\
+  }\nif ([string]::IsNullOrEmpty($projectConfig)) {$projectConfig = \"Release\"}\n\
+  Function Init {\nrd $build_dir -recurse -force  -ErrorAction Ignore\nmd $build_dir\
+  \ > $null\nexec {\n& dotnet clean $source_dir\\$projectName.sln -nologo -v $verbosity\n\
+  }\nexec {\n& dotnet restore $source_dir\\$projectName.sln -nologo --interactive\n\
+  -v $verbosity\n}\nWrite-Host $projectConfig\nWrite-Host $version\n}\nFunction Compile{\n\
+  exec {\n& dotnet build $source_dir\\$projectName.sln -nologo --no-restore\n-v $verbosity\
+  \ -maxcpucount --configuration $projectConfig\n--no-incremental /p:Version=$version\n\
+  /p:Authors=\"Clear Measure\" /p:Product=\"Onion DevOps Architecture\"\n}\n}\nFunction\
+  \ UnitTests{\nPush-Location -Path $unitTestProjectPath\ntry {\nexec {\n& dotnet\
+  \ test -nologo -v $verbosity --logger:trx `\n--results-directory $test_dir --no-build\
+  \ `\n--no-restore --configuration $projectConfig `\n--collect:\"Code Coverage\"\n\
+  }\n}\nfinally {\nPop-Location\n}\n}\nFunction IntegrationTest{\nPush-Location -Path\
+  \ $integrationTestProjectPath\ntry {\nexec {\n& dotnet test -nologo -v $verbosity\
+  \ --logger:trx `\n--results-directory $test_dir --no-build `\n--no-restore --configuration\
+  \ $projectConfig `\n--collect:\"Code Coverage\"\n}\n}\nfinally {\nPop-Location\n\
+  }\n}\nFunction MigrateDatabaseLocal {\nexec{\n& $aliaSql $databaseAction $databaseServer\
+  \ $databaseName\n$databaseScripts\n}\n}\nFunction MigrateDatabaseRemote{\n$appConfig\
+  \ = \"$integrationTestProjectPath\\app.config\"\n$injectedConnectionString = \"\
+  Server=tcp:$databaseServer,1433;Initial\nCatalog=$databaseName;Persist Security\
+  \ Info=False;\nUser ID=$env:DatabaseUser;Password=$env:DatabasePassword;\nMultipleActiveResultSets=False;Encrypt=True;TrustServerCertificate=False;\n\
+  Connection Timeout=30;\"\nwrite-host \"Using connection string: $injectedConnectionString\"\
+  \nif ( Test-Path \"$appConfig\" ) {\npoke-xml $appConfig \"//add[@key='ConnectionString']/@value\"\
+  \n$injectedConnectionString\n}\nexec {\n& $aliaSql $databaseAction $databaseServer\
+  \ $databaseName $databaseScripts\n$env:DatabaseUser $env:DatabasePassword\n}\n}\n\
+  Function Pack{\nWrite-Output \"Packaging nuget packages\"\nexec{\n& dotnet publish\
+  \ $uiProjectPath -nologo --no-restore --no-build -v $verbosity\n--configuration\
+  \ $projectConfig\n}\nexec{\n& .\\tools\\octopack\\Octo.exe pack --id \"$projectName.UI\"\
+  \ --version $version\n--basePath $uiProjectPath\\bin\\$projectConfig\\$framework\\\
+  publish\n--outFolder $build_dir --overwrite\n}\nexec{\n& .\\tools\\octopack\\Octo.exe\
+  \ pack --id \"$projectName.Database\"\n--version $version --basePath $databaseProjectPath\
+  \ --outFolder $build_dir\n--overwrite\n}\nexec{\n& dotnet publish $jobProjectPath\
+  \ -nologo --no-restore --no-build -v $verbosity\n--configuration $projectConfig\n\
+  }\nexec{\n& .\\tools\\octopack\\Octo.exe pack --id \"$projectName.Job\" --version\
+  \ $version\n--basePath $jobProjectPath\\bin\\$projectConfig\\$framework\\publish\n\
+  --outFolder $build_dir --overwrite\n}\nexec{\n& dotnet publish $acceptanceTestProjectPath\
+  \ -nologo --no-restore --no-build\n-v $verbosity --configuration $projectConfig\n\
+  }\nexec{\n& .\\tools\\octopack\\Octo.exe pack --id \"$projectName.AcceptanceTests\"\
+  \n--version $version\n--basePath $acceptanceTestProjectPath\\bin\\$projectConfig\\\
+  $framework\\publish\n--outFolder $build_dir --overwrite\n}\n}\nFunction PrivateBuild{\n\
+  $sw = [Diagnostics.Stopwatch]::StartNew()\nInit\nCompile\nUnitTests\nMigrateDatabaseLocal\n\
+  IntegrationTest\n$sw.Stop()\nwrite-host \"Build time: \" $sw.Elapsed.ToString()\n\
+  }\nFunction CIBuild{\nInit\nMigrateDatabaseRemote\nCompile\nUnitTests\nIntegrationTest\n\
+  Pack\n}\n代码清单 6-1.\n./build.ps1\n```\n\n"
+- '# 7. 验证代码
+
+
+  既然你已经在处理代码，跟踪工作项的变更，并构建代码，那么就需要消除缺陷。在第四章中，我们讨论了如何配置 Azure Boards，以便清晰地展示一个工作项从想法到交付给客户所需完成的每一类工作。通过这种方式，你将缺陷检测融入到流程的每一个环节。确实，由于设计不佳或分析不到位，代码有可能完美运行却做着错误的事情。但本章的重点是确保代码正确运行。由于软件是由代码构建的，你需要确保你的
+  DevOps 流程和基础设施已设置好，能够全面且快速地验证所有代码。你可能会积累大量代码，多到无法完全靠人脑记忆。大型软件系统拥有的代码文件数量之多，使得唯一可行的验证方式就是实现大部分自动化，并建立一个针对近期变更进行人工审查的流程。本章将涵盖通过持续集成构建、首个部署环境和拉取请求来自动化的步骤。
+
+
+
+
+  ## 缺陷检测策略
+
+
+  根据我们行业现有的研究，Capers Jones 总结道：“在整个软件发展史中，查找并修复错误或缺陷的成本是最大的一项单一支出。”^((30)) Jones 先生进一步报告称，对于一个代码行数为
+  50 万行、预期生命周期为 25 年的 `.NET` 系统（按 52 行 C# 代码相当于 1 个功能点估算^((31))），每投入 1 美元，几乎就有 0.50
+  美元用于查找和修复错误。对于任何希望构建高性能 DevOps 环境的人来说，回顾现有的质量研究都将大有裨益。
+
+
+  总而言之，缺陷移除效率（DRE）是行业研究中一项基础指标。在可用于最大化 DRE 的所有方法和技术中，有三种能够在投资回报与实现 85%-95% DRE 的追踪记录之间取得良好平衡。这应该被视为最低起点。如果排除其中任何一种技术，几乎必然会导致质量低下，因为其他技术已被证明无法弥补其缺失。请将这些技术作为基本起点，并评估你应该达到的标准。这三种必不可少的缺陷移除技术是：
+
+
+  - 静态分析
+
+  - 测试
+
+  - 审查
+
+
+  如果不知道在给定软件项目中预计会产生多少缺陷，那么讨论 85% 的 DRE 就毫无意义。只有知道了这一点，我们才能知道需要捕获并修复多少缺陷才能达到 85% 的
+  DRE 水平。而在此基础上，如果 15% 的缺陷逃逸，最终会有多少缺陷被交付到生产环境中？Capers Jones 在他 2016 年的文章《软件缺陷移除效率
+  (DRE) 超过 99%》中也总结了这项研究。^((32)) 图 7-1 中的表格显示了按工作阶段划分的平均缺陷潜在数量。这些数据反映了截至 2016 年的软件项目研究中，每类工作所产生缺陷的平均比率。
+
+
+  ![../images/488730_1_En_7_Chapter/488730_1_En_7_Fig1_HTML.jpg](img/488730_1_En_7_Fig1_HTML.jpg)
+
+
+  图 7-1 — 每 100 行 C# 代码按工作阶段预估应出现的缺陷数量
+
+
+  研究界使用功能点来标准化项目，使其具有可比性。我们可以通过一种称为“反向折算”的技术，将平均值转换为可比较的代码行数。这是基于“一个平均软件功能点可以用 52
+  行 C# 代码实现”这一假设。我们使用这个转换比率来确定我们自己的软件系统可能相关的缺陷潜在数量范围。如果我们的系统有 10,000 行 C# 代码（HTML、VB、SQL
+  的转换比率非常相似），那么我们应该预期来自所有来源的缺陷潜在数量大约在 800 个左右。以最低质量门槛 85% 的 DRE 计算，将在发布给客户前捕获 680
+  个缺陷，并向生产环境发布 120 个。研究表明，这些已发布缺陷中，约有 25% 可以在发布后每年被捕获并修复。这就是为什么已经投入生产使用多年的系统会变得相当稳定——也解释了为什么新的变更往往以可见的方式破坏稳定性，尤其是在用户已经习惯了稳定的情况下。
+
+
+  如果我们的系统要大得多，比如说 50 万行代码，那么我们应该预期在所有工作阶段会产生大约 41,000 个缺陷。这些数字可能相当惊人。即使我们达到了 95% 的
+  DRE，我们仍然会向客户发布超过 6,000 个缺陷。而 99% 的 DRE 则会将发布给客户的缺陷数量减少到大约 400 个。这些数字令人警醒。人们很容易认为，即使行业平均水平如此，自己团队的表现在平均水平之上。人们当然希望如此，并且应该能够阐述原因。如果你认为自己的表现能够比平均水平好两倍，可以随意将这些数字减半。即便如此，我们也能看到，如果我们想要生产出高质量的软件系统，一个清晰的缺陷检测和缺陷移除策略有多么重要。高度自动化的
+  DevOps 环境是质量和速度的推动者，但它必须是一个充满质量控制的、丰富的管道。
+
+
+  考虑一个类似于城镇水处理系统的类比。我们可以把这个系统想象成一个管道，来自可用水源的水流入管道。通过一系列处理步骤，那些容易引起疾病和不适的水被净化、过滤和处理，最终产出适合饮用的好水。饮用水并非完美无瑕，但对社区来说已经足够好了。我们在
+  DevOps 管道中需要创建的，正是水处理管道中的这一系列处理和过滤步骤。源于业务计划的原初想法并不直接适用于工作软件。我们将想法转化为需求（特性），然后将这些需求分解为可实现的工作单元（用户故事）。我们将这些转化为代码，再转化为可部署的发布候选版本，然后转化为部署环境，最终转化为运行中的生产系统。在每一步中，如我们在
+  `Azure Boards` 中的泳道可视化所示，从左侧流入的在制品都潜藏着更多的缺陷，而我们不希望这些缺陷被提升到项目看板右侧的阶段。我们有责任确保，每当工作从一个泳道转移到下一个泳道时，都有一个过滤器或“处理程序”能够发现并移除此时隐藏的缺陷。在本章的剩余部分，我们将重点讨论那些作为检测和移除我们团队编写代码中产生的缺陷的最低门槛的质量控制技术。
+
+
+  ### 缺陷检测的策略与执行
+
+
+  虽然本章（或本书）无法全面涵盖你可能希望实施的所有缺陷检测技术，但它将涵盖这三种必不可少的技术。考虑到这三种技术都有文件记录的成效和可负担性，忽略其中任何一种都可以被视为不当实践。
+
+
+  ### 结对编程作为缺陷检测手段
+
+
+  结对编程在缺陷检测方面确实有着良好的记录。请阅读本章引用的文本，以深入了解具体数据。结对编程是指两名开发人员共同创建和修改代码，在键盘前轮流操作，并互换编码者和导航者的角色。采用这种实践的开发人员反馈的经验与研究结果一致：对于困难问题，它有助于更快地推进；但对于常规到简单的代码，它会产生额外的开销。这项技术没有被列为你应该首先采用的方法之一，原因在于它作为一种缺陷检测方法的成本很高。其回报率不如静态分析、测试和审查，因为对于同样范围的软件创建，它会使人力成本翻倍。这样产出的软件质量确实很高，但其投资回报率并未转化为经济优势。这项技术最适合用于数量较少、风险较高或难度较大的软件特性。
+
+
+  接下来让我们简要定义这三种必不可少的缺陷移除方法。
+
+
+
+
+  ### 静态分析
+
+
+  静态分析是对源文件进行自动化检查以预测缺陷的过程。更广泛地说，静态分析不仅可用于源代码，还可用于文档和其他制品。Microsoft Word 中的拼写和语法检查就是一个非常有价值的静态分析工具，没有它，本书的表述可能会显得非常不专业。当文字编辑通过逐字阅读来测试每一章，排版校对员检查图片、表格和边距时，Microsoft
+  Word 中的静态分析工具会运行多次，通常在每次文档修改后都会运行。由于它是自动化的，因此可以频繁地以几乎零成本运行。对于我们的源代码，我们将实现多个静态分析工具。这些工具将作为
+  DevOps 流水线的一部分自动运行。这些工具会发出警告和错误。我们可以在出现错误时选择让流水线中的某个步骤失败，或者选择在新出现警告时也让其失败。
+
+
+  ### 测试
+
+
+  自软件诞生以来，测试一直是工作流程的一部分。程序员总是会运行编写的代码，以检查它是否按预期工作。2002 年，Kent Beck 出版了一本极具影响力的书，改变了许多团队的测试方法。这本书就是*测试驱动开发：实例*。作为
+  NUnit 2 和 XUnit 测试框架的合著者，James Newkirk 在他 2004 年出版的《Microsoft .NET 中的测试驱动开发》一书中阐述了
+  TDD 在 .NET 中的应用。测试驱动开发技术将开发人员从手动桌面检查或自定义测试框架，转变为一种创建可执行测试的标准模式。这种标准格式和创建方法使得测试套件能够随着软件的增长而持续扩展。在许多情况下，Scrum
+  中待办事项验收标准的最佳格式，是编写一个测试场景，并将其步骤编码到自动化测试中，以这种方式来测试系统。
+
+
+  ## 审查
+
+
+  任何构建出来的东西都需要经过审查。我们看重那些能在购房或入住前使用正式检查清单来检查房屋或公寓的房屋检查员。这些检查员是专家。他们知道要检查什么，并配备了检查清单以确保不会遗漏任何必要项目。外行人是无法担任检查员的。他们缺乏需要检查什么的培训或知识。同样，本书作者也不具备检查待购房屋的资格。在软件领域，我们可以在价值链的多个阶段进行审查。DevOps
+  流程不仅仅包含流水线，它始于一个想法被构思并放入项目面板之时。请注意评估哪些步骤应该包含正式审查、由谁执行以及检查清单应该包含哪些内容。
+
+
+  ## DevOps 流水线中的代码验证
+
+
+  我们已经看到，工作根据泳道进程在我们的流程中推进，如图 7-2 所示。
+
+
+  ![../images/488730_1_En_7_Chapter/488730_1_En_7_Fig2_HTML.jpg](img/488730_1_En_7_Fig2_HTML.jpg)
+
+
+  图 7-2 可度量 DevOps 流程的标准泳道
+
+
+  为了本章的目的，我们将只关注以下内容：
+
+
+  * 测试设计
+
+  * 开发
+
+  * 功能验证
+
+
+  工作的这三个阶段围绕代码展开，并生成一个可进一步评估的发布候选版本。因此，我们的关注范围缩小到仅这三列，如图 7-3 所示。
+
+
+  ![../images/488730_1_En_7_Chapter/488730_1_En_7_Fig3_HTML.jpg](img/488730_1_En_7_Fig3_HTML.jpg)
+
+
+  图 7-3 验证代码聚焦于我们流程中的这三个泳道
+
+
+  为简单起见，这里是我们自动化 DevOps 流水线中会受到缺陷移除方法实施影响的部分。
+
+
+  图 7-4 是围绕代码变更的 DevOps 流程的快照。静态分析、测试和审查在此流程中都有特定的位置。每种方法都能很好地集成到 Azure DevOps Services、Visual
+  Studio 和 .NET 中。让我们逐一介绍。
+
+
+  ![../images/488730_1_En_7_Chapter/488730_1_En_7_Fig4_HTML.jpg](img/488730_1_En_7_Fig4_HTML.jpg)
+
+
+  图 7-4 验证代码从编码前几步开始，并在编码后包含一些关键步骤
+
+
+  ### 静态分析
+
+
+  一旦你决定了应该使用哪些静态分析工具，就需要在持续集成构建中对它们进行配置。通常没有必要在每次私有构建时都运行它们，但开发人员可以自行频繁运行。任何静态分析工具都可以在本地按需运行，但你希望它成为流水线中的一个自动化部分。将其放在发布候选打包之前很重要。如果修订版本未能通过静态分析检查，那么归档该构建产生的包可能意义不大，因为该修订版本根本没有机会成为发布候选版本。
+
+
+  在 Visual Studio 中，`FxCop` 长期以来一直是 .NET 可用的静态分析工具。它完全支持 .NET Framework。随着 C# 编译器的最新变化，基于
+  Roslyn 的分析器已取代 `FxCop`，成为首选方法。这些分析器成为 Visual Studio 解决方案的一部分，既可以在 IDE 中运行，也可以在命令行中运行。本章不会重复那些可以在线找到的文档。其他流行的静态分析工具包括：
+
+
+  * ReSharper Command Line：用于代码风格约定
+
+  * Ndepend：用于代码指标、警告和高级质量评级
+
+  * SonarQube：用于代码指标、警告和高级质量评级
+
+  * TSLint：用于可读性、可维护性和功能性错误
+
+  * WAVE：Web 可访问性评估工具，用于静态分析网页是否存在屏幕阅读器兼容性错误
+
+
+  这并非一份详尽的静态分析工具列表。还有很多很多其他的工具。静态分析是一种拥有众多实现的方法。请评估你的软件，并尽可能多地包含这些工具。
+
+
+
+
+  ### 测试
+
+
+  手动测试将始终存在。对于某些验证，只有人眼才能发现可能影响客户的缺陷。当然，如果颜色或 CSS 样式表存在缺陷，导致所有文本在白色背景上显示为白色，你的软件可能功能正常，但很少有客户能够使用它。大多数系统功能可以通过自动化测试的形式来覆盖，本节将重点讨论这一点。通过应用不同层次的自动化测试，我们最大限度地减少了手动测试人员的工作量，并确保执行可用性测试的人员不会遇到功能性缺陷。此外，执行探索性测试的人员将能够专注于该任务，而不是花时间报告那些通过自动化测试本可预防的功能性缺陷。
+
+
+  当我们考虑自动化测试时，可以将其分为四类。
+
+  - 单元测试
+
+  - 集成测试
+
+  - 全系统测试
+
+  - 专项测试
+
+
+  为了避免列出详尽的清单，专项测试包括那些周期时间不够短，无法以任何全面方式可靠地纳入自动化 `DevOps` 流程的测试类型。负载测试和安全测试都属于这一类。虽然你可能会在全系统测试中包含这些类型的一些抽查，但这些专项测试用例通常需要特殊环境和人工协助才能运行。它们很有价值，但不在本章的讨论范围内。对于前三种测试类型，微软提供了一些文档^(³⁶)和指导，说明他们如何在其
+  `Azure DevOps` 产品团队内部区分这些测试类型。他们将测试分为四个不同的类别：L0-L3，这与上述列表很好地吻合。所有这些测试都可以使用流行的测试框架（如
+  `NUnit` 和 `XUnit`）来运行。
+
+
+  ### 单元测试 (L0)
+
+
+  这些测试非常快。调用栈保持在内存中。这些测试的平均执行时间应在 50-70 毫秒左右。因此，包含进程外依赖项的代码不符合条件。任何此类依赖都会使测试过慢。这些测试可以测试单个方法或许多类，但它们应该测试软件逻辑的某个逻辑单元。这些测试的关键词是**小而快**。这些测试应该能够在每个开发者的工作站以及构建服务器上运行。这些测试应该与生产代码一起包含在
+  `Visual Studio` 解决方案中。单元测试的一些反模式包括：
+
+  - 使用全局或线程资源，例如 `Mutex`、文件 I/O、注册表等。
+
+  - 测试与另一个测试之间存在任何依赖关系。
+
+  - 单个测试消耗大量 CPU 或内存。
+
+  - 包含调用当前进程之外代码的代码。
+
+
+  ### 集成测试 (L1)
+
+
+  微软的指导建议是 L1 测试应在 2 秒内运行。绝大多数此类测试应在 1 秒内运行。请将 2 秒视为上限。当代码通过单元测试覆盖后，我们得到的是一个各个类都能正确运行的代码库，但我们尚未证明所有模块或层能够协同工作。这方面最好的例子是数据库模式、数据层和领域模型实体。`Entity
+  Framework Core` 是在 `.NET Core` 中处理关系数据的绝佳选择，但如果不执行从领域模型实体到数据库再返回的往返测试，我们就无法知道这些组件在部署到下游环境时是否能协同工作。单元测试无法测试这种能力，因为对数据库的任何调用都属于进程外调用。集成测试在持续集成构建以及开发者工作站的私有构建脚本中运行。这些测试应该与生产代码一起包含在
+  `Visual Studio` 解决方案中。集成测试的一些反模式包括：
+
+  - 需要设置大量数据。
+
+  - 任何对其他测试的功能性依赖。
+
+  - 验证层之间超过一个逻辑行为（测试规模过大）。
+
+  - 需要外部测试状态或数据设置：每个测试应负责自身的设置。
+
+
+  ### 全系统测试 (L2)
+
+
+  这些测试是每个已开发功能的设计测试场景以及当缺陷根本原因被识别时创建的缺陷修复验证的超集。全系统测试需要一个完全部署的环境才能执行。它们通常通过软件的其他交互者所使用的相同接口来执行。在网页中，可以使用
+  `Selenium` 来在文本框中输入文本和点击按钮。当这些测试执行时，应用程序或服务的所有层都在线。它们负责自身的设置，并且通常需要能够在任意顺序下可靠运行，即使其他测试在不断改变系统的状态。这些测试应该假定一个身份的上下文，并像普通用户一样执行整个应用程序。这些测试应该与生产代码一起包含在
+  `Visual Studio` 解决方案中。集成测试的一些反模式包括：
+
+  - **不必要的缓慢**：虽然这些测试会比单元测试慢几个数量级，但它们的总和将决定发布分支的周期时间。
+
+  - 修改全局状态。
+
+  - 使用妨碍并行化的共享资源。
+
+  - 需要团队控制之外的第三方服务，例如 `Office 365` 登录、`PayPal` 等。
+
+
+  对于这三种类型的自动化测试，你会发现每种测试的数量会逐级递减。让我们考虑一个包含 300,000 行代码的代码库。作者观察到的一些平均水平（完全没有研究支持）是每
+  50 行代码大约有一个单元测试。对于被覆盖的代码，这个平均值应该更低，但一些生产代码不会被覆盖，特别是那些处于边缘、与第三方库和框架紧密耦合并被封装在隔离层中的代码。除此之外，将你对集成测试的预期数量降低一个数量级。这将是每
+  500 行代码有一个集成测试。然后，对于全系统测试，每 5000 行代码有一个。给出这样具体的数字是充满风险的，因为目前缺乏足够的研究来给出任何数字。考虑到“视情况而定”这种回答的无用性，根据经验观察到的比例是单元测试与集成测试与全系统测试的比率约为
+  100:10:1。不要期望数量级上的递减是精确的，但可以预期每个测试范围越小，其数量就越大。你的比率肯定会有所不同，但如果最终你的全系统测试多于集成测试，集成测试多于单元测试，那就要警惕了。如果数量相似，也要警惕。你应该看到数量上的显著差异。例如，全系统测试是在完全部署的系统在线的情况下测试用户场景。每个业务逻辑分支都可以作为单元测试来测试，每个数据库或队列行为分支都可以用集成测试来测试。因此，在决定如何测试代码行为的某个方面时，请小心选择范围最小的测试类型。
+
+
+  ### 验收测试驱动开发
+
+
+  在编码之前，我们有一个名为测试设计的泳道。在这个列中，测试场景将被添加到工作项定义中。`Scrum` 要求在待办项中添加清晰的验收标准。脚本化的测试场景是 `Scrum`
+  验收测试概念的一种实现，它创建了一个测试名称和一组测试步骤，这些步骤可以被编程为可执行的全系统测试。通过这种方式，验收标准被添加到一个可执行的回归测试套件中，这样所有累积的验收标准都会在软件的每次后续构建中得到验证。这使产品负责人或其他领导者能够控制质量验证的这一方面。
+
+
+
+
+  ### 检查
+
+
+  检查是一个手动过程，但它与手动测试不同。检查是一种一致的过程，即检查者使用与其他工作产品相同的检查清单和标准来检查某个工作产品。在软件领域，我们可以在整个流程中的多个环节实施检查。例如，一个良好的编码前检查应放在所有四个设计元素完成之后，且在该特性或用户故事被批准开发之前。此类检查的检查清单可能包含用于验证完整性的高级条目：
+
+
+  - 特性包含概念定义、愿景描述以及目标。
+
+  - 特性包含详细的用户体验设计，例如线框图、屏幕模型等。
+
+  - 特性包含对架构层的更改、所需的新库以及其他关键技术决策。
+
+  - 特性包含书面的测试方案，包括适合手动执行和测试自动化的测试步骤。
+
+
+  如果没有这种检查，特性很可能在交付给开发人员时缺少关键的设计部分。面对不完整的设计，开发人员将不得不暂停开发，并进行回溯沟通以完成流程上游遗留未完成的工作。如果未能捕捉到此设计返工，可能会表现为开发阶段的工作效率（吞吐量）下降，而实际上，开发人员正在发现上游的设计缺陷，并在继续编写代码之前努力修复它们。
+
+
+  为了发现编码缺陷，一个良好的检查实施应集成到拉取请求流程中。如果每个特性/用户故事都使用特性分支进行开发，则拉取请求可以管理和记录将分支上的更改合并回主分支的过程。在
+  `Azure Repos` 或 `GitHub` 中，拉取请求功能足够丰富，可以支持正式、有文档记录的检查。当拉取请求未通过检查时（不必对此感到恐慌，因为这表明发现了缺陷），可以继续在该分支上工作以解决该缺陷。一旦缺陷被修复，就可以重新检查该分支；检查通过后，拉取请求即可获得批准，分支合并到主分支。在此示例中，我们将使用一名专家检查者——工程团队的另一名成员。对于此类检查，高级用户或产品负责人不具备检查资格，因为检查的目标是源代码。但产品负责人/产品经理很可能对检查结果、检查报告以及通过执行检查发现和修复的缺陷数量非常感兴趣。
+
+
+  除了其他项之外，拉取请求代码检查可能包含以下列表中的步骤：
+
+
+  - 执行 Git 拉取和私有构建后，应用程序能正常工作。
+
+  - 更改符合已批准的系统架构。
+
+  - 更改实现了特性中指定的设计决策。
+
+  - 更改符合代码库的现有规范。
+
+  - 没有未批准的包或库引入到代码库中。
+
+  - 代码附有恰当平衡的测试。
+
+  - 特性验收标准中的所有测试场景均已作为全系统 L2 测试实现。
+
+  - 日志记录实现得当，且细节足够。
+
+  - 性能考量：特定于应用程序。
+
+  - 安全考量：特定于应用程序且符合组织标准。
+
+  - 可读性考量：代码易于浏览——结构和命名清晰，能自我说明，并能快速揭示其功能。
+
+
+  当检查者（拉取请求审批者）批准拉取请求时，该个体即确认他们已根据检查清单忠实地检查了分支上的更改，并且根据其专业判断，该分支满足检查的所有要求，且当前不存在任何可见或可疑的缺陷。承担如此重大的责任，代码审查便成为过去式。对代码的快速浏览以及拉取请求记录中的主观评论将不复存在。取而代之的是，随着分支的创建和合并回主分支，我们获得对每一组更改的严格而全面的检查。使用基于主干的开发，分支的生命周期非常短暂，因此检查也能快速完成。并且，由于通过检查的标准是众所周知的，开发人员确切地知道预期是什么，并提交拉取请求时完全期望能通过检查。
+
+
+  ## 实施缺陷检测
+
+
+  掌握了这些缺陷移除方法以及它们在流程中的位置后，让我们看看它们在 .NET 中如何呈现，以及如何使用 `Azure DevOps Services` 来实现它们。
+
+
+  ### 静态分析
+
+
+  微软为 `Visual Studio` 提供了关于 `FxCop` 分析器的非常完善的文档，这些说明可以在脚注中找到。^((37)) 在向 .NET Framework
+  应用程序添加 `FxCop` 分析器后，我们可以直接在 `Visual Studio` 中自定义内置的 Microsoft 规则集。
+
+
+  ![../images/488730_1_En_7_Chapter/488730_1_En_7_Fig5_HTML.png](img/488730_1_En_7_Fig5_HTML.png)
+
+
+  图 7-5
+
+
+  如果你修改了 Microsoft 规则集的任何设置，`Visual Studio` 将保存一个特定于项目的规则集文件
+
+
+  在你的构建脚本中，你可以添加以下命令行参数，以便在需要时运行分析器。确保在规则失败时终止构建：
+
+
+  ```
+
+  msbuild.exe
+
+  /t:Clean;Rebuild /v:m /maxcpucount:1 /nologo /p:RunCodeAnalysis=true
+
+  /p:ActiveRulesets=MinimumRecommendedRules.ruleset /p:Configuration=Release
+
+  src\MySolution.sln
+
+  ```
+
+
+  当你将 NuGet 包
+
+
+  ```
+
+  Microsoft.CodeAnalysis.FxCopAnalyzers
+
+  ```
+
+
+  添加到 .NET Core 项目时，你会在解决方案资源管理器中看到分析器出现，并且在 `Visual Studio` 中构建代码时，警告将开始显示，如图 7-6
+  所示。
+
+
+  ![../images/488730_1_En_7_Chapter/488730_1_En_7_Fig6_HTML.jpg](img/488730_1_En_7_Fig6_HTML.jpg)
+
+
+  图 7-6
+
+
+  通过 NuGet 将代码分析器添加到 .NET Core 项目
+
+
+  无需在构建脚本中对 `dotnet.exe` 的调用添加命令行参数。当分析器被添加到你的项目时，它们会自动运行并生成适当的警告或错误。
+
+
+  每个静态分析产品都有其与代码集成的说明，但为了保持你的 `Azure Pipelines` 构建配置简洁，请确保将静态分析工具添加到你的构建脚本中，以便将配置存储在
+  Git 仓库中。如果你将 `Azure Pipelines` 构建转换为 YAML，你将把更多的构建逻辑存储在 Git 中。
+
+
+  ### 测试
+
+
+  实施自动化测试本身就可以写成一本书，并且关于这个主题的书籍很多。如果你是测试自动化新手，花些时间阅读前面提到的 James Newkirk 的书会很值得。为简洁起见，以下是本章提到的各种测试类型的一些示例。
+
+
+
+
+  ### 单元测试
+
+
+  在我们的示例应用中，有一个充当领域驱动设计中聚合根的实体。它包含若干属性和方法。这个简短类的代码如下：
+
+
+  ```
+
+  using System;
+
+  namespace ClearMeasure.OnionDevOpsArchitecture.Core.Model
+
+  {
+
+  public class ExpenseReport
+
+  {
+
+  public Guid Id { get; set; }
+
+  public string Title { get; set; }
+
+  public string Description { get; set; }
+
+  public ExpenseReportStatus Status { get; set; }
+
+  public string Number { get; set; }
+
+  public ExpenseReport()
+
+  {
+
+  Status = ExpenseReportStatus.Draft;
+
+  Description = "";
+
+  Title = "";
+
+  }
+
+  public string FriendlyStatus
+
+  {
+
+  get { return GetTextForStatus(); }
+
+  }
+
+  protected string GetTextForStatus()
+
+  {
+
+  return Status.ToString();
+
+  }
+
+  public override string ToString()
+
+  {
+
+  return "ExpenseReport " + Number;
+
+  }
+
+  protected bool Equals(ExpenseReport other)
+
+  {
+
+  return Id.Equals(other.Id);
+
+  }
+
+  public override bool Equals(object obj)
+
+  {
+
+  if (ReferenceEquals(null, obj)) return false;
+
+  if (ReferenceEquals(this, obj)) return true;
+
+  if (obj.GetType() != this.GetType()) return false;
+
+  return Equals((ExpenseReport) obj);
+
+  }
+
+  public override int GetHashCode()
+
+  {
+
+  return Id.GetHashCode();
+
+  }
+
+  }
+
+  }
+
+  ```
+
+
+  这里包含相当多的逻辑，有可能出现故障。这些逻辑可以在单个内存空间内进行测试，无需调用进程外的任何应用依赖；因此，我们可以编写一些单元测试。在一个将实体放入集合、进行排序和比较的代码库中，有些方法被基类库（BCL）使用，对显式单元测试的投资回报率较低。这些方法是
+  `Equals()` 和 `GetHashCode()`。领域模型中任何未实现这些方法的实体，都会迫使其他逻辑知道哪个属性代表其标识，以判断两个对象是否表示同一条记录。这些对象中的大部分数据都是从某种数据库中提取的。`Equals()`
+  和 `GetHashCode()` 的完整覆盖通常会在编写业务逻辑测试时自动进行。而像 JetBrains ReSharper 这样的工具会自动生成这些方法，因此除非你手写它们，否则出现缺陷的可能性很低。
+
+
+  以下是 `ExpenseReport` 的单元测试类：
+
+
+  ```
+
+  using System;
+
+  using ClearMeasure.OnionDevOpsArchitecture.Core.Model;
+
+  using NUnit.Framework;
+
+  namespace ClearMeasure.OnionDevOpsArchitecture.UnitTests
+
+  {
+
+  public class ExpenseReportTester
+
+  {
+
+  [Test]
+
+  public void PropertiesShouldInitializeToProperDefaults()
+
+  {
+
+  var report = new ExpenseReport();
+
+  Assert.That(report.Id, Is.EqualTo(Guid.Empty));
+
+  Assert.That(report.Title, Is.EqualTo(string.Empty));
+
+  Assert.That(report.Description, Is.EqualTo(string.Empty));
+
+  Assert.That(report.Status, Is.EqualTo(ExpenseReportStatus.Draft));
+
+  Assert.That(report.Number, Is.EqualTo(null));
+
+  }
+
+  [Test]
+
+  public void ToStringShouldReturnNumber()
+
+  {
+
+  var report = new ExpenseReport();
+
+  report.Number = "456";
+
+  Assert.That(report.ToString(), Is.EqualTo("ExpenseReport 456"));
+
+  }
+
+  [Test]
+
+  public void PropertiesShouldGetAndSetValuesProperly()
+
+  {
+
+  var report = new ExpenseReport();
+
+  Guid guid = Guid.NewGuid();
+
+  report.Id = guid;
+
+  report.Title = "Title";
+
+  report.Description = "Description";
+
+  report.Status = ExpenseReportStatus.Approved;
+
+  report.Number = "Number";
+
+  Assert.That(report.Id, Is.EqualTo(guid));
+
+  Assert.That(report.Title, Is.EqualTo("Title"));
+
+  Assert.That(report.Description, Is.EqualTo("Description"));
+
+  Assert.That(report.Status,
+
+  Is.EqualTo(ExpenseReportStatus.Approved));
+
+  Assert.That(report.Number, Is.EqualTo("Number"));
+
+  }
+
+  [Test]
+
+  public void ShouldShowFriendlyStatusValuesAsStrings()
+
+  {
+
+  var report = new ExpenseReport();
+
+  report.Status = ExpenseReportStatus.Submitted;
+
+  Assert.That(report.FriendlyStatus, Is.EqualTo("Submitted"));
+
+  }
+
+  }
+
+  }
+
+  ```
+
+
+  阅读这段代码文件时，你会看到每个测试都在保证所有执行代码处于进程内的同时，验证某段逻辑是否正确工作。以这种方式编写的单元测试运行速度非常快，数千个测试可以在几秒钟内执行完毕。
+
+
+  ### 集成测试
+
+
+  我们的 `ExpenseReport` 对象通过 Entity Framework Core 持久化到 SQL Server 数据库中。为了验证费用报告类能否从
+  SQL Server 中的数据正确地加载，我们需要一个将多个层次结合起来的测试：
+
+
+  -   领域模型本身，包含费用报告类
+
+  -   Entity Framework Core 的映射配置
+
+  -   数据访问逻辑，指定要运行的查询
+
+  -   SQL Server 架构，其中包含 `ExpenseReport` 表的 DDL（数据定义语言）
+
+
+  在大多数情况下，这些测试容易编写，但它们非常重要。没有它们，你将会遇到缺陷，并会花费宝贵的时间在这四个层次中调试以找到问题。如果你所有基于数据库的类都配备了持久化层的集成测试，你很少会发现自己需要为这方面的问题进行调试。
+
+
+  我们已经看到了费用报告类。接下来要检查的类是 Entity Framework Core 的映射配置，它由数据上下文类和一个映射类组成。数据上下文类如下所示：
+
+
+  ```
+
+  using ClearMeasure.OnionDevOpsArchitecture.Core;
+
+  using Microsoft.EntityFrameworkCore;
+
+  using Microsoft.EntityFrameworkCore.Diagnostics;
+
+  namespace ClearMeasure.OnionDevOpsArchitecture.DataAccess.Mappings
+
+  {
+
+  public class DataContext : DbContext
+
+  {
+
+  private readonly IDataConfiguration _config;
+
+  public DataContext(IDataConfiguration config)
+
+  {
+
+  _config = config;
+
+  }
+
+  protected override void OnConfiguring(DbContextOptionsBuilder
+
+  optionsBuilder)
+
+  {
+
+  optionsBuilder.EnableSensitiveDataLogging();
+
+  var connectionString = _config.GetConnectionString();
+
+  optionsBuilder
+
+  .UseSqlServer(connectionString)
+
+  .ConfigureWarnings(warnings =>
+
+  warnings.
+
+  Throw(RelationalEventId.QueryClientEvaluationWarning));
+
+  base.OnConfiguring(optionsBuilder);
+
+  }
+
+  protected override void OnModelCreating(ModelBuilder modelBuilder)
+
+  {
+
+  new ExpenseReportMap().Map(modelBuilder);
+
+  }
+
+  }
+
+  }
+
+  ```
+
+
+  在我们的示例应用中，我们有一个聚合根，因此在 `OnModelCreating` 类中，我们包含了一个"Map"类。我们采用这种模式，这样当积累成百上千个映射实体时，每个实体都有自己的类，而不会使单一的
+  `DataContext` 类变得臃肿：
+
+
+  ```
+
+  using System;
+
+  using ClearMeasure.OnionDevOpsArchitecture.Core.Model;
+
+  using Microsoft.EntityFrameworkCore;
+
+  using Microsoft.EntityFrameworkCore.Metadata.Builders;
+
+  using Microsoft.EntityFrameworkCore.ValueGeneration;
+
+  namespace ClearMeasure.OnionDevOpsArchitecture.DataAccess.Mappings
+
+  {
+
+  public class ExpenseReportMap : IEntityFrameworkMapping
+
+  {
+
+  public EntityTypeBuilder Map(ModelBuilder modelBuilder)
+
+  {
+
+  var mapping = modelBuilder.Entity();
+
+  mapping.UsePropertyAccessMode(PropertyAccessMode.Field);
+
+  mapping.HasKey(x => x.Id);
+
+  mapping.Property(x => x.Id).IsRequired()
+
+  .HasValueGenerator()
+
+  .ValueGeneratedOnAdd()
+
+  .HasDefaultValue(Guid.Empty);
+
+  mapping.Property(x => x.Number).IsRequired().HasMaxLength(10);
+
+  mapping.Property(x => x.Title).HasMaxLength(200);
+
+  mapping.Property(x => x.Description).HasMaxLength(4000);
+
+  mapping.Property(x => x.Status).HasMaxLength(3)
+
+  .HasConversion(status => status.Code
+
+  , s => ExpenseReportStatus.FromCode(s));
+
+  return mapping;
+
+  }
+
+  }
+
+  }
+
+  ```
+
+
+  不依赖于容易变化的默认值，我们的映射类指定了如何映射每个属性。选择以这种方式显式地处理，也降低了开发人员理解逻辑的门槛。每个开发人员对 Entity Framework
+  Core 默认行为的记忆程度都不同。我们的 `ExpenseReport` 表如下所示：
+
+
+  ```
+
+  CREATE TABLE [dbo].[ExpenseReport] (
+
+  [Id]          UNIQUEIDENTIFIER NOT NULL,
+
+  [Number]      NVARCHAR (10)    NOT NULL,
+
+  [Title]       NVARCHAR (200)   NULL,
+
+  [Description] NVARCHAR (4000)  NULL,
+
+  [Status]      NCHAR (3)        NOT NULL
+
+  );
+
+  ```
+
+
+
+
+  '
+- '# 文本排版
+
+
+  由于代码在两个不同进程中跨越四层运行，且大部分情况下需通过网络连接不同服务器，您应当认识到自动化测试对于确保这些层级集成稳定性的重要性。以下是用于验证持久化逻辑的集成测试代码：
+
+
+  ```
+
+  using ClearMeasure.OnionDevOpsArchitecture.Core.Model;
+
+  using NUnit.Framework;
+
+  using Shouldly;
+
+  namespace ClearMeasure.OnionDevOpsArchitecture.IntegrationTests.DataAccess.Mappings
+
+  {
+
+  public class ExpenseReportMappingTester
+
+  {
+
+  [Test]
+
+  public void ShouldPersist()
+
+  {
+
+  new DatabaseTester().Clean();
+
+  var report = new ExpenseReport
+
+  {
+
+  Title = "TestExpense",
+
+  Description = "This is an expense",
+
+  Number = "123",
+
+  Status = ExpenseReportStatus.Cancelled
+
+  };
+
+  using (var context = new StubbedDataContextFactory().GetContext())
+
+  {
+
+  context.Add(report);
+
+  context.SaveChanges();
+
+  }
+
+  ExpenseReport rehydratedExpenseReport;
+
+  using (var context = new StubbedDataContextFactory().GetContext())
+
+  {
+
+  rehydratedExpenseReport = context
+
+  .Find(report.Id);
+
+  }
+
+  rehydratedExpenseReport.Title.ShouldBe(report.Title);
+
+  rehydratedExpenseReport.Description.ShouldBe(report.Description);
+
+  rehydratedExpenseReport.Number.ShouldBe(report.Number);
+
+  rehydratedExpenseReport.Status.ShouldBe(report.Status);
+
+  }
+
+  }
+
+  }
+
+  ```
+
+
+  这种集成测试模式可重复应用于所有需要通过对象关系映射器持久化到数据库的类。其基本流程是：通过 ORM 将对象发送至数据库，清除内存，然后再次查询以重建对象。本例展示了我们的第一个测试辅助工具。调用`DatabaseTester.Clean()`表示一个辅助方法，它能按照外键依赖顺序删除数据库中所有表的全部记录。该方法的代码量较大，本书无法完整展示。如果您对此感兴趣，请克隆本书附带的
+  Git 仓库。在涉及数据库的集成测试中，每个测试用例都负责将数据库置于已知状态。在许多情况下，从空数据库开始运行测试是合适的——本例正是如此。而在其他场景中，您可能需要在测试套件执行前预先加载一小部分已知数据集。为构建目的维护测试数据集可能耗费大量时间，因此不要将其作为首选方案。
+
+
+  ### 全系统测试
+
+
+  实现验收标准的全系统测试应从应用程序的外部接口开始。如果被测功能是 Web 服务，测试应执行环境设置并调用该服务；如果接口是用户界面屏幕，测试应导航至该屏幕并进行操作；如果接口是用于数据导入的自定义
+  Excel 文件摄取，测试应生成 Excel 文件并将其放置到正确的文件路径以待处理。您已经掌握了其中的规律。
+
+
+  由于 Web 应用程序非常普及，您的.NET DevOps 流程中必然会包含 Selenium 测试。您可以在微软文档中找到 Selenium 测试的实现方法。^(³⁸)对于简单的基于表单的登录界面，Selenium
+  测试可能如下所示：
+
+
+  ```
+
+  [Test]
+
+  public void ShouldLoginAndLogOut()
+
+  {
+
+  Driver.Navigate().GoToUrl(AppUrl);
+
+  var login = Driver.FindElement(
+
+  By.XPath("//button[contains(text(), ''Log In'')]"));
+
+  login.Click();
+
+  Driver.Title.ShouldStartWith("Home Page");
+
+  var logout = Driver.FindElement(By.LinkText("Logout"));
+
+  logout.Click();
+
+  Driver.Title.ShouldStartWith("Login");
+
+  }
+
+  ```
+
+
+  在此示例中，`Driver`是一个属性，它是封装了浏览器中网页模型的 Selenium 驱动程序类。这些测试可以在任意能够启动并控制浏览器实例的机器上执行。由于全系统测试针对的是完全部署的环境，因此
+  CI 构建流程必须将测试套件打包，并随应用程序组件一同部署至 TDD 环境中。我们将在后续章节中详细讨论打包和部署。
+
+
+  ## 审查
+
+
+  Azure Repos 或 GitHub 中的拉取请求是进行代码审查的理想场所。以下是 Azure Repos 中的流程：我们从准备合并的功能分支开始，开发者创建拉取请求。根据策略，开发者需使用包含审查所有步骤的
+  Markdown 任务列表初始化描述信息。该列表可从维基或随应用程序存储的 Markdown 文件中提取，如图 7-7 所示。
+
+
+  ![../images/488730_1_En_7_Chapter/488730_1_En_7_Fig7_HTML.png](img/488730_1_En_7_Fig7_HTML.png)
+
+
+  *图 7-7 执行多步骤审查的拉取请求*
+
+
+  审批者可以在审查过程中逐项勾选清单。当某项未通过时，可使用评论功能并拒绝该拉取请求。开发者可向分支提交更多提交以修复问题，然后通过拉取请求中的评论请求审查者重新检查。一旦分支满足审查中的所有标准，审批者即可批准拉取请求并合并分支。审查清单以及用于解决所有问题的完整对话记录，均会完整记录在
+  Azure Repos 中。
+
+
+  ## 本章小结
+
+
+  在本章中，您学习了如何利用现有研究来预测应用程序可能出现的缺陷数量，并了解了行业中三种关键的缺陷移除方法。我们涵盖了静态分析、多层级测试，以及审查的概念与实施。掌握这些缺陷移除方法后，您的团队甚至能在开发阶段快速消除缺陷，而非将其带入下游阶段。
+
+
+  '
+- '# 发布候选版本创建
+
+
+  您之前已经学习了如何编码、构建和验证软件构建。为使该构建成为发布候选版本，您必须将其打包为适合生产发布的格式。此外，为了使持续集成的“提交阶段”^(³⁹)更加稳健，您需要将构建打包以部署至
+  TDD（测试驱动开发）环境。该环境在前文中已被定义为专门用于执行自动化测试的部署环境。在此环境中执行的测试类型为验收测试。^(⁴⁰)对于 Web 应用程序，通常使用
+  Selenium^(⁴¹)通过用户界面进行测试。您还可以创建其他需要软件系统完全部署实例才能执行的测试套件。本章将重点介绍为将构建转换为带版本的、可部署至下游环境的发布候选版本所需设计和配置的核心要素。内容涵盖相关原则、包与软件架构之间的关系模型，以及包的存储与使用流程。
+
+
+
+
+  ## 设计发布候选架构
+
+
+  为了指定发布候选包的架构，你需要分析 4+1 架构的逻辑层和物理层，并确定部署单元。请记住以下关于发布候选包的实用原则：
+
+
+  - **一次构建/打包，多次部署**
+
+
+  持续集成构建成功后，会打包一组发布候选包。这些包应适用于任何环境的部署，包括生产环境。不要配置专门的分支或构建流程来为每个环境单独构建。我们之所以采用“一次构建打包”的方式，是为了确保
+  DevOps 流水线中后续的每一个活动，都能进一步验证该发布候选包是否适合发布给生产环境的用户。一旦发现问题，该发布候选包即失去发布资格。当一个发布候选包顺利通过整个流水线时，我们可以确信它已为用户准备就绪。
+
+
+  - **每个运行时组件对应一个包**
+
+
+  通常，一个发布候选由一组包（对于 .NET 应用来说是 `NuGet` 包）组成。物理架构层中的每个运行时组件都对应一个包。也就是说，我们的网站完全打包在一个
+  `NuGet` 包中；我们的 SQL Server 数据库架构和迁移脚本则打包在另一个独立的 `NuGet` 包中，依此类推。
+
+
+  - **使用 NuGet 包格式**
+
+
+  虽然任何人都可以发明新的包格式，但最好使用具有查看器等工具支持的行业标准格式。.NET 的包格式是 `*.nupkg` 文件（读作 NUPKEG）。虽然从技术上讲，你可以将文件放入
+  `*.zip` 文件中，但更好的做法是针对平台使用更具体的格式。同理，如果你开发的是 NodeJS 应用，就应该使用 `*.npm` 包格式。
+
+
+  - **将构建编号嵌入为发布候选版本号**
+
+
+  构建编号会根据你指定的格式自动分配。将构建编号贯穿到发布候选的每个包中。如果你有构建编号 `3.4.352`，那么发布候选的所有 `NuGet` 包都应标记为
+  `3.4.352`。这确保了无论处于哪个环境，你始终能知道正在测试的发布候选以及创建该发布候选的构建版本。
+
+
+  - **仅打包应用程序产物**
+
+
+  请注意，不要打包任何与环境相关的文件或配置。放入每个应用程序组件包的内容应适用于任何环境的部署。全局配置是合适的，但任何因环境而异的配置都应在部署时、而非打包时注入。要警惕包中任何包含环境名称引用的内容。
+
+
+  ## 创建与使用发布候选包
+
+
+  首先，我们来看看发布候选在流程中所处的位置。图 8-1 展示了我们 DevOps 流水线中的事件顺序。
+
+
+  ![../images/488730_1_En_8_Chapter/488730_1_En_8_Fig1_HTML.jpg](img/488730_1_En_8_Fig1_HTML.jpg)
+
+
+  图 8-1
+
+
+  发布候选包是构建与部署之间的桥梁
+
+
+  发布候选包由 CI 构建创建，并由部署配置使用。在 Azure Pipelines 中，无论运行时组件的数量多少，你的应用都只有一个持续集成构建。对于一个包含
+  Visual Studio 解决方案的单一 Git 仓库，你只有一个构建。该构建在其所有步骤成功后，应将你的应用程序打包成一组 `NuGet` 包以进行部署。我们稍后会更详细地讨论如何确定包的数量。
+
+
+  一旦发布候选（即将成功的构建结果）被打包完成，构建配置应将它们推送到 Azure Artifacts。Azure Artifacts 为你的团队提供了内置的 `NuGet`
+  源。除非你有特殊理由使用其他方案，否则请使用此源。发布候选包推送完成后，CI 构建即结束并报告成功状态。如果发布候选无法打包或存储，则构建应失败。
+
+
+  虽然我们尚未涉及发布配置或部署（这些将在后续章节中介绍），但这里先说明包的用途流程。每个下游环境（TDD、UAT 和 Prod）的部署过程都会从检索发布候选的
+  `NuGet` 包开始。该过程会访问 Azure Artifacts 中托管的 `NuGet` 源，检索包、解压，并利用其中的内容来部署你的应用程序。构成单个发布候选的同一组包，应被用于每个环境的部署。
+
+
+
+
+  ### 定义包的边界
+
+
+  大多数应用程序都包含多个运行时组件。因此，构成发布候选版本的包集合中，应当包含多个 NuGet 包。应用程序中每个以特定方式部署的部分都应单独打包，如图 8-2
+  所示。下面我们来探讨如何确定每个包的边界。
+
+
+  ![../images/488730_1_En_8_Chapter/488730_1_En_8_Fig2_HTML.jpg](img/488730_1_En_8_Fig2_HTML.jpg)
+
+
+  **图 8-2** 应用程序的每个运行时组件都应拥有自己的包
+
+
+  假设一个应用程序包含三个可部署的组件。第一个组件是使用 ASP.NET 的 Web 应用程序，它被部署到 Web 服务器或 Azure AppService。第二个组件是一个离线作业，可能是批处理作业或监听队列的处理程序服务。这类组件非常常见，通常部署为
+  Windows 服务、Azure Functions 或 WebJobs。第三个组件是 SQL Server 数据库。无论是本地部署还是 Azure SQL，我们都需要部署架构和全局数据变更。
+
+
+  应用程序的这三个组件各自运行在独立的内存空间和进程中，因此具有不同的部署特性，部署目标也各不相同。基于这些原因，每个组件都应打包到自己的 NuGet 包中。这样，每个组件都能在保持灵活性的前提下，部署到适当的目标位置。虽然你有可能将三个组件部署到同一台服务器，但也完全可以将其部署到完全不同的服务器。事实上，你甚至可以将
+  ASP.NET UI 的 Web 应用程序部署到 Web 服务器场中的多台服务器，或部署到多个 Azure 区域。发布候选版本包的结构应映射到应用程序运行组件的物理架构，而无需考虑服务器环境的拓扑结构。
+
+
+  除了每个应用程序组件之外，发布候选版本始终会附带一些额外的资产。这些资产并非生产代码，仅用于验证发布候选版本。在图 8-2 中，你会看到“验收测试”。在 Visual
+  Studio 中，这表现为一个项目，通常是 NUnit 或其他测试框架。如果应用程序是 Web 应用程序，则 Visual Studio 项目中的测试很可能会使用
+  Selenium 来测试完整部署的应用程序。由于需要完整的应用程序部署，这些测试与应用程序的版本紧密相关；因此，它们属于特定的发布候选版本，需要与其他组件一起打包和部署。在本章前面的流程图中，你看到
+  TDD 环境是第一个部署环境。在应用程序完全部署后，验收测试包将被检索并安装到部署服务器上。然后，针对在 TDD 环境中运行的发布候选版本执行测试。通过这种方式，我们可以打包额外的资产，使
+  DevOps 管道更加健壮，从而在将发布候选版本推送到下一个下游环境之前，能够检测出更高比例的缺陷。
+
+
+  ### 发布候选版本的 Azure Artifacts 工作流
+
+
+  现在你已经了解了如何确定发布候选版本的架构，接下来我们看看实际应用。我们将在 Azure DevOps Service 中使用此配置作为示例应用程序。在项目配置中，你需要确保已将
+  Azure Artifacts 作为管道的启用服务。^(⁴³) Azure Artifacts 是一个独立产品，但与 Azure Pipelines 结合使用。它作为存储服务，用于存储持续集成构建生成的发布候选版本组件。
+
+
+  我们将要打包的应用程序包含三个可部署的组件，它们一同构建并版本化：
+
+
+  *   网站用户界面（UI）
+
+  *   离线作业
+
+  *   数据库
+
+
+  除了这些应用程序组件，此应用程序还包含将被打包和部署的验收测试。请参考第 7 章，了解如何在验证 Web 应用程序时构建全系统验收测试。为了在 TDD 环境中针对我们的应用程序运行这些验收测试，我们必须打包并存储属于此应用程序版本的验收测试，版本号必须匹配。
+
+
+  之前，我强调了版本控制在 DevOps 管道中的重要性。在图 8-3 中，请检查 Azure Artifacts 中的发布候选版本包。
+
+
+  ![../images/488730_1_En_8_Chapter/488730_1_En_8_Fig3_HTML.png](img/488730_1_En_8_Fig3_HTML.png)
+
+
+  **图 8-3** 发布候选版本的版本号会被标记在 NuGet 包以及其中的每个程序集上
+
+
+  由于正确的版本号现已嵌入到每个程序集中，你的代码便能访问它。无论你将其显示在屏幕底部，还是将其包含在诊断遥测或日志中，你都可以利用版本号来判断某个问题或错误是出现在旧版本还是当前版本。没有版本号，你将如同盲人摸象。不要试图使用日期时间戳来解读你正在处理的构建版本。请明确地将版本号推送到每个资产中。
+
+
+  不要试图使用日期时间戳来解读你正在处理的构建版本。请明确地将版本号推送到每个发布候选版本 NuGet 包中的每个程序集中。
+
+
+
+
+  ### 指定包的创建方式
+
+
+  为了完整说明包的创建流程，请回顾我们的构建脚本，该脚本应存放在 Git 仓库的顶层目录。请参考图 8-4。
+
+
+  ![../images/488730_1_En_8_Chapter/488730_1_En_8_Fig4_HTML.jpg](img/488730_1_En_8_Fig4_HTML.jpg)
+
+
+  图 8-4
+
+
+  我们的 PowerShell 构建脚本存放在 Git 仓库的顶层目录，文件名为 `build.ps1`。
+
+
+  在本地工作站上运行私有构建时，无需进行打包；但当此脚本作为 CI 构建的一部分运行时，打包是构建成功前的最后一步。该 PowerShell 函数负责将项目打包为
+  NuGet 包。
+
+
+  ```
+
+  Function Pack{
+
+  Write-Output "正在打包 NuGet 包"
+
+  exec{
+
+  & dotnet publish $uiProjectPath -nologo --no-restore --no-build
+
+  -v $verbosity --configuration $projectConfig
+
+  }
+
+  exec{
+
+  & .\tools\octopack\Octo.exe pack --id "$projectName.UI"
+
+  --version $version
+
+  --basePath $uiProjectPath\bin\$projectConfig\$framework\publish
+
+  --outFolder $build_dir --overwrite
+
+  }
+
+  exec{
+
+  & .\tools\octopack\Octo.exe pack --id "$projectName.Database"
+
+  --version $version --basePath $databaseProjectPath
+
+  --outFolder $build_dir --overwrite
+
+  }
+
+  exec{
+
+  & dotnet publish $jobProjectPath -nologo --no-restore --no-build
+
+  -v $verbosity --configuration $projectConfig
+
+  }
+
+  exec{
+
+  & .\tools\octopack\Octo.exe pack --id "$projectName.Job"
+
+  --version $version
+
+  --basePath $jobProjectPath\bin\$projectConfig\$framework\publish
+
+  --outFolder $build_dir --overwrite
+
+  }
+
+  exec{
+
+  & dotnet publish $acceptanceTestProjectPath -nologo --no-restore
+
+  --no-build
+
+  -v $verbosity --configuration $projectConfig
+
+  }
+
+  exec{
+
+  & .\tools\octopack\Octo.exe pack --id "$projectName.AcceptanceTests"
+
+  --version $version --basePath
+
+  $acceptanceTestProjectPath\bin\$projectConfig\$framework\publish
+
+  --outFolder $build_dir --overwrite
+
+  }
+
+  }
+
+  ```
+
+
+  由于我们有四个需要部署的组件，因此生成了四个 NuGet 包。请注意，我使用的是 `Octo.exe` 工具^((44))。其全称为 `OctoPack`，是
+  NuGet 的一个开源包装器，你可以在 GitHub 上找到其源代码。NuGet 最初是为库依赖项设计的包格式，后来才被应用于应用程序打包。你当然可以直接使用
+  `NuPack`，但 `OctoPack` 对 `NuPack` 进行了封装，并克服了一些默认约定和假设，这些约定和假设在打包应用程序组件进行部署时并不完全适用。
+
+
+  在构建脚本中加入上述 PowerShell 代码后，我们可以像图 8-5 所示那样配置 Azure Pipelines。
+
+
+  ![../images/488730_1_En_8_Chapter/488730_1_En_8_Fig5_HTML.jpg](img/488730_1_En_8_Fig5_HTML.jpg)
+
+
+  图 8-5
+
+
+  Azure Pipelines 调用存储在 Git 中的构建脚本，以尽量减少全局步骤配置
+
+
+  请注意，在 `build.ps1` 文件中调用了 `CIBuild` 函数。该函数如下所示：
+
+
+  ```
+
+  Function CIBuild{
+
+  Init
+
+  MigrateDatabaseRemote
+
+  Compile
+
+  UnitTests
+
+  IntegrationTest
+
+  Pack
+
+  }
+
+  ```
+
+
+  `Pack` 函数是最后被调用的。然后，在正确创建了 NuGet 包之后，我们的"NuGet 推送"构建步骤会将它们放入 Azure Artifacts 服务，从而让任何访问
+  NuGet 源的其他进程都可以使用这些包。请参考图 8-6。
+
+
+  ![../images/488730_1_En_8_Chapter/488730_1_En_8_Fig6_HTML.jpg](img/488730_1_En_8_Fig6_HTML.jpg)
+
+
+  图 8-6
+
+
+  我们针对候选发布版 1.0.594 的数据库组件包含升级架构所需的数据库迁移脚本
+
+
+  由于我们拥有数据库迁移工具和完整的脚本集，因此可以在任何选定的服务器上运行数据库迁移过程。此外，将辅助性的 `*.ps1` 文件包含在包中，将减少必须在 Azure
+  Pipelines 中显式配置的步骤。
+
+
+  尽管 YAML 将成为所有构建和发布的格式，但支持该功能的工具尚未就绪。预计在合适的时机转向基于 YAML 的配置。YAML 将使你能够将整个管道配置存储在 Git
+  仓库中。
+
+
+  ## 在部署配置中使用候选发布包
+
+
+  虽然我们将在下一章深入探讨部署，但了解构建或发布配置如何按需从 Azure Artifacts 检索 NuGet 包是很有用的，如图 8-7 所示。
+
+
+  ![../images/488730_1_En_8_Chapter/488730_1_En_8_Fig7_HTML.jpg](img/488730_1_En_8_Fig7_HTML.jpg)
+
+
+  图 8-7
+
+
+  回顾环境部署如何向 Azure Artifacts 请求获取包
+
+
+  请记住我们环境的顺序。对于 TDD 环境，你需要部署完整的应用程序，然后拉取并安装 `AcceptanceTests` 包，以便运行这些测试。`AcceptanceTests`
+  包仅存在于 TDD 环境中。如果你创建了其他需要在完全部署的环境上运行的测试套件，可以使用相同的模式：将其打包成一个包，存储在 Azure Artifacts
+  中，并在部署期间检索。
+
+
+  "下载包"步骤允许我们轻松地为任何候选发布版检索一组 NuGet 包，如图 8-8 所示。由于 NuGet 包本质上是带有清单的 `*.zip` 文件，因此此步骤会在用作代理的服务器（无论是托管代理还是你自己的私有代理）的目标目录中检索并解压
+  NuGet 包。你可以看到构建编号对管道有多重要。一切都与构建编号相关联。
+
+
+  ![../images/488730_1_En_8_Chapter/488730_1_En_8_Fig8_HTML.jpg](img/488730_1_En_8_Fig8_HTML.jpg)
+
+
+  图 8-8
+
+
+  TDD 环境发布/部署配置的一部分
+
+
+  ## 共享库如何处理？
+
+
+  如果你的 Visual Studio 解决方案中包含一个你想与其他团队或其他应用程序共享的类库，请像对待应用程序组件一样对待它。将其作为 CI 构建的一部分进行打包。将其推送到
+  Azure Artifacts。其他有权访问该 NuGet 源的开发者将能够像使用公共 NuGet 包一样拉取该库。当你有一个新的库构建版本时，该源将自动接收该库，作为新构建的结果。
+
+
+  ## 总结
+
+
+  在本章中，你学习了如何将应用程序打包为候选发布版，该版本由一组 NuGet 包组成。我们的经验法则是：
+
+
+  - 一次构建，多次部署。
+
+  - 将构建编号作为官方版本号贯穿所有环节。
+
+  - 使用 NuGet 作为包的格式。
+
+  - 在 Azure Artifacts 中归档候选发布版。
+
+  - 打包需要在部署环境中执行的测试套件。
+
+  - 通过 Azure Artifacts 打包和发布共享库。
+
+
+  '
+- "# 9. 部署发布版本\n\n也许你跳过了前面的章节，直接来到了本章。这没关系，但其他主题是有意放在本章之前的。的确，在我们将实际代码部署到某个环境之前，没有人能够使用它们。然而，部署管道正是所有先前技术得以发挥其剔除缺陷价值的地方，从而确保这些缺陷不会传递给我们的用户。在本章中，你将学习设计部署管道的模型、需要在其中配置的环境类型，以及在部署期间所需的活动类型。\n\
+  \n\n\n## 设计你的部署管道\n\n为了确定部署管道的合理结构，你需要决定配置多少个环境以及它们之间的差异。在深入探讨这个话题之前，我们先来思考一些指导这些决策的原则：\n\
+  \n- **构建一次，部署多次**\n\n  无论你有多少个环境，你都将部署同一个发布候选版本（该版本由一次持续集成构建生成），并且每个环境类型至少部署一次。一旦某个版本进入部署活动，**切勿**从源码重新构建或重新编译。如果任何地方出现问题，请视该发布候选版本为失效，修正问题，然后使用另一个不同版本的发布候选版本继续推进。\n\
+  \n- **切勿在生产环境中首次执行任何操作**\n\n  设计部署管道时，应确保部署中所需的每一项独特操作，在正式执行于生产环境之前，都至少在**一个**预生产环境中执行过。例如，如果你的生产环境运行在一个包含多台批处理作业服务器和一个大型\
+  \ SQL Server 集群的 Web 场上，那么在所有预生产环境中都采用单服务器配置就不够审慎。此外，在持续集成构建打包发布候选版本之后，不应再创建或修改任何最终要发往生产环境的文件。生产部署所需的一切内容，都应在持续集成构建结束时放入发布候选包中。如果发现缺少某些内容，请停止流水线，将缺失部分添加到代码库中，然后让\
+  \ CI 构建重新打包一个包含所有必要内容的发布候选版本。\n\n- **将管道能力左移**\n\n  在部署应用程序组件以及配置设置和数据时，应将逻辑推送到存储在应用程序\
+  \ Git 仓库中的脚本文件中。虽然 CI 构建配置和部署步骤允许运行存储在任意位置的脚本，但这样做会引入全局性和临时性的依赖。请确保尽可能多的命令、脚本和逻辑都来源于\
+  \ Git 仓库以及构成当前部署的发布候选版本的包。\n\n### 确定环境\n\n在我们的行业中，服务器环境有许多术语。每个人都有生产环境。此外，还会用到以下术语：\n\
+  \n- 本地环境\n- 沙盒环境\n- 开发环境\n- 集成环境\n- 测试环境\n- 用户环境\n- UAT\n- QA\n- QC\n- 验收环境\n- 预发环境\n\
+  \n虽然没有统一标准，但上云之前普遍公认的环境有：开发、测试、预发和生产。随着易于创建和修改的环境的出现，任何关于标准化环境名称和阶段的概念都已被削弱。我们将尝试避开这种混淆，转而讨论各种环境的目的。\n\
+  \n在 DevOps 环境中，团队部署的环境数量永远不会少于三个。请参见图 9-1 中的表格。\n\n![../images/488730_1_En_9_Chapter/488730_1_En_9_Fig1_HTML.jpg](img/488730_1_En_9_Fig1_HTML.jpg)\n\
+  \n图 9-1\n\nDevOps 管道中的三种不同类型的环境\n\n此表显示了在设计部署管道时所需的三种环境类型。你可以根据自己的需要为每种类型配置任意数量的环境，但每种类型至少有一个，且不能少于一个。每个人都理解生产环境，它服务于那些从使用你的软件中获取价值的人。生产环境之前的下一类环境用于各种类型的手动测试。我们称之为\
+  \ `UAT`，因为它更侧重于用户而非工程团队。最后，我们还有一类仅用于各类自动化验证的环境。为了消除与过去使用的其他环境名称的歧义，我们称之为 `TDD` 环境，即测试驱动开发（test-driven\
+  \ development）的简称。在 `TDD` 环境中，不允许任何人手动操作。如果有人试图使用此环境，他们会发现该环境正在以极快的速度被创建和销毁，以至于无法进行任何有价值的操作。\n\
+  \n让我们来看一些例子，了解在决定每种类型应选择多少个环境时可以参考的实践。\n\n#### 生产环境\n\n在生产环境方面，你可以选择为每个客户配置一个专用的生产环境，或者让所有客户共享一个生产环境。\n\
+  \n#### UAT 环境\n\n如果你的组织规模较小，可以只设置一个手动验证环境。或者，你也可以为不同的用户或利益相关者群体提供多个此类专用环境，以便他们可以根据自己的节奏来验收准备好发布的候选版本。你还可以决定为针对特别大型数据集的探索性测试再配置一个此类环境——用于验证即使数据库非常大，系统是否仍能提供流畅的用户体验。\n\
+  \n#### TDD 环境\n\n此类环境适用于完全自动化的构建与销毁。每一次成功的构建都应该触发一次对此类环境的部署。由于同一时间可能有许多功能分支在并行开发，你的\
+  \ CI 构建应配置为可并行化——即同时进行多个构建，每个活跃分支对应一个构建。并且，由于每次构建都会触发对此类环境的部署，因此你可以同时拥有多个此环境的实例。例如，如果你和一位同事同时将更改提交到各自的功能分支，那么你希望针对你的分支的构建、打包和部署到你的\
+  \ `TDD` 环境能快速完成，而无需等待同事。你可以通过将环境命名参数化（依据构建或分支）来实现这一点，并为你的构建创建一个专用的 `TDD` 环境实例。然后，执行验收测试（通过或失败），最后销毁该环境。\n\
+  \n\n\n### 将验证步骤分配给环境\n\n您可以自行决定在 DevOps 流水线中配置多少个实际环境。您的环境数量永远不会少于三个，但根据您选择的每种类型的数量，可能会更多。同样，由您来选择哪些环境串联、哪些环境并联。例如，如果两个利益相关者组各自需要一个专用的\
+  \ UAT（手动验证）环境，您可以决定让它们同时接收新的候选发布版本，并并行进行验证。在这个例子中，您需要配置两个环境（或者永久保留该环境），并同时部署到每个环境。从流程角度来看，您会等待每个组都完成对候选发布版本的验证后，再部署到生产环境。以下是一种思考方式，说明哪些类型的活动可能适合在每种环境类型中执行。\n\
+  \n![../images/488730_1_En_9_Chapter/488730_1_En_9_Fig2_HTML.jpg](img/488730_1_En_9_Fig2_HTML.jpg)\n\
+  \n图 9-2\n\n每种环境类型都为不同的部署和验证步骤而构建\n\n图 9-2 中的表格说明了适合每种环境类型的部署和验证步骤。当我们从自动化验证（TDD）转向手动验证（UAT），再转向生产环境时，我们执行的步骤会越来越少。环境递进的设计旨在尽可能预先加载更多验证检查，以便发现问题。“左移”^(⁴⁵)\
+  \ 是一个在 DevOps 社区日益流行的价值主张。左移思维的目的在于设计一个流程，使其能尽可能早地发现更多缺陷。随着流程的推进，软件产品会通过预防和消除方法变得更少缺陷。在前面的表格中，TDD\
+  \ 环境包含一系列活动，从从头创建环境，到从零构建数据库，再到运行完整的验收测试套件。UAT 环境则提供一些按需选项，用于重新创建环境或重新加载测试数据，但我们始终需要部署新版本的应用并迁移数据库。这一点再怎么强调也不为过。手动验证环境应该始终完全自动化地部署。这包括数据库、数据存储以及所有应用组件。这是为无人值守的生产部署进行的练习。我们不希望在生产环境中进行任何首次操作。我们也不希望生产部署过程中包含任何手动步骤。\n\
+  \n### 跨环境部署数据变更\n\n让我们面对现实吧。数据库在 DevOps 中面临着一些独特的挑战。应用组件是无状态的，可以轻易地销毁和重建。而存储组件必须将数据保存多年。当我们讨论“数据库”时，同样的思维和原则将适用于所有数据存储，无论是关系型数据库引擎、blob、表、json\
+  \ 集合，还是网络共享上的文件目录。这些数据必须通过许多次的应用组件部署得到保护和保存。数据的模式，或者说组织数据的结构，必须在保证数据库完整性的同时持续升级和修改。在本书的前面部分，我们详细介绍了数据库迁移工具的过程。在部署期间，您必须考虑不同环境类型的数据需求。为了深入探讨这个主题，让我们回顾一下在\
+  \ DevOps 环境中需要管理的不同类型的数据，如图 9-3 所示。\n\n![../images/488730_1_En_9_Chapter/488730_1_En_9_Fig3_HTML.jpg](img/488730_1_En_9_Fig3_HTML.jpg)\n\
+  \n图 9-3\n\n四种独特的数据类型各自以不同的方式进行管理\n\n在一个软件系统中，我们可以将所有数据及其相关问题细分为四种不同的类型。这些类型在我们的\
+  \ DevOps 流水线中以不同的方式管理。让我们来逐一回顾：\n\n*   **模式**\n\n模式，即数据的结构，由软件系统拥有，并且在所有环境中都应该完全相同。这包括\
+  \ SQL Server 存储过程、视图、索引、函数等。模式应该与应用程序代码一起进行版本控制并存储。\n\n*   **模式数据**\n\n这类数据在架构上是模式的一部分，并且应该在各个环境中保持一致。例如，标准列表就属于此类。这些列表可以填充应用程序中的下拉框。常见的称呼前缀（先生、女士等）就是一个很好的例子。这些数据在开发阶段定义。模式数据应随模式变更一起创建和部署，并连同应用程序代码一起存储在版本控制系统中。\n\
+  \n*   **配置数据**\n\n配置数据属于环境本身。它不应与应用程序代码一起存储，因为它在不同环境之间可能存在差异。其中一些数据可能具有敏感性，例如密码、令牌和凭证。部分配置数据可能存在于\
+  \ XML 或 JSON 配置文件中。其他配置数据可能存储在数据库表中。存储位置并不会改变数据的性质，也不会改变其随环境变化的事实。因此，它应该在部署应用程序和数据库时部署到该环境。自动部署流程应处理获取针对该环境的配置数据并正确部署的过程，无论是将字符串写入\
+  \ XML 文件，还是将记录插入 SQL Server 数据库表。\n\n*   **管理数据**\n\n管理数据由支持该环境的组织所拥有。一个常见的例子是顶级用户账户或客户头记录。在许多应用程序中，如果没有一个用户账户记录存在，软件就无法执行任何操作。至少，可能需要存在一个全局管理员记录来启用各项功能。管理数据可能因环境而异，但并非必须如此。由于它由支持环境的组织决定，可能两个环境间相同，而另一个环境不同。这类数据应该自动部署到环境中，并且不应与应用程序代码一起存储，因为它很可能包含凭证。\n\
+  \n*   **用户数据**\n\n用户数据属于创建该数据的用户。它在不同环境之间是不同的。这是您最熟悉的数据类型。随着用户使用系统，它会不断增长、不断变化。它应该跨部署得到保留。所有自动化数据库迁移流程和工具都旨在保护用户数据的完整性。\n\
+  \n在上图中，将处理数据的方式分为生产环境和预生产环境。我们两个预生产环境（TDD、UAT）中的用户数据并非最终用户或客户数据集。在 UAT 中，用户数据集是由利益相关者组构建或精心整理的（或者可能是从已清除敏感信息的生产备份转换而来）。该数据集可以根据需要从其来源重新加载。在我们的\
+  \ TDD 环境中，用户数据可能为空。因为每个自动化验收测试将负责设置运行测试所需的记录，所以可能完全不需要部署用户数据。这完全没问题。验收测试运行后，数据库将包含相当多的用户数据，因为执行的每个测试场景和应用程序事务都会创建用户数据。\n\
+  \n\n\n## 选择你的运行时架构\n\n对于任何包含多个逻辑组件的应用程序，都会有几种可行的运行时架构。在 4+1 架构中，物理层旨在描述应用程序在硬件上运行的结构。因此，如果我们已决定使用微软的硬件，在\
+  \ `Azure` 的某个特定区域运行，我们仍然需要决定并指定使用哪些 `Azure` 服务来运行应用程序的每个组件。请参考图 9-4 中的逻辑架构。\n\n\
+  ![../images/488730_1_En_9_Chapter/488730_1_En_9_Fig4_HTML.jpg](img/488730_1_En_9_Fig4_HTML.jpg)\n\
+  \n*图 9-4：我们应用程序的逻辑架构*\n\n从最高层面来看，我们的应用程序包含三个逻辑组件，以及一个验收测试套件，该套件必须进行某种部署，以便在 `TDD`\
+  \ 环境中针对应用程序执行。对于这个应用程序，我们在设计合适的运行环境时拥有大量选择，如图 9-5 所示。\n\n![../images/488730_1_En_9_Chapter/488730_1_En_9_Fig5_HTML.jpg](img/488730_1_En_9_Fig5_HTML.jpg)\n\
+  \n*图 9-5：每个应用程序都可以部署在一系列环境类型上*\n\n考虑一下这里的选择范围。我们可以选择任意数量的方案来部署应用程序。左侧的选项赋予我们更多的控制权，但也带来了更多的责任和维护工作。右侧的选项则限制了我们可控制的计算资源范围，但同时也减轻了我们的责任和维护负担。由于我们控制的计算环境更少，需要承担的维护工作也更少。随着选项向右移动，应用程序可用的\
+  \ API 和资源也越少。例如，如果你的 Web 应用程序使用自定义字体来渲染屏幕，它将与 `Azure App Services` 不兼容，因为后者无法在底层服务器上安装字体。但如果你的应用程序仅使用该环境中可用的\
+  \ API，那么这将是运行 Web 应用程序和离线作业最省心的方式。\n\n我们已经确定不会将物理服务器安装到自有数据中心的机柜中，但那种方案同样可以很好地运行我们的应用程序。我们可以与区域托管公司签约，让他们为我们配置一些虚拟服务器。同时，我们也可以在\
+  \ `Azure` 中配置一些虚拟机。我们很可能会配置几个 Web 服务器，一个或多个服务器来运行离线作业，然后还需要一个 `SQL Server` 集群用于数据库。在执行验收测试套件时，我们通常可以使用任何服务器作为其运行主机。\n\
+  \n如果我们不想管理服务器操作系统，可以在 `Azure` 中选择容器或 `PaaS`（平台即服务）。Windows 容器在不断成熟，但仍存在一些挑战。Linux\
+  \ 容器则更为成熟，如果你要针对 Linux 运行 `.NET Core` 应用程序，这是一个可行的选择。比容器更进一步的是 `PaaS` 服务，例如 `Azure\
+  \ App Services`。这些服务可以托管 Web 应用程序、离线作业以及容器镜像。如果 `Azure` 云具有人格化特征，`Azure App Services`\
+  \ 可能会说：“别问太多问题。只要把你的代码给我，我来帮你运行。” 行业无疑正在从该光谱的左侧转向右侧。你和你的团队能走多远、走多快，完全取决于你们自己以及你们当前正在运营的软件。针对本书，我们将部署到如图\
+  \ 9-6 所示的运行时架构。\n\n![../images/488730_1_En_9_Chapter/488730_1_En_9_Fig6_HTML.jpg](img/488730_1_En_9_Fig6_HTML.jpg)\n\
+  \n*图 9-6：已为我们的应用指定了物理架构*\n\n对于本书的示例应用程序，我们为 `ASP.NET` UI（一个 Web 应用程序）选择了 `Azure\
+  \ App Services`。该离线作业将作为 `Azure Function` 进行部署，并托管在 `App Services` 中。`SQL Server`\
+  \ 数据库将在 Azure 的 `SQL database` 服务中运行。验收测试将部署到 `Azure Pipelines` 提供的托管代理上，测试可以从此处执行。\n\
+  \n\n\n## 在 Azure Pipelines 中实施部署\n\n既然我们已经决定了应用程序的环境及物理（或运行时）架构，下一步就是扩展我们的持续集成构建管道，并在三个环境中配置部署。一旦配置正确，整体概览将如图\
+  \ 9-7 所示。\n\n![../images/488730_1_En_9_Chapter/488730_1_En_9_Fig7_HTML.jpg](img/488730_1_En_9_Fig7_HTML.jpg)\n\
+  \n图 9-7\n\n我们的发布配置包含三个环境，并由 CI 构建触发\n\n我们看到管道发布配置包含四个关键部分。让我们逐一了解：\n\n-   **构件**\n\
+  \n发布需要知道可以使用的构件有哪些。工具中提供了多个选项，但在此处你需要指定代表应用程序 CI 构建的构建配置。你将配置发布，使其在构建成功后自动开始。\n\n\
+  -   **TDD 阶段**\n\n发布可以包含多个按顺序、并行或两者结合的阶段。这是你将拥有的所有应用程序中最小、最短的管道。TDD 阶段对应的是完全自动化的\
+  \ TDD 环境，在这里运行自动化的全系统验收测试。\n\n-   **UAT 阶段**\n\nUAT 阶段代表将应用程序部署到 UAT 环境。\n\n-  \
+  \ **生产阶段**\n\n生产阶段代表将应用程序部署到生产环境。\n\n接下来，我们将逐步介绍需要配置的各个界面。\n\n![../images/488730_1_En_9_Chapter/488730_1_En_9_Fig8_HTML.jpg](img/488730_1_En_9_Fig8_HTML.jpg)\n\
+  \n图 9-8\n\n指定将触发发布的 CI 构建\n\n图 9-8 包含了将 CI 构建与自动触发的发布相连接所需的设置。使用“最新”默认版本，以便你的发布配置能与任何活跃分支的任何构建协同工作。这样，你可以维护单一的\
+  \ CI 构建配置和单一的发布配置。\n\n构建构件的属性页包含两个重要设置。第一个是启用每次有新构建可用时创建发布。第二个重要设置是构建分支筛选器。虽然这看起来像下拉菜单，但请将鼠标光标置于其中并输入星号（`*`）。这将确保来自所有分支的构建都能触发发布。你需要在管道部署到\
+  \ TDD 环境并运行验收测试时使用此功能。每个阶段/环境也包含分支筛选器，以便你可以排除基于分支的候选发布版本，使其不再沿着管道向下推进，如图 9-9 所示。\n\
+  \n![../images/488730_1_En_9_Chapter/488730_1_En_9_Fig9_HTML.jpg](img/488730_1_En_9_Fig9_HTML.jpg)\n\
+  \n图 9-9\n\n启用持续部署以自动触发发布\n\n对于 TDD 环境，保留所有设置的默认值，并确保此环境在发布后自动触发，如图 9-10 所示。这是你唯一需要的设置。Azure\
+  \ Pipelines 在多个位置设有筛选器和不同的逻辑点，因此除非你有理由更改，否则请保留默认设置。\n\n![../images/488730_1_En_9_Chapter/488730_1_En_9_Fig10_HTML.jpg](img/488730_1_En_9_Fig10_HTML.jpg)\n\
+  \n图 9-10\n\nTDD 环境的预部署条件\n\n当你配置 TDD 环境时，如图 9-11 所示，你将有三个部分，因为我们的应用程序包含三个打包的组件：网站、离线作业和\
+  \ SQL 数据库。这部分会检索所安装应用程序组件的 NuGet 包。它会正确提取并安装该组件，然后继续处理下一个组件。最后，你执行健康检查，调用相应的 URL\
+  \ 或 API，以便应用程序运行内置例程，检查所有组件是否已启动并处于在线状态。\n\n![../images/488730_1_En_9_Chapter/488730_1_En_9_Fig11_HTML.jpg](img/488730_1_En_9_Fig11_HTML.jpg)\n\
+  \n图 9-11\n\nTDD 环境部署过程\n\n每个阶段（可视为环境）都可以配置多个“作业”。第二个配置的作业完全是关于运行某种类型的自动化验证。我们的应用程序有一个全系统验收测试套件，它使用\
+  \ Selenium 驱动 Web 浏览器，如图 9-12 所示。测试在 NUnit 运行时内运行，并通过 VsTest 适配器执行。由于我们的测试被打包在 NuGet\
+  \ 包中，并带有与应用程序其余部分相同的版本号，我们使用相同的方法检索正确的测试套件以执行。测试运行后，无论通过还是失败，我们都会运行一个 Azure Resource\
+  \ Manager 部署，销毁在 DevOps 管道此阶段创建的包含 TDD 环境的资源组。最后一步非常重要，因为每天每个开发人员都会执行多次构建和发布周期。如果不删除已创建的\
+  \ Azure 资源，你将产生 Azure 费用；此外，你很可能会达到 Azure 订阅限制，这将导致部署失败并出现错误，需要花费时间来调试。\n\n![../images/488730_1_En_9_Chapter/488730_1_En_9_Fig12_HTML.jpg](img/488730_1_En_9_Fig12_HTML.jpg)\n\
+  \n图 9-12\n\nTDD 环境的第二个主要任务是运行验收测试\n\n### 使用 ARM 创建 TDD 环境\n\n本书附带的示例应用程序包含 ARM（Azure\
+  \ Resource Manager）模板，这些模板将创建适合部署的环境。TDD 环境不需要像生产环境那样进行规模扩展。因此，通常可以通过参数化所选资源的层级来配置一个缩减规模的环境，从而正常工作。例如，在我们的\
+  \ TDD 环境中，我们使用免费层创建一个 App Service 资源。我们可以反复这样做，运行验收测试，并验证新的候选发布版本是否继续正常运行。但我们需要在完成使用后注意销毁该环境。如果我们未能做到这一点，由于我们使用的是免费层，不会产生费用。但\
+  \ Azure 对任何时间点可激活的免费层资源数量有限制。这些限制不保证不变，且随时可能更改。不用说，如果你不断创建新环境而不销毁它们，无论限制水平如何，你都会遇到限制。然后你的管道将开始失败，错误消息可能也无法让你快速找到根本原因。最佳经验法则是自己清理。对于\
+  \ TDD 环境，这意味着在运行了适当的测试套件之后，在部署过程结束时销毁环境。\n\n虽然本章无法突出显示发布配置步骤中的每个设置，但本书的数字资源包含了构建和发布配置的完整导出。此外，你可以参考\
+  \ Azure DevOps Services 公共项目：[`https://dev.azure.com/clearmeasurelabs/Onion-DevOps-Architecture`](https://dev.azure.com/clearmeasurelabs/Onion-DevOps-Architecture)。\n\
+  \n\n\n### 部署应用程序组件\n\n在继续之前，让我们详细了解一下从 Azure Artifacts 中检索应用程序组件并部署它的过程。在本节中，我们将选择大多数应用程序中最复杂的组件，即\
+  \ SQL 数据库。为了部署该数据库，我们需要拥有所有必需的资源，并且需要在 TDD 环境中创建数据库本身。\n\n![../images/488730_1_En_9_Chapter/488730_1_En_9_Fig13_HTML.jpg](img/488730_1_En_9_Fig13_HTML.jpg)\n\
+  \n**图 9-13**\n\n构成 SQL 数据库配置和部署的四个步骤\n\n图 9-13 中的四个步骤负责按需配置 SQL 数据库和创建架构。以下是完整的\
+  \ YAML 列表。\n\n在撰写本文时，YAML 配置可用于构建，但不适用于发布配置。\n\n```\nsteps:\n- task: DownloadPackage@0\n\
+  displayName: '获取数据库包'\ninputs:\nfeed: ''\ndefinition: ''\nversion: '$(Build.BuildNumber)'\n\
+  downloadPath: '$(System.ArtifactsDirectory)/packages\n/Database-$(Build.BuildNumber)'\n\
+  variables:\nResourceGroupName:\n'$(System.TeamProject)-$(Release.EnvironmentName)-$(Release.ReleaseId)'\n\
+  DatabaseUser: 'dbuser'\nDatabaseName:\n'db-$(Release.EnvironmentName)-$(Build.BuildNumber)-$(Release.ReleaseId)'\n\
+  DatabaseEdition: 'Basic'\nDatabasePerformanceLevel: 'Basic'\n- task: AzureResourceGroupDeployment@2\n\
+  displayName: '在 $(ResourceGroupName) 上创建测试数据库'\ninputs:\nazureSubscription: ''\n\
+  resourceGroupName: '$(ResourceGroupName)'\nlocation: '美国中南部'\ncsmFile: '$(System.ArtifactsDirectory)/packages\n\
+  /Database-$(Build.BuildNumber)/DatabaseARM.json'\noverrideParameters: '-databaseLogin\
+  \ $(DatabaseUser)\n-databaseLoginPassword $(DatabasePassword) -skuCapacity 1\n-databaseName\
+  \ $(DatabaseName) -collation SQL_Latin1_General_CP1_CI_AS\n-edition $(DatabaseEdition)\
+  \ -maxSizeBytes 1073741824\n-requestedServiceObjectiveName $(DatabasePerformanceLevel)'\n\
+  variables:\nResourceGroupName:\n'$(System.TeamProject)-$(Release.EnvironmentName)-$(Release.ReleaseId)'\n\
+  - task: AzurePowerShell@3\ndisplayName: '捕获已创建数据库的变量'\ninputs:\nazureSubscription:\
+  \ ''\nScriptType: InlineScript\nInline: |\n$azureRmResourceGroupDeployment = Get-AzureRmResourceGroupDeployment\n\
+  -ResourceGroupName \"$(ResourceGroupName)\" | Sort-Object Timestamp\n-Descending\
+  \ | Select-Object -First 1\n$azureRmResourceGroupDeployment.Outputs.GetEnumerator()\
+  \ | ForEach-Object {\n$variableName = $_.key\n$variableValue = $_.value.Value\n\
+  Write-Host\n\"##vso[task.setvariable variable=$variableName;]$variableValue\"\n\
+  Write-Host \"$variableName $variableValue\"\n}\nazurePowerShellVersion: LatestVersion\n\
+  - powershell: |\n$env:DatabasePassword=\"$(DatabasePassword)\"\n& $(System.ArtifactsDirectory)\\\
+  packages\n\\Database-$(Build.BuildNumber)\\UpdateAzureSQL.ps1\nworkingDirectory:\
+  \ '$(System.ArtifactsDirectory)\\packages\n\\Database-$(Build.BuildNumber)'\ndisplayName:\
+  \ '创建数据库架构'\n```\n\n![../images/488730_1_En_9_Chapter/488730_1_En_9_Fig14_HTML.jpg](img/488730_1_En_9_Fig14_HTML.jpg)\n\
+  \n**图 9-14**\n\n下载包步骤的配置\n\n如果你不常用上述 YAML 配置，它可能看起来相当难以理解。图 9-14 展示了“下载包”任务的自定义属性。此任务从\
+  \ Azure Artifacts 下载指定的 NuGet 包，并将内容解压到指定的目标目录。请记住，我们会同时在多个分支上进行多次发布，因此我们希望将任何创建环境的操作参数化，以避免意外创建任何全局依赖项。为了获取我们想要的候选版本的\
+  \ NuGet 包，我们需指定包的完整名称：`OnionDevOpsArchitecture.Database`。然后，我们必须指定要检索的版本。在此上下文中，我们可以使用当前的\
+  \ `$(Build.BuildNumber)`，因此我们指定它。\n\n因为我们已将 CI 构建配置为工件依赖项，所以我们可以在发布配置中使用该构建的变量。我们将在整个管道中使用的变量是\
+  \ `$(Build.BuildNumber)`。一切都依赖于构建编号。\n\n如果你喜欢时刻精确了解后台发生的一切，你可能希望将 Azure Pipelines\
+  \ 代理安装到自己的工作站上，以便可以密切观察所使用的目录以及文件的放置位置。由于历史原因，大多数人的代理将以文件名 `vsts-agent-win-x64-#-#.#.zip`\
+  \ 下载，其中 `#` 是最新版本号。如果你在进行实验，可以根据需要随意安装任意数量的正在运行的代理实例。为此，请务必将 zip 文件解压并运行到不同的位置。\n\
+  \n我们数据库部署的下一步是在 TDD 环境中创建 Azure SQL 数据库，如图 9-15 所示。在顶部，你会注意到 `$(ResourceGroupName)`。我们还没有介绍变量，但这个变量被设置为以下值：\n\
+  \n```\n$(System.TeamProject)-$(Release.EnvironmentName)-$(Release.ReleaseId)\n```\n\
+  \n![../images/488730_1_En_9_Chapter/488730_1_En_9_Fig15_HTML.jpg](img/488730_1_En_9_Fig15_HTML.jpg)\n\
+  \n**图 9-15**\n\n在 Azure 中使用 ARM 模板创建 SQL 数据库\n\n我们不想对这些内容进行硬编码。由于功能分支利用环境创建和验收测试执行，因此可能会同时配置许多\
+  \ TDD 环境。我们利用足够多的其他变量来构造一个保证唯一的资源组名称。我们在 TDD 环境中为此版本化部署创建的每个 Azure 资源都将放在此资源组中。完成后，我们销毁该资源组，并且可以确信我们已经进行了适当的清理。请注意，我们在此变量中嵌入了三条信息：\n\
+  \n- 团队项目名称（按照惯例，我们绝不在团队项目名称中加空格）\n- 环境名称\n- 发布 ID（我们不使用 `BuildNumber`，因为资源组名称不能包含点号）\n\
+  \n\n\n当我们指定其他属性时，由于篇幅限制未能展示基本的 Azure 设置，但您需要指定已通过身份验证的 Azure 订阅以及目标区域。随后，您将指定 ARM\
+  \ 模板文件的路径。该文件由 `OnionDevOpsArchitecture.Database` NuGet 包提取，因此您可以直接使用。此 ARM 模板存储在\
+  \ Git 仓库中，并由“Database”Visual Studio 项目拥有。您可以通过下载本书附带的代码来查看完整文件详情。此 ARM 模板中的部分变量已作为参数外部化，以便部署过程可以控制这些设置。您可以看到“Override\
+  \ template parameters”（覆盖模板参数）文本区域。我们正在指定其中一些设置，以使 ARM 模板通用且可重用于其他需要 Azure SQL 数据库的应用程序。通过这些变量，我们可以控制数据库的版本、大小等。\n\
+  \n下一步是捕获创建数据库模式所需的变量，如图 9-16 所示。我们刚刚创建了一个新的 Azure SQL 数据库，但尚不知道如何访问它。必须创建一个新的 SQL\
+  \ Server 数据库来容纳这些数据库，而这些数据库始终具有唯一的主机名。在执行 ARM 部署期间，我们会遍历资源组部署的输出，并将其捕获为可在后续部署步骤中使用的变量。在本例中，我们将捕获一个名为\
+  \ `resourceGroupUniqueString` 的输出。因此，我们现在获得了可用于执行模式迁移工具的服务器名称。我们使用以下值构造变量 `$(DatabaseServer)`：\n\
+  \n```\ndatabaseserver$(resourceGroupUniqueString).database.windows.net\n```\n\n\
+  ![../images/488730_1_En_9_Chapter/488730_1_En_9_Fig16_HTML.jpg](img/488730_1_En_9_Fig16_HTML.jpg)\n\
+  \n**图 9-16** 在创建 SQL 数据库后捕获输出变量\n\nAzure SQL 对数据库服务器的主机名使用此模式。捕获此变量后，我们就可以继续访问新创建的数据库服务器。\n\
+  \n![../images/488730_1_En_9_Chapter/488730_1_En_9_Fig17_HTML.jpg](img/488730_1_En_9_Fig17_HTML.jpg)\n\
+  \n**图 9-17** 在 TDD 环境中创建完整数据库模式的数据库部署步骤\n\n此 PowerShell 任务是“左移”的另一个示例，我们将需要执行的逻辑推送到\
+  \ Visual Studio 解决方案中。为了运行它，我们需要提供存储在 `$(DatabasePassword)` 变量中的敏感凭据。标记为“secret”的变量不会自动成为环境变量。我们的\
+  \ PowerShell 代码片段显式地将其作为环境变量提供给当前进程。其他明文变量会自动作为环境变量提供。`UpdateAzureSQL.ps1` 文件是代码的一部分，来自随发布候选版本存储在\
+  \ Azure Artifacts 中的数据库 NuGet 包。此 `.ps1` 文件的内容如下：\n\n```\n#\n### UpdateAzureSQL.ps1\n\
+  #\n$DatabaseServer = $env:DatabaseServer\n$DatabaseName = $env:DatabaseName\n$DatabaseAction\
+  \ = $env:DatabaseAction\n$DatabaseUser = $env:DatabaseUser\n$DatabasePassword =\
+  \ $env:DatabasePassword\nWrite-Host \"Executing & .\\scripts\\AliaSQL.exe $DatabaseAction\
+  \ $databaseServer\n$databaseName .\\scripts $databaseUser $databasePassword\"\n\
+  & .\\scripts\\AliaSQL.exe $DatabaseAction $DatabaseServer $DatabaseName\n.\\scripts\
+  \ $DatabaseUser $DatabasePassword\n```\n\n这个 PowerShell 脚本非常简单。我们传入位置和凭据以访问 SQL\
+  \ Server，并创建或更新特定的数据库名称。我们的数据库迁移工具 `AliaSQL`^( 47) 访问存储在`.\\scripts\\`文件夹中的脚本，并按顺序执行它们以构建数据库模式。\n\
+  \n在撰写本文时，存在多种自动化数据库迁移工具。最好的商业工具是 Redgate 的 SQL Change Automation (SCA)。其他免费的 OSS\
+  \ 选项包括 `DbUp` 和 `Roundhouse`。\n\n另一个对于运行包含在发布候选版本 NuGet 包中的 PowerShell 脚本非常重要的设置是工作目录。如图\
+  \ 9-17 所示，我们将工作目录设置为 NuGet 包被解压到的目录。通过这样做，PowerShell 脚本的编写和维护都得以简化。一个正常的假设是脚本会使用相对于其所在路径的路径。通过这样做，我们的脚本可以在所有可能执行的位置和环境中正常工作。执行此命令后，我们的\
+  \ TDD 环境现在拥有一个完整的 SQL Server 数据库，其中包含了完整的模式和模式数据。我们拥有了完整的连接字符串，可以立即使用。其他应用程序组件遵循相同的模式：\n\
+  \n*   检索 NuGet 包\n*   将 NuGet 包解压到工作目录\n*   注入任何配置变量\n*   配置服务器/云环境\n*   安装应用程序组件\n\
+  *   启动应用程序组件\n\n现在您已经了解了安装应用程序的模式，接下来让我们转向 TDD 环境中的自动验证。\n\n\n\n### 使用发布配置运行测试套件\n\
+  \n现在我们的应用程序已部署，TDD 环境的优势在于能够自动执行验收测试。本书提供的示例应用程序包含若干简单的验收测试，用于验证我们能够添加新的费用报告并在屏幕上列出它们。我们使用\
+  \ `NUnit` 测试框架，并通过 Chrome 浏览器调用 Selenium 的 Web 驱动程序。以下是测试代码的清单：\n\n```\nusing System;\n\
+  using System.IO;\nusing System.Reflection;\nusing ClearMeasure.OnionDevOpsArchitecture.Core.Model;\n\
+  using ClearMeasure.OnionDevOpsArchitecture.IntegrationTests;\nusing NUnit.Framework;\n\
+  using OpenQA.Selenium;\nusing OpenQA.Selenium.Chrome;\nusing Shouldly;\nnamespace\
+  \ ClearMeasure.OnionDevOpsArchitecture.AcceptanceTests\n{\npublic class GetAllExpenseReportsTester\n\
+  {\nprivate string _appUrl;\nprivate IWebDriver _driver;\n[OneTimeSetUp]\npublic\
+  \ void Setup()\n{\n_appUrl = new DataConfigurationStub().GetValue(\"AppUrl\",\n\
+  Assembly.GetExecutingAssembly());\n_driver = new ChromeDriver(\".\");\nnew ZDataLoader().LoadLocalData();\n\
+  }\n[OneTimeTearDown]\npublic void Teardown()\n{\n_driver.Close();\n_driver.Quit();\n\
+  _driver.Dispose();\n}\n[TestCase(\"000001\",\nTestName = \"Should add new expense\
+  \ report numbered '000001'\")]\n[TestCase(\"000010\",\nTestName = \"Should add new\
+  \ expense report numbered '000010'\")]\n[TestCase(\"000100\",\nTestName = \"Should\
+  \ add new expense report numbered '000100'\")]\n[TestCase(\"001000\",\nTestName\
+  \ = \"Should add new expense report numbered '001000'\")]\n[TestCase(\"010000\"\
+  ,\nTestName = \"Should add new expense report numbered '010000'\")]\n[TestCase(\"\
+  100000\",\nTestName = \"Should add new expense report numbered '100000'\")]\npublic\
+  \ void ShouldBeAbleToAddNewExpenseReport(string expenseReportNumber)\n{\nvoid ClickLink(string\
+  \ linkText)\n{\n_driver.FindElement(By.LinkText(linkText)).Click();\n}\nvoid TypeText(string\
+  \ elementName, string text)\n{\nvar numberTextBox = _driver.FindElement(By.Name(elementName));\n\
+  numberTextBox.SendKeys(text);\n}\nConsole.WriteLine($\"Navigating to {_appUrl}\"\
+  );\n_driver.Navigate().GoToUrl(_appUrl + \"/\");\n_driver.Manage().Window.Maximize();\n\
+  TakeScreenshot($\"{expenseReportNumber}-Step1Arrange\");\nClickLink(\"Add New\"\
+  );\nTypeText(nameof(ExpenseReport.Number), expenseReportNumber);\nTypeText(nameof(ExpenseReport.Title),\
+  \ \"some title\");\nTypeText(nameof(ExpenseReport.Description), \"some desc\");\n\
+  TakeScreenshot($\"{expenseReportNumber}-Step2Act\");\n_driver.FindElement(By.TagName(\"\
+  form\")).Submit();\nTakeScreenshot($\"{expenseReportNumber}-Step3Assert\");\nvar\
+  \ numberCells = _driver.FindElements(\nBy.CssSelector(\n$\"td[data-expensereport-property=\\\
+  \"{nameof(ExpenseReport.Number)}\\\"]\n[data-value=\\\"{expenseReportNumber}\\\"\
+  ]\"));\nnumberCells.Count.ShouldBeGreaterThan(0);\nnumberCells[0].Text.ShouldBe(expenseReportNumber);\n\
+  }\nprivate void TakeScreenshot(string fileName)\n{\nvar chromeDriver = ((ChromeDriver)\
+  \ _driver);\nchromeDriver.GetScreenshot().SaveAsFile($\"{fileName}.png\");\nTestContext.AddTestAttachment($\"\
+  {fileName}.png\");\n}\n}\n}\n```\n\n我们使用 `DataConfigurationStub()` 来清空 TDD 环境中的数据库，并预加载少量记录。我们通过同一个\
+  \ `NUnit` 测试运行六个测试用例。此测试的执行步骤如下：\n\n1. 导航至主页。\n2. 找到并点击“添加新项目”链接。\n3. 找到“编号”文本框并输入一个值。\n\
+  4. 找到“标题”文本框并输入一个值。\n5. 找到“描述”文本框并输入一个值。\n6. 提交表单。\n7. 找到表格中的行及“编号”列。\n8. 确保“编号”的值与预期一致。\n\
+  \n该测试遵循“安排、执行、断言”^（48）的约定，这是测试驱动开发的基本原则。测试执行时，它会在服务器上打开本地的 Chrome 浏览器并执行这些步骤。接下来，我们看看如何在\
+  \ Azure Pipelines 中进行配置。\n\n![../images/488730_1_En_9_Chapter/488730_1_En_9_Fig18_HTML.jpg](img/488730_1_En_9_Fig18_HTML.jpg)\n\
+  \n**图 9-18**\n\n\n\n### 全系统验收测试\n\n全系统验收测试的运行方式与任何其他 NUnit/XUnit 测试套件相同。\n\n一旦我们下载了包含验收测试套件的\
+  \ NuGet 包，请执行以下几个关键步骤：\n\n1.  我们将包解压到 Azure DevOps 代理服务器上的工作路径中。\n2.  将 `ConnectionString`\
+  \ 和 `AppUrl` 配置设置写入测试套件的配置文件中。^(⁴⁹)\n3.  对包含测试的 `*AcceptanceTests.dll` 程序集运行 `VSTest`\
+  \ 任务。\n4.  没有第四步——因为我们使用了 `VSTest`，测试输出会被 Azure DevOps 自动捕获为一次测试运行。\n\n在继续之前，让我们检查一下验收测试的\
+  \ NuGet 包，如图 9-19 所示。\n\n![../images/488730_1_En_9_Chapter/488730_1_En_9_Fig19_HTML.jpg](img/488730_1_En_9_Fig19_HTML.jpg)\n\
+  \n**图 9-19**\n\n验收测试包包含 Selenium 驱动程序以及测试程序集。\n\n请注意，`chromedriver.exe` 包含在包中，以及测试程序集和与之配套的配置文件。还有更多的依赖程序集未在截图中展示，但测试运行所需的一切都已包含在内。除了\
+  \ NUnit 测试代码和 `VSTest` Azure Pipelines 任务之外，我们还集成了 Azure Test Plans 的一些内置功能。请在前面的代码中注意这一行：\n\
+  \n```\nTestContext.AddTestAttachment($\"{fileName}.png\");\n```\n\nAzure Test Plans\
+  \ 会跟踪所有测试运行、测试及其结果。每次运行的测试都可以存档任意文件附件。在通过浏览器 UI 运行的全系统验收测试中，最有用的附件之一就是测试运行时每个屏幕的截图。我们的\
+  \ C# 测试场景通过调用 `ChromeDriver` 来截取屏幕截图，然后保存文件并将其附加到 `TestContext`。当 `VSTest` 运行这些测试时，它会收集所有信息并将其存档在\
+  \ Azure Test Plans 中。让我们一步步来看。首先，我们可以看到 CI 构建的结果。\n\n在图 9-20 所示的构建摘要页面上，我们可以看到构建成功，并且部署到\
+  \ TDD 和 UAT 环境也成功了。我们还可以看到部署到 Prod 环境的操作已准备就绪并正在等待（但未经手动批准不会继续）。\n\n![../images/488730_1_En_9_Chapter/488730_1_En_9_Fig20_HTML.jpg](img/488730_1_En_9_Fig20_HTML.jpg)\n\
+  \n**图 9-20**\n\n构建摘要页面显示此构建已部署到多个环境。\n\n当我们从构建页面点击进入 TDD 部署时，如图 9-21 所示，我们可以看到有关发布的信息，并深入查看每个环境的详细信息。\n\
+  \n![../images/488730_1_En_9_Chapter/488730_1_En_9_Fig21_HTML.jpg](img/488730_1_En_9_Fig21_HTML.jpg)\n\
+  \n**图 9-21**\n\nTDD 发布视图显示了 TDD 部署的顶层详细信息。\n\n除了查看部署日志（这在调试部署直至其正常工作至关重要）之外，`Tests`\
+  \ 选项卡是您进入验收测试世界的入口，如图 9-22 所示。在我们的示例中，有六个测试。在关键业务应用程序中，您可能有上百个测试。一个好的经验法则是问问自己，每个屏幕上的每个文本框和每个按钮是否都被您的验收测试覆盖到了。您不希望存在基本的功能缺口。您不需要查找每一个边界情况，但确实需要基本的覆盖。接下来，让我们选择并点击列表中的最后一个测试：“Should\
+  \ add new expense report numbered '100000'”。\n\n![../images/488730_1_En_9_Chapter/488730_1_En_9_Fig23_HTML.jpg](img/488730_1_En_9_Fig23_HTML.jpg)\n\
+  \n**图 9-23**\n\n选择一个测试会显示有关该测试及其运行的更多信息。\n\n![../images/488730_1_En_9_Chapter/488730_1_En_9_Fig22_HTML.jpg](img/488730_1_En_9_Fig22_HTML.jpg)\n\
+  \n**图 9-22**\n\n`Tests` 选项卡让我们可以访问已运行的验收测试。\n\n虽然您可以将工作项与测试关联并查看其历史记录，但大多数时候您只需要运行测试并知道它们通过了。价值体现在当新的提交导致测试失败时，您必须找出原因。这就是附件的用武之地。因为我们是在\
+  \ Selenium 测试运行时截取屏幕截图，所以如果出现问题，我们可以参考这些截图。您可以在图 9-23 中看到，我们可以预览运行测试断言时屏幕的样子。让我们更仔细地看看那张截图。\n\
+  \n有了这个功能，如果测试失败，我们可以看到屏幕上发生了什么变化，如图 9-24 所示。由于您是通过 CSS 选择器或名称来定位元素，您可以选择将完整的 HTML\
+  \ 页面源码作为附件存储。这完全取决于您。\n\n![../images/488730_1_En_9_Chapter/488730_1_En_9_Fig24_HTML.jpg](img/488730_1_En_9_Fig24_HTML.jpg)\n\
+  \n**图 9-24**\n\n展开附件视图会显示完整预览，并能够链接工作项以记录 Bug。\n\n使用 Selenium 和 `ChromeDriver`，您可以在验收测试运行时捕获页面的屏幕截图。窗口内的所有内容都将被捕获并作为附件存储到测试运行中。\n\
+  \n虽然 Azure Test Plans 不在本书的讨论范围内，但测试运行本身的数据为 Azure Test Plans 产品内的仪表板和分析功能提供了支持。随着您积累更多的测试，您可能会开始提出以下问题：\n\
+  \n*   为什么某些类型的测试似乎比其他测试更脆弱？\n*   为什么某些测试比其他测试慢？\n*   为什么某些测试被移除了？\n*   为什么我们的测试与代码的比例会随时间变化？\n\
+  \n没有这些指标，您将无法考虑这些问题。\n\n![../images/488730_1_En_9_Chapter/488730_1_En_9_Fig25_HTML.jpg](img/488730_1_En_9_Fig25_HTML.jpg)\n\
+  \n**图 9-25**\n\n当一切正常运行时，完整的流水线看起来是这样的。\n\n一旦您的 TDD 环境被创建、配置、部署和测试，流水线中的其他部署也将相继完成。您可以根据需要创建和部署任意数量的环境，这取决于需要参与软件验证和测试的人员。您将在\
+  \ TDD 环境上看到烧杯图标旁边显示 100%。这表示测试套件已运行且所有测试通过。如果有任何测试被忽略，它将显示低于 100%。\n\n\n\n### `UAT`\
+  \ 与生产环境的差异\n\n虽然 `TDD` 环境的部署流程应与 `UAT` 和生产环境保持一致，但为了维护基于主干开发的所有分支能力，你会遇到一些关键差异。首先，`UAT`\
+  \ 状态的部署需要配置为忽略由功能分支生成的候选发布版本，如图 9-26 所示。\n\n![../images/488730_1_En_9_Chapter/488730_1_En_9_Fig26_HTML.jpg](img/488730_1_En_9_Fig26_HTML.jpg)\n\
+  \n图 9-26\n\n`UAT` 环境应仅部署由主分支生成的候选发布版本\n\n每个环境都依赖于特定构建生成的候选发布版本。你可以通过添加筛选器来控制触发部署的方式。在本例中，我们希望当\
+  \ `TDD` 阶段成功时自动部署 `UAT` 环境，但前提是候选发布版本来自主分支。通常情况下，开发团队之外的利益相关者希望获得完全集成且非常稳定的候选发布版本。如果适合部署某些功能分支的候选发布版本，你也可以自行决定修改此配置。`UAT`\
+  \ 阶段的其他差异并非流程差异，而是变量差异。\n\n![../images/488730_1_En_9_Chapter/488730_1_En_9_Fig27_HTML.jpg](img/488730_1_En_9_Fig27_HTML.jpg)\n\
+  \n图 9-27\n\n变量可以在不同阶段有所不同，也可以在整个发布过程中保持一致\n\n图 9-27 展示了沿我们的 DevOps 管道部署和测试应用程序所用变量的一部分。大部分变量在每个阶段往往相同，因为可以使用环境名称来构造变量值。例如，请注意\
+  \ `DatabaseName` 变量。无论有多少个环境或同时有多少个功能分支处于活动状态，我们都会生成唯一的数据库名称以防止冲突。环境名称甚至分支名称都嵌入在\
+  \ `DatabaseName` 中，以便我们可以根据需要配置任意数量的环境。`DatabaseAction` 则有所不同。`DatabaseAction` 变量在整个发布过程中没有默认值。相反，我们指定不同的值，以便我们的流程能够使用正确的命令行参数运行数据库架构迁移工具。在\
+  \ `TDD` 环境中，我们希望从头开始构建一个全新的数据库。这证明了我们并不依赖环境中的任何东西来获得一个能够通过验收测试的数据库。在 `UAT` 环境中，我们不会重建数据库。相反，我们会保留数据库和数据，并仅运行该环境中尚未执行过的\
+  \ `*.sql` 文件来更新它。这由“更新”值表示。当此操作完全成功时，我们就有很高的信心，当在生产环境中执行相同流程时，数据将被保留，架构也将得到正确更新。接下来，检查生产部署阶段的不同配置。\n\
+  \n由于你将要创建许多发布版本，因此需要的变量值能够承受 DevOps 重复性的本质。\n\n![../images/488730_1_En_9_Chapter/488730_1_En_9_Fig28_HTML.jpg](img/488730_1_En_9_Fig28_HTML.jpg)\n\
+  \n图 9-28\n\n生产配置指定了审批人\n\n发布阶段的审批人可以是一个人、多个人或一个组。你有多种选择。此外，你可以启用“ Gates ”功能，该功能允许构建一些业务逻辑来确定部署是否应继续进行。这些配置选项的组合提供了一种稳健的方法，用于限制自动或手动（需经审批）部署到生产环境的能力。一旦获得批准并满足任何门控或筛选条件，部署阶段就会进入队列。请参考图\
+  \ 9-29。\n\n![../images/488730_1_En_9_Chapter/488730_1_En_9_Fig29_HTML.jpg](img/488730_1_En_9_Fig29_HTML.jpg)\n\
+  \n图 9-29\n\n一旦获得手动批准，生产阶段将把部署加入队列\n\n如果之前的发布版本已被放入审批队列，新的发布版本将等待其完成。如果您意外看到上述屏幕，请查找尚未获得批准的先前发布版本。很可能其他一些发布版本正在为此发布阶段排队。\n\
+  \n批准生产部署后，您将看到屏幕上的进度自动更新，如图 9-30 所示。您可以观察其执行过程，也可以关闭窗口稍后返回。因为您已经调用了内置的应用程序健康检查，如果部署报告成功，您就会知道应用程序的所有部分及其依赖项都已部署，并且一切都在线且正常运行。\n\
+  \n![../images/488730_1_En_9_Chapter/488730_1_En_9_Fig30_HTML.jpg](img/488730_1_En_9_Fig30_HTML.jpg)\n\
+  \n图 9-30\n\n您可以在部署执行时查看其进度\n\n## 总结\n\n在本章中，您学习了如何设计部署管道，并体验了执行经过适当配置的发布配置的过程。确定正确数量和类型的环境至关重要。您还为每个环境分配了验证步骤，包括内置的应用程序健康检查。您了解了随部署一起部署或配置的不同类型的数据，并回顾了在\
+  \ Azure PaaS 服务或其他服务中运行代码时可用的不同选项。最后，您看到了发布配置中的各个接触点，包括变量对部署步骤执行的影响。并且您学习了如何将全系统验收测试套件集成到您的\
+  \ `TDD` 环境中，无论是针对来自功能分支还是主分支的发布。接下来，我们将探讨如何正确地操作、监控和支持我们的应用程序，使其在生产环境中运行并为客户所用。\n\
+  \n"
+- "# 10. 操作和监控发布\n\n一旦我们的软件变更部署到生产环境中并开始运行，我们才刚刚开始。回想一下本书开头介绍的 DevOps 模型，如图 10-1 所示。我们必须制定一个运维策略。然后，我们必须始终如一地执行该策略，并进行衡量以确保一切符合预期。我们的外部\
+  \ DevOps 周期将学习作为反馈，反馈到未来的变更规划中。通过在实际客户使用的情况下操作软件，我们可以\n\n![../images/488730_1_En_10_Chapter/488730_1_En_10_Fig1_HTML.jpg](img/488730_1_En_10_Fig1_HTML.jpg)\n\
+  \n图 10-1\n\n洋葱 DevOps 架构为完整的 DevOps 环境提供了模型\n\n1. 验证我们的客户能够实现他们的目标\n\n2. 了解下一步的最佳变更是什么\n\
+  \n在洋葱模型的外部循环中，发布阶段刚过整个循环的中点。在向客户发布软件后，我们必须良好地操作它，了解其运行状况，然后将这些学习成果反馈到未来的计划中。本章将涵盖在\
+  \ Azure 中操作我们的 .NET 软件的基础知识。\n\n\n\n## 原则\n\n在围绕质量和测试的讨论中，软件系统的一个理想特性被称为**可测试性**。软件架构师和工程师可以讨论系统及其组件的设计，并评估该设计的可测试性。在\
+  \ Azure 或任何其他环境中运行软件系统时，系统的另一个理想特性是**可观测性**。以下是相关原则：\n\n- **随时了解软件正在做什么**\n\n  仅仅知道服务器正在运行或网站是在线的，这远远不够。如果系统的任何功能无法按需运行，那么客户就遇到了故障。我们应该从客户及其目标的角度来思考。如果客户无法完成工作，那么即使我们系统在技术层面仍处于运行状态，对客户而言也是故障。从这个视角出发，我们可以问自己：“我们需要知道什么，才能确信我们的客户一切正常？”\n\
+  \n- **倾听系统在说什么**\n\n  通过各种类型的遥测数据，你可以让软件系统“发声”，它也在讲述着自己的需求。去倾听系统正在请求什么。DevOps 诊断领域的远见者\
+  \ Eric Hexter 在向 Azure DevOps 用户组做演讲时提到^(⁵⁰)，通过遥测数据，系统可以请求非功能性特性或维护需求。通过检查日志和指标，我们可以发现系统需要完成的工作。这些工作可能不会出现在常规的产品待办列表里。\n\
+  \n许多团队会讨论日志记录应达到的级别，这应成为软件的一部分。此外，许多团队已经部署了某种类型的警报机制。如果客户发来故障工单或问题报告，这便是一个信号，表明系统的**可观测性**成熟度不足。请将此领域的工作视为一份保险单。要在这一领域取得成功，确实需要投入精力、时间以及一定的资金购买产品。这份保险单需要支付保费，以换取规避风险的回报。如果忽视这一点，不支付保费，那么当业务中断时，你的组织将承担全部损失。这是“左移”思维方式的又一个实例，我们可以将可观测性设计到系统中，从而为客户提供更好的服务。\n\
+  \nSam Guckenheimer 曾在 Azure DevOps 播客访谈中^(⁵¹)讨论过可观测性及其重要性。\n\n## 面向可观测性的架构\n\n虽然本章无法涵盖可观测性所涉及的所有技术或形式，但我们将重点关注那些普遍适用的基础知识，作者认为这些知识适用于商业世界中超过\
+  \ 80%的.NET 应用程序。让我们从软件应发出的遥测数据类型开始：\n\n- **指标/性能计数器**\n\n  其中许多已内置于 Azure 平台中，但如果你正在使用队列，你会希望捕获队列长度等信息。另一个有用的指标是过去一小时/天内，你的系统正在服务的用户类型及数量。这些类型的趋势可用于触发警报。例如，如果你的正常使用量意外下降，可能意味着存在需要调查的技术问题。\n\
+  \n- **日志消息/日志文件**\n\n  虽然这是最常见的遥测数据类型，但执行得并不一致。系统执行的每一个操作或事务都应该被记录下来。此外，来自不同组件的日志文件和日志消息应被聚合和集中到一个存储库中，以便能够作为一个整体进行查询，从而提供系统正在做什么的完整视图。\n\
+  \n- **心跳**\n\n  它还活着吗？心跳可以来自外部，也可以直接内置于应用程序组件本身。这些是内置健康检查的信号和合成事务。例如，如果应用程序与支付处理器之间存在关键集成，那么了解与支付处理器的连接是否正常就非常有用。众所周知，集成很容易中断，而持续进行测试的心跳可以在客户感到沮丧并发起通知前警告我们某个软件功能无法使用。\n\
+  \n图 10-2 展示了 Azure 中可观测性的架构模型。虽然市场上存在许多可以收集、聚合和搜索遥测数据的产品，但我们将重点关注 Azure 内置的功能。\n\
+  \n![../images/488730_1_En_10_Chapter/488730_1_En_10_Fig2_HTML.jpg](img/488730_1_En_10_Fig2_HTML.jpg)\n\
+  \n图 10-2\n\n每个应用程序都应向一个独立的`Application Insights`服务发送遥测和诊断信息。\n\n`Application Insights`有能力从你应用程序的每个运行组件（包括作为系统一部分的\
+  \ DevOps 管道本身）收集大量信息。我们提高软件可观测性的方法之一就是将所有可用信息收集到同一位置。`Application Insights`正提供了这种能力。如果你之前从未使用过`Application\
+  \ Insights`（亦被称为`AppInsights`），微软在其文档中提供了很好的概述^(⁵²)。\n\n正如你在我们的 DevOps 管道中所见，我们拥有一个稳定的生产环境、一个或多个\
+  \ UAT 环境，以及大量不断创建和销毁的 TDD 环境。你会希望`AppInsights`中的数据在环境变更时保持持久。请考虑以下环境架构。\n\n通过为每种环境类型提供一个`AppInsights`实例，我们可以为每种环境类型的受众定制查询。例如，在\
+  \ TDD 环境中，随着新版本的构建，环境会不断创建和销毁。通过在全系统验收测试执行期间捕获性能指标，我们或许能够检测到事务运行时间何时变化超过一定百分比。这可能表明从一个版本到另一个版本出现了性能下降。此外，我们的生产环境`AppInsights`存储库应该配置有警报。参考图\
+  \ 10-3。\n\n![../images/488730_1_En_10_Chapter/488730_1_En_10_Fig3_HTML.jpg](img/488730_1_En_10_Fig3_HTML.jpg)\n\
+  \n图 10-3\n\n每个环境都受益于一个`AppInsights`实例，该实例的数据随后可被聚合到 Log Analytics 或其他分析接收器中。\n\n\
+  `AppInsights`的设计初衷是每个应用程序对应一个`AppInsights`服务。虽然你可以向遥测数据添加自定义标签以便在单个`AppInsights`实例中过滤不同环境，但该服务本意并非如此设计。它旨在从单个应用程序收集遥测数据。也就是说，它是一个版本化的、完整的软件单元。如果你已将软件拆分为多个\
+  \ Git 仓库和多个 DevOps 管道，你仍然可以为在生产环境中运行的软件系统使用单个`AppInsights`服务。做出此决定时，你必须问自己想要对数据执行什么样的查询，以及希望如何对数据进行分段。以我们的示例应用程序为例，我们有多个组件，它们会为每个环境向一个单一的`AppInsights`实例发送遥测数据。总共，我们拥有三个`AppInsights`服务，每个环境一个。既然你已经了解了应用程序组件与`AppInsights`之间的关系，让我们开始在我们的软件中启用可观测性吧。\n\
+  \n\n\n## 快速上手可观测性\n\n虽然我们时不时会销毁和重建 TDD 环境以及 UAT 环境，但我们希望 `AppInsights` 能够持久稳定运行。因此，我们将\
+  \ `AppInsights` 服务放在一个独立于可能被销毁的环境的资源组中。\n\n![../images/488730_1_En_10_Chapter/488730_1_En_10_Fig4_HTML.jpg](img/488730_1_En_10_Fig4_HTML.jpg)\n\
+  \n图 10-4 资源组\n\n这些服务位于它们自己的资源组 `\"Onion-DevOps-Architecture-diagnostic\"` 中。你可以随意命名这个资源组。与你的预生产环境不同，这个资源组将长期存在，如图\
+  \ 10-5 所示。一旦我们部署好 `AppInsights`，就可以准备应用程序以发送遥测数据了。首先，你需要在 Visual Studio 中为你的项目添加\
+  \ `AppInsights` NuGet 包。ASP.NET 项目提供了一些快速入门工具来帮助你完成此操作，但你也可以将这些包添加到任何你喜欢的项目中。在我们的\
+  \ Visual Studio 解决方案中，`Core` 项目的依赖关系被保持得尽可能精简——本质上，这个库只包含普通的 C# 对象（POCO）。因此，我们将选择\
+  \ `UI` 和 `Core.AppStartup` 项目来接收 `AppInsights` 依赖项，如图 10-6 所示。\n\n![../images/488730_1_En_10_Chapter/488730_1_En_10_Fig6_HTML.jpg](img/488730_1_En_10_Fig6_HTML.jpg)\n\
+  \n图 10-6 `Core` 项目只是不含依赖项的 POCO，因此 `AppInsights` 将添加到 `Core.AppStartup` 和 `UI` 项目中\n\
+  \n![../images/488730_1_En_10_Chapter/488730_1_En_10_Fig5_HTML.jpg](img/488730_1_En_10_Fig5_HTML.jpg)\n\
+  \n图 10-5 每种环境类型都在同一区域拥有一个专用的 `AppInsights` 实例\n\n要选择的 NuGet 包是 `Microsoft.ApplicationInsights.AspNetCore`。此包适用于在\
+  \ Azure AppServices（包括 WebJobs 和 Azure Functions）中运行的代码。对于在 Windows 虚拟机上运行的软件，还有其他包可用，但如果你的应用程序是\
+  \ .NET Core，则只需要这一个。\n\n一旦你有了可用的 `AppInsights` NuGet 包，你就需要在应用程序中找到一个架构上合适的位置来观察正在发生的事务，以便将信息发送到\
+  \ `AppInsights`。在这个应用程序中，我们已经实现了一种总线模式，其中用户意图被封装成 C# 消息（对象）。命令和查询对象被“向下”发送到总线执行。我们可以在\
+  \ `TelemetrySink` 类中添加一些拦截代码，如下所示：\n\n```\nusing Microsoft.ApplicationInsights;\n\
+  using Microsoft.ApplicationInsights.DataContracts;\nnamespace ClearMeasure.OnionDevOpsArchitecture.Core.AppStartup\n\
+  {\npublic class TelemetrySink : ITelemetrySink\n{\npublic void RecordCall(IRequest\
+  \ request,\nTResponse response)\n{\nvar telemetryClient = new TelemetryClient();\n\
+  EventTelemetry telemetry = new EventTelemetry();\ntelemetry.Name = request.GetType().Name;\n\
+  telemetryClient.TrackEvent(telemetry);\ntelemetryClient.TrackTrace(request.GetType().Name\
+  \ +\n\":- \" + request.ToString(), SeverityLevel.Information);\n}\n}\n}\n```\n\n\
+  如果你还没有探索过本书示例应用程序的源代码，以下代码来自 `ExpenseReportController` ASP.NET MVC 控制器的操作方法：\n\n\
+  ```\npublic IActionResult Index()\n{\nvar command = new ListExpenseReportsCommand();\n\
+  ExpenseReport[] reports = _bus.Send(command);\nvar orderedReports = reports.OrderBy(report\
+  \ => report.Number);\nreturn View(orderedReports.ToArray());\n}\n//..//\npublic\
+  \ class ListExpenseReportsCommand : IRequest\n{\n}\n```\n\n用户界面中的代码接收来自用户的请求，并将其发送到总线。该请求用于列出费用报告。此类实现了\
+  \ `IRequest<T>` 接口。我们的 `TelemetrySink` 可以访问流经应用程序的每个请求，只需几行代码，就能记录该请求的跟踪信息和一个自定义事件。在你的应用程序中，你可能会提取更多信息，例如应用程序正在做什么、执行操作的用户，以及其他便于后续查询的相关元素。除了这段代码之外，还需要注意确保\
+  \ `appsettings.json` 文件不会将遥测数据从工作站发送到某个环境的 `AppInsight` 实例。事实上，务必小心，不要意外地将 `AppInsights`\
+  \ 资源中的任何检测密钥提交到 Git。`appsettings.json` 文件可能如下所示：\n\n```\n{\n\"Logging\": {\n\"LogLevel\"\
+  : {\n\"Default\": \"Debug\"\n}\n},\n\"AllowedHosts\": \"∗\",\n\"ApplicationInsights\"\
+  : {\n\"InstrumentationKey\": \"bogus value\"\n}\n}\n```\n\n通过在 `ApplicationInsights.InstrumentationKey`\
+  \ 中放入一个虚假值，可以确保不会从本地开发工作站发送任何遥测数据。相反，你可以通过在调试（F5）模式下运行应用程序来尝试和验证你的遥测数据。\n\nApplication\
+  \ Insights 搜索窗口可能不太容易找到，但它允许你在本地开发诊断功能，而无需连接到 Azure。你需要确保导出的是你认为应该导出的遥测数据。当你在调试模式下运行应用程序时，你不仅可以检查添加的遥测数据，还可以检查自动为你捕获的海量数据。请参考图\
+  \ 10-7。\n\n![../images/488730_1_En_10_Chapter/488730_1_En_10_Fig7_HTML.jpg](img/488730_1_En_10_Fig7_HTML.jpg)\n\
+  \n图 10-7 可以使用 `AppInsights` 窗口在本地工作站上查看遥测数据，无需连接到 Azure\n\n你在图 10-8 的顶部添加了自定义事件，但你并未添加任何代码来捕获从应用程序发送到\
+  \ SQL Server 数据库的 SQL 语句。此视图允许你搜索任意数量的属性，以深入了解你的应用程序。为了挖掘更多数据，你可以在调试会话中捕获遥测数据的同时，从命令行运行全套的自动化全系统验收测试：\n\
+  \n```\ndotnet vstest .\\ClearMeasure.OnionDevOpsArchitecture.AcceptanceTests.dll\n\
+  ```\n\n![../images/488730_1_En_10_Chapter/488730_1_En_10_Fig9_HTML.jpg](img/488730_1_En_10_Fig9_HTML.jpg)\n\
+  \n图 10-9 运行验收测试后，你可以看到 Application Insights 捕获的所有遥测数据\n\n![../images/488730_1_En_10_Chapter/488730_1_En_10_Fig8_HTML.jpg](img/488730_1_En_10_Fig8_HTML.jpg)\n\
+  \n图 10-8 `AppInsights` 会自动为你捕获常见的指标和依赖项（请参考图 10-9）。\n\n如果你在验收测试程序集所在的文件夹中运行上述命令，你可以积累相当多的遥测数据用于搜索。你可能需要休息一下，喝杯茶或咖啡，同时等待浏览器窗口停止闪烁，因为所有\
+  \ Selenium 测试正在以最快的速度执行你的应用程序。\n\n有趣的是，Application Insights 不会自动捕获任何数据、参数或参数值。因此，你需要添加代码来显式地执行此操作。这样做时，请注意不要将任何敏感数据字段导出到监控系统，因为该系统可能具有与生产数据库不同的数据安全控制措施。然后，当你对应用程序的遥测数据迭代感到满意后，就该将应用程序与\
+  \ Azure 订阅中特定于环境的各个 `AppInsights` 服务进行关联了。\n\n\n\n## Application Insights 配置与 DevOps\
+  \ 部署指南\n\n`Application Insights`不会自动捕获任何用户数据或 SQL 参数。如果需要捕获参数，您需要直接添加，同时注意处理敏感数据字段。\n\
+  \n对于部署的执行，了解新发布候选包何时从一个环境提升到另一个环境非常重要。为此，您需要在部署步骤中添加一个“发布批注”（`Release Annotation`）任务。\n\
+  \n![../images/488730_1_En_10_Chapter/488730_1_En_10_Fig10_HTML.jpg](img/488730_1_En_10_Fig10_HTML.jpg)\n\
+  \n**图 10-10**  \n发布批注任务在 `AppInsights` 中标记部署\n\n您应该将此任务放在首位，这样即使部署失败，`Application\
+  \ Insights` 也能接收到一个“部署已启动”的标记。通过这种方式，即使部署中途失败，`AppInsights` 也会记录某个版本已开始部署。将来在回顾一段异常和严重故障的时期时，您无需费力回忆就能将糟糕的部署与异常高发的时期联系起来。\n\
+  \n在“`UI Deploy`”步骤中，您还需要将 `appsettings.json` 文件添加到 JSON 变量替换文本区域，以便您的变量能够被评估以进行\
+  \ JSON 替换。\n\n![../images/488730_1_En_10_Chapter/488730_1_En_10_Fig11_HTML.jpg](img/488730_1_En_10_Fig11_HTML.jpg)\n\
+  \n**图 10-11**  \n`AppInsights` 检测密钥位于 `appsettings.json` 文件中\n\n配置完成后，并且为每个环境添加了一个命名正确的\
+  \ `InstrumentationKey` 变量后，您的发布配置就可以进行部署了。请参考图 10-12。\n\n![../images/488730_1_En_10_Chapter/488730_1_En_10_Fig12_HTML.jpg](img/488730_1_En_10_Fig12_HTML.jpg)\n\
+  \n**图 10-12**  \n每个环境都需要自己的 `InstrumentationKey`\n\n当您的下一个版本运行时，您将能够看到来自每个环境的发布标记和遥测数据。除了获得生产可观测性之外，这对于发现非功能缺陷（如可伸缩性问题）也很有用。当您的验收测试运行时，您的发布候选包将接受首次完整的系统测试。\n\
+  \n我们的示例应用只有少量验收测试，因此捕获的数据仅来自这些测试；然而，当您有多个功能分支并行执行发布，并且同时创建和运行多个 TDD 环境时，您将在图 10-13\
+  \ 中看到所有这些信息。搜索功能将能够关联版本。\n\n![../images/488730_1_En_10_Chapter/488730_1_En_10_Fig13_HTML.jpg](img/488730_1_En_10_Fig13_HTML.jpg)\n\
+  \n**图 10-13**  \n我们的 TDD 环境的 `AppInsights` 性能视图现在显示了与验收测试运行相关的发布标记\n\n在应用程序的每个 .NET\
+  \ 程序集中打上并嵌入版本号具有下游好处和影响。`Application Insights` 中的遥测数据会记录版本号。请确保版本号是可用的。\n\n如果您在\
+  \ Azure 门户中点击发布标记，可以查看有关发布该应用程序的详细部署信息，该应用程序负责生成记录的遥测数据。\n\n发布标记包含指向发布和发出遥测数据的应用程序的\
+  \ `Azure DevOps` 项目的超链接，如图 10-14 所示。`BuildNumber`（源自持续集成构建）会与 `Application Insights`\
+  \ 中记录的每一条遥测数据一起出现。现在，您已经将 `Visual Studio` 中的代码（存储在 `Git` 中）与 `Azure` 环境中实时捕获的使用数据连接起来了。\n\
+  \n![../images/488730_1_En_10_Chapter/488730_1_En_10_Fig14_HTML.jpg](img/488730_1_En_10_Fig14_HTML.jpg)\n\
+  \n**图 10-14**  \n`AppInsights` 中的发布标记记录了关于部署该应用程序的发布的丰富信息\n\n## 总结\n\n您做到了！您已经完整地经历了针对\
+  \ Azure 的 .NET DevOps 流程。在某些圈子里，“DevOps 流程”这个术语被讨论得好像是一件简单的事情。从本文中您可以看到，为了使“DevOps\
+  \ 流程”正常运转，需要将众多的概念、决策和步骤整合在一起。当一切正确组合时，团队能够快速行动，在需要时进行变更，并能够良好地运营软件。您可能希望在某些步骤上采取与本书指导不同的做法。如果您已经拥有一个完全可运行的\
+  \ DevOps 环境，并且至少具备本书中阐述的所有能力，那么您已经走在通往精通的道路上了。去实现您的想法吧。如果您还没有一个至少具备这些能力的、功能齐全的 DevOps\
+  \ 环境，本作者的建议是“按部就班”地实施 DevOps。然后，当您能够以极短的周期完成从代码变更到生产环境稳定部署的循环后，再进行您的更改。在您的 DevOps\
+  \ 之旅中，请运用守破离（`ShuHaRi`）^（53）的理念。请时常参考本书附带的在线公共项目，地址为：`https://dev.azure.com/clearmeasurelabs/Onion-DevOps-Architecture`。\n\
+  \n## 索引\n\n### A\n\n- `az` 命令\n    - `Azure App Service`\n        - 使用 `az` 命令创建\
+  \ Web 应用\n        - 使用 Cloud Shell\n        - 使用命令 Shell\n        - 部署槽（`Deployment\
+  \ slots`）\n            - 比较浏览器窗口\n            - 创建阶段槽（`Stage Slot`）\n          \
+  \  - 测试应用\n- `Visual Studio`\n    - `Azure pipeline`，部署\n    - 验收测试\n    - 应用组件\n\
+  \    - `ARM` 模板\n        - 下载包\n        - `NuGet` 包\n        - `PowerShell` 脚本\n\
+  \        - `PowerShell` 任务\n        - `SQL` 数据库\n        - `TDD` 环境\n        - `UpdateAzureSQL.ps1`\
+  \ 文件\n        - 变量\n        - `YAML` 配置\n- `ARM` 附件视图\n- 构建摘要页面\n- 关键业务应用程序\n- `CI`\
+  \ 构建\n    - 持续部署触发器\n    - 环境\n    - 功能\n    - 关键部分\n    - `NuGet` 包\n    - `NUnit`\
+  \ 测试\n    - `NUnit/XUnit` 测试\n    - 部署前条件\n    - 属性页\n    - `Selenium` 驱动程序\n  \
+  \  - `Selenium` 测试\n    - `TDD` 环境\n    - `UAT` 和生产环境\n    - 数据库和数据\n    - 执行\n\
+  \    - 手动审批\n    - `master` 分支\n    - 生产配置变量\n- `Azure Pipelines`\n- `Azure Repos`\n\
+  - `Azure Resource Manager`（`ARM`）\n- `Azure Test Plans`\n\n### B\n\n- 构建代码结构\n \
+  \   - 构建和 `CI`\n    - 构建功能分支流程\n    - `master` 分支流程\n    - 构建类型\n        - 使用 `Azure\
+  \ Pipelines`\n- `CI` 构建配置\n    - 命令行参数\n    - 仪表盘\n    - .NET Core 解决方案\n    - `dotnet.exe\
+  \ restore` 输出\n    - 私有构建脚本\n    - 阶段\n    - 测试\n    - 变量定义\n\n### C\n\n- `CIBuild`\
+  \ 函数\n- `Commit` 阶段\n- 持续交付\n- 持续集成（`CI`）\n- 持续集成（`CI`）和部署\n    - 配置 `Azure Pipelines`\n\
+  \        - 管道访问 `GitHub` 仓库\n        - 创建构建定义\n        - `GitHub` 提交发布，添加工件面板\n\
+  \        - 发布，管道名称\n        - 发布，生产环境\n        - 发布，模板选择\n- 创建 `Azure DevOps` 组织\n\
+  - 检查 `Azure Pipelines`\n    - 管道\n        - 构建定义\n        - 发布管道\n        - `GitHub`\
+  \ 仓库选项\n        - 移除本地 `Git`\n\n\n\n### D、E\n\n`DataConfigurationStub()`\n\n缺陷移除效率（DRE）实施\
+  \ 全系统测试 集成测试 静态分析 单元测试 检查 高层条目 拉取请求 代码 可衡量的 DevOps 流程 静态分析技术 检查 静态分析 测试 测试 全系统测试\
+  \ 集成测试 手动单元测试\n\n部署管道 Azure 参见 Azure 管道 数据变更 管理数据 配置数据 数据模式 数据类型 用户数据\n\n环境 生产环境\
+  \ TDD 类型 UAT 原则 运行时架构 逻辑视图 物理视图 类别 验证步骤\n\nDevOps 架构 应用程序运行时 CI 构建 开发视图 逻辑结构 逻辑视图\
+  \ 手动测试环境 方法论 放大反馈循环 持续实验 系统思维 包管理 物理视图 私有构建 问题 爆炸性增长 参考实现 流程视图 生产环境 生产监控 场景 解决方案结构\
+  \ TDD 环境 工具 版本控制 以 DevOps 为中心的应用程序 洋葱架构 集成 DevOps 资产 在 .NET Core 中实现\n\n### F、G、H\n\
+  \n全系统测试\n\n### I、J、K、L\n\n集成测试\n\n### M\n\n监控与调试 警报 Application Insights 调试 日志记录\
+  \ 日志流式处理 概览面板 自助工具\n\n### N\n\n.NET 软件，在 Azure 中 可观测性 Application Insights 架构模型\
+  \ 控制器操作 检测密钥 JSON 替换 原则 发布注释 任务 发布标记 `TelemetrySink` 类 遥测类型 可测试性 NuGet\n\n### O\n\
+  \n洋葱 DevOps 架构\n\n### P、Q\n\n打包函数 专业 DevOps 环境 DORA 状态 消除歧义 工具 Azure 订阅 运行时环境 服务\
+  \ Visual Studio 2019\n\n### R、S\n\n发布候选包 Azure 制品 工作流组件 部署配置 Git 仓库 NuGet 包，CIBuild\
+  \ 函数 NuGet 包，Pack 函数 NuGet 包，PowerShell 函数 规则边界 事件序列\n\n### T\n\nTeam Foundation\
+  \ 版本控制（TFVC） 测试驱动开发（TDD） 跟踪代码 Azure Repos Azure Repos 配置 选择分支模式 GitHub Git 仓库 应用程序\
+  \ 关系 规则 结构 版本控制\n\n跟踪工作 Azure Boards，分支 变更流程 模板 创建拉取请求 自定义状态 GitHub 连接 集成 链接提交 状态，在软件开发中\
+  \ 项目 工作项类型\n\n### U、V、W、X、Y、Z\n\n单元测试\n"

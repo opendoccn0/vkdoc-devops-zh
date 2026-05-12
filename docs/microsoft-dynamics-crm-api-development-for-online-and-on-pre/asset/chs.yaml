@@ -1,0 +1,1523 @@
+- '
+
+  ![](img/cover.jpg)
+
+
+  '
+- "# 面向在线与本地环境的 Microsoft Dynamics CRM API 开发\n\n![image](img/frontdot.jpg)\n\n**马克·贝克纳**\
+  \  \n**特里斯坦·有泽**\n\n![image](img/FM-01.jpg)\n\n"
+- "# 面向在线与本地环境的 Microsoft Dynamics CRM API 开发\n\n版权所有 © 2013，马克·贝克纳与特里斯坦·有泽\n\n本作品受版权保护。出版商保留所有权利，无论涉及全部或部分材料，具体包括翻译、转载、插图重用、朗诵、广播、微缩胶片复制或以任何其他物理方式复制，以及电子适配、计算机软件或目前已知或未来开发的类似或不同方法进行的信息传输或存储检索。法律保留的豁免范围包括与评论或学术分析相关的简短摘录，或专为进入计算机系统并执行而提供的材料（仅供作品购买者专用）。本出版物或其部分的复制仅在出版商所在地现行版权法的规定下允许，且必须始终获得施普林格的许可。使用许可可通过版权清算中心的\
+  \ RightsLink 获取。违反行为将根据相应版权法被起诉。\n\nISBN-13（平装）：978-1-4302-6346-3  \nISBN-13（电子版）：978-1-4302-6348-7\n\
+  \n书中可能包含商标名称、标识和图片。我们不使用商标符号来标记每个出现的商标名称、标识或图片，而仅在编辑性用途并维护商标所有者利益的情况下使用这些名称、标识和图片，无意侵犯商标权。\n\
+  \n本出版物中使用商品名称、商标、服务标记及类似术语，即使未明确标识，也不应被视为对其是否受所有权保护的倾向性意见。\n\n尽管本书中的建议和信息在出版时被认为是真实准确的，但作者、编辑和出版商均不对可能存在的错误或遗漏承担法律责任。出版商对本书内容不作任何明示或暗示的保证。\n\
+  \n总裁兼出版商：保罗·曼宁  \n首席编辑：史蒂夫·韦斯  \n编辑委员会：史蒂夫·安格林、马克·贝克纳、尤安·巴克利、加里·康奈尔、路易丝·科里根、摩根·埃特尔、乔纳森·格尼克、乔纳森·哈塞尔、罗伯特·哈钦森、米歇尔·洛曼、詹姆斯·马卡姆、马修·穆迪、杰夫·奥尔森、杰弗里·佩珀、道格拉斯·庞迪克、本·雷诺-克拉克、多米尼克·谢克沙夫特、格温南·斯皮林、马特·韦德、汤姆·韦尔什\
+  \  \n协调编辑：克里斯汀·里基茨  \n文字编辑：科尔宾·柯林斯  \n排版：SPi Global  \n索引编制：SPi Global  \n美术设计：SPi\
+  \ Global  \n封面设计：安娜·伊什琴科\n\n本书通过施普林格科学与商业媒体纽约公司向全球图书贸易发行，地址：233 Spring Street, 6th\
+  \ Floor, New York, NY 10013。电话：1-800-SPRINGER，传真：(201) 348-4505，电子邮件：`orders-ny@springer-sbm.com`，或访问\
+  \ `www.springeronline.com`。Apress Media, LLC 是加利福尼亚有限责任公司，其唯一成员（所有者）为 Springer Science\
+  \ + Business Media Finance Inc（SSBM Finance Inc）。SSBM Finance Inc 是一家特拉华州公司。\n\n\
+  如需翻译相关信息，请发送电子邮件至 `rights@apress.com`，或访问 `www.apress.com`。\n\nApress 及 friends\
+  \ of ED 图书可批量购买用于学术、企业或促销用途。大多数标题还提供电子书版本和许可证。更多信息请参考我们的特殊批量销售–电子书许可网页：`www.apress.com/bulk-sales`。\n\
+  \n作者在本文中引用的任何源代码或其他补充材料可在 `www.apress.com` 上供读者获取。关于如何定位您图书源代码的详细信息，请访问 `www.apress.com/source-code/`。\n\
+  \n"
+- '# 目录概览
+
+
+
+
+  ## 前言
+
+
+  我有幸从 Dynamics CRM 的 1.1 版本起就开始使用它。说实话，微软跳过 2.0 版本时，我并不觉得失望。虽然它在 CRM 市场上算是大器晚成，但近几个版本以来，它获得了显著的增长势头，并且根据
+  Gartner 的评估，每年都能稳居正确的象限（具体来说是右上角）。
+
+
+  软件跟服装一样，似乎也有潮流，CRM 也未能幸免于这些软件时尚潮流的变迁。CRM 软件再次流行起来，社交媒体、云计算、大数据和移动技术的创新，都为微软创新 Dynamics
+  CRM 提供了新的关注焦点。产品发布周期正在缩短，部署速度也在加快。与此同时，系统的定制化和集成也变得越来越容易。移动应用程序使得信息访问和数据挖掘分析更加便捷，而商业智能则让人们能够更轻松地获得更深刻的业务洞察。营销自动化软件作为扩展后的
+  CRM 产品体系的一部分，也迅速崛起。供应商们正在将他们的数据与 CRM 软件集成，以提供更深层次的客户洞察。未来的 CRM 版本将拥有更丰富的营销自动化功能。
+
+
+  现在，通过 Office 365 订阅即可轻松购买和使用 CRM，并且与 SharePoint、Outlook 和 Lync 等所有熟悉工具的集成也更加容易。这创造了一种互联且强大的用户体验，只有微软能够提供。通过微软的云产品、合作伙伴托管以及本地部署模式，Microsoft
+  Dynamics 可以根据组织的特定需求为其提供服务。Dynamics CRM 不仅是一个高效的销售、营销和服务自动化解决方案，更是一个强大的平台，允许您编排和自动化业务流程。
+
+
+  系统拥有成本体现在基础设施成本、软件使用许可、实施和定制、培训、支持以及维护等方面。作为 CRM 顾问和架构师，我们大部分时间都在帮助组织实施、集成和扩展 Dynamics
+  CRM 的能力。Dynamics CRM 为任何组织提供了丰富的工具和功能来定制其系统。它是一个基于 .NET 的企业级应用程序，采用 N 层架构。这个平台由复杂的软件组件构成，包括一个数据库、用于集成的
+  Web 服务层、用于业务流程自动化的工作流、用于数据录入的表单和对话框，以及用于业务洞察的报表基础架构。
+
+
+  为了成功实施 CRM，我建议遵循以下准则：
+
+
+  *   在合作伙伴选择上多投入，确保其将良好的职能技能（最好是具备您所在行业的经验）与包含方法论和可复用资产的技术技能相结合。
+
+  *   通过组建现场、非现场或混合团队，建立良好的交付模式。
+
+  *   确保合作伙伴遵循既定的交付方法论（例如 Sure Step），并使用决策分析框架。
+
+  *   拥有可复用的技术资产、工具、插件以及一个由其他合作伙伴组成的网络。
+
+  *   确定项目中您希望外包或离岸完成的部分，例如开发、维护和管理。
+
+  *   在成本与回报之间取得平衡，以便从您的投资中获得最大收益。
+
+
+  ## 作者简介
+
+
+  '
+- '# 第 1 章：插件与工作流活动
+
+
+  ## 开发插件
+
+
+  ### 插件的基本代码框架
+
+
+  ### 插件的核心功能
+
+
+  ### 查询数据
+
+
+  ### 设置状态
+
+
+  ### 发送电子邮件
+
+
+  ### 整合
+
+
+  ## 开发工作流活动
+
+
+  ## 插件与工作流活动注册
+
+
+  ### 设置插件注册工具
+
+
+  ### 注册程序集
+
+
+  ### 注册步骤
+
+
+  ## 调试插件
+
+
+  ### 调试 CRM 本地部署解决方案
+
+
+  ### 调试 CRM Online 插件
+
+
+  ## 小结
+
+
+  '
+- '# 第 2 章：.NET 应用程序与 CRM SDK
+
+
+  ## 构建应用程序和程序集
+
+
+  ### 引用
+
+
+  ### 调用程序集
+
+
+  ## 检索 CRM 数据并写入 SQL Server
+
+
+  ### 检索数据
+
+
+  ### 写入 SQL Server
+
+
+  ## 在 CRM 中创建和删除记录
+
+
+  ### 创建记录
+
+
+  ### 删除记录
+
+
+  ## 使用早期绑定类
+
+
+  ## 小结
+
+
+  '
+- '# 第 3 章：集成与迁移
+
+
+  ## 自定义编码解决方案
+
+
+  ## Scribe Online
+
+
+  ### 从本地 CRM 2011 迁移数据到 CRM Online
+
+
+  ## 小结
+
+
+  '
+- '# 第 4 章：JScript 与 REST 端点 API
+
+
+  ## 编写和触发 JScript
+
+
+  ### 创建 Web 资源
+
+
+  ### 引用 Web 资源
+
+
+  ## 整合 OData/REST 查询
+
+
+  ### 返回单个结果的 OData 查询
+
+
+  ### 返回多个结果的 OData 查询
+
+
+  ### OData 查询结构解析
+
+
+  ## 使用 OData/REST 创建和更新记录
+
+
+  ### 更新记录
+
+
+  ### 创建记录
+
+
+  ## 小结
+
+
+  '
+- '# 第 5 章：报表
+
+
+  ## SSRS 开发环境
+
+
+  ## 创建报表项目和报表
+
+
+  ## 从 SSRS 连接到 CRM Online
+
+
+  ## 查询和显示数据
+
+
+  ## 使用参数筛选记录
+
+
+  ### 系统定义的参数
+
+
+  ### 用户定义的参数
+
+
+  ## 链接子记录
+
+
+  ## SSRS 中的其他筛选
+
+
+  ## 小结
+
+
+  '
+- '# 索引
+
+
+
+
+  '
+- '# 文档排版
+
+
+  作为 Microsoft 合作伙伴，`IOTap` 执行各种活动，包括规划、估算、设计、开发、培训、管理和支持。合作伙伴选择是早期阶段的关键步骤。我们提供广泛的咨询技能，并伴有同样广泛的咨询收费费率。有些合作伙伴提供针对特定行业的
+  CRM 解决方案，有些提供功能和技术专家，还有些提供管理员——所有这些现在都可以通过不同的模式获得：作为现场顾问、非现场顾问，甚至通过像我们这样提供混合模式的公司。
+
+
+  在过去十年中，我们支持了一些最好的 CRM 合作伙伴和客户，并参与了几乎所有行业的 CRM 实施的所有方面。CRM 实施的关键阶段需要深入对话并理解业务及其流程。
+
+
+  无论您是为 Dynamics CRM 合作伙伴工作，还是在组织的共享服务组工作，您可以用它做的事情的机会都在增长。正是基于这种想法和平台的能力，像我们这样的 CRM
+  合作伙伴正在添加解决方案并构建附加组件和插件，以探索全新的市场机会。随着 CRM 2013 即将到来，Microsoft 现在让客户更容易选择和支付所需的功能级别。这为理解平台能力、使用
+  SDK 和开发技术创建增强功能来扩展和集成 CRM 提供了更有说服力的理由。
+
+
+  作为 Microsoft 合作伙伴，我很高兴有机会为本书做出贡献。我曾与 Mark Beckner 在不同场合以合作伙伴、客户和供应商的身份合作过。在任何角色中，Mark
+  总是能够处理复杂问题并以简单易用的方式呈现解决方案。我相信您将从本书中获得同样的价值。
+
+
+  Ismail Nalwala
+
+
+  负责人
+
+
+  IOTAP
+
+
+  `inalwala@IOTAP.com`
+
+
+  '
+- '# 关于作者
+
+
+  ![image](img/9781430263463_unFM-01.jpg)
+
+
+  **Mark Beckner** 是一位技术顾问，专门从事业务战略和企业应用集成。他经营自己的咨询公司 Inotek Consulting Group, LLC，为大型企业和小型公司提供创新解决方案。他的项目包括与美国各地的众多客户的合作，范围从移动应用开发到完整的集成解决方案。他撰写了
+  *BizTalk 2013 EDI for Supply Chain Management*、*BizTalk 2010 EDI for Health Care*、*BizTalk
+  2006, 2010, and 2013 Recipes*、*Pro EDI in BizTalk Server 2006 R2* 和 *Pro RFID in
+  BizTalk Server 2009*。他曾在多个场合发表演讲，包括 Microsoft TechEd。除了 Microsoft Dynamics CRM，他还使用
+  BizTalk、SharePoint、SQL Server 和自定义 .NET 开发。Mark 与他的妻子 Sara 以及儿子 Ciro 和 Iyer 居住在美国西部的
+  rugged 沙漠和/或山区。他的网站是 `www.inotekgroup.com`，可以直接通过 `mbeckner@inotekgroup.com` 联系他。
+
+
+  ![image](img/9781430263463_unFM-02.jpg)
+
+
+  **Triston Arisawa** 为任何项目带来了广泛的才能，从计算机科学到烹饪艺术。他在医疗保健行业拥有丰富经验，主要使用 Microsoft BizTalk
+  处理符合 HIPAA 标准的 EDI 解决方案，利用当今医疗保健技术中常见的许多 EDI 格式。具体来说，他管理了几个涉及小型团队的 EDI 项目，处理 EDI
+  834、835 和 837 交易。他开发了许多 Dynamics CRM 解决方案。无论是 CRM 4.0、CRM 2011、2013 本地部署或在线版的插件还是自定义
+  JavaScript——没有项目太大或太小。Triston 将他对高质量 BizTalk 和 CRM 实施的追求直接转化为客户的成功。他还制作了一种美味的龙卷（他曾在包括科罗拉多州阿斯彭在内的多个高端地点担任寿司厨师）。Triston
+  拥有多个学位，包括计算机信息系统理学学士、商业管理应用科学学士、计算机辅助设计应用科学副学士和烹饪艺术应用科学副学士。可以通过 `tarisawa@inotekgroup.com`
+  联系他。
+
+
+  '
+- "# 第 1 章 插件和工作流活动\n\n插件和工作流活动被编译为程序集并在全局程序集缓存（`GAC`）中运行。一些最复杂的 CRM 开发存在于与这两种组件关联的\
+  \ .NET 代码中。在 CRM 2011 中，`JScript` 和 `REST` 服务提供了以前版本中不易获得的许多额外功能，例如创建和更新数据。然而，对于许多流程和业务需求，仍然需要插件和工作流活动程序集。\n\
+  \n本章概述了如何开发、注册和调试这两种组件，并介绍了使用通过 CRM SDK 提供的数据的关键概念。\n\n## 开发插件\n\n为了演示插件的开发，本章考虑一个特定的业务案例——当商机标记为“已丢失”时，停用商机的父客户。这允许讨论插件的整体结构，通过从插件内部检索相关实体、设置实体状态以及发送电子邮件来说明。\n\
+  \n### 插件的基本代码框架\n\n所有插件都以相同的基本代码框架开始，该框架执行一些上下文检查以确保代码仅在预期时触发。基本代码框架如列表 1-1 所示，以及确保仅在商机丢失时触发的额外上下文检查。\n\
+  \n***[列表 1-1]***(#9781430263463_Ch01.xhtml#_list1)  基本插件框架，在商机丢失时执行\n\n```\nusing\
+  \ System;\nusing System.Collections.Generic;\nusing System.Linq;\nusing System.Text;\n\
+  using Microsoft.Xrm.Sdk;\nusing Microsoft.Xrm.Sdk.Query;\nusing Microsoft.Xrm.Sdk.Messages;\n\
+  using System.Runtime.Serialization;\nusing Microsoft.Crm.Sdk.Messages;\n\nnamespace\
+  \ DemoPlugin\n{\n public class Opportunity:IPlugin\n {\n  public void Execute(IServiceProvider\
+  \ serviceProvider)\n  {\n   IPluginExecutionContext context =\n   (IPluginExecutionContext)serviceProvider.GetService(typeof(IPluginExecutionContext));\n\
+  \   if (context == null)\n   {\n    throw new ArgumentNullException(\"localContext\"\
+  );\n   }\n   IOrganizationServiceFactory serviceFactory =\n(IOrganizationServiceFactory)serviceProvider.GetService(typeof(IOrganizationServiceFactory));\n\
+  \nIOrganizationService service = serviceFactory.CreateOrganizationService(context.InitiatingUserId);\n\
+  ```\n\n\n```csharp\n// 特定业务场景的专用代码，您需要在此处根据自身业务需求进行修改\nif (context.InputParameters.Contains(\"\
+  OpportunityClose\")\n    && context.InputParameters[\"OpportunityClose\"] is Entity)\n\
+  {\n    Entity EntityOpportunityClose = (Entity)context.InputParameters[\"OpportunityClose\"\
+  ];\n    if (EntityOpportunityClose.LogicalName != \"opportunityclose\")\n    {\n\
+  \        return;\n    }\n    if (context.MessageName == \"Lose\")\n    {\n     \
+  \   // 核心功能在此处实现\n    }\n}\n```\n\n### 插件的核心功能\n\n在搭建好基本框架后，便可着手开发核心功能。此插件在商机丢失时触发，这意味着默认情况下只有少量商机属性可用。因此首要任务就是查询商机记录，以获取该插件逻辑中会用到的其他属性。\n\
+  \n### 查询数据\n\n查询实体是非常常见的功能。您应将查询功能拆分为独立的函数，以便在不同位置调用。您也可以将所有通用的\"工具\"函数拆分到独立的类或程序集中，供所有项目引用。列表\
+  \ 1-2 展示了通用方法的代码，可通过实体的 GUID 查询并返回其所有属性。\n\n***列表 1-2.** GetEntity 方法返回指定记录的所有属性\n\
+  \n```csharp\nprivate Entity GetEntity(Guid entityid, IOrganizationService service,\
+  \ String entity)\n{\n    Entity resultEntity = null;\n    RetrieveMultipleRequest\
+  \ getRequest = new RetrieveMultipleRequest();\n    QueryExpression qex = new QueryExpression(entity);\n\
+  \    qex.ColumnSet = new ColumnSet() { AllColumns = true };\n    qex.Criteria.FilterOperator\
+  \ = LogicalOperator.And;\n    qex.Criteria.AddCondition(new ConditionExpression(entity\
+  \ + \"id\", ConditionOperator.Equal, entityid));\n    getRequest.Query = qex;\n\
+  \    RetrieveMultipleResponse returnValues = (RetrieveMultipleResponse)service.Execute(getRequest);\n\
+  \    resultEntity = returnValues.EntityCollection.Entities[0];\n    return resultEntity;\n\
+  }\n```\n\n查询方式有很多种。此处使用的是`retrieveMultiple`方法，它会返回一个`EntityCollection`（零到多个实体记录的数组）。由于是通过\
+  \ GUID 进行查找，因此保证只会返回单条记录，所以强制返回数组中的第一个值（`Entities[0]`）。\n\n### 设置状态\n\n此插件逻辑流程的下一步是将关联的父客户记录状态设置为`InActive`。对于实体上的大多数属性，可以通过一行代码设置其值（例如，设置字符串属性的值就是简单的赋值语句）。但对于设置状态而言，情况要复杂得多。在此场景中，您需要编写另一个方法，使其能够设置不同实体的状态，从而实现代码的封装和复用。\n\
+  \n列表 1-3 展示了一个方法，通过传入实体名称和 GUID 来设置实体的状态。在此示例中，实体始终被设置为`InActive`，但也可以向该方法添加其他参数以实现动态设置。\n\
+  \n***列表 1-3.** 设置实体的 State 和 Status\n\n```csharp\nprivate void SetEntityStatus(IOrganizationService\
+  \ service, Guid recordGUID, string entityName)\n{\n    SetStateRequest setState\
+  \ = new SetStateRequest();\n    setState.EntityMoniker = new EntityReference();\n\
+  \    setState.EntityMoniker.Id = recordGUID;\n    setState.EntityMoniker.Name =\
+  \ entityName;\n    setState.EntityMoniker.LogicalName = entityName;\n\n    // 设置\
+  \ 'State' (0 – 启用 ; 1 – 停用)\n    setState.State = new OptionSetValue();\n    setState.State.Value\
+  \ = 1;\n\n    // 设置 'Status' (1 – 启用 ; 2 – 停用)\n    setState.Status = new OptionSetValue();\n\
+  \    setState.Status.Value = 2;\n    SetStateResponse setStateResponse = (SetStateResponse)service.Execute(setState);\n\
+  }\n```\n\n### 发送电子邮件\n\nCRM 可以发送电子邮件。如列表 1-4 所示，此功能通过以下步骤实现：\n\n1.  传入商机记录、服务信息和商机\
+  \ ID。\n2.  分配邮件正文（可以是动态内容，并可包含 HTML 格式）。邮件正文将成为电子邮件的主体。\n3.  通过设置系统用户的实体 GUID 并将其分配给`ActivityParty`对象，来指定收件人和发件人邮箱地址。\n\
+  4.  将相关对象设置为商机（这样电子邮件就能与 CRM 中的商机记录关联，便于追踪）。\n5.  最后，设置电子邮件的属性，创建并发送邮件。\n\n***列表\
+  \ 1-4.** 创建电子邮件\n\n```csharp\npublic void CreateEmail(Entity opportunity, IOrganizationService\
+  \ service, Guid oppId)\n{\n    string msg = \"尊敬的负责人： <br/><br/> 请审核此商机。\";\n  \
+  \  string recipient = opportunity.Attributes[\"new_manager\"].ToString();\n\n  \
+  \  ActivityParty fromParty = new ActivityParty\n    {\n        PartyId = new EntityReference(\"\
+  systemuser\", new Guid(\"620FA4D5-1656-4DDF-946F-20E6B1F19447\"))\n    };\n\n  \
+  \  ActivityParty toParty = new ActivityParty\n    {\n        PartyId = new EntityReference(\"\
+  systemuser\", new Guid(recipient))\n    };\n\n    EntityReference regarding = new\
+  \ EntityReference(\"opportunity\", oppId);\n\n    Email email = new Email\n    {\n\
+  \        To = new ActivityParty[] { toParty },\n        From = new ActivityParty[]\
+  \ { fromParty },\n        Subject = opportunity.Attributes[\"new_titleanddescription\"\
+  ].ToString(),\n        Description = msg,\n        RegardingObjectId = regarding\n\
+  \    };\n\n    service.Create(email);\n}\n```\n\n## 整合各模块\n\n在定义完所有方法并搭建好核心插件框架后，只需通过列表\
+  \ 1-5 中的代码将它们整合起来即可。此代码将替换列表 1-1 中的`// 核心功能在此处实现`注释。\n\n***列表 1-5.** 插件的核心功能：整合各模块\n\
+  \n```csharp\nif (context.MessageName == \"Lose\")\n{\n    Entity Opportunity = null;\n\
+  \    Opportunity = GetEntity(((Microsoft.Xrm.Sdk.EntityReference)\n        (EntityOpportunityClose.Attributes[\"\
+  opportunityid\"])).Id, service, \"opportunity\");\n\n    // 如果商机记录关联了父客户，则继续执行逻辑\n\
+  \    if (Opportunity.Contains(\"parentaccountid\"))\n    {\n        parentAccount\
+  \ = GetEntity(((Microsoft.Xrm.Sdk.EntityReference)\n            (Opportunity.Attributes[\"\
+  parentaccountid\"])).Id, service, \"account\");\n\n        SetEntityStatus(service,\
+  \ ((Microsoft.Xrm.Sdk.EntityReference)\n            (Opportunity.Attributes[\"parentaccountid\"\
+  ])).Id, \"account\");\n\n        CreateEmail(opportunity, service, EntityOpportunityClose.Attributes[\"\
+  opportunityid\"]).Id);\n    }\n}\n```\n\n## 开发工作流活动\n\n工作流活动的开发与插件开发非常相似。主要区别在于类（需继承自`CodeActivity`）以及上下文、服务和服务工厂的创建方式。列表\
+  \ 1-6 中的代码展示了工作流的框架。注释`// 核心功能在此处实现`的位置，是您开始编写每个工作流活动自定义代码的起点。\n\n***列表 1-6.** 工作流活动\n\
+  \n```csharp\nusing System;\nusing System.Collections.Generic;\nusing System.Linq;\n\
+  using System.Text;\nusing System.Activities;\nusing Microsoft.Xrm.Sdk;\nusing Microsoft.Xrm.Sdk.Workflow;\n\
+  using Microsoft.Xrm.Sdk.Query;\nusing Microsoft.Xrm.Sdk.Messages;\nusing Microsoft.Xrm.Sdk.Client;\n\
+  using Microsoft.Xrm.Sdk.Discovery;\nusing System.Runtime.Serialization;\nusing Microsoft.Crm.Sdk.Messages;\n\
+  ```\n\n```csharp\nnamespace LeaseWorkflowActivity\n{\n    public class LeaseRecurringWorkflow:\
+  \ CodeActivity\n    {\n        protected override void Execute(CodeActivityContext\
+  \ executionContext)\n        {\n            IWorkflowContext context = executionContext.GetExtension<IWorkflowContext>();\n\
+  \            IOrganizationServiceFactory serviceFactory = executionContext.GetExtension<IOrganizationServiceFactory>();\n\
+  \            IOrganizationService service = serviceFactory.CreateOrganizationService(context.UserId);\n\
+  \            // 核心功能在此实现\n        }\n    }\n}\n```\n\n![image](img/sq.jpg) **注意**\
+  \ CRM Online 并未提供计划工作流的功能。若您想设置一个周期性工作流（这是重复调用工作流活动的常见方式），您需要将工作流同时配置为*按需*和*子*工作流（参见图\
+  \ 1-1）。然后，您需要设置等待状态和持续时间，如图 1-2 所示。要启动该工作流，您需要手动触发它（按需）。一旦启动，它将按照计划持续调用自身。请记住：CRM\
+  \ 内置了一个进程，用于确保终止无限循环。这意味着对于周期性工作流，您无法将工作流安排的频率高于每小时七次——任何高于此频率的安排都将导致工作流终止。\n\n\
+  ![9781430263463_Fig01-01.jpg](img/9781430263463_Fig01-01.jpg)\n\n图 1-1 在 CRM Online\
+  \ 中启用周期性工作流\n\n![9781430263463_Fig01-02.jpg](img/9781430263463_Fig01-02.jpg)\n\n\
+  图 1-2 工作流计划程序\n\n## 插件和工作流活动注册\n\n插件注册工具是插件和工作流活动注册的关键组件——然而它却似乎是个事后才考虑的东西。多年来，该工具经历了多次更新，但它仍然是独立于\
+  \ CRM 的单独应用程序，并且带有浓厚的“开发者”风格。尽管它的外观和感觉像是一个尚未完全准备好投入生产环境的工具，但该工具的功能和用途对于成功部署和配置您的组件绝对至关重要。\n\
+  \n### 设置插件注册工具\n\n注册工具（`pluginregistration.exe`）位于 CRM SDK 的 `SDK\\bin` 文件夹中，您可以从\
+  \ `www.microsoft.com/en-us/download/details.aspx?id=24004` 下载该 SDK。运行此应用程序后，系统会要求您设置几个属性。请执行以下步骤来设置您的连接：\n\
+  \n1.  点击 **创建新连接**。\n2.  在 **标签** 属性中，为连接指定一个合适的名称（例如您要连接的环境的名称）。\n3.  在 **发现 URL**\
+  \ 属性中，将值设置为您环境设置特有的值。要获取此值，请点击 CRM 实例 **自定义**设置中的 **开发者资源**，并查看 **服务终结点**。您将在 **发现服务**\
+  \ 下找到 URL 值，如图 1-3 所示。输入您在 `/XRMServices` 文件夹之前找到的值（例如，在图 1-3 中，该值应为 `https://disco.crm.dynamics.com`）。\n\
+  \n![9781430263463_Fig01-03.jpg](img/9781430263463_Fig01-03.jpg)\n\n图 1-3 开发者资源中的发现服务\
+  \ URL\n\n4.  在 **用户名** 字段中输入您的凭据（点击 **连接** 按钮后，系统会提示您输入密码）。\n\n成功连接到您的环境后，插件注册工具的\
+  \ **连接** 下将出现一个新连接。当您连接到这个新连接后，您将在右侧窗口中看到所有已注册的插件和自定义工作流活动，如图 1-4 所示。\n\n![9781430263463_Fig01-04.jpg](img/9781430263463_Fig01-04.jpg)\n\
+  \n图 1-4 查看已注册的组件\n\n### 注册程序集\n\n要注册插件或工作流活动，请点击工具栏上的 **注册** 选项，然后选择 **注册新程序集**（如图\
+  \ 1-5 所示）。弹出的 **注册新插件** 屏幕用于插件和工作流活动注册。浏览到您的 DLL（该 DLL 可能包含一个或多个插件和活动），然后点击 **加载程序集**。这样做可以让您选择要注册哪些组件以及注册到何处。\n\
+  \n![9781430263463_Fig01-05.jpg](img/9781430263463_Fig01-05.jpg)\n\n图 1-5 注册新程序集\n\
+  \n接下来，将 **隔离模式** 属性设置为 **沙盒**。（在 CRM Online 中，此值始终设置为沙盒，但在本地 CRM 中，您可以在沙盒和无之间选择，这允许对信任级别执行进行一定程度的控制。）将程序集应存储的\
+  \ **位置** 设置为 **数据库**。请注意，当部署到数据库时，您还必须将 DLL 和 PDB 文件复制到 CRM 安装目录的 `\\Server\\bin\\\
+  assembly` 文件夹中，以便能够进行调试。（这在 **数据库** 设置区域中已注明，如图 1-6 所示。）\n\n![9781430263463_Fig01-06.jpg](img/9781430263463_Fig01-06.jpg)\n\
+  \n图 1-6 注册插件时的沙盒和数据库设置\n\n![image](img/sq.jpg) **注意** 当工作流活动注册后，它会标记为 `(Workflow\
+  \ Activity)`。程序集加载后无需执行进一步操作（无需关联步骤）。请参见图 1-7。\n\n![9781430263463_Fig01-07.jpg](img/9781430263463_Fig01-07.jpg)\n\
+  \n图 1-7 已注册的工作流活动\n\n### 注册步骤\n\n现在程序集已经注册，接下来您必须通过设置一个或多个步骤来配置其执行时的设置。对于此示例，请参考本章前面概述的机会插件。该插件的业务场景是：当机会丢失时，关联的客户记录将被停用。对于注册配置，这意味着您必须设置一个在机会丢失时触发的新步骤。图\
+  \ 1-8 展示了如何为此场景配置步骤。\n\n![9781430263463_Fig01-08.jpg](img/9781430263463_Fig01-08.jpg)\n\
+  \n图 1-8 配置步骤\n\n以下是此处设置的一些关键属性：\n\n\n1. **消息：** 这是将触发插件运行的*事件*。系统提供了数十种可订阅的潜在事件（或消息）。按下单个字母，便会显示所有以该字母开头的可用消息。在此情况下，当您按下`L`时，会看到`Lose`是三个选项之一。\n\
+  2. **主要实体：** 这是您将要注册步骤以配合触发的 CRM 实体名称。环境中的所有标准实体和自定义实体都会在此列出。在此情况下，请键入`opportunity`。\n\
+  3. **事件处理程序和名称：** 这些应使用默认设置，但请确保它们已设置为适合您步骤的值。\n4. **在用户上下文中运行：** 此属性很重要。它决定了插件运行时所依据的权限。如果您希望插件无论哪个用户执行操作都以完全相同的方式执行，请将此属性设置为具有管理权限的帐户（例如`CRM\
+  \ Admin`）。如果您希望此操作受用户定义的安全设置限制，请将其设置为`Calling User`。\n5. **执行的事件管道阶段：** 此设置取决于您要将步骤触发所依据的消息，以及您希望插件何时触发。商机流失应在实体更新后触发，因此请将其设置为`Post-operation`。或者，您可能希望设置一个在创建新商机时触发的步骤，并且需要插件在商机创建之前触发。在这种情况下，您应选择`Pre-validation`。\n\
+  6. **执行模式：** 您可以将其设置为`Synchronous`或`Asynchronous`。如果您需要确保插件在用户能在 CRM 中执行任何其他操作之前完全执行完毕，请将其设置为`Synchronous`。\n\
+  \n![image](img/sq.jpg) **注意：** 注册工作流活动不需要额外注册步骤。工作流活动将从 CRM 用户界面中已定义流程的步骤中执行，如图\
+  \ 1-9 所示。要访问此功能，请从 CRM 用户界面“设置”中的“流程”菜单选项创建一个新工作流（流程）。\n\n![9781430263463_Fig01-09.jpg](img/9781430263463_Fig01-09.jpg)\n\
+  \n图 1-9。工作流活动将出现在“添加步骤”窗口中\n\n## 调试插件\n\n在开发环境中正确注册插件后，通常需要进行调试。调试 CRM 本地解决方案类似于调试任何\
+  \ ASP.NET 应用程序，并且比调试 CRM Online 所需的步骤更少。调试 Online 可能更耗时，因此在开发时需要更多的思考和谨慎。以下各节概述了在这两种环境中进行调试的方法。\n\
+  \n### 调试 CRM 本地解决方案\n\n调试本地解决方案时，您可以使用 Visual Studio 附加到进程并单步执行代码。只需执行以下步骤：\n\n\
+  1.  确保使用 Visual Studio 解决方案生成的 DLL 和 PDB 文件是最新的，并且这两个文件的当前生成版本都位于本地 CRM 安装文件夹的 `server/bin`\
+  \ 文件夹中。在执行任何后续步骤之前，您需要使用插件注册工具注册这些插件。\n2.  单击 Visual Studio 中的“调试”菜单选项，然后选择“附加到进程”（参见图\
+  \ 1-10）。您需要附加到“可用进程”面板中列出的所有 `w3wp.exe` 实例。\n\n![image](img/sq.jpg) **注意：** 调试工作流活动时，您需要附加到“可用进程”面板中的\
+  \ `CrmAsyncService` 进程（`w3wp.exe` 是用于插件调试的附加进程）。\n\n![9781430263463_Fig01-10.jpg](img/9781430263463_Fig01-10.jpg)\n\
+  \n图 1-10。附加到进程\n\n![image](img/sq.jpg) **注意：** 在远程服务器上进行调试时，您需要使用 Visual Studio\
+  \ 远程调试器，并配置 Visual Studio 以连接到目标计算机。\n\n### 调试 CRM Online 插件\n\nCRM Online 无法像 CRM\
+  \ 本地解决方案那样进行调试，因为无法直接将 Visual Studio 环境附加到 CRM Online。相反，您需要执行几个步骤才能进行调试。本节将描述这些步骤。\n\
+  \n#### 安装探查器\n\n在 CRM Online 环境中进行调试的第一步是安装探查器。为此，请打开插件注册工具并连接到包含要调试的插件的实例。单击菜单栏上的“安装探查器”按钮（参见图\
+  \ 1-11）。\n\n![9781430263463_Fig01-11.jpg](img/9781430263463_Fig01-11.jpg)\n\n图 1-11。为调试安装探查器\n\
+  \n![image](img/sq.jpg) **注意：** 要卸载探查器，请确保单击插件注册工具中的“卸载探查器”按钮。如果您简单地取消注册它（就像您对任何其他已注册项所做的那样），将会留下大量已安装的片段，并需要额外进行一些清理工作。\n\
+  \n#### 分析步骤\n\n安装探查器后，下一步是右键单击要调试的插件中的步骤，然后选择“开始分析”选项。在“探查器设置”（如图 1-12 所示）中，您可以设置各种属性。通常可以使用默认设置，然后只需单击“确定”即可。一旦使用探查器配置了某个步骤，它旁边会显示一个说明“`(Profiled)`”（参见图\
+  \ 1-13）。您可以根据需要向任意多个步骤添加分析功能，以便成功调试代码。\n\n![9781430263463_Fig01-12.jpg](img/9781430263463_Fig01-12.jpg)\n\
+  \n图 1-12。步骤的探查器设置\n\n![9781430263463_Fig01-13.jpg](img/9781430263463_Fig01-13.jpg)\n\
+  \n图 1-13。已附加探查器的步骤（`Profiled`）\n\n#### 触发探查器并保存日志文件\n\n现在步骤已成功分析，您需要触发该步骤背后的代码来执行。进入\
+  \ CRM Online 前端，强制执行将触发该步骤的操作（例如，如果步骤是关于商机流失的，请进入某个商机并单击“流失商机”）。当代码被命中时，会弹出一个类似于图\
+  \ 1-14 所示的错误。单击“下载日志文件”按钮并将其保存。\n\n![9781430263463_Fig01-14.jpg](img/9781430263463_Fig01-14.jpg)\n\
+  \n图 1-14。指示探查器已成功触发的错误\n\n#### 调试、附加和断点\n\n回到插件注册工具，单击“调试”按钮（位于菜单上，在“卸载探查器”按钮旁边）。将打开如图图\
+  \ 1-15 所示的“调试现有插件”对话框。将“配置文件位置”属性设置为下载日志文件的本地路径（图 1-14）。“程序集位置”属性应该是程序集 DLL 和 PDB\
+  \ 文件所在的本地路径。确保此版本与您将要调试的 Visual Studio 代码所关联的版本相同。\n\n![9781430263463_Fig01-15.jpg](img/9781430263463_Fig01-15.jpg)\n\
+  \n图 1-15。调试现有插件对话框\n\n在 Visual Studio 中打开您的插件代码，并在适当的位置设置断点。您应该首先在触发时将执行的第一段代码上设置断点，以便确保所有代码都能按预期触发。\n\
+  \n\n\n"
+- '# 设置断点后，单击 `Visual Studio` 菜单栏中的 `Debug` 选项，然后选择 `Attach to Process`。在 `Available
+  Processes` 面板中，选中 `pluginregistration.exe` 进程，然后单击 `Attach` 按钮。
+
+
+  最后，当所有内容都在 `Visual Studio` 中附加完成后，单击 `Debug Existing Plug-in` 工具中的 `Start Execution`
+  按钮（图 1-16）。现在你就可以单步调试代码了。
+
+
+  ![9781430263463_Fig01-16.jpg](img/9781430263463_Fig01-16.jpg)
+
+
+  图 1-16. 开始执行
+
+
+  ## 结论
+
+
+  你已经了解了如何开发和注册插件与工作流活动，并处理了查询和修改数据的一些关键方面。你还逐步学习了如何在本地环境和 `CRM Online` 环境中调试插件。插件和工作流活动将是在
+  `CRM` 中进行的一些劳动密集型活动。但通过智能规划和编码，它们可以得到优化并保持可维护性。开发这些组件让你接触到如何通过 `SDK` 与 `CRM` 交互，这对于构建能够从
+  `CRM` 拉取数据和向其写入记录的外部应用程序至关重要。这些主题将在下一章中介绍。
+
+
+  '
+- "# .NET 应用程序与 CRM SDK        第 2 章\n\n从外部 .NET 应用程序和程序集与 `CRM` 协作是一项重要活动，`CRM SDK`\
+  \ 对此提供了良好的支持。在许多实际场景中，你可能需要编写代码与 `CRM` 进行通信。其中一些场景涉及数据的集成和迁移，这些将在第 3 章中介绍。其他场景包括处理小批量数据、为报告目的拉取数据，以及为外部应用程序提供数据视图。本章概述了如何编写一个用于读写\
+  \ `CRM` 的 `C#` 程序集。此外，还讨论了如何将 `CRM` 数据写入 `SQL Server`。\n\n## 构建应用程序和程序集\n\n使用 `Visual\
+  \ Studio`，创建一个解决方案，其中包含一个 `C# Windows Forms 应用程序`和一个 `C#` 类库程序集（请参见图 2-1）。窗体上有一个按钮，用于调用该程序集。该程序集包含所有用于从\
+  \ `CRM` 读取数据和向其写入数据的业务逻辑。\n\n![9781430263463_Fig02-01.jpg](img/9781430263463_Fig02-01.jpg)\n\
+  \n图 2-1. C# Windows Forms 应用程序\n\n一旦创建包含这两个项目的解决方案，你需要添加对几个 `CRM` 程序集的引用。你可以在 `CRM\
+  \ SDK` 的 `sdk\\bin` 目录中找到这两个程序集。类库中所需所有程序集的完整列表，以及解决方案中这两个项目的结构，如图 2-2 所示。\n\n![9781430263463_Fig02-02.jpg](img/9781430263463_Fig02-02.jpg)\n\
+  \n图 2-2. 引用和解决方案结构\n\n### 引用\n\n`Windows 窗体`项目需要引用该类库。该窗体主要用于启动测试过程——可以在其上放置一个按钮，并将其与程序集中的方法绑定。在此示例中，该过程将检索\
+  \ `CRM` 中的客户数据，并将这些数据写入本地 `SQL` 表。因此，你可以将按钮命名为 `InsertData`，并在其后放置类似代码清单 2-1 所示的代码。代码显示了对该类库的引用，并通过调用\
+  \ `InsertToSql()` 方法对该类进行了实例化。\n\n***代码清单 2-1*.**  窗体上的按钮单击事件\n\n```\nusing DemoCreateCrmFromApp;\n\
+  \nprivate void button1_Click(object sender, EventArgs e)\n{\n DemoCreateCrmFromApp.InsertCrmRecords\
+  \ obj = new DemoCreateCrmFromApp.InsertCrmRecords();\n obj.InsertToSql();\n}\n```\n\
+  \n### 调用程序集\n\n单击按钮时，将调用类库中的逻辑。将代码包含在类库中的价值很高。以下是使用程序集的一些主要原因：\n\n*   程序集可以从各种应用程序和平台调用。此示例展示了从\
+  \ `Windows Forms 应用程序`调用程序集，但实际上，程序集可以从几乎任何 Microsoft 技术或平台进行调用，包括 `SQL Server`、`BizTalk`、`SharePoint`、工作流、`WCF`\
+  \ 和 `Web Services` 等。\n*   代码可以存储在全局程序集缓存中，以便于在各种应用程序中引用。\n*   程序集可以进行版本控制。这允许同一个程序集的多个实例存在于\
+  \ `全局程序集缓存 (GAC)` 中，而调用该程序集的旧版本客户端可以引用旧版本的程序集。较新的客户端则可以访问新功能。\n\n## 检索 CRM 数据并写入\
+  \ SQL Server\n\n此示例的程序集由一个包含多个方法的类组成。第一种方法是 `InsertToSql` 方法，它是客户端可调用的主要方法。它定义一个连接字符串（可以作为参数传入），并启动与\
+  \ `CRM` 的连接。然后，它从 `CRM` 检索客户账户，并将每个账户插入到 `SQL` 表中。此主要方法的代码如代码清单 2-2 所示。\n\n***代码清单\
+  \ 2-2*.**  主进程\n\n```\npublic void InsertToSql()\n{\n string connectionString =\
+  \ \"Url=https://myinstance.crm.dynamics.com;\n  Username=me@myinstance.onmicrosoft.com;\
+  \ Password=p@ssword\";\n Microsoft.Xrm.Client.CrmConnection connection = CrmConnection.Parse(connectionString);\n\
+   var service = new OrganizationService(connection);\n var context = new CrmOrganizationServiceContext(connection);\n\
+   EntityCollection accounts = getAccounts(service);\n if (accounts.Entities.Count\
+  \ >= 1)\n {\n  for (int i = 0; i < accounts.Entities.Count; i++)\n  {\n   Entity\
+  \ account = accounts.Entities[i];\n   insertSQL(account);\n  }\n }\n}\n```\n\n###\
+  \ 检索数据\n\n这里有两个方法值得检查。第一个是 `getAccounts` 方法（完整代码如代码清单 2-3 所示），它查询 `CRM` 并检索所有列和所有可用的账户。这些数据以\
+  \ `EntityCollection` 的形式返回到调用进程，并且可以在主方法的循环中像对象数组一样进行访问。\n\n***代码清单 2-3*.**  查询客户账户\n\
+  \n```\npublic EntityCollection getAccounts(OrganizationService service)\n{\n RetrieveMultipleRequest\
+  \ getRequest = new RetrieveMultipleRequest();\n QueryExpression qex = new QueryExpression(\"\
+  account\");\n qex.ColumnSet = new ColumnSet() { AllColumns = true };\n\ngetRequest.Query\
+  \ = qex;\n RetrieveMultipleResponse returnValues = (RetrieveMultipleResponse)service.Execute(getRequest);\n\
+   return returnValues.EntityCollection;\n}\n```\n\n### 写入 SQL Server\n\n第二个需要查看的方法如代码清单\
+  \ 2-4 所示，该代码负责将数据插入 `SQL`。此方法使用存储过程进行插入，并根据账户实体中返回的数据传入几个参数。这个名为 `insertSQL___`\
+  \ 的存储过程如代码清单 2-5 所示。\n\n***代码清单 2-4*.**  将 CRM 数据插入 SQL\n\n```\npublic void insertSQL(Entity\
+  \ account)\n{\n string sqlConnectionString = \"Data Source=server123;Initial Catalog=Demo;Integrated\
+  \ Security=True\";\n string storedProcedure = \"spInsertAccount\";\n\nSqlConnection\
+  \ sqlConnection = new SqlConnection(sqlConnectionString);\n SqlCommand sqlCommand\
+  \ = new SqlCommand(storedProcedure,sqlConnection);\n\nsqlCommand.CommandType = CommandType.StoredProcedure;\n\
+   sqlConnection.Open();\n```\n\n\n\n```csharp\nSqlParameter paramAccountName = new\
+  \ SqlParameter();\nparamAccountName.Direction = ParameterDirection.Input;\nparamAccountName.ParameterName\
+  \ = \"@AccountName\";\nparamAccountName.Value = account.Attributes[\"name\"];\n\
+  sqlCommand.Parameters.Add(paramAccountName);\n\nSqlParameter paramAccountId = new\
+  \ SqlParameter();\nparamAccountId.Direction = ParameterDirection.Input;\nparamAccountId.ParameterName\
+  \ = \"@AccountId\";\nparamAccountId.Value = account.Attributes[\"accountid\"];\n\
+  sqlCommand.Parameters.Add(paramAccountId);\n\nSqlParameter paramAccountNumber =\
+  \ new SqlParameter();\nparamAccountNumber.Direction = ParameterDirection.Input;\n\
+  paramAccountNumber.ParameterName = \"@AccountNumber\";\nif (account.Attributes.Contains(\"\
+  accountnumber\"))\n{\n    paramAccountNumber.Value = account.Attributes[\"accountnumber\"\
+  ];\n}\nelse\n{\n    paramAccountNumber.Value = \"No Account Number\";\n}\nsqlCommand.Parameters.Add(paramAccountNumber);\n\
+  \nsqlCommand.ExecuteNonQuery();\nsqlConnection.Close();\n```\n\n**列表 2-5.** 用于插入记录的存储过程\n\
+  \n```sql\nCREATE PROCEDURE spInsertAccount\n    -- 在此处添加存储过程的参数\n    @AccountName\
+  \ as nvarchar(100)\n    ,@AccountId as nvarchar(40)\n    ,@AccountNumber as nvarchar(20)\n\
+  AS\nBEGIN\n    SET NOCOUNT ON;\n    -- 在此处添加过程的插入语句\n    INSERT INTO [Demo].[dbo].[Account]\n\
+  \        ([AccountName]\n        ,[AccountID]\n        ,[AccountNumber]\n      \
+  \  ,[InsertDate])\n    VALUES\n        (@AccountName\n        ,@AccountId\n    \
+  \    ,@AccountNumber\n        ,GetDate())\nEND\n```\n\n完成这个练习的价值在于展示从 CRM 中提取数据并填充到表中所需的具体操作。在使用\
+  \ CRM Online 时，您经常会遇到需要在本地环境中获取数据的情况——例如，当您需要编写一些本地分析报告时。第 3 章将向您介绍 Scribe Online。它的一个工具是\
+  \ Scribe Replication Services，该服务可从 CRM 中提取数据并写入本地数据库。基于您刚才完成的简单客户场景，可以看到，对于您感兴趣的每个实体，都可以轻松编写此逻辑，而无需购买第三方工具。关于集成的建议将在第\
+  \ 3 章中介绍，但仅从以代码为中心的角度来看，遍历每个实体、拉取所有字段并将数据存储在本地是相对容易的。\n\n## 在 CRM 中创建和删除记录\n\n现在您已经完成了从\
+  \ CRM 读取数据并编写基础连接代码的过程，我们快速介绍一下如何创建和删除记录。我们使用包含两个项目的同一个 Visual Studio 解决方案。\n\n\
+  ### 创建记录\n\n对于记录的创建，我们不再展示如何将 CRM 中的客户集合写入 SQL Server，而是演示如何将其写入 CRM 中的另一个实体实例。为便于说明，该实体是客户实体的副本，名为\
+  \ `new_accountcopy`。请按照以下步骤将此数据写入 CRM：\n\n1.  在表单上添加另一个按钮，并将点击事件绑定到包含写入 CRM 代码的\
+  \ C# 类中的方法。列表 2-6 展示了执行此操作的示例代码。\n\n**列表 2-6.** 在 CRM 中创建新记录\n\n```csharp\npublic\
+  \ void CreateNewAccount(Entity account, OrganizationService service)\n{\n    Entity\
+  \ newAccount = new Entity(\"new_accountcopy\");\n\n    newAccount.Attributes[\"\
+  new_name\"] = account.Attributes[\"name\"];\n    newAccount.Attributes[\"new_address1\"\
+  ] = account.Attributes[\"address1_line1\"];\n    newAccount.Attributes[\"new_city\"\
+  ] = account.Attributes[\"address1_city\"];\n    newAccount.Attributes[\"new_state\"\
+  ] = account.Attributes[\"address1_stateorprovince\"];\n    newAccount.Attributes[\"\
+  new_zipcode\"] = account.Attributes[\"address1_postalcode\"];\n    service.Create(newAccount);\n\
+  }\n```\n\n2.  在列表 2-2 的循环中，原先是调用 `insertSQL()` 方法，现在将此调用改为执行列表 2-6 中的方法。该调用可如下执行：\n\
+  \n```csharp\nCreateNewAccount(account, service);\n```\n\n### 删除记录\n\n删除记录很简单，但需要知道要删除记录的\
+  \ GUID。如果您正在创建客户记录，可以获取 GUID 并立即删除该记录，如列表 2-7 所示。显然，在大多数情况下，您需要先查询客户记录以获取要删除记录的\
+  \ GUID。\n\n**列表 2-7.** 创建、获取 GUID、删除记录\n\n```csharp\n// 创建客户记录（对列表 2-6 内容的扩展）\n\
+  Guid gd = service.Create(account);\n\n// 现在使用创建方法返回的 ID 删除该客户记录\nservice.Delete(\"\
+  account\", gd);\n```\n\n您完成的这些演示展示了如何检索、创建和删除数据，但您还可以更新、关联和取消关联记录（以及执行更多操作）。请熟悉组织服务（在列表\
+  \ 2-6 中称为 `service`），因为它包含许多用于从 CRM 读取数据和向 CRM 写入数据的最重要方法。它不仅用于通过 .NET 与 API 交互，还用于\
+  \ JScript 和 REST 调用（如第 4 章所述）。\n\n## 使用早期绑定类\n\n使用 SDK 很简单，可以让您完成任何所需的任务，但它也需要您了解实体结构。例如，要设置一个属性，您必须显式指定属性名称（例如\
+  \ `Attributes[\"new_name\"]`）。在代码中无法直接访问对象的所有属性，您必须通过用户界面中的自定义设置部分引用 CRM 实体来查找各个字段的名称。这被称为*晚期绑定*，因为您编写的代码在开发时无法访问对象模型——仅在运行时才能访问。\n\
+  \n不过，您可以通过使用 CRM Service Utility 来采取步骤，利用早期绑定处理 CRM 对象。此工具可用于生成一个 C# 类，您可以将该类添加到您的解决方案中。添加后，您将能够通过\
+  \ IntelliSense 访问每个实体上可用的所有字段和属性，无需知道对象的名称和类型即可设置、检索和计算各个字段。\n\nCRM Service Utility\
+  \ 即 `CrmSvcUtil.exe`，位于 CRM SDK 的 `sdk\\bin` 文件夹中。图 2-3 显示了从命令行调用的示例实例。您最可能使用的参数如表\
+  \ 2-1 所示（通过在命令行输入 `CrmSvcUtil.exe /help` 可查看完整列表）。\n\n![9781430263463_Fig02-03.jpg](img/9781430263463_Fig02-03.jpg)\n\
+  \n**图 2-3.** 执行 CRM Service Utility 命令行工具\n\n**表 2-1.** CRM Service Utility 参数\n\
+  \n\n| 查询选项 | 描述 |\n| --- | --- |\n| `URL` | 这是 CRM 组织服务的本地或在线实例 URL。完整 URL 可从 CRM\
+  \ Web 用户界面中“设置”的“自定义”菜单选项下的“开发者资源”选项获取。 |\n| `out` | 输出目录，用于写入包含当前 CRM 解决方案中所有实体和属性定义的\
+  \ C#文件。 |\n| `username` | 您所连接的 CRM 环境的用户名。 |\n| `password` | 您所连接的 CRM 环境的密码。 |\n\
+  | `namespace` | 命名空间用于引用正在生成的类中的所有对象。您可能需要详细描述并将其命名为类似`CompanyName.CRM.Proxies`的形式。\
+  \ |\n\n生成的文件（如图 2-4 所示）将包含完整 CRM 解决方案中的所有实体和属性，且文件体积可能相当大（本例中超过 5 MB，而生成该文件的 CRM\
+  \ 实例自定义项非常少）。\n\n![9781430263463_Fig02-04.jpg](img/9781430263463_Fig02-04.jpg)\n\
+  \n图 2-4. 生成的文件（注意文件大小）\n\n将生成的文件添加到您在本章前面开发的 C#类库中。添加完成后，您可以修改代码以创建记录（如清单 2-6 所示），从而使用早期绑定。所有实体属性均可通过代码设置，如清单\
+  \ 2-8 所示。图 2-5 展示了在 IntelliSense 中，实体属性现在如何在 account 实体上可用。\n\n***清单 2-8*.**  使用早期绑定的\
+  \ CreateNewAccount 方法\n\n```csharp\npublic void CreateNewAccountEarlyBound(CrmSdkExample.Account\
+  \ account, OrganizationService service)\n{\n    CrmSdkExample.new_accountcopy newAccount\
+  \ = new CrmSdkExample.new_accountcopy();\n    newAccount.new_name = account.Name;\n\
+  \    newAccount.new_address1 = account.Address1_Line1;\n    newAccount.new_City\
+  \ = account.Address1_City;\n    newAccount.new_State = account.Address1_StateOrProvince;\n\
+  \    newAccount.new_ZipCode = account.Address1_PostalCode;\n    service.Create(newAccount);\n\
+  }\n```\n\n![9781430263463_Fig02-05.jpg](img/9781430263463_Fig02-05.jpg)\n\n图 2-5.\
+  \ 使用早期绑定时在设计时可用的属性\n\n## 结论\n\n通过处理本章概述的各种场景，您应该能够利用 SDK 的强大功能，在.NET 中实现所需的任何解决方案。您可以根据偏好（具体取决于实体及其关联字段的复杂程度）使用晚期绑定或早期绑定类。通过\
+  \ SDK 进行插入、更新、删除和检索数据操作均只需极少的精力。\n\n许多需求可能会促使您开发自己的自定义.NET 解决方案来与 CRM SDK API 交互，但集成和迁移是最常见的两个场景。我们将在第\
+  \ 3 章中讨论这些主题。\n\n"
+- '# 集成与迁移
+
+
+  CRM 环境之间的数据集成和迁移需求形式多样。CRM 环境的类型（CRM 2011 Online 与本地部署、CRM 4.0）、所集成的系统（其他版本的 CRM、Oracle
+  和 SQL 等数据库，或财务等后端系统），以及数据流向（从 CRM 拉取或写入 CRM）都是影响您选择合适技术和架构决策的因素。本章将探讨几种技术模式和应用，包括自定义代码、数据库组件和
+  Scribe Online。尽管影响因素众多，且集成在架构层面可能具有挑战性，但创建易于开发和维护的最终解决方案是可行的。
+
+
+  ## 自定义代码解决方案
+
+
+  第 2 章详细介绍了如何构建一个外部应用程序以读写 CRM 数据。该章节概述了如何调用 CRM API 以及与 SQL Server 配合使用。您应该能够从这些概述中推断出自定义编码集成或迁移背后的核心理念。然而，以下内容未被考虑：
+
+
+  1. *异常处理：* 通常作为开发的后续考虑，异常处理在集成/迁移场景中成为一个架构关注点。当写入 10,000 条记录，而第 5,000 条失败时会发生什么？如何从该点恢复处理，以及如何通知和记录此过程？必须考虑异常处理的许多方面并进行编码，您应预计需留出大量开发时间来解决这些问题。
+
+  2. *日志记录：* 在哪里记录进度？保留多少详细信息？如何访问这些信息？是仅对运行它的开发人员可用，还是其他需要查看的用户也能访问？
+
+  3. *重试：* 如果数据插入失败，如何重试直到成功？处理少量记录时，这不是大问题。但当处理数万或数十万条记录时，就需要一个健壮的重试流程。
+
+  4. *映射：* 将数据从一个实体映射到另一个实体是每个集成和迁移项目的必要条件。对于每个实体，您必须思考如何保持映射的清晰、可理解和可维护，因为它在整个开发和加载周期中必然会发生变化。仅一个实体（例如`account`）就可能需要映射超过
+  100 个字段，对所有字段进行编码并维护以使其可操作且保持清晰，可能会令人望而生畏。
+
+  5. *查找：* 几乎在每一个实体映射中，查找都是必需的。您需要确定如何实现——通过配置文件、数据库表、CRM 中的查找等方式。
+
+  6. *性能：* 在移动大量数据时，如何确保应用程序经过优化，并能成功处理所需的数据负载？
+
+
+  > **注意：** 在自定义代码方法中，您不仅需要处理数据映射，还需要构建从源系统提取数据、写入目标系统、处理异常、重试和通知等代码。自定义集成所需的编码量可能惊人。当在两个
+  CRM 环境之间，或 CRM 与 SQL 数据库、Oracle 数据库、SalesForce 之间迁移或集成数据时，您应几乎始终使用 Scribe Online。在其他类型的系统和环境之间迁移时，则应使用自定义代码或
+  Microsoft BizTalk Server 等集成平台。
+
+
+  您需要处理许多主题才能构建自定义集成或迁移。一般来说，您不应从头开始编写代码。当然，有些场景需要您自行编写代码。但通常应寻找已经开发好的工具，这些工具能开箱即用地处理这些核心功能，以便您可以主要专注于解决方案的映射需求。其中一个工具就是
+  Scribe Online，将在下一节介绍。
+
+
+  ## Scribe Online
+
+
+  使用 Scribe Online 进行迁移和集成是一种通常推荐的方法。该工具非常直观且易于使用，能消除大部分与数据移动相关的繁重工作。您可以完全专注于系统间的数据映射，而忽略自定义编码解决方案附带的所有核心代码。本节概述了如何构建从
+  CRM 本地部署到 CRM Online 的迁移。掌握本章知识后，您将能够开发出功能完备的 Scribe Online 实现。
+
+
+  ### 将数据从 CRM 2011 本地部署迁移到 CRM Online
+
+
+
+  '
+- '# 使用 Scribe Online 迁移数据
+
+
+  使用 Scribe Online 将数据从 CRM 本地部署一次性迁移到 CRM Online 相当简单直接。所需任务包括安装代理、为两个系统建立连接，以及为待迁移的实体构建映射图。该界面易于理解。主菜单以及集成服务的一个解决方案如图
+  3-1 所示。
+
+
+  ![9781430263463_Fig03-01.jpg](img/9781430263463_Fig03-01.jpg)
+
+
+  图 3-1。 Scribe Online 菜单
+
+
+  本节将探讨如何创建代理和配置连接、如何在解决方案中使用映射图，以及如何构建查找表。
+
+
+  ## 配置代理
+
+
+  设置 Scribe Online 环境的第一步是创建一个代理。目前有两种代理类型可供选择，但在此场景中，由于源系统是本地部署，你需要使用**本地代理**。如果两个环境都是
+  CRM Online，则可以使用云代理选项。在 Scribe 中，从 `Agents` 菜单选项中，点击 `New` 按钮，然后点击 `Install On-Premise
+  Agent` 按钮，如图 3-2 所示。
+
+
+  ![9781430263463_Fig03-02.jpg](img/9781430263463_Fig03-02.jpg)
+
+
+  图 3-2。 下载本地代理
+
+
+  点击 `Install On-Premise Agent` 后，你将下载一个可安装 Windows 服务的可执行文件。该可执行文件必须在能够访问本地 CRM 和
+  SQL Server 数据库环境的服务器上运行。最理想的选择是直接将其安装在你的 CRM 本地服务器上，因为这样可以提供最佳的数据吞吐量，并确保该服务能够访问所有内容。
+
+
+  下载可执行文件后，请执行以下步骤进行配置：
+
+
+  1.  在“系统配置检查”页面上，处理可能指示的任何错误，然后点击“下一步”。
+
+  2.  在欢迎屏幕上点击“下一步”。
+
+  3.  在“输入代理密钥”页面的“代理密钥”属性中，输入下载可执行文件时显示的 GUID 值（参见图 3-2 中的“代理密钥”）。
+
+  4.  在“目标文件夹”屏幕中设置合适的文件夹，并完成向导以完成解决方案的安装。
+
+
+  ## 配置连接
+
+
+  当安装包完成后，你将看到 Scribe Online 的 `Agents` 菜单中显示了一个新的服务代理。此代理使得 Scribe Online 与安装该代理的环境之间能够进行通信。但首先，你必须建立一个新的连接来提供正确的凭据和连接信息。
+
+
+  要配置新连接，请执行以下步骤：
+
+
+  1.  从 `Connections` 菜单选项中，点击 `New` 打开新连接的配置屏幕。
+
+  2.  对于 `Type` 属性，选择相应的连接器选项（参见图 3-3）。对于从 CRM 本地部署进行迁移的情况，你有两个选项：Microsoft Dynamics
+  CRM 和 Microsoft SQL Server。在大多数场景下，你应该使用 Microsoft Dynamics CRM 选项。但你会发现，由于 CRM
+  2011 本地部署和 CRM Online 的实体结构几乎相同，对于大部分待迁移的数据，两者皆可使用。在本节稍后部分，你将看到使用这两种连接器进行数据迁移的方法。
+
+
+  ![9781430263463_Fig03-03.jpg](img/9781430263463_Fig03-03.jpg)
+
+
+  图 3-3。 连接类型选项
+
+
+  3.  根据所选连接器的 `Type`，你可以配置各种不同的参数。图 3-4 和 3-5 显示了 Microsoft SQL Server 和 Microsoft
+  Dynamics CRM 连接器的可用设置。你可以仿照这些图中所示内容来配置自己的设置。
+
+
+  ![9781430263463_Fig03-04.jpg](img/9781430263463_Fig03-04.jpg)
+
+
+  图 3-4。 SQL Server 连接器的配置
+
+
+  ![image](img/sq.jpg) **注意** 对于 SQL Server 连接器，你必须在 SQL Server 环境中创建一个可供 Scribe Online
+  连接使用的本地登录名。
+
+
+  ![9781430263463_Fig03-05.jpg](img/9781430263463_Fig03-05.jpg)
+
+
+  图 3-5。 Dynamics CRM 连接器（本地部署）的配置
+
+
+  ![image](img/sq.jpg) **注意** 对于在本地连接中使用的 Dynamics CRM 连接器，CRM URL 应该是你用来在浏览器中打开本地
+  CRM 实例的基础 URL。你必须包含完整的 URL，包括端口（在图 3-5 中默认端口为 5555）。配置好 URL 和凭据后，你将能够点击 `Browse`
+  按钮为 `Organization` 属性获取正确的组织名称。
+
+
+  就本章而言，将使用总共三个连接。第一个连接是使用 Microsoft Dynamics CRM 连接器连接到 CRM 本地实例的源连接。第二个连接是使用 Microsoft
+  SQL Server 连接器连接到 CRM SQL Server 的源连接。最后一个连接是连接到目标 CRM Online 环境的连接（其属性如图 3-6 所示）。
+
+
+  ![9781430263463_Fig03-06.jpg](img/9781430263463_Fig03-06.jpg)
+
+
+  图 3-6。 Dynamics CRM 连接器（在线部署）的配置
+
+
+  ## 配置集成服务解决方案
+
+
+  现在你的连接已完全配置完毕，可以创建一个新的集成服务解决方案了。在 Scribe Online 的 `Integration Services` 窗口中，点击
+  `New` 创建一个新实例，并执行以下步骤：
+
+
+  1.  在 `General` 选项卡上，为解决方案指定合适的名称和描述。可以通过点击此屏幕上的 `Enabled` 属性来整体启用或禁用该解决方案。
+
+  2.  在 `Agent` 选项卡上，选择你在本章前面配置的代理。
+
+  3.  暂时跳过 `Maps` 选项卡（你将在下一节中创建两个映射图）。
+
+  4.  在 `Schedule` 选项卡上，你可以将解决方案设置为按任意你想要的计划运行。由于大多数迁移只运行一次，你很可能希望将其设置为 `On Demand`。当然，在开发期间，你应将其保留为此默认设置，以便控制解决方案的运行时间。当解决方案设置为
+  `On Demand` 时，要启动它，只需在主页面上右键单击它并选择 `Run Now`，如图 3-7 所示。
+
+
+  ![9781430263463_Fig03-07.jpg](img/9781430263463_Fig03-07.jpg)
+
+
+  图 3-7。 右键单击解决方案以手动启动它
+
+
+  ## 创建映射图
+
+
+  上述步骤大约需要 20 分钟来完成，这意味着使用 Scribe Online 真正花费的时间主要投入到开发和测试映射图上了。本节将探讨两个映射图：一个用于电子邮件活动的映射，另一个用于批注（包括文件附件）的映射。对于源端，电子邮件活动映射将使用你配置的
+  SQL Server 连接（图 3-4），而批注/附件映射将使用 Dynamics 本地部署连接（图 3-5）。对于目标端，两者都将使用 Dynamics Online
+  连接（图 3-6）。
+
+
+
+
+  ![image](img/sq.jpg) **注意** 您可以使用 Scribe Online 创建基本映射和高级映射。只要确保执行顺序正确，就可以使用基本映射迁移
+  100% 的数据。例如，如果您要迁移活动，则必须确保首先映射相关对象（在诸如 `regardingobjectid` 之类的字段中设置）。这意味着，如果您的任务活动与潜在客户和客户相关联，则必须先迁移潜在客户和客户，然后才能迁移任务（以便目标系统中存在这些
+  ID）。使用高级映射，您可以将其设置为一次性迁移所有相关数据。在某些情况下，您可能会遇到相互关联的实体（例如，与客户关联的联系人，反之亦然）。在这些情况下，您将需要对相关对象运行多次迁移。第一次迁移时，不要映射它们的相关字段。加载完成后，再次运行集成，这次要映射相关字段。
+
+
+  需提醒一句：即使有许多必须按特定顺序映射的相互关联的实体，使用高级映射花费的时间也会远远多于使用基本映射。
+
+
+  要创建映射，您需要在两个选项卡上设置属性：连接选项卡和字段选项卡。连接选项卡应包含源数据所需的源连接信息。连接属性和实体属性需要根据您要映射的内容设置为相应的值。就本章而言，电子邮件的属性应设置为图
+  3-8 中所示的值，而批注的属性则应配置为类似图 3-9 中的设置。
+
+
+  ![9781430263463_Fig03-08.jpg](img/9781430263463_Fig03-08.jpg)
+
+
+  图 3-8。电子邮件活动迁移的连接选项卡
+
+
+  ![image](img/sq.jpg) **注意** 当迁移包含数千条记录的实体时，最好将批处理大小属性设置为一个较小的值，至少在测试和开发期间应如此。此属性默认为
+  2000，但将其设置得更低可以使您在启动流程后发现抛出大量错误时，能够更快地手动停止该流程。
+
+
+  ![9781430263463_Fig03-09.jpg](img/9781430263463_Fig03-09.jpg)
+
+
+  图 3-9。批注/附件迁移的连接选项卡
+
+
+  ![image](img/sq.jpg) **注意** 附件有两种类型：与备注/批注关联的附件和与电子邮件关联的附件。Scribe Online 仅支持迁移与批注关联的附件。如果要迁移电子邮件附件，则需要编写自定义代码来完成。另请注意，在迁移带有批注的附件时，可设置的批处理大小属性的最大值为
+  200（超过此值将引发错误）。
+
+
+  ## 映射电子邮件活动并使用查找表
+
+
+  配置好连接选项卡后，您可以专注于字段映射。从电子邮件活动的映射开始。在字段选项卡上，请注意左侧源映射和右侧目标映射中的大多数字段是相同的。由于您使用的是 SQL
+  连接器，因此某些字段略有不同（所有实体都是如此），但大部分是一一对应的。此实体的映射通常是一项拖放操作。例如，源中的 `ActivityId` 可以拖放到目标中的
+  `activityid` 字段上。我们详细研究两个字段：`ownerid` 和 `regardingobjecttypecode`。两者都需要使用 Scribe
+  Online 方法和查找表。图 3-10 显示了这些字段的映射。
+
+
+  ![9781430263463_Fig03-10.jpg](img/9781430263463_Fig03-10.jpg)
+
+
+  图 3-10。映射 `ownerid` 和 `regardingobjecttypecode` 字段
+
+
+  从一个环境映射 `OwnerId` 到另一个环境的挑战在于，GUID 很可能不匹配。使用 CRM Online 时，目标系统中的用户必须与本地环境中的用户进行不同的配置和设置，这导致无法控制记录的基础唯一标识符。如果
+  GUID 相同，您可以简单地将源中的 `OwnerId` 拖放到目标上，就像所有其他字段一样。但是，当字段不同时，您必须采用替代解决方案。一种解决方案是使用 Scribe
+  Online 查找表。
+
+
+  查找表允许配置一个键值对，其中一列是查找键，另一列是返回的字段。要配置和调用它，请执行以下步骤：
+
+
+  1. 创建新的查找表。单击 Scribe Online 中的查找表菜单选项，然后单击新建。
+
+  2. 提供适当的名称和描述。
+
+  3. 查找将在两个环境共有的字段上进行。这可以通过电子邮件地址、姓名或其他值来完成。在此演示中，CRM 本地和 CRM Online 之间的公共字段将是全名，可在源数据的
+  `OwnerIdName` 中找到。将值映射属性设置为在值 1 字段中包含所有者全名，在值 2 字段中包含 CRM Online 用户 GUID，如图 3-11
+  所示。
+
+
+  ![9781430263463_Fig03-11.jpg](img/9781430263463_Fig03-11.jpg)
+
+
+  图 3-11。所有者查找表
+
+
+  ![image](img/sq.jpg) **注意** 您可以通过多种方法从 CRM Online 获取用户的 GUID。如果您恰好订阅了 Scribe Online
+  复制服务，只需拉取用户信息并将其写入 SQL 表即可。如果没有，您可以将数据导出到文件中，或通过自定义代码将其拉取下来。
+
+
+  尽管您可能会发现，从 Online 中获取所有 GUID 和用户名并填充到一个查找表是一个繁琐的过程。但这样做，一方面可以让您在 Scribe Online 中保持一个简单的映射；另一方面，它允许您筛选并重新映射您可能想在迁移中处理的对象的所属权。例如，假设您的本地环境中有几个用户已离职，但仍显示为多个对象的所有者。在迁移期间，您可以将他们的名称映射到
+  Online 环境中另一个（活跃）用户的信息。
+
+
+  您可能需要的另一个查找表示例是用于 `regardingobjecttypecode`。源数据中的该值是一个整数，而在目标中它是一个字符串。要将其从源映射到目标，您需要一个查找表。源数据中的整数实体代码都映射到目标中不同的字符串表示形式。默认实体具有静态代码（例如，`account`
+  始终为 1，`email` 始终为 4202）。自定义实体在创建时会有与之关联的新代码。从 CRM Online 获取确切值可能是一个挑战，除非您有 Scribe
+  Online 复制功能（并且可以将数据简单地拉取到本地 SQL 表中），或者您有可以检索信息的自定义 .NET 代码。图 3-12 显示了一个包含多个实体代码及其相应字符串值的查找表。
+
+
+  ![9781430263463_Fig03-12.jpg](img/9781430263463_Fig03-12.jpg)
+
+
+  图 3-12。实体代码查找表
+
+
+  要从 Scribe 映射中调用查找表，可以使用几种方法。在这种情况下，使用 `LOOKUPTABLEVALUE2_DEFAULT` 方法查找所有者，该方法将名称作为字符串传入，并返回
+  GUID 值。如果未找到值，则默认为特定的 GUID。以下是该方法的完整形式：
+
+
+  ```
+
+  LOOKUPTABLEVALUE2_DEFAULT("Owners",Email.OwnerIdName,
+
+  "EE356F94-6FFD-E211-A47F-B4B52F67D520")
+
+  ```
+
+
+
+
+  调用实体代码查找表的方法类似，但所用方式不同。它不会返回默认值（若找不到对应值，则返回 `null`）。以下是 `regardingobjecttypecode`
+  的代码示例：
+
+
+  ```
+
+  LOOKUPTABLEVALUE2("EntityCodes",
+
+  Email.RegardingObjectTypeCode)
+
+  ```
+
+
+  ## 映射批注与文件附件
+
+
+  你将要执行的大部分实体映射与邮件活动类似，并且大部分映射可通过 SQL Server 连接器或 Dynamics CRM 连接器完成。但有一种数据类型只能通过
+  Dynamics 连接器迁移：与批注关联的文件附件（不包含文件附件的批文本身可通过任一连接器迁移）。文件映射在 `documentbody` 字段中。在 CRM
+  中，该字段是字节数组，但在 SQL 中则以字符串形式呈现。图 3-13 展示了左侧使用 SQL 连接器与右侧使用 Dynamics 连接器时的文档正文字段类型。该映射无法转换或映射这两种不同类型。
+
+
+  ![9781430263463_Fig03-13.jpg](img/9781430263463_Fig03-13.jpg)
+
+
+  图 3-13. 文档正文（附件）数据类型差异
+
+
+  为解决此问题，必须使用 CRM Dynamics 连接器。如图 3-14 所示，`documentbody` 的两种数据类型相匹配，映射操作如同其他字段一样简单拖放即可。此映射将确保代表文件附件的二进制数据在目标
+  CRM Online 环境中正确显示。
+
+
+  ![9781430263463_Fig03-14.jpg](img/9781430263463_Fig03-14.jpg)
+
+
+  图 3-14. 使用 Dynamics 连接器匹配的 `documentbody`
+
+
+  ## 总结
+
+
+  本章概述了与 CRM 进行数据迁移和集成的两种主要方案。第一种是自定义代码方法。这始终是一种选择，但极其耗费人力、易出错且难以维护或复用。在某些情况下，你可能必须使用自定义方法，但通常应寻找现有且可应用于实施的工具和应用程序。适用于
+  CRM 集成与迁移的最合适工具之一是 Scribe Online，它同时提供集成服务和复制服务。通过理解迁移与集成的关键概念，并结合本章详述的细节，你应该能够成功实施自己的解决方案。
+
+
+  '
+- "# JScript 与 REST 端点 API        第四章\n\nREST 端点 API 是一种可用于在 CRM 表单中调用的 JScript 服务，支持数据查询、更新和创建。在以前版本的\
+  \ CRM 中，虽然可以使用 `FetchXML` 查询数据，但在更新和创建记录方面存在巨大限制。需要编写大量代码，且伴随的复杂性常常导致需要编写插件。如今，`FetchXML`\
+  \ 仅用于 SSRS 报表，而更新和创建记录已成为简单任务。本章概述了如何使用 JScript 和 Web 资源，以及如何通过 REST 端点服务编写查询、更新和创建操作。\n\
+  \n![image](img/sq.jpg) **注**   你可能会听到 JScript 被称为 JavaScript。JavaScript 和 JScript\
+  \ 是同一语言的不同名称。微软选择在 CRM 中将其命名为 JScript。\n\n## 编写与触发 JScript\n\n在 CRM 2011 中创建可通过事件触发的\
+  \ JScript 方法，其过程比以往版本更为复杂。该过程包括创建 Web 资源、将其与适当的 CRM 事件关联，以及编写 JScript。为说明触发 JScript\
+  \ 所需的步骤，我们从创建一个简单的方法存根开始。\n\n在本章中，该方法将被命名为 `getCurrentUser`，目前仅包含一个弹窗提示，以便你轻松判断调用是否成功。这个简单的起始方法如代码清单\
+  \ 4-1 所示。它将在 CRM 表单的 `OnLoad` 事件中触发。\n\n***代码清单 4-1*.**  简单 JScript 方法\n\n```\n\
+  function getCurrentUser()\n{\n alert(\"test\");\n}\n```\n\n### 创建 Web 资源\n\nCRM\
+  \ 中使用的所有 JScript 都必须包含在 Web 资源中。Web 资源有多种类型，其中一种就是 JScript。第一步是在 CRM 的自定义设置菜单中点击\
+  \ Web 资源中的“新建”（见图 4-1）。你需要为其指定一个合适的名称，并将类型设置为“脚本 (JScript)”。点击“文本编辑器”按钮后，在弹出的窗口中粘贴代码清单\
+  \ 4-1 中的代码。\n\n![9781430263463_Fig04-01.jpg](img/9781430263463_Fig04-01.jpg)\n\n\
+  图 4-1. 创建 JScript Web 资源\n\n创建完成后，点击“发布所有自定义项”，使其可在 CRM 表单中引用。\n\n![image](img/sq.jpg) **注**  \
+  \ 尽量让你的 JScript Web 资源文件具有高度可复用性。例如，你可能需要格式化在客户、联系人和潜在客户实体表单的多个字段中输入的电话号码。与其为每个实体创建一个\
+  \ Web 资源（更糟的是为每个实体上的每个电话号码字段创建一个方法），不如创建一个名为“Utilities”的通用 Web 资源，可在多个位置引用。你不需要庞大的\
+  \ JScript 文件，但也要尽量让代码可复用，并遵循标准的编码最佳实践。\n\n### 引用 Web 资源\n\n下一步是在 CRM 表单中引用刚创建的 Web\
+  \ 资源。若要在表单的 `OnLoad` 事件中添加 Web 资源并调用方法，请打开表单进行自定义，然后点击“表单属性”按钮。在打开的“表单属性”窗口中，点击“表单库”下方的“添加”。这将允许你引用包含要调用方法的表单。\n\
+  \n将 Web 资源添加到表单库后，即可设置触发方法调用的事件。在本例中，在“事件处理程序”部分，将“控件”属性设置为“表单”，“事件”属性设置为 `OnLoad`，然后点击“添加”按钮。\n\
+  \n在“处理程序属性”窗口中，将“库”设置为该 Web 资源库，并将“函数”属性设置为方法名称（无需括号）。本例中，将其设置为 `getCurrentUser`。确保“已启用”字段已勾选。图\
+  \ 4-2 展示了各个窗口所需的设置。\n\n![9781430263463_Fig04-02.jpg](img/9781430263463_Fig04-02.jpg)\n\
+  \n图 4-2. 在表单中引用 JScript 方法与库\n\n按上述方法设置属性后，你需要保存所有内容，然后点击“发布”按钮（或“发布所有自定义项”，具体取决于当前所在屏幕）。发布完成后，当你打开\
+  \ CRM 中的客户表单时，弹窗提示应立即出现。\n\n![image](img/sq.jpg) **注**   一旦初始的 JScript 方法能够正常工作并通过触发事件验证，你只需执行本节概述的两个步骤即可继续更新和测试代码——修改\
+  \ Web 引用中的代码，然后点击“发布”按钮。\n\n\n\n### 使用简单警报作为起点\n\n使用仅调用 `alert()` 的简单方法有助于确保你能够在表单事件中引用并调用你的\
+  \ JScript——但一旦这个简单代码运行成功，你将希望用实际解决方案对其进行扩展。在下一节中，你将了解如何使用 OData 查询数据，并使用结果填充表单字段。\n\
+  \n## 整合 OData/REST 查询\n\nOData 是一种大幅改进且简化后的数据查询方法，是 CRM 2011 的新特性。OData 查询通过 CRM\
+  \ 中提供的单个 WCF 服务 `OrganizationData.svc` 运行。虽然之前从 JScript 查询数据的选项仍受支持（至少目前如此），但对于任何新的开发工作，OData\
+  \ 将是首选方法。OData 无需大量编码，且对所有实体采用标准模式即可访问数据。\n\n在将 OData 查询添加到 JScript 之前，你需要先向列表中添加一个额外的\
+  \ Web 资源。必须添加的脚本是 `json2.js`，它可以在 CRM SDK 中找到。将此文件作为新的 Web 资源添加后，你还需要将其添加到所处理表单的可用库列表中（执行这两个步骤的说明已在本章前面概述）。图\
+  \ 4-3 显示了这个引用的库。\n\n![9781430263463_Fig04-03.jpg](img/9781430263463_Fig04-03.jpg)\n\
+  \n图 4-3. 必需的 JSON 库文件\n\n![image](img/sq.jpg) **注意**   CRM SDK 可从 `http://www.microsoft.com/en-us/download/details.aspx?id=24004`\
+  \ 下载。脚本（包括 `json2.js` 文件）位于 `sdk\\samplecode\\js\\restendpoint\\javascriptrestdataoperations\\\
+  javascriptrestdataoperations\\scripts` 目录中。\n\n### 返回单个结果的 OData 查询\n\n列表 4-2 使用了本章前面构建的相同\
+  \ `getCurrentUser()` 方法，但添加了代码，用于将表单上的一个字段值设置为当前用户的名和姓。这是一个查询简单类型的示例——响应是单个结果上的字符串，无需为了处理数据而遍历结果。\n\
+  \n***列表 4-2*.**  使用 OData 查询系统用户实体\n\n```\nfunction getCurrentUser()\n{\n var currentUserID\
+  \ = Xrm.Page.context.getUserId();\n if(currentUserID != null)\n {\n  var serverUrl\
+  \ = Xrm.Page.context.getServerUrl();\n\nvar oDataEndpointUrl = serverUrl +\"/XrmServices/2011/OrganizationData.svc/\"\
+  ;\n  oDataEndpointUrl +=\n   \"SystemUserSet?$select=SystemUserId,FullName&$filter=SystemUserId\
+  \ eq (guid'\" + currentUserID + \"')\";\n\nvar service = new ActiveXObject(\"MSXML2.XMLHTTP.3.0\"\
+  );\n\nif(ser vice != null)\n  {\n   service.open(\"Get\",oDataEndpointUrl,false);\n\
+  \   service.setRequestHeader(\"X-Requested-Width\",\"XMLHttpRequest\");\n   service.SetRequestHeader(\"\
+  Accept\",\"application/json, text/javascript, */*\");\n   service.send(null);\n\n\
+  var requestResults = eval('('+service.responseText +')').d.results;\n\nif(requestResults\
+  \ != null && requestResults.length >= 1)\n   {\n    var userEntity = requestResults[0];\n\
+  \    var result = null;\n    var id = userEntity.SystemUserId;\n    var Name = userEntity.FullName;\n\
+  \    Xrm.Page.getAttribute(\"new_username\").setValue(Name);\n   }\n  }\n }\n```\n\
+  \n此代码的关键方面如下：\n\n1.  `Xrm.Page.context.getUserId()`。此方法将获取当前用户的系统用户 GUID。此值将用作查找用户数据时的参数。\n\
+  2.  `Xrm.Page.context.getServerUrl()`。这将获取代码执行环境的当前 URL。此方法确保当你在不同环境之间移动代码时，始终能正确访问变化的\
+  \ URL。\n3.  OData 端点 URL。有几行代码专门用于设置 OData 查询的 URL 和参数。根据所查询数据而需要更改的部分是 `oDataEndPointUrl`\
+  \ 字段中设置的所有内容（位于 URL 中 `OrganizationData.svc` 声明之后）。正在查询的实体以及所需数据的筛选器都在此 URL 中设置。\n\
+  4.  实例化并调用 OData 服务。有若干行代码用于打开并调用 Web 服务以获取数据。这部分代码对每个服务调用都是相同的。\n5.  获取结果。在这种情况下，始终会返回单个结果（或不返回结果）——结果中绝不会包含多条记录。因此，可以直接从结果的第一个元素中检索数据，并将其转换为可用于填充字段的字符串。\n\
+  6.  `Xrm.Page.getAttribute(\"new_username\").setValue(Name)`。此代码会将表单上 `new_username`\
+  \ 字段的值设置为返回的结果。\n\n### 返回多个结果的 OData 查询\n\n通常，你需要查询返回多条记录的数据，然后遍历结果以执行逻辑或在表单中填充字段。列表\
+  \ 4-3 展示了如何查询客户实体的所有非活动记录，以及如何遍历结果以获取其中的数据。\n\n***列表 4-3*.**  使用 OData 查询客户实体\n\n\
+  ```\nfunction getInactiveAccounts()\n{\n var serverUrl = Xrm.Page.context.getServerUrl();\n\
+  \nvar oDataEndpointUrl = serverUrl +\"/XrmServices/2011/OrganizationData.svc/\"\
+  ;\n oDataEndpointUrl += \"AccountSet?$select=Name&$filter=StateCode/Value eq 1\"\
+  ;\n\nvar service = new ActiveXObject(\"MSXML2.XMLHTTP.3.0\");\n if(service != null)\n\
+  \ {\n  service.open(\"Get\",oDataEndpointUrl,false);\n  service.setRequestHeader(\"\
+  X-Requested-Width\",\"XMLHttpRequest\");\n  service.SetRequestHeader(\"Accept\"\
+  ,\"application/json, text/javascript, */*\");\n  service.send(null);\n\nvar requestResults\
+  \ = eval('('+service.responseText +')').d.results;\n\nif(requestResults != null\
+  \ && requestResults.length >= 1)\n  {\n   for(var i = 0;i<requestResults.length;i++)\n\
+  \   {\n    var accountEntity = requestResults[i];\n    alert(accountEntity.Name);\n\
+  \   }\n  }\n }\n```\n\n此代码最重要的部分如下：\n\n1.  服务实例化。注意，服务代码与之前的单个结果代码（列表 4-2）完全相同。请注意，一旦编写了此代码，对于你需要执行的各种查询，URL\
+  \ 参数是唯一需要处理的动态部分。\n2.  OData 端点 URL。在这里，你可以看到正在查询 `Account` 实体。返回 `Name` 字段，筛选条件基于记录状态为“非活动”。\n\
+  3.  For 循环。此循环展示了如何获取返回数组中的值。你在查询的 `select` 语句中指定的任何值都将在此循环内的结果对象中可用（在此例中，仅 `Name`\
+  \ 字段可用）。\n\n### OData 查询剖析\n\n\n\n构建 OData 查询的 URL 参数时，有多种选项可供使用。查询语法由被查询的实体和查询选项（如\
+  \ `select`、`filter`、`orderby` 等）组成。理解该语法最简单的方法之一，是将其与标准 T-SQL 进行类比。例如，清单 4-3 中从账户记录中拉取数据的查询如下：\n\
+  \n```\nAccountSet?$select=Name&$filter=StateCode/Value eq 1\n```\n\n将其写成 T-SQL 形式如下：\n\
+  \n```\nSELECT Name\nFROM Account\nWHERE StateCode = 1\n```\n\n扩展 OData 查询以拉取多列时，可以使用逗号分隔列表，同时支持通过\
+  \ `AND` 或 `OR` 等指令分隔来添加更多筛选条件。以下是 T-SQL 及与其等效的 OData 查询示例：\n\n```\nSELECT Name\n\
+       ,new_startdate\n     ,new_category\nFROM Account\nWHERE StateCode = 1\nAND\
+  \ new_category = 'Finance'\n```\n\n```\nAccountSet?$select=Name,new_startdate,new_category&$filter=StateCode/Value\
+  \ eq 1 and new_category eq 'Finance'\n```\n\n被查询实体的名称始终取自该实体的架构名称，该名称可在“设置”中“自定义”菜单的实体列表中找到（参见图\
+  \ 4-4 中高亮显示的列）。\n\n![9781430263463_Fig04-04.jpg](img/9781430263463_Fig04-04.jpg)\n\
+  \n图 4-4。用于 OData 查询的架构名称\n\n除了 `$select` 和 `$filter`，还有若干查询选项，其中许多选项在表 4-1 中列出。\n\
+  \n**表 4-1\\. 查询选项**\n\n| 查询选项 | 描述 |\n| --- | --- |\n| `$expand` | 类似于 T-SQL 中的\
+  \ `JOIN`，`$expand` 选项会将相关实体添加到查询中。一旦定义了相关实体，您可以在 `$select` 列表中拉回它们的字段，以及已定义的父实体字段。当前相关实体的最大数量限制为六个。\
+  \ |\n| `$filter` | 这是对查询设置的筛选条件列表。类似于 T-SQL（虽然功能不如其强大）。 |\n| `$orderby` | 通过包含此查询选项，您可以对返回的结果集进行排序。标准\
+  \ T-SQL 语法在此适用（例如，升序为 `ASC`，降序为 `DESC`）。 |\n| `$select` / `$top` | `$select` 查询选项指定了将带回查询结果集的字段列表。使用\
+  \ `$top` 查询选项将限制返回的结果总数。 |\n\n以下是在早期 OData 查询基础上，应用了表 4-1 中多个查询选项的示例：\n\n```\nAccountSet?$select=Name,new_startdate,new_\n\
+  category&$orderby=new_startdate\ndesc&$top=10&$filter=StateCode/Value eq 1 and new_\n\
+  category eq 'Finance'\n```\n\n对应的 T-SQL 语句如下：\n\n```\nSELECT TOP 10 Name\n      ,new_startdate\n\
+        ,new_category\nFROM Account\nWHERE StateCode = 1\nAND new_category = 'Finance'\n\
+  ORDER BY new_startdate DESC\n```\n\n![image](img/sq.jpg) **注意**   CodePlex 上有一个很实用的工具——OData\
+  \ 查询设计器，可帮助构建 OData 查询。您可以从 `https://crm2011odatatool.codeplex.com` 下载该工具。\n\n在如何创建\
+  \ OData 查询方面，具有相当大的灵活性，并且查询支持也相当稳健。虽然您无法构建完整的 T-SQL 中可用的复杂查询，但通过一些创意和思考，您将能够检索到所需的数据——所有这些都可以在\
+  \ CRM 表单内的 JScript 中完成。\n\n## 使用 OData/REST 创建和更新记录\n\n您不仅可以使用 REST 端点查询数据，还可以创建和更新记录。在\
+  \ JScript 中拥有这种级别的控制能力非常强大。更新和创建过程的语法非常相似。两者都从创建要添加/更新到实体记录的属性列表开始，然后将此属性数组传递给 REST\
+  \ 服务。\n\n### 更新记录\n\n首先来看更新现有记录，第一步是获取要更新的实体记录的 GUID。根据您在表单中可用的字段，有多种选项可供选择。一种方法是从\
+  \ CRM 表单上的查找字段中获取 GUID。另一种方法是通过 OData 查询获取 GUID（如本章前面所述）。以下代码假设您已获得 GUID，并将此值放入名为\
+  \ `id` 的变量中。\n\n```\nvar id =\"D2CA7A4C-D105-E311-A5D1-B4B52F67D694\";\n```\n\n\
+  下一步是创建一个数组，用于存放属性名称和这些属性对应的值。此数组应包含您要在目标记录中更新的所有属性/值对。出于说明目的，这些值将被硬编码到数组中，但在实际场景中，您可能会从单独的\
+  \ OData 查询或 CRM 表单中的字段获取这些值。\n\n```\nvar updateVals=[\"new_address1,new_City,new_State\
+  \ \",\"23 A Lane,Boulder,CO\"];\n```\n\n数据放入数组后，您就可以构建服务实例化代码，并将此数组传递进去。服务实例化与您之前看到的查询数据非常相似，但必须包含几个\
+  \ `setRequestHeader` 指令。其中有一个是更新方法独有的，查询和创建方法都不会使用，即：\n\n```\nservice.setRequestHeader(\"\
+  X-HTTP-Method\",\"MERGE\");\n```\n\n当服务被实例化时，必须监听过程的状态，并且只有在到达特定状态时才能写入。监听此状态的代码示例如下：\n\
+  \n```\nservice.onreadystatechange = function(){\n if(this.readyState == 4)\n```\n\
+  \n更新的完整代码如清单 4-4 所示。\n\n***清单 4-4*.**  更新方法\n\n```\nfunction UpdateRecord()\n{\n\
+   var id =\"D2CA7A4C-D105-E311-A5D1-B4B52F67D694\";\n var updateVals=[\"new_address1,new_City,new_State\
+  \ \",\"23 A Lane,Boulder,CO\"];\n var strEntitySet =\"AccountSet\";\n\n// 将字段和值分配给数组\n\
+   var array=[];\n for(var i = 0;i < updateVals.length;i++)\n {\n  array[i] = updateVals[i].split(\"\
+  ,\");\n }\n\nvar entity = new Object();\n for(var i = 0;i < 1;i++)\n {\n  for(var\
+  \ j = 0;j < array[i].length;j++)\n  {\n   entity[[array[i][j]]]=array[i + 1][j];\n\
+    }\n }\n\nvar serverUrl = Xrm.Page.context.getServerUrl();\n var service = new\
+  \ ActiveXObject(\"MSXML2.XMLHTTP.3.0\");\n var oDataEndpointUrl = serverUrl +\"\
+  /XrmServices/2011/OrganizationData.svc/\";\n oDataEndpointUrl += strEntitySet;\n\
+   oDataEndpointUrl += \"(guid'\"+id+\"')\";\n\nservice.open(\"POST\",encodeURI(oDataEndpointUrl),true);\n\
+   service.setRequestHeader(\"Accept\",\"application/json\");\n service.setRequestHeader(\"\
+  Content-Type\",\"application/json; charset=utf-8\");\n service.setRequestHeader(\"\
+  X-HTTP-Method\",\"MERGE\");\n service.onreadystatechange = function(){\n if(this.readyState\
+  \ == 4)\n {\n  if(this.status==204||this.status==1223)\n  {}\n  else\n  {\n   ErrorHandler(service);\n\
+    }\n }\n};\nservice.send(JSON.stringify(entity));\n}\n```\n\n### 创建记录\n\n创建记录的代码与更新记录的代码几乎完全相同。主要区别在于：\n\
+  \n1.  您无需指定 GUID——CRM 会自动创建。\n2.  您无需设置请求头（`\"X-HTTP-Method\", \"MERGE\"`）。\n3.\
+  \  您必须传入所有必填字段。在更新操作中，您创建了一个需要更新的字段数组——这可以是所需的任何字段列表。但在调用创建记录时，字段列表至少必须包含创建记录时所需的所有字段。\n\
+  \n## 结论\n\n\n\n"
+- '# 章节概述
+
+
+  本章概述了如何创建 `JScript` Web 资源、在 CRM 表单中引用它们，以及如何通过事件触发它们。本章还介绍了如何使用 `REST` 端点（也称为 `OData`
+  查询）在 `JScript` 中查询、创建和更新数据。此功能极具价值，几乎支持任何所需的数据查询和操作——全部在表单的 `JScript` 中即可完成。只需少量编码，您就可以通过
+  `REST` 端点 API 完成以前只能通过 `C#` 和插件处理的任务。
+
+
+  '
+- "# 报告 – 第 5 章\n\n本章概述了如何构建托管在 CRM Online 中的 `SSRS` 报告。本地部署的 CRM 拥有数据库，可以使用标准 `SQL`\
+  \ 查询构建 `SSRS` 报告。然而，CRM Online 没有可供最终用户访问的数据库，因此所有报告必须通过 CRM API 完成。使用此 API 开发 SQL\
+  \ Server Report Services (`SSRS`) 报告，需要转变思维，思考如何最好地满足报告需求——而这些需求在直接针对 SQL Server\
+  \ 开发时是无需过多考虑的。本章将介绍如何设置 `SSRS`、如何连接到 CRM Online，以及如何构建 `SSRS` 报告以查询和显示来自 CRM Online\
+  \ 的数据。\n\n## SSRS 开发环境\n\n正如 `MSDN` 文档所述：\n\n> “出于安全原因，您无法将自定义的基于 SQL 的报告部署到 Microsoft\
+  \ Dynamics CRM Online。”\n\n这给 `SSRS` 开发人员带来了挑战——如果您无法在 SQL Server Report Services\
+  \ 中编写 SQL，那么如何查询数据？微软的解决方案是 `FetchXML`，并且他们提供了一个名为 Dynamics CRM Report Authoring\
+  \ Extension 的工具包，这是 Business Intelligence Development Studio (`BIDS`) 的一个附加组件。要为\
+  \ CRM Online 编写自定义报告，请执行以下步骤：\n\n1. 确保您的开发机器上装有 `BIDS`。`BIDS` 是任何 SQL Server 安装的默认组件，因此如果您的机器上安装了\
+  \ SQL Server，您应该能看到 SQL Server Business Intelligence Development Studio。它在 Visual\
+  \ Studio 环境中运行。\n2. 安装 Dynamics CRM Report Authoring Extension，下载地址为 `http://www.microsoft.com/en-us/download/details.aspx?id=27823`。\n\
+  \n## 创建报告项目和报告\n\n开发环境完全安装后，您就可以创建一个新项目来开发报告了。依次点击**文件** ![图片](img/arrow.jpg) **新建**\
+  \ ![图片](img/arrow.jpg) **项目**，然后从**商业智能项目**中选择**报表服务器项目**，如 图 5-1 所示。为项目命名，然后点击**确定**。这将创建一个新项目，您可以在其中添加数据源、数据集和报告。\n\
+  \n![9781430263463_Fig05-01.jpg](img/9781430263463_Fig05-01.jpg)\n\n图 5-1。创建新的报表服务器项目\n\
+  \n项目创建完成后，您可以通过右键单击**报表**并选择**添加新报表**来创建新报告。这将打开报表向导。您可以逐项完成向导，创建一个可基于其进行工作的报告模板。您也可以从\
+  \ CRM Online 下载一个格式和外观符合您要求的报告，并将其作为起点。请寻找一个使用 **Microsoft Dynamics CRM Fetch**\
+  \ 作为数据源的报告，如下一节所述。\n\n> **注** – 在集成与迁移章节（第 3 章）中，我们详细讨论了 Scribe Online。其中可用的工具之一是复制功能，它允许您将数据从\
+  \ CRM 环境拉取到本地 SQL 数据库。对于 CRM Online，它会拉取所有数据，并在 SQL 中创建一组默认表，这些表的结构与本地部署的 CRM 表结构非常相似。在报告方面，您可能会决定在\
+  \ CRM 外部构建一些 `SSRS` 报告并将其托管在本地。在这种情况下，您可以直接从这些 SQL 表中提取数据，并通过 `SSRS` 中的传统方式进行显示。\n\
+  \n## 从 SSRS 连接到 CRM Online\n\n`BIDS` 现在提供了一个选项，可以使用 **Microsoft Dynamics CRM Fetch**\
+  \ 作为数据源。要访问它，请打开一个报告，然后在**报表数据**窗口中打开（或创建）**数据源**下显示的数据源，如 图 5-2 所示。\n\n![9781430263463_Fig05-02.jpg](img/9781430263463_Fig05-02.jpg)\n\
+  \n图 5-2。报表数据窗口中的数据源\n\n数据源窗口打开后，您将能够配置连接。请按照以下步骤完成连接。图 5-3 显示了一个功能完整的配置。\n\n1. 为数据源提供一个描述性名称。\n\
+  2. 选择**嵌入式连接**。\n3. 将**类型**属性设置为 **Microsoft Dynamics CRM Fetch**。\n4. 使用以下模式设置连接字符串：`https://[organization].crm.dynamics.com/`;[organization];\n\
+  \n> **注** – 您可以通过 CRM Online 解决方案获取确切的组织名称和 URL 模式。依次点击**设置**，然后从**自定义**选项卡中选择**开发人员资源**。**组织唯一名称**将提供组织名称，而**组织数据服务\
+  \ URL** 的第一部分（`XRMServices` 路径之前的所有内容）将提供正确的 URL 模式。\n\n5. 在**凭据**选项卡下，选择**使用此名称和密码**选项，并输入您的\
+  \ Office 365 凭据。\n6. 点击**确定**保存您的设置。创建数据集后，您将能够测试连接性。\n\n![9781430263463_Fig05-03.jpg](img/9781430263463_Fig05-03.jpg)\n\
+  \n图 5-3。数据源连接字符串\n\n## 查询和显示数据\n\n现在您已创建了数据源连接，可以构建一个数据集来查询 CRM Online。在**报表数据**窗口中，右键单击**数据集**并选择**添加数据集**（如果您是从现有报告开始，则打开现有数据集）。首先，您需要在\
+  \ CRM Online 中打开一个**高级查找**窗口，并将查询设置为类似于 图 5-4 所示的样子，从而创建一个简单查询。您的简单查询应该针对您要处理的实体中的某个有意义字段进行筛选。\n\
+  \n![9781430263463_Fig05-04.jpg](img/9781430263463_Fig05-04.jpg)\n\n图 5-4。高级查找示例\n\
+  \n定义好查询后，点击**编辑列**按钮，添加您希望在报告中显示的列。默认视图只会显示某些列，而您很可能需要更多字段。这并非必需步骤，但在此处获取字段名称会比之后在实体表单/字段中查找要容易得多。\n\
+  \n查询和字段准备就绪后，点击**下载 Fetch XML** 按钮。这将在新窗口中打开 XML。右键单击并选择**查看源**，以便您可以轻松复制此内容，然后将其粘贴到**查询文本**中，如\
+  \ 图 5-5 所示。点击**刷新字段**按钮将强制连接到 CRM Online，并验证您的数据集和数据源。如果您的查询或连接字符串及凭据有任何问题，您将收到错误提示（您需要解决这些问题）。\n\
+  \n\n\n好的，作为高级文档工程师和翻译员，我将遵循您提供的注意事项，将给定的英文文本翻译成中文。\n\n\n![9781430263463_Fig05-05.jpg](img/9781430263463_Fig05-05.jpg)\n\
+  \n图 5-5. 数据集中的查询文本\n\n![image](img/sq.jpg) **注意** 使用高级查找是获取所需 `FetchXML` 的良好起点。但是，它不允许您在报表中创建可能需要的复杂关系（联接）。高级查找界面仅限于单级子关系，而在\
+  \ `SSRS FetchXML` 中，您可以构建任意层级的关系。\n\n下一步是在报表的表格中显示您的数据。在表格的 `Tablix` 属性中，将 `数据集`\
+  \ 名称设置为您创建的数据集。这会将表格绑定到您的数据集，并强制其在运行报表时显示结果。您可以单击 `预览` 选项卡来查看最终产品。\n\n本章的其余部分将探讨如何使用\
+  \ `FetchXML` 构建更复杂的查询，如何使用参数来筛选数据，以及如何与 `SSRS` 组件（如行和表的可见性）进行一些基本的集成。如果您是 `SSRS`\
+  \ 的新手，您会希望自己尝试构建它的各种非 CRM 特定方面。这是一个功能非常强大的工具，可以用它做很多事情。如果您不想在布局/外观和体验上花费过多时间，最好的建议是从您直接从\
+  \ CRM Online 实例中下载的报表开始。CRM Online 附带了许多默认报表。其中一些是基于 SQL 的，另一些则是基于 `FetchXML` 的（这些是您希望作为起点的报表）。\n\
+  \n## 使用参数筛选记录\n\n在用于 CRM Online 的 `SSRS` 报表中，可以使用两种类型的参数——用户定义参数和系统定义参数。用户定义参数是您需要添加以使报表用户能够与之交互的参数，而系统定义参数是自动包含在报表中的参数。现在将展示两者的示例。\n\
+  \n### 系统定义参数\n\n当您创建一个使用 `Microsoft Dynamics CRM Fetch` 连接类型链接的报表时，`SSRS` 会自动创建大量的系统定义参数（有关完整列表，请查看\
+  \ `报表数据` 窗口的 `参数` 文件夹）。这些参数可以在您的整个报表中使用。\n\n在报表中使用这些参数的一个示例是将当前用户的完整姓名添加到报表标题中。在系统生成的参数列表中，您将看到\
+  \ `CRM_FullName`。如图 5-6 所示，可以将其添加到标题中。\n\n![9781430263463_Fig05-06.jpg](img/9781430263463_Fig05-06.jpg)\n\
+  \n图 5-6. 在报表标题中使用 `CRM_FullName` 参数\n\n最有用的系统定义参数之一实际上并不作为 `参数` 文件夹中的特定参数显示，而是在后台可用。这就是当前用户的唯一标识符（映射到\
+  \ CRM 中的 `systemuser` 实体）。此字段可用于根据当前在 CRM 上下文中运行报表的用户来筛选结果。\n\n例如，假设您想要返回当前用户拥有的记录。您可以向\
+  \ `FetchXML` 添加一个筛选器，将结果限制为当前运行报表的用户。展示本章前面图 5-5 所示查询的扩展示例如列表 5-1 所示。`eq-userid`\
+  \ 指令从运行报表的上下文中获取当前用户的 ID，并将其与帐户记录的 `ownerid` 进行比较。您可以将此筛选方法用于链接到任何记录上的用户的任何字段（不仅仅是\
+  \ `ownerid`）。\n\n***列表 5-1*.**  根据当前用户筛选帐户\n\n```\n<fetch version=\"1.0\" output-format=\"\
+  xml-platform\" mapping=\"logical\"\ndistinct=\"true\">\n <entity name=\"account\"\
+  >\n  <attribute name=\"name\" />\n  <order attribute=\"name\" descending=\"false\"\
+  \ />\n  <filter type=\"and\">\n   <condition attribute=\"businesstypecode\" operator=\"\
+  eq\" value=\"9\" />\n   <condition attribute=\"ownerid\" operator=\"eq-userid\"\
+  \ />\n  </filter>\n </entity>\n</fetch>\n```\n\n### 用户定义参数\n\n通常，您会希望创建自定义参数，以允许在\
+  \ `FetchXML` 中进行额外的筛选。您可以通过右键单击 `参数` 文件夹并选择 `添加参数` 在 `SSRS` 中创建自定义参数。您可以创建各种类型的参数，并设置您想要的任何值，无论是查询到的、硬编码的还是其他方式的。\n\
+  \n用户定义参数的一个示例是日期参数，它让用户决定筛选记录的起始日期。假设您在 `SSRS` 报表中定义了如图 5-7 所示的自定义参数。此日期可以在您的 `FetchXML`\
+  \ 中用于根据您想要的任何日期字段筛选记录——在本例中，它用于 `new_date` 字段，如下代码片段所示：\n\n```\n<filter type=\"\
+  and\">\n <condition attribute=\"new_date\" operator=\"on-or-after\" value=\"@StartDate\"\
+  />\n</filter>\n```\n\n![9781430263463_Fig05-07.jpg](img/9781430263463_Fig05-07.jpg)\n\
+  \n图 5-7. 自定义日期参数\n\n![image](img/sq.jpg) **注意** 为了在 `FetchXML` 中使用自定义参数，您需要确保 `数据集`\
+  \ 属性上的 `参数` 选项卡将 `参数` 文件夹中定义的参数映射到 `FetchXML` 中自定义参数的名称，如图 5-8 所示。\n\n![9781430263463_Fig05-08.jpg](img/9781430263463_Fig05-08.jpg)\n\
+  \n图 5-8. `数据集` 属性上的 `参数` 选项卡\n\n## 链接子记录\n\n在许多情况下，您会希望创建显示来自各种记录数据的报表。本节将演示如何显示多个级别的子记录和链接记录。\n\
+  \n`FetchXML` 中的所有链接（通过 `link-entity` 节点处理）都类似于 SQL 查询中的联接。您可以将 CRM 实体视为 SQL 表，顶层表可以通过在特定的公共字段上联接来从相关表中获取数据。与\
+  \ SQL 相比，`FetchXML` 存在一些严重的限制，但如果您富有创造力，通常可以找出一些能够几乎精确匹配您通过标准 SQL 查询所能执行的操作的方法。\n\
+  \n为了便于说明，假设您有一个名为 `租赁` 的顶层实体，并且您希望显示来自多个子实体的记录。租赁有租赁联系人，而租赁联系人链接到实际的 `联系人` 记录。租赁还有\
+  \ `建筑`。您希望在 `SSRS` 报表表的单行中显示所有这些记录的数据。列表 5-2 中显示的代码演示了如何从各个实体中提取记录。\n\n***列表 5-2*.**\
+  \  处理链接实体\n\n\n```xml\n<fetch version=\"1.0\" output-format=\"xml-platform\" mapping=\"\
+  logical\" distinct=\"true\">\n  <entity name=\"new_lease\">\n    <attribute name=\"\
+  new_name\" />\n    <filter type=\"and\">\n      <condition attribute=\"statuscode\"\
+  \ value=\"1\" operator=\"eq\" />\n      <condition attribute=\"statecode\" value=\"\
+  0\" operator=\"eq\" />\n    </filter>\n    <order attribute=\"new_name\" descending=\"\
+  false\" />\n    <link-entity name=\"new_leasecontacts\" from=\"new_leaseid\" to=\"\
+  new_leaseid\" alias=\"lc\" link-type=\"outer\">\n      <attribute name=\"new_name\"\
+  \ />\n      <attribute name=\"new_contacttype\" />\n      <link-entity name=\"contact\"\
+  \ from=\"contactid\" to=\"new_contactid\" alias=\"c\" link-type=\"outer\">\n   \
+  \     <attribute name=\"fullname\" />\n        <attribute name=\"emailaddress1\"\
+  \ />\n      </link-entity>\n    </link-entity>\n    <link-entity name=\"new_building\"\
+  \ from=\"new_buildingid\" to=\"new_buildingid\" alias=\"complex\" link-type=\"outer\"\
+  >\n      <attribute name=\"ownerid\" />\n    </link-entity>\n  </entity>\n</fetch>\n\
+  ```\n\n这里需要注意的关键点是 `link-type` 属性——在此清单中，该属性被设置为 `\"outer\"`，这意味着所有层级的所有记录都会被返回。在本例中，它将返回所有租约，无论其租约联系人是否有电子邮件地址。如果你省略此属性，结果将仅限于那些联系人拥有电子邮件地址的租约。\n\
+  \n## SSRS 中的额外筛选\n\n使用 `FetchXML` 时，你经常发现无法完全按照自己期望的方式筛选所有数据。在这些情况下，你可能需要返回一个超集的数据，然后在报表内部对其进行进一步筛选。实现此目的的一种方法是，将所有结果照常关联到某个表，但将所显示行的可见性设置为一个公式，该公式可筛选掉你不想显示的那些额外数据。\n\
+  \n要设置行的可见性，请在表控件中右键单击该行，然后选择**行可见性**。您将看到一个名为“基于表达式显示或隐藏”的属性（参见图 5-9）。此属性允许编写代码来确定是否显示数据。以下两个示例将说明如何使用表达式形状来设置可见性。\n\
+  \n![9781430263463_Fig05-09.jpg](img/9781430263463_Fig05-09.jpg)\n图 5-9. 为行可见性设置表达式\n\
+  \n在此示例中，要求是仅当行中日期的月份与报表中用户定义参数所选月份匹配时，才显示该记录。该参数（在此示例中标题为 `Months`）在参数定义中设置了十二个月的字符串等价形式，如\
+  \ 图 5-10 所示。图 5-11 显示了此日期参数在已部署报表中的运行情况。\n\n![9781430263463_Fig05-10.jpg](img/9781430263463_Fig05-10.jpg)\n\
+  图 5-10. 用户定义的月份参数\n\n![9781430263463_Fig05-11.jpg](img/9781430263463_Fig05-11.jpg)\n\
+  图 5-11. 在报表的下拉列表中\n\n配置好用户定义属性后，可见性表达式设置为仅显示日期与所选内容匹配的那些记录，如下代码所示。这使用了 SSRS 中提供的几个内置函数——`Month`（从\
+  \ `new_anniversarydate` 字段中获取月份的数值表示）和 `MonthName`（将数值转换为月份的字符串表示），然后将其与参数中选择的字符串值进行比较。\n\
+  \n```\n=IIF(MonthName(Month(Fields!account_new_anniversarydate.Value)) = Parameters!Months.Value,False,True)\n\
+  ```\n\n![image](img/sq.jpg) **注意** 当您处理 `FetchXML` 时，很可能会遇到需要拉回多组数据才能筛选并获得所需结果的情况。请务必探索一下\
+  \ SSRS 中可用的 `Lookup` 方法（参见图 5-12）的价值，以便更有效地处理你的数据。\n\n![9781430263463_Fig05-12.jpg](img/9781430263463_Fig05-12.jpg)\n\
+  图 5-12. SSRS 中的高级方法，可用于筛选\n\n## 结论\n\n本章详细介绍了如何使用 CRM API 的 `FetchXML` 进行报表制作。你需要确保探索\
+  \ SSRS、报表创建和逻辑的所有功能，但到目前为止，你应该已经掌握了创建自定义报表以及成功构建更复杂查询所需的所有信息。在 CRM 的早期版本中，`FetchXML`\
+  \ 被广泛用于在多个领域（插件（C#）、JavaScript 等）查询数据。现在，它几乎专门用于 SSRS 报表。\n\n"
+- '# 索引
+
+
+  ![images](img/square1.jpg) A, B
+
+
+  注释/附件迁移
+
+
+  程序集注册
+
+
+  ![images](img/square1.jpg) C
+
+
+  CRM 在线插件
+
+
+  调试现有插件工具
+
+
+  日志文件
+
+
+  探查器安装
+
+
+  探查器设置
+
+
+  ![images](img/square1.jpg) D, E, F
+
+
+  调试插件
+
+
+  CRM 在线插件
+
+
+  调试现有插件工具
+
+
+  日志文件
+
+
+  探查器安装
+
+
+  探查器设置
+
+
+  本地解决方案
+
+
+  ![images](img/square1.jpg) G, H
+
+
+  getCurrentUser 方法
+
+
+  全局程序集缓存 (GAC)
+
+
+  ![images](img/square1.jpg) I
+
+
+  InsertToSql 方法
+
+
+  集成与迁移
+
+
+  自定义代码
+
+
+  Scribe Online
+
+
+  注释/附件迁移
+
+
+  连接类型选项
+
+
+  Dynamics Online 连接
+
+
+  Dynamics 本地连接
+
+
+  电子邮件活动迁移
+
+
+  集成服务解决方案
+
+
+  查找表
+
+
+  映射电子邮件活动
+
+
+  本地代理
+
+
+  SQL Server 连接
+
+
+  ![images](img/square1.jpg) J, K, L, M
+
+
+  JScript Web 资源
+
+
+  创建
+
+
+  事件处理程序
+
+
+  表单库
+
+
+  getCurrentUser 方法
+
+
+  处理程序属性
+
+
+  ![images](img/square1.jpg) N
+
+
+  .NET 应用程序与 CRM SDK
+
+
+  程序集
+
+
+  删除
+
+
+  早期绑定类
+
+
+  命令行
+
+
+  createNewAccount 方法
+
+
+  文件生成
+
+
+  参数
+
+
+  属性
+
+
+  InsertToSql() 方法
+
+
+  记录创建
+
+
+
+  检索数据
+
+
+  SQL server
+
+
+  Windows 窗体应用程序
+
+
+  ![images](img/square1.jpg) O
+
+
+  OData/REST 查询
+
+
+  结构剖析
+
+
+  AND/OR 运算符
+
+
+  `$expand` 选项
+
+
+  `$filter`
+
+
+  `$orderby`
+
+
+  架构名称
+
+
+  `$select` 选项
+
+
+  标准 T-SQL
+
+
+  `$top` 选项
+
+
+  URL 参数
+
+
+  JSON 库文件
+
+
+  多个结果
+
+
+  创建记录
+
+
+  单个结果
+
+
+  更新记录
+
+
+  ![images](img/square1.jpg) P, Q, R
+
+
+  插件
+
+
+  调试 (*参见* 调试插件)
+
+
+  开发
+
+
+  代码框架
+
+
+  核心功能
+
+
+  数据查询
+
+
+  电子邮件
+
+
+  设置状态
+
+
+  注册
+
+
+  程序集
+
+
+  事件处理程序与名称
+
+
+  事件管道阶段
+
+
+  执行模式
+
+
+  潜在事件
+
+
+  主实体
+
+
+  工具
+
+
+  用户上下文
+
+
+  ![images](img/square1.jpg) S, T
+
+
+  Scribe Online
+
+
+  批注/附件迁移
+
+
+  连接类型选项
+
+
+  Dynamics Online 连接
+
+
+  Dynamics 本地部署连接
+
+
+  电子邮件活动迁移
+
+
+  集成服务解决方案
+
+
+  查找表
+
+
+  映射电子邮件活动
+
+
+  本地部署代理
+
+
+  SQL Server 连接
+
+
+  SQL Server 报表服务 (SSRS) 报表
+
+
+  高级方法
+
+
+  子记录与链接记录
+
+
+  CRM Online
+
+
+  开发
+
+
+  参数
+
+
+  日期参数
+
+
+  系统定义参数
+
+
+  用户定义参数
+
+
+  可见性表达式
+
+
+  查询与显示数据
+
+
+  报表服务器项目
+
+
+  系统定义参数
+
+
+  ![images](img/square1.jpg) U, V
+
+
+  用户定义参数
+
+
+  ![images](img/square1.jpg) W
+
+
+  工作流活动
+
+
+  开发
+
+
+  注册
+
+
+  程序集
+
+
+  事件处理程序与名称
+
+
+  事件管道阶段
+
+
+  执行模式
+
+
+  潜在事件
+
+
+  主实体
+
+
+  工具
+
+
+  用户上下文
+
+
+  ![images](img/square1.jpg) X, Y, Z
+
+
+  `Xrm.Page.context.getServerUrl()` 方法
+
+
+  `Xrm.Page.context.getUserId()` 方法
+
+  '

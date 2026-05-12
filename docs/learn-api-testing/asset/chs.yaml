@@ -1,0 +1,2239 @@
+- '
+
+  '
+- '# 引言
+
+
+  ![封面图片](img/978-1-4842-8142-0_CoverFigure.jpg)
+
+
+  ISBN 978-1-4842-8141-3 · 电子版 ISBN 978-1-4842-8142-0 · [`doi.org/10.1007/978-1-4842-8142-0`](https://doi.org/10.1007/978-1-4842-8142-0)
+  · © Jagdeep Jain 2022
+
+
+  本作品受版权保护。无论全部或部分内容，其所有权利均独家授权予出版商，具体包括翻译、重印、插图再使用、朗诵、广播、以缩微胶卷或任何其他物理形式复制、传输或信息存储与检索、电子改编、计算机软件，或目前已知或今后开发的任何类似或不同方法。本出版物中通用描述性名称、注册商标、商标、服务标记等的使用，即使未作明确声明，也不意味着此类名称不受相关保护性法律法规的约束，因此可自由用于一般用途。出版商、作者及编辑认为，本书中的建议和信息在出版之日是真实准确的。出版商、作者或编辑均不对本书所含内容或可能存在的任何错误或遗漏提供明示或暗示的保证。出版商对已出版地图中的管辖权主张及机构隶属关系保持中立。
+
+
+  本 Apress 印记由 Springer Nature 旗下的注册公司 APress Media, LLC 出版。注册公司地址为：美国纽约州纽约市纽约广场 1
+  号，邮编 10004。
+
+
+  > *谨以此书献给我的老师、导师和同事，他们在提升我在这门学科上的知识方面发挥了重要作用；同时也献给我的妻子、女儿、姐妹、父母和岳父母，没有他们不懈的支持，我不可能完成这项工作的紧张日程安排。*
+
+  > *——Jagdeep Jain*
+
+
+  '
+- '# 引言
+
+
+  本书旨在帮助初级和中级软件工程师快速入门 API 测试、标准编码实践，以及更优的 API 测试自动化开发与管理的标准与指南。
+
+
+  每章开头都会解释所涵盖的主题，如果你已了解相关内容，可以直接跳过。
+
+
+  **第 1 章**介绍 API、什么是 API 测试、为什么在软件开发生命周期中需要进行 API 测试、API 测试的类型以及测试 API 的优势。
+
+
+  **第 2 章**解释用于开发可扩展软件 Web 应用程序的不同架构，以及用于客户端与服务器之间通信的协议及其属性。
+
+
+  **第 3 章**讨论基于 Web 的软件应用程序中使用的不同身份验证类型。
+
+
+  **第 4 章**涵盖 API 测试中使用的工具：`cURL`、`Postman`和`RestAssured`。本章还提供了测试自动化开发中使用的有用框架和库的信息。
+
+
+  **第 5 章**介绍测试金字塔，以及为什么需要在软件应用程序的每一层对测试进行可视化。
+
+
+  **第 6 章**带你了解 API 测试的各个方面及 API 测试范式。
+
+
+  **第 7 章**讨论优秀测试脚本的组件和指南。
+
+
+  **第 8 章**涵盖那些在项目生命周期阶段中经常被忽略且之后很少再被考虑的内容，但如果使用得当，将使测试自动化更加出色和愉快。
+
+
+  **第 9 章**讨论测试自动化框架的组件及其设计方面。本章指导你从头开始编写测试自动化框架。
+
+
+  **第 10 章**是第 9 章的延伸。在本章中，你将学习如何开发测试脚本、执行脚本并验证结果。
+
+
+  **第 11 章**介绍使用 Swagger UI 开发的 API 文档，以及如何阅读对编写测试脚本有用的文档。
+
+
+  **第 12 章**涵盖一个假设公司购物车应用程序的案例研究。一个假设的角色将带你体验在 Scrum 项目中实际测试的工作流程。
+
+
+  你应具备 Java 编程语言的基础知识，并了解 Maven、Tomcat 和 Docker 的基本概念。此外，了解 Spring 框架会更好。我在本书中使用了设计模式（工厂模式、单例模式）和
+  SOLID 设计原则，因此你将获得最佳编码实践方面的知识。
+
+
+  本书对 API 测试的初学者和开发者/架构师都有用。项目经理和非技术团队成员阅读本书也将受益匪浅。
+
+
+  本书中开发的测试脚本托管在 GitHub 上。作者在本书中引用的任何源代码或补充材料，读者都可以通过本书的产品页面在 GitHub 上获取，地址为 [`www.apress.com/978-1-4842-8141-3`](http://www.apress.com/978-1-4842-8141-3)。更多详细信息，请访问
+  [`www.apress.com/source-code`](http://www.apress.com/source-code)。如有任何疑问或宝贵反馈，请随时通过
+  `jagdeep.jain@gmail.com` 与我（Jagdeep Jain）联系。
+
+
+  ## 致谢
+
+
+  我要感谢所有帮助本书成型的人，包括但不限于对各章节、源代码和测试脚本提供了及时有用的反馈，以及在示例 Web 应用程序中发现漏洞的人。没有他们，很难为您（读者）创作出*高质量的作品*。
+
+
+  感谢 Nidhi Jain，她以提升可读性为目标，审阅了本书的每一行内容。
+
+
+  Nitin Dhawan 担任项目经理，他帮助多个团队建立了 Scrum 最佳实践，并实施了规划、监控和风险评估模块。目前他担任技术项目经理，负责通过确保定期沟通项目/程序状态与所有人，来建立工程团队之间的沟通渠道。感谢
+  Nitin 审阅了案例研究章节。这对我从各个角度了解软件行业在 Scrum 模型中的运作方式有巨大帮助。
+
+
+  感谢 Aashita Priya、Advocate Jayant R. Vipat、Akshay Muramatti、Amudhan Kash、Anand Sinha、Anuj
+  Yadav、Arun Vijapur、Arijit Hawlader、Aruna Piraviperumal、Ashish Mankar、Beejal Vibhakar、Bharat
+  Vipat、Deepika Sharma、Ganesh Phirke、Ganesh Prasath S、Gomtesh Gandhi、Gyan Bhal、Haridev
+  Vengateri、Harshad Savot、Harshvardhan Vipat、Jay Erb、Jay Shah、Jaya Gopal Somu、Jon
+  Gunnip、Kevendra Patidar、Laura King、Mangesh Lunawat、Marque Davis、Matt Armstrong、Michael
+  Laube、Monica Poddar、Mukesh Bafna、Nehal Gaikwad、Nikhil Agrawal、Nitish Shirsath、Niti
+  Dugar、Pankaj Saraf、Patrick Lee、Peeyush Janoria、Piyush Singh、Prasad Jakka、Prasoon
+  Kumar、Qian Li、Rajat Jain、Rangith Vaddepally、Ramanuj Vipat、Ramesh Sunkara、Rohit Bagde、Sai
+  Matam、Sathya Gowri N、Shally Garg、Sharon Annese、Shravan Belde、Snehal Mundle、Stella
+  Yun、Sudeep Tripathy、Tapan Upadhyay、Tarak Joshi、Tina Bajaj、Tulasi R. Meeniga、Vidhut
+  Singh、Vijaay Doraiswamy、Vijay Santore、Yogesh Sharma 和 Zhelyazko Tumbev，感谢他们丰富了我的技能、技术专长以及关于软件开发实践与原理的知识，并日复一日地激励我前行。
+
+
+
+
+  '
+- '# 1. API 测试简介
+
+
+  本章将介绍应用程序编程接口（API）及 API 测试。API 测试是典型服务型软件开发过程中软件测试活动的一个重要方面。它涉及在用户界面开发之前，对通常以 API
+  形式呈现的应用程序业务组件进行测试。微服务是一种处理单一需求的 API。
+
+
+  学完本章后，你将清楚了解不同类型的 API 测试、其必要性以及在 API 层面进行测试的优势。如果你已经熟悉 API 测试，可以直接进入下一章。
+
+
+  ## 什么是 API 测试？
+
+
+  API 抽象了应用层，并为客户端提供可供消费的资源。API 是任何典型 Web 应用、多层 Web 应用或移动应用的支柱，它隐藏了系统的内部细节，例如在线支付是如何为消费者处理的。
+
+
+  API 是应用程序的中间层，它们通常通过 ORM（对象关系映射）或其他工具与后端交互，或直接与数据库和前端交互。API 充当后端和前端之间的代理。API 根据用户需求/请求从后端读取数据，并将响应发送到前端。
+
+
+  对于没有前端的 API，此类 API 的所有者向其用户提供基于服务的模型，例如支付网关、天气预报等。
+
+
+  图 1-1 展示了一个典型的基于服务的软件应用架构。它在后端有一个数据库，中间层是 API，请求来自浏览器或移动应用程序。我们将在下一章详细讨论这个架构。
+
+
+  ![](img/525090_1_En_1_Fig1_HTML.jpg)
+
+
+  一个框架展示了基于服务的软件应用的架构。从左到右，架构的底层是客户端，顶层是移动应用，中间层是 API 服务，通过 ORM（对象关系映射）连接，最后是数据库。
+
+
+  **图 1-1** — 基于 Web 的软件应用
+
+
+  一个典型的 Web 应用^(¹)可以是一个电子商务应用，用户希望查看各种产品供应，然后根据自己的需求购买产品。请求通常从前端/图形用户界面发出。中间层包含以 API
+  形式存在的各种组件，例如一个用于根据用户需求列出产品的 API，另一个用于将产品添加到电子购物车的 API，以及另一组 API 或第三方支付 API，用于代表电子商务网店处理支付。
+
+
+  微服务是一种处理单一需求的 API，该服务可以独立部署/运行。微服务^(²)是定义典型软件应用业务逻辑的 API，并践行快速开发和可扩展的软件开发理念。我们将在下一章进一步讨论。
+
+
+  在上述典型 Web 应用的例子中，API 测试^(³)涉及对产品列表、将产品添加到电子购物车以及代表电子商务网店执行支付等 API 的测试。
+
+
+  API 测试涉及业务工作流。这可以归类为黑盒测试，但严格来说，它更像是一种灰盒测试，测试者大致了解实现的一些内部细节，但并非深入了解。他们通过理解 API 内部使用的代码路径或逻辑的技术方面，来单独测试这些
+  API。
+
+
+  > *“能够了解给定 API 实现的内部知识是很有益的。”*
+
+
+  API 测试是基于给定的契约，测试指定 API 的端点^(⁴)。端点以 URI^(⁵) 的形式定义，例如 `/api/v1/products/{productId}`
+  或 `/api/v1/products`。契约应采用请求所需的格式（`JSON/XML`），并且可能会或可能不会包含基于请求方法的参数。
+
+
+  访问 API 需要一个机制，允许我们根据需求执行各种操作，这些操作被称为*请求方法*^(⁶)。
+
+
+  API 测试在中间层被消费者/前端使用之前对其进行测试。测试人员确保端点正确无误，它们能够以要求的格式接收包含必要参数的请求，并提供规定格式的正确响应。这种测试直接与应用程序服务器打交道。它可能涉及测试应用程序的单个组件，或组合几个组件来测试用户工作流。所有标准的测试技术都应在测试
+  API 时执行，例如等价类划分、边界值分析、大请求、无效请求、未授权请求等。
+
+
+  API 测试需要特定的工具，例如 `curl`^(⁷)、`Postman`^(⁸) 和 `RestAssured`^(⁹)，这些工具支持用于检索 API 的请求方法和协议。常用的协议是
+  `HTTP(S)`^(¹⁰)。测试人员像 API 的消费者一样，在 API 测试工具中输入带有必要请求方法的 URL 并请求参数，然后根据应用程序上下文验证响应/输出。
+
+
+  和用户工作流测试一样，需要一份测试计划。测试计划包含输入、预期输出和前提条件。
+
+
+  以上段落中的概念将在后续章节中详细阐述。
+
+
+  ## API 测试的必要性
+
+
+  基于标准的软件开发原则，软件在开发阶段成为可工作的产品之前，应尽可能快速、频繁地失败。测试后端/中间层是节省时间和成本的最佳方式。API 测试是在消费者将其用于自身目的或进行图形用户界面开发之前，发现功能、性能、安全（以及其他一些类型）缺陷的最快途径。供应商测试所有端点至关重要，因为软件应用的成功或失败取决于
+  API 的健壮性。企业必须有效地测试所有 API 端点。
+
+
+  在软件开发过程中早期测试的投资回报率远高于在后期测试。由于 API 测试具有更大的代码/功能覆盖率，与前端测试相比，测试效率往往更高。在单个 API 层面识别缺陷更快，因为复杂性更低，而且与在前端层面查找缺陷相比，发现缺陷的可能性更高。
+
+
+  不对 API 进行测试而仅在前端层面进行测试，会使得测试更加复杂和繁琐，并且通常需要更多的测试时间和资源。仅测试前端是一个容易出错的过程。由于前端的变更频率通常远高于后端/中间层，失败率也往往更高。因此，判断缺陷是后端/API
+  缺陷还是前端缺陷会非常耗时。
+
+
+  你将在后续章节中看到测试金字塔，它将展示高效实施 API 测试如何有助于减少测试工作量、节省时间和成本，并帮助尽可能构建一个无缺陷的产品（至少不会出现任何灾难性缺陷）。
+
+
+
+
+  '
+- '# API 测试的类型^(¹¹)
+
+
+  API 会响应来自消费者/前端的请求。响应必须迅速。API 不应允许未经授权的用户访问。当有并发用户访问 API 时，它应在规定时间内做出响应。对 API 的无效请求应得到妥善处理，并返回错误消息。API
+  应遵守当地法律法规。如果 API 作为服务提供，则应维持与消费者的契约，参数不应更改，等等。我们讨论过的所有其他方面也都适用。
+
+
+  以下是 API 测试的类型：
+
+
+  - **功能测试** 针对 API 的功能方面，例如根据业务需求返回响应。
+
+  - **性能测试** 关注负载下的响应时间。当在相同时间点向给定 API 发出多个请求时，API 应根据服务提供商和消费者之间商定的 SLA 定义，在允许的时间限制内返回响应。
+
+  - **安全测试** 针对通过获取会话、参数篡改等方式对 API 进行的未授权访问。API 不应允许任何匿名/未授权用户通过其自身获取数据。
+
+  - **噪声测试** 针对请求中的无效或故障数据。API 应及时做出相应响应。如果数据无效，API 应返回适当的错误代码/消息。
+
+  - **错误代码和消息测试** 针对不正确的输入数据，并返回适当的错误代码和消息。
+
+  - **规模测试** 与基础设施相关，这是 DevOps 的常规工作，但在此场景下 API 也会被测试。这在微服务架构中最为常见，其中某个特定 API 的使用频率更高。由于并发访问会更加频繁，API
+  应具有可伸缩性，并且应始终可用。
+
+  - **合规性测试** 属于消费该 API 的本地管辖范围。例如，如果 API 要求提供个人信息（手机号码、出生城市等），则这些信息应由供应商保护，任何获取此信息的尝试都应被阻止，并且应维护审计日志。
+
+  - **CDCT（消费者驱动的契约测试）** 意味着服务提供商始终维护相同的请求负载。这对服务提供商的业务至关重要。如果负载发生更改，消费者请求将开始失败，这将对业务造成损失。
+
+
+  ### 优势
+
+
+  在软件开发的早期阶段发现错误有其优势。在 API 实现之前发现后端错误可以节省 API 的开发时间。在中间层/API 中发现错误可以节省前端的开发时间。我们测试得越晚，在产品交付软件开发模型中紧张的截止日期内，测试工程师发现错误的复杂性和挑战性就越大。
+
+
+  在业务层发现错误有助于交付高质量的产品。如果 API 测试得足够充分，产品开发团队将获得明显的优势。
+
+
+  以下是进行 API 测试的几个优势：
+
+
+  1. 易于自动化
+
+  2. 发现错误更快
+
+  3. 独立于 GUI
+
+  4. 最大代码路径覆盖
+
+
+  API 是一种简单的机制。它有一个端点和几个请求方法。输入是负载，输出是来自 API 的响应。自动化 API 测试非常简单快捷。通常，GUI 与 API 测试开发的比例是
+  1:5；也就是说，在开发一个 GUI 测试的相同时间内，你可以编写五个 API 测试。与 GUI 测试不同，API 测试不易产生不稳定结果，这意味着 API 契约不变，测试也不会失败。GUI
+  会频繁地根据最终用户的反馈而变化，但 API 不会改变，除非业务模型/工作流发生重大变更。
+
+
+  在业务逻辑开发期间发现错误总是更快。有许多用于测试 API 的免费工具。即使你没有从 sprint 开始就自动化测试，发现错误也更快。一旦你有了自动化测试套件，开发人员可以在将代码推送到代码仓库之前运行这些测试；同时，也可以在
+  `jenkins` 构建中识别问题。如果测试失败，开发人员可以随时决定修复错误的行动计划，或者将其分流到下一个 sprint。
+
+
+  API 开发独立于 GUI；来自测试人员的反馈更快，并且测试可以隔离到单个 API 或组件级别。
+
+
+  与 GUI 相比，API 具有更大的代码路径覆盖率。由于测试人员在组件级别测试业务逻辑，因此发现错误的概率更高，并且几乎所有代码路径都能被覆盖。如果我们想覆盖所有代码路径，从
+  GUI 进行测试是非常详尽的；这会导致各种挑战，例如可用于测试的时间和错误识别率。
+
+
+  ## 总结
+
+
+  在本章中，你学习了什么是 API，什么是 API 测试，为什么需要在 API 层进行测试，各种 API 测试类型，以及进行 API 测试的优势。在接下来的章节中，你将了解到，如果你在中间层（即
+  API 层）测试应用程序，其 ROI 将超乎你的想象。
+
+
+  '
+- '# 2. Web 应用程序架构
+
+
+  在上一章中，你了解了 API 测试。本章将帮助你了解用于开发可扩展软件 Web 应用程序的不同架构、用于客户端和服务器之间通信的协议，以及这些协议的属性。
+
+
+  学完本章后，你应该对单体架构和基于微服务的架构与 RESTful 架构、客户端和服务器之间建立的通信，以及 HTTP、头部、请求和响应有良好的理解。如果你已经熟悉基于
+  Web 的软件应用程序架构，可以直接进入下一章。
+
+
+  ## Web 应用程序的定义
+
+
+  Web 应用程序是运行在浏览器上的软件。Web 应用程序满足用户的特定需求，例如预订机票。每个 Web 应用程序的开发都基于业务目标、用户群和未来发展。相应地，其架构也会被确定。对于测试人员来说，理解底层架构及其各个方面（如协议栈、客户端和服务器之间的通信介质及属性）非常重要。
+
+
+  随着 Web 的发展，各种架构应运而生。在 API 测试的背景下，我们将讨论当前存在的几种重要类型。
+
+
+
+
+  ## 单体架构与微服务架构
+
+
+  我们不会分别讨论单体架构和微服务架构类型，而是直接探讨它们的差异，这有助于你快速理解。
+
+
+  软件应用在过去几十年间不断演进。每个开发和维护软件的人，最终都会找到新的做事方式或组织方法，以应对未来的问题。
+
+
+  软件开发团队总是面临快速交付以击败竞争对手的压力。这常常导致代码混乱。（更准确地说，这几乎是常态。）单体应用就是快速开发的一个例子，开发团队希望以较短的周转时间开发产品。他们将所有内容打包成一个整体交付给客户。这在几个月或一两年内运行良好，但随后客户会提出需要更改设计或架构的需求。
+
+
+  敏捷开发支持在交付代码并在每次迭代中部署到生产环境的同时，逐步调整设计/架构。
+
+
+  为了应对复杂性，同时支持更快交付的理念，软件行业中的杰出工程师提出了一种新架构。它促使为每个业务组件定义特定属性，并拥有专用的服务。一个独立的业务组件或单一职责的服务被称为微服务。在一个大型软件应用中，多个服务协同工作以完成一个支持业务的单一目标。
+
+
+  每个微服务都相互独立，并且绝不会以任何方式影响其他微服务。
+
+
+  图 2-1 展示了单体架构。
+
+
+  ![](img/525090_1_En_2_Fig1_HTML.jpg)
+
+
+  该框架展示了单体架构。前端有客户端应用和移动应用，它们都会发起请求和接收响应。这些请求/响应通过中间层的 API，经由 ORM 处理后，到达后端的单一数据库。
+
+
+  图 2-1
+
+
+  单体架构
+
+
+  单体应用拥有单一实例。它们是紧密耦合的，并且（通常）拥有单一数据源。它们拥有一个可部署的单一代码库。
+
+
+  图 2-2 展示了微服务架构。
+
+
+  ![](img/525090_1_En_2_Fig2_HTML.jpg)
+
+
+  该框架展示了微服务架构。前端有客户端和移动应用，它们都通过 API 网关发起请求和接收响应。后端为每个服务提供多个数据源。
+
+
+  图 2-2
+
+
+  微服务架构
+
+
+  微服务架构由多个部署组成。每个部署都由唯一的服务名称/端点标识。所有服务都是松耦合的，并且（严格地）拥有各自的数据源。每个服务的部署方式都使得其他服务无法感知，或者部署相互独立。
+
+
+  `Hibernate`^(¹²) 是一种典型的对象关系映射工具，它以程序员友好的方式将数据库与服务关联起来。
+
+
+  此外还有微前端，我们可以自由地部署和管理特定模块的前端（本书不讨论微前端）。表 2-1 对比了单体架构与基于微服务的架构。
+
+
+  表 2-1
+
+
+  单体架构与微服务架构的差异
+
+
+  | 类别 | 单体架构 | 微服务架构 | 备注 |
+
+  | --- | --- | --- | --- |
+
+  | 初始设置 | ☑ | ☑ | 微服务涉及基础设施要求，因此初始设置需要时间。 |
+
+  | 更快开发 |   | ☑ | 由于微服务是独立的，每个团队可以独立工作，无需担心与其他微服务相关的任何因素；而单体应用代码很复杂，因为所有人都在同一个代码库上工作。
+  |
+
+  | 维护 |   | ☑ | 微服务应用维护工作量低，但需要维护基础设施。 |
+
+  | 部署 |   | ☑ | 单体应用是单一部署，虽然可能繁琐，但相比微服务，差异在于基础设施的变更。 |
+
+  | 功能增强 |   | ☑ | 向单体应用添加新功能需要深思熟虑，因为现有设计可能不支持新功能，而且变更常伴随风险。微服务是独立的，因此任何新功能增强/服务添加通常都很直接。
+  |
+
+  | 性能 | ☑ |   | 单体应用在此有优势，因为与微服务相比，可以同时运行多个实例。但这会带来其他挑战。 |
+
+  | 安全性 | ☑ |   | 对于单体应用，安全是一劳永逸的配置。 |
+
+  | 易用性 |   | ☑ | 微服务应用在此有优势。例如，如果某个服务出现性能问题，不会影响整个应用。用户仍然可以使用其他工作流程。但对于单体应用，由于是单一部署，整个应用都面临风险。
+  |
+
+  | 对最新技术栈的适应性 |   | ☑ | 微服务可以适应最新的技术栈，因为它们是独立的。因此，团队可以决定并选择最适合其需求的工具。 |
+
+  | 调试与测试 | ☑ |   | 由于单体应用的所有代码都在一处，因此调试和测试更容易。 |
+
+  | 端到端测试 | ☑ |   | 在单体应用中进行端到端测试比在基于微服务的应用中更容易，后者需要在用户界面上进行必要的端到端测试。 |
+
+
+  既然你已经了解了典型的、运行在 Web 服务/API 之上的 Web 应用架构，你就可以相应地设计测试策略了。
+
+
+  ### 设计测试策略
+
+
+  测试单体 Web 应用比测试微服务更容易。要测试微服务，你需要实现额外的桩代码和/或模拟 API 以进行端到端测试。
+
+
+  在本书的其余部分，你将使用一个单体 Web 应用来学习 API 测试。你将在后续章节中复习 RESTful、HTTP、请求头、请求和响应，以确保你在处理单体 Web
+  应用时打下坚实的基础。
+
+
+  图 2-3 展示了一个典型的 REST 应用架构。
+
+
+  ![](img/525090_1_En_2_Fig3_HTML.jpg)
+
+
+  REST 应用架构的示意图。前端有一个 Web 浏览器，它通过端点传递 HTTP 请求，这些信息再传递给 API、ORM，然后到达后端的数据库，随后后端将 HTTP
+  响应发送回浏览器，如此循环往复。
+
+
+  图 2-3
+
+
+  REST 应用架构
+
+
+
+
+  ## RESTful 架构
+
+
+  REST 是 **RE**presentational **S**tate **T**ransfer（表述性状态传递）的缩写。满足 RESTful 约束的服务被称为
+  RESTful 服务。Roy Fielding^(¹³) 于 2000 年提出了 RESTful 架构。
+
+
+  Web 经过一段时间的发展，从 Web 1.0 演进到 2.0、3.0，并正迈向 4.0^(¹⁴)。Web 1.0 用于文档共享。Web 2.0 以人为中心，并将互联网作为平台。Web
+  3.0 是一个可执行的网络，支持数据共享。Web 4.0 是一个智能化的网络，机器足够智能来为用户加载内容。
+
+
+  在为万维网开发 Web 应用程序时，架构应满足不断增长的需求，并且必须包含以下非功能性需求：
+
+
+  - 效率
+
+  - 性能和可扩展性
+
+  - 可靠性
+
+  - 可复用性
+
+  - 可移植性
+
+  - 模块化
+
+
+  ……还有其他一些需求。
+
+
+  RESTful 架构是为软件工程师设计的。它通过为开发 API 设置一些约束来解决非功能性需求。
+
+
+  满足 RESTful^(¹⁵) 架构约束的 REST 服务被称为 RESTful 服务。这些约束如下：
+
+
+  - 客户端-服务器架构
+
+  - 无状态性
+
+  - 可缓存性
+
+  - 分层系统的使用
+
+  - 统一接口
+
+  - 支持按需代码
+
+
+  客户端-服务器架构支持职责分离。客户端独立于服务器。客户端或用户界面可以在不了解服务器内部细节及其功能的情况下独立开发。
+
+
+  无状态性有助于提高服务器的整体性能。服务器无需知道或维护请求的状态/会话。它的基本工作是在不通过会话追踪来源的情况下提供响应。这是通过 HTTP 协议实现的。
+
+
+  缓存有助于提高性能。如果不同用户发出相同的请求，该请求可以被缓存。HTTP 具有帮助缓存响应的特性。这有助于提高服务器的效率。
+
+
+  使用分层系统有助于解决诸如身份验证和安全性等其他问题。拥有分层系统有利于快速排查根本原因。
+
+
+  统一接口是 RESTful 架构的基础。它确保资源基于 URI 进行标识，例如 `/api/v1/products`。关于统一接口，最好也了解一下 `HATEOAS`^(¹⁶)。
+
+
+  支持按需代码的例子包括 Java applet 或客户端 JavaScript。了解以上内容就足以测试 RESTful API 了。RESTful 架构使用 HTTP
+  作为客户端和服务器之间的通信协议。由于 HTTP 是一种无状态协议，RESTful 架构旨在实现可扩展性和高性能；并且由于 HTTP 在内部调用 TCP 来建立客户端和服务器之间的连接，因此它也是可靠的。我们将在下一节详细讨论
+  HTTP。
+
+
+  ## HTTP
+
+
+  超文本传输协议（HTTP）用于典型 Web 应用程序中客户端和服务器之间的通信。
+
+
+  *HTTP 体现了 RESTful 架构的需求。*
+
+
+  第一个基础版本是 HTTP 0.9。后来，经过一些更新，它作为 HTTP 1.0 发布。此版本为每个请求使用单独的连接。
+
+
+  HTTP 1.1 版本是目前最流行且使用最广泛的版本。此版本解决了延迟问题。头部元数据和消息采用文本格式。HTTP 2.0 通过使用加密对头部元数据进行了性能优化；此外，消息在客户端和服务器之间进行多路复用以获得更好的性能。HTTP
+  3.0 目前正在开发中；它使用 UDP 作为传输层。
+
+
+  本书将全程使用 HTTP 1.1。
+
+
+  HTTP 是一种应用层^(¹⁷)协议，它工作于 TCP（`http://` 默认端口 80）或 TLS^(¹⁸)（`https://` 端口 443）加密的 TCP
+  连接之上。TCP 是最可靠的协议；它保证数据包 100% 发送/接收而没有任何丢失。如果发生丢失，将向接收方发送错误消息。
+
+
+  HTTP 协议根据请求从服务器获取资源，例如从服务器获取 HTML 内容或指定格式的数据。在 HTTP 从服务器获取数据之前，客户端必须与服务器建立连接，以便通过
+  HTTP 获取资源。这是通过客户端和服务器在 TCP 层上的三次通信完成的。客户端在给定端口上向服务器发送连接请求。服务器确认收到请求，然后客户端也进行确认。这样就在客户端和服务器之间建立了连接。现在，通过
+  HTTP，客户端可以从服务器获取所需的信息。一旦连接建立，客户端可以通过 HTTP 发送多个请求，服务器将响应每个请求。
+
+
+  HTTP 协议简单、可扩展且无状态。我们可以读取头部和消息体。如果头部使用或语义发生变化，可以在客户端和服务器之间轻松适应。服务器不记忆请求的状态。它只发送请求的数据，并打开以接受新请求。
+
+
+  HTTP 支持缓存机制。客户端可以在请求头部中发送信息，将响应在缓存中存储一段规定的时间，以便以后使用，从而获得更快的性能。HTTP 也支持 CORS^(¹⁹)；也就是说，如果请求体或
+  HTML 具有不同的域，这将提供给客户端。HTTP 也使用 `sessionId` 工作。客户端发送请求，服务器在响应中发送 `sessionId`。之后，这个
+  `sessionId` 可用于验证请求。典型的服务器在中间有一个代理，以向黑客隐藏服务器 IP。HTTP 支持实时模拟真实服务器的代理服务器。
+
+
+  图 2-4 总结了客户端和 Web 服务器之间 HTTP 连接的步骤。步骤 1 在客户端和服务器之间建立 TCP 连接。步骤 2 通过 HTTP 从服务器获取资源。通过一个
+  TCP 连接，客户端可以发送多个请求，服务器将通过 HTTP 响应所需的信息。
+
+
+  ![](img/525090_1_En_2_Fig4_HTML.jpg)
+
+
+  客户端与服务器之间交互的示意图，展示了用于传递请求和响应的三次通信过程。
+
+
+  **图 2-4** 客户端-服务器通信
+
+
+
+
+  ### 头部信息
+
+
+  头部是每个 HTTP 请求/响应的一部分，它们定义了客户端和服务器之间的信息流。头部中最常见的字段\²⁰包括 `Content Type`、`Content Length`、`Host`、`User-Agent`、`Accept`、`Accept
+  Encoding`、`Accept Language`、`Connection`、`Cache Control`、`Age`、`Date`、`Expires`
+  和 `Keep-Alive`。
+
+
+  头部在逻辑上分为三类：请求头部、响应头部和通用头部。发送请求后，可以在浏览器的网络标签页中看到这些分类。
+
+
+  请求头部主要有 `Authorization`、`Host`、`Accept`、`Accept-Language`、`Accept-Encoding` 和 `Content-Type`
+  字段。`Authorization` 字段用于服务器的身份验证，它指明请求来自经过授权的客户端。
+
+
+  响应头部包含 `Expires`、`Content-Length`、`Content-Type`、`Cache-Control`、`Date` 和 `Keep-Alive`
+  字段。`Content-Type` 提供响应类型的格式，例如响应是 JSON 格式还是纯文本格式。`Keep-Alive` 是以秒为单位的超时时间，表示连接可以保持打开状态的允许时长。
+
+
+  通用头部包含有关 `Request URL`、`Request Method`、`Status Code`、`Remote Address` 和 `Connection`
+  的信息。图 2-5 展示了 Google Chrome 浏览器中的头部分组。
+
+
+  ![](img/525090_1_En_2_Fig5_HTML.jpg)
+
+
+  Google Chrome 的网络标签页。浏览器高亮显示了头部部分，其中包含通用、响应头部、请求头部、查询字符串参数和表单数据等分类。当前选中了“通用”。
+
+
+  图 2-5
+
+
+  Google Chrome 网络标签页中的 HTTP 头部
+
+
+  还有一类头部称为表示头部，包括 `Content-Type`、`Content-Length` 以及其他与响应表示相关的字段。
+
+
+  大多数字段含义明确，无需详细讨论。从 API 测试的角度来看，了解本节提及的最常用头部字段至关重要。在后续章节中，你将看到头部在实际中的应用。
+
+
+  ## 请求
+
+
+  客户端使用 HTTP 请求与服务器开始通信。请求包含请求方法、资源地址（服务器上的）URI、请求头部以及可选的请求正文。
+
+
+  #### 请求方法
+
+
+  请求方法是客户端希望针对服务器资源执行的操作。在开发基于 API 的软件应用程序时，最常用的方法是 `GET`、`POST`、`PUT` 和 `DELETE`。其他方法包括
+  `TRACE`、`UPDATE`、`HEAD`、`CONNECT`、`OPTIONS`、`TRACE` 和 `PATCH`。
+
+
+  `GET` 方法用于从服务器检索信息。`POST` 方法用于向服务器资源添加新对象。`PUT` 方法用于更新服务器资源上已有的对象。`DELETE` 方法用于删除服务器资源上的对象。`GET`、`PUT`
+  和 `DELETE` 是幂等方法；也就是说，多次执行相同的调用，结果是一样的。`GET` 也是一种安全方法，多次执行调用不会造成任何损害。
+
+
+  #### 资源地址
+
+
+  资源地址由 URI 定义，URI 代表统一资源标识符。它是服务器上资源的标识符，被称为服务的端点，例如 `/api/v1/products`。
+
+
+  #### 请求头部
+
+
+  请求头部包含一个身份验证字段，用于验证服务器上的请求，以及 `Content-Type`，它指明了期望从服务器资源获取的内容类型。（根据需求还会有其他头部。）你将在下一章了解标准的身份验证方式。
+
+
+  #### 请求正文
+
+
+  请求正文需要遵循一定的格式，该格式能被服务器资源或服务端点所理解。通常，响应正文采用 JSON 或 XML 格式。
+
+
+  表 2-2 显示了一个 `GET` 请求的示例。在此请求中，端点返回产品列表，因此不需要请求正文。
+
+
+  表 2-2
+
+
+  HTTP GET 请求
+
+
+  | 请求行 | `GET, /api/v1/products` |
+
+  | 请求头部 | `Authentication : Bearer eyJhbGciO...` |
+
+  | 请求正文 |   |
+
+
+  表 2-3 显示了一个 `POST` 请求的示例。请求消息如下所示。由于你正在服务器资源上创建一个对象，请求正文包含待创建对象的详细信息。
+
+
+  表 2-3
+
+
+  HTTP POST 请求
+
+
+  | 请求行 | `POST, /api/v1/products` |
+
+  | 请求头部 | `Authentication : Bearer eyJhbGciO...` |
+
+  | 请求正文 | `{   "productId": 1001,   "product_name": "iPad",   "product_price": 500}`
+  |
+
+
+  表 2-4 提供了一个 `PUT` 请求的示例，该请求正在更新 `productId 1001` 的产品价格。
+
+
+  表 2-4
+
+
+  HTTP PUT 请求
+
+
+  | 请求行 | `PUT, /api/v1/products/1001` |
+
+  | 请求头部 | `Authentication : Bearer eyJhbGciO...` |
+
+  | 请求正文 | `{   "productId": 1001,   "product_price": 700}` |
+
+
+  表 2-5 显示了一个 `DELETE` 请求的示例。这里你正在删除 `productId 1001`。不需要请求正文，因此它为空。
+
+
+  表 2-5
+
+
+  HTTP DELETE 请求
+
+
+  | 请求行 | `DELETE, /api/v1/products/1001` |
+
+  | 请求头部 | `Authentication : Bearer eyJhbGciO...` |
+
+  | 请求正文 |   |
+
+
+  ### 响应
+
+
+  当请求到达服务器时，服务器会发送响应。这里使用的协议是 HTTP。它包含状态行、响应头部和消息正文。
+
+
+  #### 状态行
+
+
+  状态行列出协议版本、返回状态码和状态文本。我们将在下一节讨论状态码。状态码通常被称为响应码。
+
+
+  #### 响应头部
+
+
+  响应头部包含服务器发送的用于定义响应消息的信息，例如 `Content-Length` 和 `Content-Type`。
+
+
+  #### 响应正文
+
+
+  响应正文是服务器根据在给定资源上的请求发送给客户端的响应消息。表 2-6 展示了一个 `GET` 请求的示例。服务器找到了该资源并成功返回了响应。
+
+
+  表 2-6
+
+
+  HTTP GET 响应
+
+
+  | 状态行 | `HTTP/1.1 200 OK` |
+
+  | 响应头部 | `Content-Type : application/json` |
+
+  | 响应正文 | `{   "productId": 1001,   "product_name": "iPad",   "product_price": 500}`
+  |
+
+
+  对于所有请求方法，HTTP 响应都具有相同的格式：状态行、响应头部和响应正文。
+
+
+
+
+  ### 响应状态码
+
+
+  HTTP 响应中包含一个状态行，其中含有响应的状态码。通过响应状态码，我们可以判断来自服务器的响应是否成功。响应码根据响应特征被分组到不同的类别中。最常见的分组如下：
+
+
+  - 信息类：`1XX-199`
+
+  - 成功类：`2XX-299`
+
+  - 重定向：`3XX-399`
+
+  - 客户端错误：`4XX-499`
+
+  - 服务器错误：`5XX-599`
+
+
+  以下是一些状态码的示例：
+
+
+  - 状态行中的 `102` 状态码表示已收到客户端的请求，服务器正在处理响应。
+
+  - `200` 状态码表示客户端的请求成功并被服务器接受。
+
+  - `302` 状态码表示请求被重定向到另一个资源。
+
+  - `400` 状态码表示客户端的请求有误。
+
+  - `500` 状态码表示服务器无法访问或出现服务器错误。
+
+
+  状态码列表很长^(²¹)，但你只需要记住那些在基于 API 的软件应用中常用的几个。了解响应码对于 API 测试非常重要，因为 API 的使用者应该知道来自服务器的响应，并且在出现错误时，可以采取纠正措施。
+
+
+  ## 本章小结
+
+
+  在本章中，你学习了业界广泛使用的基于 Web 的应用程序架构类型。你还了解了客户端与服务器之间的通信方式及其属性。你学习了 HTTP、HTTP 标头、HTTP
+  请求、HTTP 响应以及典型 Web 应用中的各种响应码。在下一章中，你将学习标准的身份验证。
+
+
+  '
+- '# 3. 身份验证
+
+
+  本章将帮助你了解基于 Web 的软件应用中使用的不同类型的身份验证。
+
+
+  学完本章后，你应该对开发 Web 应用程序所使用的标准身份验证机制有清晰的理解。你还将了解授权机制。如果你已经熟悉这些概念，可以继续学习下一章。
+
+
+  身份验证是一种在用户登录应用程序之前对其进行验证的方式，而授权则定义了用户可以访问的内容。想象一个人购买了一张前往夏威夷檀香山的经济舱机票。他到达机场，地勤人员检查他的机票和护照以进行（身份）验证，确认其有权登机。当他登机后，空乘人员会引导他到经济舱座位，因为他没有权限坐商务舱座位。
+
+
+  对于 API 测试，你将主要关注 HTTP 身份验证以及少量的授权。
+
+
+  ## HTTP 身份验证
+
+
+  让我们来介绍几种最常见的用于访问 API 的 HTTP 身份验证类型。
+
+
+  ### 基本身份验证
+
+
+  HTTP 基本身份验证^(²²)是一种非常简单的访问 API 的身份验证机制。用户代理以 Base64 变体^(²³)（RFC7617）格式发送编码后的用户名和密码。这只是一种编码方式，并非加密。
+
+
+  用户名和密码可以通过请求标头传递，如下所示：
+
+
+  ```
+
+  Authorization: Basic amFnZGVlcDp0ZXN0MTIz
+
+  ```
+
+
+  你也可以通过像 Postman 这样的用户代理将用户名和密码作为参数传递。这种方式并不安全，任何稍微了解如何收集键盘输入的人都可以轻易破解。
+
+
+  ## 基于会话的身份验证
+
+
+  为了通过 HTTP 访问服务器上的资源，客户端会在服务器上建立一个带有标识的会话，后续通信都使用该标识进行。服务器会在响应标头中向客户端发送一个 `SESSIONID`，后续通信基于服务器上的
+  `SESSIONID` 建立。
+
+
+  在基于 Java 的应用程序中，服务器会在响应标头中发送一个 cookie，如下所示：
+
+
+  ```
+
+  Set-Cookie: JSESSIONID=B6A7F58E7F5AC8FE2B1C6F8E15F93E84;
+
+  ```
+
+
+  客户端使用这个会话标识，并在请求标头中将其作为 cookie 发送，以访问 API 资源。
+
+
+  ```
+
+  Cookie: JSESSIONID=B6A7F58E7F5AC8FE2B1C6F8E15F93E84
+
+  ```
+
+
+  会话是短时间的，我们可以在标头中设置过期时间。这种方法主要用于购物车应用程序，在客户端和服务器之间建立一个会话，直到用户完成支付、关闭浏览器或会话失效。
+
+
+  另一种方法是 URL 重写。这是一种不安全的与服务器通信的方式。如果黑客获取了 `SESSIONID`，他们就可以为所欲为。
+
+
+  ## 基于令牌/JWT 的身份验证
+
+
+  用户使用凭据登录应用程序，并获得一个用于访问应用程序的令牌。该令牌在特定时间段内有效，因此在超时后需要服务器生成一个新令牌才能访问。这就像一张电影票，你可以在特定时间段内观看某部电影。
+
+
+  令牌支持通过 HTTP 进行无状态连接，服务器将令牌作为响应标头发送给客户端。之后，每次客户端请求资源时，都需要在标头中发送该令牌。
+
+
+  在 `/auth`（验证用户）调用时，服务器会在响应标头中发送令牌。
+
+
+  ```
+
+  Authorization: eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJhZG1pbiIsImV4cCI6MTYzODgxNDQxNSwiaWF0IjoxNjM4ODEyNjE1fQ.UVAmFYlDn0X5GhF987Wz8p0bABDoHWI7KujPCb99x-8
+
+  ```
+
+
+  客户端在请求标头中发送此持有者令牌，如下所示：
+
+
+  ```
+
+  Authorization: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJhZG1pbiIsImV4cCI6MTYzODgxNDQxNSwiaWF0IjoxNjM4ODEyNjE1fQ.UVAmFYlDn0X5GhF987Wz8p0bABDoHWI7KujPCb99x-8
+
+  ```
+
+
+  这表明令牌的持有者应被授予访问服务器资源的权限。服务器无需记住会话或状态。相反，这些由客户端通过令牌处理。这有助于提高服务器的性能。
+
+
+  JWT 代表 JSON Web Token。它是服务器生成的令牌格式之一，在 RFC7519 中被定义为一个开放标准，用于通过 JSON 对象在客户端和服务器之间传输信息。与其他格式相比，JSON
+  轻量且更简洁，是一种首选的基于令牌的身份验证格式。
+
+
+  看看 JWT 中的两个点。它包含三个部分：标头、有效载荷和签名。图 3-1 展示了 jwt.io^(²⁴) 的截图，显示了解码后的令牌。
+
+
+  ![图 3-1 - JWT 解码器 jwt.io](img/525090_1_En_3_Fig1_HTML.png)
+
+
+  加密和解密令牌的用户界面，用于用户代理服务器响应，带有签名验证和一个分享 JWT 按钮。解码后的令牌包含标头、有效载荷和验证签名。
+
+
+  **图 3-1** JWT 解码器 jwt.io
+
+
+  jwt.io 的截图不言自明。标头包含算法和令牌类型。有效载荷是数据。签名确保数据在传输过程中未被更改。
+
+
+
+
+  ## 基于 OAuth2 的身份验证
+
+
+  基本身份验证和基于会话的身份验证并不可靠，也不是执行身份验证最稳健的方式。它们在安全性和性能方面可能导致各种问题。
+
+
+  OAuth 框架的开发旨在易于使用、提供更好的安全性，并对服务器上的资源进行更好的访问控制。
+
+
+  `OAuth 1.0` 是 OAuth 协议的第一个版本。在识别出早期版本的限制和缺陷后，开发了 `OAuth 2.0`（RFC6749）。`OAuth 2.0`
+  与 `OAuth 1.0` 完全不同。它是完全重写的，并且不向后兼容。
+
+
+  `OAuth 2.0` 在服务、API 端点或服务器资源的典型使用流程中引入了一个授权层。它还引入了一个名为*角色*的术语，以便于开发人员理解。
+
+
+  这些角色如下：
+
+
+  * **客户端**：用户代理，例如浏览器或移动设备，通过它发起访问服务器上资源的请求
+
+  * **资源所有者**：实际拥有服务器上资源，或对服务器拥有访问权限的实际用户
+
+  * **授权服务器**：将客户端和资源所有者分离的层。该服务器向客户端或用户代理提供访问令牌，客户端或用户代理通过该令牌获得对服务器上资源的访问权限。
+
+  * **资源服务器或资源提供者**：存储资源的服务器，或可通过其访问资源的 API 端点。
+
+
+  在图 3-2 中，用户代理向资源所有者请求授权，资源所有者向用户代理提供授权。
+
+
+  ![](img/525090_1_En_3_Fig2_HTML.jpg)
+
+
+  用户进行基于令牌的授权示意图，资源所有者提供响应。授权服务器和资源服务器向用户代理发送和接收访问令牌。资源服务器发送资源响应。
+
+
+  图 3-2 基于令牌的授权
+
+
+  然后，用户代理前往授权服务器获取访问令牌，授权服务器提供该访问令牌。用户代理使用访问令牌向资源服务器请求资源，资源服务器向用户代理提供所需的响应。
+
+
+  `OAuth 2.0` 有一个额外的工作流程，称为刷新令牌。当令牌过期时，用户代理使用刷新令牌来获取新的访问令牌。
+
+
+  `OAuth 2.0` 使用 `JWT` 作为令牌格式，并使用带有 Bearer Token 的授权标头，就像 `JWT` 一样。
+
+
+  通过 OAuth，我们结束了对身份验证类型的讨论。
+
+
+  您已经了解了 Web 应用程序开发中使用的新旧身份验证类型。充分了解这些身份验证类型会使测试端点的工作变得更加容易。在下一节中，我们将简要讨论业界使用的标准授权。
+
+
+  ### 授权
+
+
+  授权帮助组织根据各种用户类型各自的工作概况来管理资源。这对于用户、员工和组织有多种益处。在以下小节中，我们将讨论最广泛使用的授权类型。
+
+
+  #### RBAC
+
+
+  `RBAC` 代表基于角色的访问控制。在典型的软件应用程序中，用户根据其在组织中的角色被授予访问权限。对于 CRM 应用程序，销售和营销团队的角色与商店、运营或财务团队的角色不同。管理员可能无法看到这些部门的详细信息，但可以管理角色和权限。一些用户可能只有查看权限，而其他用户可能同时拥有写入权限。
+
+
+  `RBAC` 在业界非常常用。它适用于各种规模的组织，无论大小。它提供了若干优势，例如访问、安全风险评估和管理，此外还能显著提高员工生产力、沟通和协作能力。
+
+
+  `RBAC` 有助于为用户分配特定角色，并为每个角色分配权限级别。一个用户可以拥有不同的角色，一个角色也可以拥有不同的权限。
+
+
+  就 API 测试而言，我们可以确保拥有写入权限的用户可以执行 CRUD 操作，而没有写入权限的用户则不能。
+
+
+  #### ABAC
+
+
+  `ABAC` 代表基于属性的访问控制。它是 `RBAC` 的替代方案。在这种授权类型中，用户基于某个属性被授予角色。例如，只有亚太地区的员工才能访问 APAC
+  区域的文件。其他人在尝试访问 APAC 区域的文件时将被拒绝。
+
+
+  身份验证和授权是广阔的主题，可以为此专门写一本书。我们将根据我们的需求来限定讨论范围。
+
+
+  ## 身份验证和授权服务
+
+
+  身份验证和授权服务由少数供应商提供。`Okta`、`RSA` 和 `Ping Identity` 是提供 `IAM`（身份和访问管理）服务的少数几家。各种软件公司都在使用这些服务，从而节省了开发成本和资源时间。
+
+
+  Google、Twitter 和 Microsoft 使用 `OAuth 2.0` 对其服务进行身份验证。这些公司也为第三方用户代理/应用程序提供身份验证。
+
+
+  ## 总结
+
+
+  在本章中，您学习了用于开发基于 Web 的应用程序的标准身份验证和授权。您现在了解了 API 用于用户身份验证的各种身份验证类型，以及一些关于授权的知识。在下一章中，您将运用前三章的知识，对联系人管理应用程序的
+  API 执行测试。
+
+
+  脚注 1 2 3 4
+
+
+  '
+- "# 工具、框架和库\n\n本章将帮助您深入了解用于测试基于 API 的软件应用程序和编写测试自动化脚本的工具。在本章中，您还将探索测试自动化脚本开发中使用的有用框架和库。\n\
+  \n在开始本章之前，您应该阅读附录 B，并部署您将用作演示测试应用程序的示例应用程序。此外，您还应该通读示例应用程序中提供的 API 端点，您将使用这些端点来学习使用行业标准工具进行\
+  \ API 测试。\n\n在本章结束时，您应该对用于测试和编写自动化测试脚本的标准 API 测试应用程序、框架和库有很好的了解。\n\n为了编写软件应用程序，我们使用\
+  \ `IDE`（集成开发环境）。对于软件开发人员来说，在 `IDE` 中编写新代码并调试测试工程师报告的问题是一项日常工作。有一些 API 测试应用程序使得 API\
+  \ 的测试变得非常容易。您只需要在工具中添加一些配置即可测试 API 端点。在本书中，您将使用 Java 作为测试自动化语言来编写标准的测试自动化脚本。但是，您可以根据自己的判断使用任何其他语言。\n\
+  \n对于快速的 API 测试，您可以使用我们将在以下小节中讨论的标准软件应用程序之一。此外，为了编写标准的测试脚本，您将了解一些框架和库，您将在后续章节中使用它们来编写测试框架。\n\
+  \n## API 测试工具\n\n让我们探讨业界用于测试 API 端点的软件/工具。`cURL` 是一个 Linux 工具。`Postman` 是基于浏览器/桌面的软件应用程序。`RestAssured`\
+  \ 是一个基于 Java 的开源框架，用于编写 `BDT`（行为驱动测试）脚本。\n\n让我们在以下小节中逐一讨论它们。\n\n\n\n### cURL\n\n\
+  客户端 URL（cURL，即 Client URL）是一款用于两台机器间通信的 Linux 工具。它是最常见的用于测试 API 的命令行工具。我们来讨论一下如何使用这个工具进行\
+  \ API 端点测试。它通常被开发者用来快速测试他们正在开发的 API。\n\n每个应用在访问其资源前都需要进行身份验证。你将先从身份验证开始，然后结合 `cURL`\
+  \ 使用常见的 HTTP 方法来验证响应。这个工具也可以与各种编程语言结合使用，用于自动化测试。\n\n##### 身份验证\n\n对于拥有身份验证服务器来验证用户身份的\
+  \ RESTful 服务，会生成一个令牌来访问服务器上的资源。必须通过 `cURL` 命令将其作为 bearer 令牌传递以进行身份验证。\n\n对于联系人管理服务，身份验证端点是\
+  \ `/auth/authenticate`。\n\n由于这是一个 `POST` 方法，你需要将必要的参数传递给 `cURL` 命令。\n\n应用就绪后，在终端窗口中输入以下命令以获取\
+  \ bearer 令牌：\n\n```\n$ curl -d '{\"userName\": \"admin\", \"password\": \"test123\"\
+  }' -H 'Content-Type: application/json' http://localhost:8080/app/auth/authenticate\
+  \ -v\n```\n\n`-d` 用于传递数据。\n\n`-H` 用于在请求头中传递元数据。\n\n`-v` 用于详细输出，它包含响应头和授权 bearer\
+  \ 令牌。\n\n以下是包含请求头的响应。授权令牌以粗体突出显示。\n\n```\n*   Trying ::1...\n* TCP_NODELAY set\n\
+  * Connected to localhost (::1) port 8080 (#0)\n> POST /app/auth/authenticate HTTP/1.1\n\
+  > Host: localhost:8080\n> User-Agent: curl/7.64.1\n> Accept: */*\n> Content-Type:\
+  \ application/json\n> Content-Length: 44\n>\n* upload completely sent off: 44 out\
+  \ of 44 bytes\n< HTTP/1.1 200\n< Authorization: eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJhZG1pbiIsImV4cCI6MTY0ODk2OTkxMiwiaWF0IjoxNjQ4OTY4MTEyfQ.VDbBzHLjjfDJgMmYZHwbR_l36l__0ZKy5XK8vhT3cZM\n\
+  < Content-Type: application/json;charset=UTF-8\n< Transfer-Encoding: chunked\n<\
+  \ Date: Sun, 03 Apr 2022 06:41:52 GMT\n<\n* Connection #0 to host localhost left\
+  \ intact\n{\"password\":\"$2a$10$cyztG895P5ViBcTF7WM60eQ7TRreIvXdNc/WWIgBIQT563PhOyCGe\"\
+  ,\"username\":\"admin\",\"enabled\":true,\"authorities\":[{\"authority\":\"ROLE_ADMIN\"\
+  },{\"authority\":\"ROLE_USER\"},{\"authority\":\"ROLE_MGR\"}],\"accountNonExpired\"\
+  :true,\"accountNonLocked\":true,\"credentialsNonExpired\":true}* Closing connection\
+  \ 0\n```\n\n#### POST\n\n`POST` 方法包含一个从客户端发送到服务器的有效负载。你还需要在发送请求时传递令牌。从上面命令的输出中复制令牌，并将其传递给\
+  \ `POST` 命令。\n\n应用启动后，在终端窗口中输入以下命令：\n\n```\n$ curl -d '{ \"firstName\": \"Firstname\"\
+  , \"lastName\": \"Lastname\", \"email\": \"firstname@fl-testing.com\"}' -H 'Content-Type:\
+  \ application/json' -H 'Authorization: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJhZG1pbiIsImV4cCI6MTY0ODk2OTkxMiwiaWF0IjoxNjQ4OTY4MTEyfQ.VDbBzHLjjfDJgMmYZHwbR_l36l__0ZKy5XK8vhT3cZM'\
+  \ http://localhost:8080/app/api/v1/contacts -v\n```\n\n`-d` 用于传递数据；这是用于向联系人管理应用添加联系人的有效负载。\n\
+  \n`-H` 用于在请求头中传递元数据；你正在请求头中传递一个 bearer 令牌以进行身份验证。\n\n`-v` 用于详细输出。\n\n以下是包含请求头的响应：\n\
+  \n```\n*   Trying ::1...\n* TCP_NODELAY set\n* Connected to localhost (::1) port\
+  \ 8080 (#0)\n> POST /app/api/v1/contacts HTTP/1.1\n> Host: localhost:8080\n> User-Agent:\
+  \ curl/7.64.1\n> Accept: */*\n> Content-Type: application/json\n> Authorization:\
+  \ Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJhZG1pbiIsImV4cCI6MTY0ODk2OTkxMiwiaWF0IjoxNjQ4OTY4MTEyfQ.VDbBzHLjjfDJgMmYZHwbR_l36l__0ZKy5XK8vhT3cZM\n\
+  > Content-Length: 88\n>\n* upload completely sent off: 88 out of 88 bytes\n< HTTP/1.1\
+  \ 201\n< Location: http://localhost:8080/app/api/v1/contacts/1004\n< X-Content-Type-Options:\
+  \ nosniff\n< X-XSS-Protection: 1; mode=block\n< Cache-Control: no-cache, no-store,\
+  \ max-age=0, must-revalidate\n< Pragma: no-cache\n< Expires: 0\n< X-Frame-Options:\
+  \ DENY\n< Transfer-Encoding: chunked\n< Date: Sun, 03 Apr 2022 06:51:43 GMT\n<\n\
+  * Connection #0 to host localhost left intact\n* Closing connection 0\n```\n\n`20X`\
+  \ 响应表示 `POST` 请求成功，并且已根据有效负载创建了记录。\n\n在下一节中，你将通过 `GET` 调用来验证记录是否成功添加。\n\n#### GET\n\
+  \n`GET` 方法通常用于从服务器检索信息。你还需要在发送请求时传递令牌。API 期望提供 `contactId`；你将传递通过 `POST` 请求创建的联系人的\
+  \ `contactId`。\n\n应用启动后，在终端窗口中输入以下命令：\n\n```\n$ curl -H 'Content-Type: application/json'\
+  \ -H 'Authorization: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJhZG1pbiIsImV4cCI6MTY0ODk2OTkxMiwiaWF0IjoxNjQ4OTY4MTEyfQ.VDbBzHLjjfDJgMmYZHwbR_l36l__0ZKy5XK8vhT3cZM’\
+  \ http://localhost:8080/app/api/v1/contacts/1004 -v\n```\n\n`-H` 用于在请求头中传递元数据；你正在请求头中传递一个\
+  \ bearer 令牌以进行身份验证。\n\n`-v` 用于详细输出。\n\n以下是包含请求头的响应：\n\n```\n*   Trying ::1...\n\
+  * TCP_NODELAY set\n* Connected to localhost (::1) port 8080 (#0)\n> GET /app/api/v1/contacts/1004\
+  \ HTTP/1.1\n> Host: localhost:8080\n> User-Agent: curl/7.64.1\n> Accept: */*\n>\
+  \ Content-Type: application/json\n> Authorization: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJhZG1pbiIsImV4cCI6MTY0ODk2OTkxMiwiaWF0IjoxNjQ4OTY4MTEyfQ.VDbBzHLjjfDJgMmYZHwbR_l36l__0ZKy5XK8vhT3cZM\n\
+  >\n< HTTP/1.1 200\n< X-Content-Type-Options: nosniff\n< X-XSS-Protection: 1; mode=block\n\
+  < Cache-Control: no-cache, no-store, max-age=0, must-revalidate\n< Pragma: no-cache\n\
+  < Expires: 0\n< X-Frame-Options: DENY\n< Content-Type: application/json;charset=UTF-8\n\
+  < Transfer-Encoding: chunked\n< Date: Sun, 03 Apr 2022 06:58:36 GMT\n<\n* Connection\
+  \ #0 to host localhost left intact\n{\"id\":1004,\"firstName\":\"Firstname\",\"\
+  lastName\":\"Lastname\",\"email\":\"firstname@fl-testing.com\"}* Closing connection\
+  \ 0\n```\n\n`200` 响应表示 `GET` 请求成功，并且检索到了你使用 `POST` 方法创建的联系人。\n\n在下一节中，你将使用 `PUT`\
+  \ 方法更新此记录。\n\n\n\n#### PUT\n\n`PUT` 方法通常用于更新服务器上的记录。发送请求时也需要传递令牌。\n\n你创建的记录的 `id`\
+  \ 为 `1004`。因此，你需要在 URL 中传递 `id`，以告知服务器需要更新该 `id` 对应的记录。\n\n启动应用程序后，在终端窗口中输入以下命令：\n\
+  \n```\n$ curl -d '{ \"firstName\": \"Sudeep\", \"lastName\": \"Tripathy\", \"email\"\
+  : \"st@learn-api-testing.com\"}' -H 'Content-Type: application/json' -H 'Authorization:\
+  \ Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJhZG1pbiIsImV4cCI6MTY0ODk2OTkxMiwiaWF0IjoxNjQ4OTY4MTEyfQ.VDbBzHLjjfDJgMmYZHwbR_l36l__0ZKy5XK8vhT3cZM'\
+  \ -X PUT http://localhost:8080/app/api/v1/contacts/1004 -v\n```\n\n`-d` 用于传递数据；这是将联系人添加到联系人管理应用程序的有效载荷。\n\
+  \n`-H` 用于在请求头中传递元数据；你在请求头中传递 bearer 令牌用于身份验证。\n\n`-X` 用于告知 `curl` 命令调用的是服务器上要执行的特定方法；你还在调用中添加了\
+  \ `PUT`，以确保服务器将其理解为更新操作。\n\n`-v` 用于详细输出。\n\n以下是包含响应头的响应内容：\n\n```\n*   Trying ::1...\n\
+  * TCP_NODELAY set\n* Connected to localhost (::1) port 8080 (#0)\n> PUT /app/api/v1/contacts/1004\
+  \ HTTP/1.1\n> Host: localhost:8080\n> User-Agent: curl/7.64.1\n> Accept: */*\n>\
+  \ Content-Type: application/json\n> Authorization: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJhZG1pbiIsImV4cCI6MTY0ODk2OTkxMiwiaWF0IjoxNjQ4OTY4MTEyfQ.VDbBzHLjjfDJgMmYZHwbR_l36l__0ZKy5XK8vhT3cZM\n\
+  > Content-Length: 85\n>\n* upload completely sent off: 85 out of 85 bytes\n< HTTP/1.1\
+  \ 200\n< Location: http://localhost:8080/app/api/v1/contacts/1004\n< X-Content-Type-Options:\
+  \ nosniff\n< X-XSS-Protection: 1; mode=block\n< Cache-Control: no-cache, no-store,\
+  \ max-age=0, must-revalidate\n< Pragma: no-cache\n< Expires: 0\n< X-Frame-Options:\
+  \ DENY\n< Transfer-Encoding: chunked\n< Date: Sun, 03 Apr 2022 07:05:44 GMT\n<\n\
+  * Connection #0 to host localhost left intact\n* Closing connection 0\n```\n\n`200`\
+  \ 响应表示 `PUT` 请求成功，因此你已成功更新了服务器上的资源。这可以通过 `GET` 调用来验证。\n\n在下一节中，你将使用 `DELETE` 方法删除此记录。\n\
+  \n#### DELETE\n\n`DELETE` 方法通常用于删除服务器上的记录。发送请求时也需要传递令牌。\n\n你创建的记录的 `id` 为 `1000`，因此你需要在\
+  \ URL 中传递 `id`，以告知服务器需要删除该 `id` 对应的记录。\n\n启动应用程序后，在终端窗口中输入以下命令：\n\n```\n$ curl -H\
+  \ 'Authorization: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJhZG1pbiIsImV4cCI6MTY0ODk2OTkxMiwiaWF0IjoxNjQ4OTY4MTEyfQ.VDbBzHLjjfDJgMmYZHwbR_l36l__0ZKy5XK8vhT3cZM'\
+  \ -X DELETE http://localhost:8080/app/api/v1/contacts/1004 -v\n```\n\n`-H` 用于在请求头中传递元数据；你在请求头中传递\
+  \ bearer 令牌用于身份验证。\n\n`-X` 用于告知 `curl` 命令调用的是服务器上要执行的特定方法；你还在调用中添加了 `DELETE`，以确保服务器将其理解为删除操作。\n\
+  \n`-v` 用于详细输出。\n\n以下是包含响应头的响应内容：\n\n```\n*   Trying ::1...\n* TCP_NODELAY set\n\
+  * Connected to localhost (::1) port 8080 (#0)\n> DELETE /app/api/v1/contacts/1004\
+  \ HTTP/1.1\n> Host: localhost:8080\n> User-Agent: curl/7.64.1\n> Accept: */*\n>\
+  \ Authorization: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJhZG1pbiIsImV4cCI6MTY0ODk2OTkxMiwiaWF0IjoxNjQ4OTY4MTEyfQ.VDbBzHLjjfDJgMmYZHwbR_l36l__0ZKy5XK8vhT3cZM\n\
+  >\n< HTTP/1.1 204\n< X-Content-Type-Options: nosniff\n< X-XSS-Protection: 1; mode=block\n\
+  < Cache-Control: no-cache, no-store, max-age=0, must-revalidate\n< Pragma: no-cache\n\
+  < Expires: 0\n< X-Frame-Options: DENY\n< Date: Sun, 03 Apr 2022 07:09:07 GMT\n<\n\
+  * Connection #0 to host localhost left intact\n* Closing connection 0\n```\n\n`204`\
+  \ 响应表示 `DELETE` 请求成功，因此你已成功删除了服务器上的资源。这可以通过 `GET` 调用来验证，该调用将不会返回任何记录。\n\n其他 HTTP\
+  \ 方法的使用方式类似。\n\n以上是通过命令提示符使用 cURL 命令进行 API 测试的基础知识。在下一节中，你将使用另一个流行工具通过 GUI 测试相同的\
+  \ API 端点。\n\ncURL 命令位于 [`https://github.com/apress/learn-api-testing`](https://github.com/apress/learn-api-testing)。\n\
+  \n#### Postman\n\nPostman 是一款用于开发和测试 API 的行业标准 GUI 工具。它具有多种优势，例如通过导入/导出功能与其他团队成员共享测试。此外，可以使用单个工作区来开发/共享测试。你还可以在集合级别添加身份验证、参数化和断言，这些可被其下所有\
+  \ API 测试使用。简而言之，你可以以专业的方式组织测试，与 cURL 相比，使用 Postman 进行协作要方便得多。\n\n你将使用与上一节相同的 API\
+  \ 端点来演示 Postman GUI。你还将学习如何配置测试并添加断言。\n\n#### 工作区\n\n工作区是存放集合的地方（见图 4-1）。你可以创建多个工作区。它就像\
+  \ Eclipse 或任何其他 IDE 中的项目工作区。\n\n![](img/525090_1_En_4_Fig1_HTML.jpg)\n\n**图 4-1**\
+  \ – Postman 集合\n\n#### 全局变量/环境变量\n\nPostman 具有全局变量（见图 4-2）的概念，可以在当前工作区的任何地方使用。环境变量可以在\
+  \ API 的请求调用中使用。\n\n![](img/525090_1_En_4_Fig2_HTML.jpg)\n\n**图 4-2** – Postman 全局变量和环境变量\n\
+  \n#### 集合\n\nPostman 集合有助于对相似的 API 调用进行分组（见图 4-3）。你还可以在集合内创建文件夹以进行子分组。\n\n在集合内，你可以使用全局变量、设置身份验证、执行测试和运行预请求脚本。所有\
+  \ API 调用都可以访问其所属的集合，是否使用取决于 API 的配置。\n\n![](img/525090_1_En_4_Fig3_HTML.jpg)\n\n\
+  **图 4-3** – Postman 集合\n\n\n\n##### 身份验证\n\n你可以通过 `auth/authenticate` API 调用将 JWT\
+  \ 令牌设置为全局变量之一，并在所有 API 端点中将其用作授权标头。\n\n图 4-4 展示了用于存储 `auth_token` 全局变量的脚本。\n\n![](img/525090_1_En_4_Fig4_HTML.jpg)\n\
+  \n*图 4-4 – 使用 Postman 全局变量设置 JWT 令牌*\n\n该集合已配置为使用该全局变量，如图 4-5 所示。\n\n![](img/525090_1_En_4_Fig5_HTML.png)\n\
+  \n*图 4-5 – Postman 集合配置*\n\n#### 参数\n\n测试参数可以在集合中配置。图 4-6 显示 `test_url` 变量被配置为 `http://localhost:8080`。\n\
+  \n![](img/525090_1_En_4_Fig6_HTML.jpg)\n\n*图 4-6 – Postman 变量配置*\n\n#### 断言\n\n\
+  你可以在集合级别设置断言，这些断言会在每次 API 请求之后运行。你也可以在请求级别配置额外的断言。\n\n有关断言代码，请参见图 4-7 中的第 `#4` 行。这是一种\
+  \ JavaScript 语法。\n\n![](img/525090_1_En_4_Fig7_HTML.jpg)\n\n*图 4-7 – Postman 断言*\n\
+  \n有关测试脚本断言的详细信息，请查阅 Postman 文档^(²⁶)。Postman 测试位于 `https://github.com/apress/learn-api-testing`。你可以在开始下一节之前将其导入到你的工作区中。这将帮助你快速理解请求。\n\
+  \n## 请求\n\n请求定义了你想要测试的 API 端点。在 Postman GUI 中，点击你想创建请求的给定集合上的三个点，并选择添加请求菜单选项。图 4-8\
+  \ 展示了为给定集合添加新请求的导航操作。\n\n![](img/525090_1_En_4_Fig8_HTML.jpg)\n\n*图 4-8 – Postman\
+  \ 的添加请求选项*\n\n##### HTTP 方法\n\n创建请求后，点击方法下拉菜单并选择适当的 HTTP 方法。图 4-9 展示了为给定请求选择 `POST`\
+  \ 作为方法类型。\n\n![](img/525090_1_En_4_Fig9_HTML.jpg)\n\n*图 4-9 – Postman POST 请求*\n\
+  \n##### 身份验证\n\n你需要使用在集合中配置为全局变量的请求身份验证。从请求子菜单中点击授权，并将授权设置为 `Inherit auth from parent`。\n\
+  \n##### 变量\n\n变量用于配置测试。例如，你可以配置测试应用程序 URL，并在 API 端点中使用该变量。\n\n变量使用花括号。例如，在 `POST`\
+  \ 调用的请求中，你使用 `{{test_url}}` 作为应用程序 URL。\n\n身份验证和变量使用如图 4-10 所示。\n\n![](img/525090_1_En_4_Fig10_HTML.jpg)\n\
+  \n*图 4-10 – Postman 授权*\n\n授权通过 JWT 令牌完成。这是由 `auth/authenticate` 调用设置的。你需要传递用户凭据以从授权服务器获取授权令牌。图\
+  \ 4-11 展示了传递用户凭据以获取授权令牌。\n\n你已经在“身份验证”部分看到了如何在全局变量 `auth_token` 中存储授权令牌。这将设置全局变量，后续的请求调用将使用相同的变量进行身份验证。\n\
+  \n![](img/525090_1_En_4_Fig11_HTML.jpg)\n\n*图 4-11 – 用户凭据*\n\n##### 控制台\n\n与请求的交互可以在\
+  \ Postman 控制台中查看。最好打开控制台，因为它有助于调试请求。\n\n从请求的测试子菜单中，你也可以添加 JavaScript 代码来打印响应。可以将以下代码片段添加到\
+  \ `auth/authenticate` 调用的测试子菜单中，以确保设置了 `auth_token` 全局变量：\n\n```\nconsole.info(pm.globals.get(\"\
+  auth_token\"));\n```\n\n图 4-12 展示了在*测试*子菜单中使用了上述代码片段的 `auth/authenticate` 请求。\n\n\
+  ![](img/525090_1_En_4_Fig12_HTML.jpg)\n\n*图 4-12 – Postman 测试*\n\n点击 Postman GUI\
+  \ 左下角可见的控制台按钮，打开控制台。图 4-13 展示了控制台。\n\n![](img/525090_1_En_4_Fig13_HTML.png)\n\n\
+  *图 4-13 – Postman 控制台*\n\n\n\n#### POST\n\n对于`POST`请求，您需要传入载荷、提供授权，并添加测试（如有）。\n\n\
+  1.  点击**Body**子菜单，添加所需载荷，从子菜单中选择**raw**，然后选择**JSON**。在文本区域中添加载荷。\n2.  点击**Auth**子菜单，选择**继承自父级**。\n\
+  3.  点击**Tests**子菜单，添加用于断言的 JavaScript 代码。\n\n让我们使用联系人管理示例应用程序来测试给定的端点。  \n从集合中触发`auth/authenticate`端点以获取身份验证令牌。\n\
+  \n从集合中选择**Create Contact**端点，点击请求上的**Send**按钮。查看控制台日志以获取详细信息。它将显示`201`作为响应状态码，表示请求成功。\n\
+  \n#### GET\n\n对于`GET`请求，没有载荷。对于所有选择继承自父级的请求，授权的步骤类似。\n\n从集合中选择**Find Contact**端点，点击请求上的**Send**按钮。查看控制台日志以获取详细信息。它将显示`200`作为响应状态码，表示请求成功。\n\
+  \n#### PUT\n\n对于`PUT`请求，添加所需的载荷。从集合中选择**Update Contact**端点，点击请求上的**Send**按钮。查看控制台日志以获取详细信息。它将显示`200`作为响应状态码，表示请求成功。\n\
+  \n#### DELETE\n\n对于`DELETE`请求，没有载荷。从集合中选择**Delete Contact**端点，点击请求上的**Send**按钮。查看控制台日志以获取详细信息。它将显示`204`作为响应状态码，表示联系人已删除。然后再次点击**Find\
+  \ Contact**；它将显示`404`作为响应状态码，表示请求出现问题。\n\n图 4-14 显示了控制台中的所有请求。\n\n![](img/525090_1_En_4_Fig14_HTML.png)\n\
+  \n显示从学习 API 测试部分的销售联系人应用 - Spring J W T 中访问删除联系人操作的屏幕截图。一段包括开闭括号的四行代码分别将状态和消息读取为\
+  \ 404 和未找到 ID 为 xxx 的联系人。下方控制台部分显示了一系列请求。\n\n**图 4-14**  \n显示请求的 Postman 控制台\n\n\
+  Postman 对于开发人员和测试人员来说都是一个相当不错的工具，尤其是当 API 处于开发阶段时^(²⁷)。在下一节中，您将探索 RestAssured。\n\
+  \nPostman 脚本位于[`https://github.com/apress/learn-api-testing`](https://github.com/apress/learn-api-testing)。\n\
+  \n### RestAssured\n\nRestAssured 是一个开源的 REST API 测试框架，由 Johan Haleby^(²⁸)开发并维护。它支持多种语言，如\
+  \ Java、Kotlin 和 Scala。它允许测试人员专注于测试本身，而无需担心请求如何发送到服务器以及如何从服务器读取响应，从而简化了测试人员的工作。它是一个完整的工具包，您可以在其中编写代码向服务器发送请求、从服务器读取响应并执行各种断言。\n\
+  \nRestAssured 拥有自己的 DSL，并基于*given/when/then*模式工作。您将在后续章节中利用其特性编写更健壮和原子化的测试。\n\n\
+  您将使用 RestAssured 执行与使用 cURL 和 Postman 相同的操作。\n\n按照以下简单步骤设置 Maven 项目：\n\n```\n$ mvn\
+  \ archetype:generate -DgroupId=com.contact.mgmt -DartifactId=restassured-tests -DarchetypeArtifactId=maven-archetype-quickstart\
+  \ -DarchetypeVersion=1.4 -DinteractiveMode=false\n```\n\n将目录切换到创建的项目，并用所需的依赖项更新`pom.xml`。您可以用以下代码片段覆盖现有的`pom.xml`：\n\
+  \n```\n<project>\n    <groupId>com.contact.mgmt</groupId>\n    <artifactId>restassured-tests</artifactId>\n\
+  \    <version>1.0-SNAPSHOT</version>\n    <packaging>jar</packaging>\n    <name>联系人管理\
+  \ API 测试</name>\n    <url>http://maven.apache.org</url>\n    <properties>\n    \
+  \    <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>\n      \
+  \  <maven.compiler.source>1.8</maven.compiler.source>\n        <maven.compiler.target>1.8</maven.compiler.target>\n\
+  \    </properties>\n    <dependencies>\n        <dependency>\n            <groupId>org.junit.jupiter</groupId>\n\
+  \            <artifactId>junit-jupiter-engine</artifactId>\n            <version>5.6.2</version>\n\
+  \            <scope>test</scope>\n        </dependency>\n        <dependency>\n\
+  \            <groupId>org.junit.vintage</groupId>\n            <artifactId>junit-vintage-engine</artifactId>\n\
+  \            <version>5.6.2</version>\n            <scope>test</scope>\n       \
+  \ </dependency>\n        <dependency>\n            <groupId>io.rest-assured</groupId>\n\
+  \            <artifactId>rest-assured</artifactId>\n            <version>4.5.0</version>\n\
+  \            <scope>test</scope>\n        </dependency>\n    </dependencies>\n \
+  \   <build>\n        <plugins>\n            <plugin>\n                <groupId>org.apache.maven.plugins</groupId>\n\
+  \                <artifactId>maven-compiler-plugin</artifactId>\n              \
+  \  <version>3.8.1</version>\n                <configuration>\n                 \
+  \   <source>1.8</source>\n                    <target>1.8</target>\n           \
+  \     </configuration>\n            </plugin>\n            <plugin>\n          \
+  \      <groupId>org.apache.maven.plugins</groupId>\n                <artifactId>maven-surefire-plugin</artifactId>\n\
+  \                <version>2.22.2</version>\n            </plugin>\n        </plugins>\n\
+  \    </build>\n    <dependency> <!-- 如果需要指示其为测试依赖 -->\n        <groupId>io.rest-assured</groupId>\n\
+  \        <artifactId>rest-assured</artifactId>\n        <version>4.5.0</version>\n\
+  \        <scope>test</scope>\n    </dependency>\n</project>\n```\n\n高亮显示的是 RestAssured\
+  \ 依赖项。\n\n创建一个测试类`ContactManagementTest.java`。\n\n如下定义变量。这是被测试的应用程序 URL。\n\n```\n\
+  private final String app = \"http://localhost:8080/app\";\n```\n\n要获取授权令牌，请在测试类中添加以下方法：\n\
+  \n```\nprivate String getJwtToken() {\n    String admin = \"src/test/resources/admin.json\"\
+  ;\n    String url = app + \"/auth/authenticate\";\n    return\n        given()\n\
+  \            .body(new File(admin))\n            .contentType(\"application/json\"\
+  )\n        .when()\n            .post(url).getHeader(\"Authorization\");\n}\n```\n\
+  \n- `admin`变量是身份验证载荷。\n- `post(url).getHeader(\"Authorization\")`从响应中读取令牌并返回给调用者。\n\
+  \n让我们为`Create`、`Find`、`Update`和`Delete`添加测试方法。\n\n#### 创建联系人\n\n为`Create Contact`添加以下代码片段：\n\
+  \n```\n@Test\n@DisplayName(\"创建联系人\")\npublic void tesAddContact() {\n    String\
+  \ addContact = \"src/test/resources/contact.json\";\n    String url = app + \"/api/v1/contacts\"\
+  ;\n    given()\n        .body(new File(addContact))\n        .header(\"Authorization\"\
+  , \"Bearer \" + getJwtToken())\n        .contentType(\"application/json\")\n   \
+  \ .when()\n        .post(url)\n    .then()\n        .statusCode(201);\n}\n```\n\n\
+  - `addContact`是包含您需要创建的联系人详情的请求载荷。\n- `String url = app + \"/api/v1/contacts\";`是创建联系人的端点。\n\
+  - `post(url)`是 HTTP `POST`方法。\n- `then().statusCode(201);`对响应状态码执行断言。\n\n#### 更新联系人\n\
+  \n为`Update Contact`添加以下代码片段：\n\n```\n@Test\n@DisplayName(\"更新联系人\")\npublic void\
+  \ tesUpdateContact() {\n    String updateContact = \"src/test/resources/updateContact.json\"\
+  ;\n    String url = app + \"/api/v1/contacts/{id}\";\n    HashMap query = new HashMap();\n\
+  \    query.put(\"id\", 1001);\n    given()\n        .body(new File(updateContact))\n\
+  \        .header(\"Authorization\", \"Bearer \" + getJwtToken())\n        .contentType(\"\
+  application/json\")\n    .when()\n        .put(url, query)\n    .then()\n      \
+  \  .statusCode(200);\n}\n```\n\n- `updateContact`是包含您需要更新的联系人详情的请求载荷。\n- `String\
+  \ url = app + \"/api/v1/contacts/{id}\";`是更新联系人的端点。\n- `query.put(\"id\", 1001);`用于传递查询参数。\n\
+  - `put(url, query)`是 HTTP `PUT`方法。\n- `then().statusCode(200);`对响应状态码执行断言。\n\n####\
+  \ 查找联系人\n\n为`Find Contact`添加以下代码片段：\n\n\n```java\n@Test\n@DisplayName(\"查找联系人\"\
+  )\npublic void tesFindContact() {\n    String url = app + \"/api/v1/contacts/{id}\"\
+  ;\n    HashMap query = new HashMap();\n    query.put(\"id\", 1002);\n    given()\n\
+  \        .header(\"Authorization\", \"Bearer \" + getJwtToken())\n        .contentType(\"\
+  application/json\")\n        .when()\n        .get(url, query)\n        .then()\n\
+  \        .statusCode(200);\n}\n```\n\n`String url = app + \"/api/v1/contacts/{id}\"\
+  ;` 是用于查找联系人的端点。  \n`query.put(\"id\", 1002);` 用于传递查询参数。  \n`get(url, query)` 是 HTTP\
+  \ `GET` 方法。  \n`then().statusCode(200);` 对响应状态码执行断言。\n\n添加以下用于“查找联系人”的代码片段：\n\n\
+  ```java\n@Test\n@DisplayName(\"删除联系人\")\npublic void tesDeleteContact() {\n    String\
+  \ url = app + \"/api/v1/contacts/{id}\";\n    HashMap query = new HashMap();\n \
+  \   query.put(\"id\", 1003);\n    given()\n        .header(\"Authorization\", \"\
+  Bearer \" + getJwtToken())\n        .contentType(\"application/json\")\n       \
+  \ .when()\n        .delete(url, query)\n        .then()\n        .statusCode(204);\n\
+  }\n```\n\n`String url = app + \"/api/v1/contacts/{id}\";` 用于传递查询参数。  \n`query.put(\"\
+  id\", 1003);` 用于传递查询参数。  \n`delete(url, query)` 是 HTTP `DELETE` 方法。  \n`then().statusCode(204);`\
+  \ 对响应状态码执行断言。\n\n让我们执行测试。在终端窗口中输入以下命令：\n\n```\n$ mvn clean test\n```\n\n测试执行结果如下所示。\n\
+  \n```\n[INFO] Scanning for projects...\n[INFO] Building Contact Management API Test\
+  \ 1.0-SNAPSHOT\n[INFO]  T E S T S\n[INFO] com.contact.mgmt.api.tests.ContactManagementTest\n\
+  [INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 3.849 s -\
+  \ in com.contact.mgmt.api.tests.ContactManagementTest\n[INFO] Tests run: 4, Failures:\
+  \ 0, Errors: 0, Skipped: 0\n[INFO] BUILD SUCCESS\n[INFO] Total time: 7.547 s\n[INFO]\
+  \ Finished at: 2022-04-03T14:37:58+05:30\n[INFO] Final Memory: 18M/211M\n```\n\n\
+  你可以看到所有测试都已通过。\n\n这是编写基于 `RestAssured` 的 API 测试的最简单方法。在第 9 章和第 10 章中，你将从头开始开发一个测试框架，并编写基于\
+  \ `RestAssured` 框架构建的原子测试。\n\n`RestAssured` 项目位于 [`https://github.com/apress/learn-api-testing`](https://github.com/apress/learn-api-testing)。\n\
+  \n## 框架/库\n\n一个标准的测试脚本包含一个测试方法和一个用于记录步骤和错误的日志记录器。输出结果存储在某种数据结构中，以便在脚本末尾进行断言。此外，测试脚本应可配置，以便在任何测试环境中运行。本节仅概述这些框架/库。在后续章节中，当你开发框架时，将更深入地探索这些框架/库。\n\
+  \n如果你对这些框架/库不熟悉，请查阅相关的使用文档。\n\n### TestNG\n\n编写测试自动化需要一个框架，这有助于规范测试脚本。`TestNG` 是一个在软件测试社区中广泛使用的框架。\n\
+  \n`JUnit` 是单元测试框架，在 Java 开发人员中非常流行。`TestNG` 借鉴了 `JUnit` 的测试编写风格，并在开源社区中获得了良好的支持。\n\
+  \n`TestNG` 有其自身的优势，例如使用基于 XML 的文档创建测试套件、注解、并行测试执行、数据提供程序等功能，这些使其成为测试框架的优选。\n\n你将使用\
+  \ `TestNG` 来编写 API 测试。在接下来的章节中，当你开始编写测试脚本时，将了解一些特性。\n\n你可以在 [`https://testng.org/doc/`](https://testng.org/doc/)\
+  \ 了解更多关于 `TestNG` 的信息。\n\n### Log4j\n\n就像软件源代码一样，测试脚本也需要日志记录。`Log4j` 是一个流行的库，用于记录测试执行期间的步骤和异常。这是调试测试的好方法。你将在测试框架中使用此库。\n\
+  \n`Log4j` 是一个 XML 文档，你可以在其中定义测试脚本如何根据上下文和日志级别（如 `INFO`、`WARN` 或 `ERROR`）记录文本。\n\n\
+  鉴于最近的 `Log4j` 漏洞，请查阅 `Log4j` 文档，以找到适合在测试框架中使用的版本。\n\n### Jackson-Databind\n\nAPI\
+  \ 返回 JSON 格式的数据，作为测试人员，你需要解析响应以进行断言。最好的 JSON 转 Java 库之一是 `Jackson-Databind`。你将在测试框架中使用它来存储\
+  \ API 响应，以提高易用性和可读性。毋庸置疑，`assertj` 在断言 Java 对象方面表现出色。\n\n### HashMap\n\n某些 API 需要在\
+  \ URL 中包含参数。借助 `HashMap`，你可以参数化 API。`HashMap` 是你在测试框架中将要使用的 Java 集合。\n\n### Assertj\n\
+  \n每个测试都需要断言。虽然 `TestNG` 提供了测试断言，但 `assertj` 是最便捷的，因为它提供易于使用的方法并支持多种断言，包括 Java 集合。\n\
+  \n接下来，你将学习如何使用 `assertj` 中的功能。同时，你应阅读位于 [`https://assertj.github.io/doc/`](https://assertj.github.io/doc/)\
+  \ 的文档。\n\n### Java Spring\n\nJava Spring 拥有最优秀的框架之一。它消除了大量样板代码，并提供了现成的包来配置测试的执行方式。\n\
+  \n你将使用 Java Spring 的 `@Configuration`、`@PropertySource` 和 `@ComponentScan` 注解以及\
+  \ Spring Bean 来配置 API 测试和测试环境。你将在后续章节中看到具体用法。\n\n## 总结\n\n在本章中，你了解了测试软件应用程序 API\
+  \ 的标准工具。此外，你还了解了有用的框架和库，这些将在接下来的章节中使用。在下一章中，你将学习测试金字塔。\n\n\n"
+- '# 5. 测试金字塔
+
+
+  在上一章中，你了解了用于自动化测试的工具、框架和库。本章将介绍测试金字塔，以及为什么在软件应用的每一层可视化测试如此重要。
+
+
+  学完本章后，你应该能清楚理解分层测试方法的重要性，以及它如何帮助节省时间和精力。
+
+
+  `Mike Cohn`^((32)) 创建了一个测试金字塔^((33))，它为测试软件应用提供了一种实用的方法。这发生在敏捷方法论诞生之前。后来，`Martin
+  Fowler`^((34)) 在他关于测试金字塔的博客^((35)) 中，从敏捷测试的角度提到了测试金字塔。
+
+
+  对于一个软件开发团队来说，理解测试对于客户成功的必要性非常重要。对于一个典型的软件应用，我们可以使用测试金字塔来定义测试工作。测试金字塔还有助于识别最需要测试的层次。它有助于节省时间和精力。这个概念是经过时间考验的；它是一种实用的测试方法。软件应该尽早失败，快速失败。如果不是这样，那么要么代码没有缺陷，要么我们需要编写更多测试来找出缺陷。
+
+
+  在一个典型的软件开发团队中，开发人员先测试自己的代码，然后召开代码评审会议，由架构师或负责人评审代码。一旦代码准备好进行测试，测试人员就开始测试软件应用。
+
+
+  在深入了解测试金字塔之前，让我们先看看一个常规的软件开发团队的日常工作情况。开发人员交付带有单元测试覆盖的代码。设置了一个`CI/CD`管道，在测试人员开始测试功能之前，所有单元测试都会被执行。前端测试人员编写功能测试计划并测试`GUI`。后端测试人员编写中间层测试计划，涵盖业务组件及其之间的通信，这些基本上就是服务。
+
+
+  上述测试活动可以归类为黑盒测试、灰盒测试和白盒测试。
+
+
+  ## 黑盒测试
+
+
+  像最终用户一样测试应用程序、不了解软件任何内部细节的测试人员被称为*黑盒测试人员*，他们的测试活动被称为*黑盒测试*。
+
+
+  这些测试人员遵循最终用户给出的功能需求，目标是检查所有给定的功能需求是否按预期工作。他们输入信息，并期望输出满足某些条件，而不知道应用程序内部如何处理请求并发送响应。
+
+
+  这种类型的测试通常在`GUI`层面执行。
+
+
+  测试每个工作流程非常耗时，通常需要数周时间（即便不是几天）。测试人员可能会编写自动化测试脚本以节省时间和资源。
+
+
+  不要将此与`UAT`测试或测试版测试混淆。黑盒测试由测试人员或预期使用该产品的人员执行。这通常在正式发布之前完成。
+
+
+  ## 灰盒测试
+
+
+  既了解客户需求又了解软件应用程序内部工作原理的测试人员会执行所谓的*灰盒测试*。这通常涉及测试组件之间的内部通信，以及确认系统是否能妥善处理未知条件。未知条件的一个例子是，当用户输入无效输入或不兼容的数据类型时，应用程序应能抛出正确的异常/错误消息。彻底测试所有组件交互和服务至关重要，因为任何遗漏都可能导致软件故障。
+
+
+  ## 白盒测试
+
+
+  白盒测试涵盖代码路径、检查代码复杂度等。简而言之，白盒测试检查开发人员是否使用了正确的算法。单元测试是白盒测试的一个子集，开发人员既了解系统的技术细节，也了解软件应用的功能需求。
+
+
+  在竞争激烈的市场中，软件开发已经发展，软件测试也随之发展。软件测试不仅仅是发现错误，更是要尽早发现错误，并打击到错误可能性更大的层面。同时，我们需要节省时间和金钱。这正是测试金字塔帮助找到测试平衡点的地方。
+
+
+  ## 测试金字塔
+
+
+  如果你已经建立并正在运行测试自动化，请画出这个三角形。如果这个三角形与图 5-1 所示一致，那么你已经在遵循测试金字塔了。但是，如果`GUI`测试的数量多于单元测试或`API`测试，那么可以肯定的是测试时间更长，测试经常不稳定，并且测试人员的时间都花在查找脚本问题而非缺陷上。
+
+
+  ![](img/525090_1_En_5_Fig1_HTML.jpg)
+
+
+  一个展示测试自动化所需顺序的测试金字塔图。从下到上依次是：单元测试、服务测试和用户界面测试。从金字塔底部到顶部的一个向上箭头标有“测试数量”。
+
+
+  **图 5-1** 测试金字塔
+
+
+  有许多`GUI`测试自动化工具可用于测试自动化。如果你已经体验过`GUI`自动化，那么你可能也发现`GUI`自动化测试编写起来耗时更多，测试执行周期也更长。通常的比例是
+  1:5（根据软件应用的复杂程度而变化）。也就是说，编写一个`GUI`测试的时间相当于编写五个`API`测试的时间。此外，服务测试的执行速度要快得多（前提是`API`的性能已调优）。
+
+
+  测试金字塔告诉我们，测试人员应该在中间层投入比在`GUI`层更多的时间。由于本书更侧重于学习`API`测试，我们暂时跳过单元测试部分。
+
+
+  测试人员的目标是在更短的时间内发现更多错误。根据经验，与`API`测试相比，`GUI`测试在测试开发和执行上花费的时间更多。我们可以在`API`层测试业务逻辑的所有排列组合。`GUI`测试是端到端测试，不涉及内部组件如何协同工作。
+
+
+  与`GUI`层测试相比，在`API`层发现错误的成本要低得多，查找错误所需的工作量也更少。计算和数据测试必须在服务层处理；在`GUI`层处理则困难且耗时。
+
+
+  经验法则是*如果测试在下层已经覆盖，就不要重复*。
+
+
+  非功能性测试，例如性能、安全等，应该在服务层进行。在`GUI`层，测试应仅限于前端安全测试。
+
+
+  ## 总结
+
+
+  在本章中，你了解了测试类别并学习了测试金字塔。你还了解到顶层测试应该最少，底层测试应该最多。此外，你现在知道了重复测试不是一个好主意。在下一章中，你将学习在`API`层需要测试什么。
+
+
+  **脚注** 1 2 3 4
+
+
+
+
+  '
+- "# 6. 测试 API\n\n在前面的章节中，你已经了解了为何需要 API 测试以及这样做的好处。你还学习了 Web 应用程序架构、HTTP 协议以及各种身份验证技术。本章将带你了解\
+  \ API 测试的各个方面——即 API 测试范式。\n\n在本章结束时，你应该会清楚地了解在给定的 API 上必须测试哪些内容。你还将了解一些行业内常用的关键术语。\n\
+  \n一个典型的 API 依赖于 HTTP 协议，并包含有效载荷、请求和响应，以及请求头和响应头。你已经学习了 Web 应用程序架构、HTTP 协议以及请求资源时的身份验证的各个方面。现在，让我们深入具体的细节，看看作为\
+  \ API 测试的一部分，你需要测试哪些内容。\n\n请注意，由于我们现在都采用迭代式开发，测试是开发团队的一部分（而不是像瀑布模型那样）。测试应该更快，并且能够发现错误，正如你在上一章关于测试金字塔中所学到的那样。如果你定义了测试标准、一套规则，或者一个关于如何进行\
+  \ API 测试以及测试什么的检查清单，那么编写测试自动化、发现更多错误以及进行后续改进就会容易得多。基于这一点，让我们继续讨论 API 测试范式。\n\n##\
+  \ 工作流/用例/测试脚本\n\n产品负责人向开发团队提供工作流和用例。工作流定义了系统应该做什么。用例则是用户与系统的交互。\n\n典型的工作流示例包括接单、付款、发货订单等。\n\
+  \n用例是用户在下单过程中执行的一系列步骤。它可能涉及大部分工作流，也可能只涉及其中一个。\n\n测试人员会审查工作流和用例。在开始测试自动化之前，他们会按照团队约定的格式（大多数情况下是电子表格）编写测试脚本。约定的格式有助于团队的审查过程。\n\
+  \n编写详细的测试脚本对于编写测试自动化非常有用。\n\n对于 API 测试，你需要添加诸如输入数据、数据类型以及请求格式等细节。你还需要在测试脚本中添加预期结果，例如期望返回什么数据、数据格式是什么、响应格式是什么样的等等。这对于\
+  \ UI 开发者至关重要，因为他们会使用 API 根据用户请求在 UI 上显示数据。\n\nAPI 有一个请求/响应模式（`XML` 或 `JSON`），其中又包含请求参数和响应值。你需要测试模式、数据和数据类型。你还需要考虑其他因素，我们将在下面的小节中讨论。\n\
+  \n## 模式验证\n\n作为模式测试的一部分，你必须确保模式是正确的，并且符合需求。API 细节通常是文档的一部分。它提供了关于请求/响应体以及数据类型的全部细节。我们将在后面的章节中讨论\
+  \ API 文档。\n\n`JSON` 模式可以借助在线工具，或基于经验手动创建。你可以根据需要选择方式；不过，有两个不错的选择是：[`https://jsonschema.net/`](https://jsonschema.net/)\
+  \ 和 [`https://jsonformatter.org/json-to-jsonschema`](https://jsonformatter.org/json-to-jsonschema)。\n\
+  \n以下是由 [`https://jsonformatter.org/json-to-jsonschema`](https://jsonformatter.org/json-to-jsonschema)\
+  \ 生成的一个联系人管理应用程序的示例模式：\n\n```\n{\n\"$schema\": \"http://json-schema.org/draft-06/schema#\"\
+  ,\n\"type\": \"array\",\n\"items\": {\n\"$ref\": \"#/definitions/contactManagement\"\
+  \n},\n\"definitions\": {\n\"contactManagement\": {\n\"type\": \"object\",\n\"additionalProperties\"\
+  : false,\n\"properties\": {\n\"id\": {\n\"type\": \"integer\"\n},\n\"firstName\"\
+  : {\n\"type\": \"string\"\n},\n\"lastName\": {\n\"type\": \"string\"\n},\n\"email\"\
+  : {\n\"type\": \"string\"\n}\n},\n\"required\": [\n\"email\",\n\"firstName\",\n\"\
+  id\",\n\"lastName\"\n],\n\"title\": \"contactManagement\"\n}\n}\n};\n```\n\n模式验证包括以下内容：\n\
+  \n*   数据类型与需求匹配。\n*   存在必需的/强制参数。\n*   模式类型正确（`JSON Object` 或 `JSON Array`）。\n\n\
+  借助 `Postman`，你可以测试 `JSON` 模式。让我们看看 `Tests` 子菜单中的 `Postman` 代码片段：\n\n```\nvar jsonResponse\
+  \ = pm.response.json();\nvar salesAppSchema = \npm.test('schema is valid', function()\
+  \ {\npm.expect(tv4.validate(jsonResponse,salesAppSchema)).to.be.true;\n});\n```\n\
+  \n发送请求，测试将验证该模式。图 6-1 显示模式测试结果为 `PASS`。\n\n![](img/525090_1_En_6_Fig1_HTML.png)\n\
+  \n一张显示用于验证 `JSON` 模式的多行代码图片。标题为“销售联系人应用 - Spring `JWT` 斜杠列出联系人”。`Get` 选项包含一个搜索框和\
+  \ `Send` 按钮。搜索框下方，已选中 Tests 选项卡。下方代码的结果表明验证过程成功。它显示为：`Pass`，`Schema` 有效。\n\n**图\
+  \ 6-1**  \nJSON 模式验证\n\n`Postman` 脚本可从 [`https://github.com/Apress/Learn-API-Testing`](https://github.com/Apress/Learn-API-Testing)\
+  \ 下载。\n\n## 测试覆盖率\n\n如果 API 测试覆盖了软件应用程序的所有功能方面、API 的技术方面、版本控制、错误日志记录、请求和响应头、请求和响应参数、包括无效数据和数据注入在内的数据（以及安全测试的其他几个方面），最后还有性能，那么就可以说测试覆盖率很好。如果\
+  \ API 对外部世界公开，那么将测试 API 文档化是很好的做法。\n\n## 头部测试\n\n头部测试是 API 测试的一个重要部分，因为它包含元数据信息、授权令牌、内容类型信息、令牌过期时间，以及许多其他对\
+  \ API 高效运行至关重要的方面。\n\n### 请求头\n\n请求头在确保 API 按技术和功能方面正常工作中起着主要作用。\n\n请求头可能被黑客利用，因此从安全测试的角度来看非常重要。既然我们讨论的是功能测试，我们将讨论关于请求头的几个重要事项。你可以根据你正在测试的领域或软件应用程序自由探索更多方法。\n\
+  \n#### 正确的头部\n\n首先，你需要确保传递正确的头部是有效的。\n\n#### 缺失头部\n\n不传递必需的头部，并检查 API 响应。响应应为 `4XX`，表示格式错误的请求。例如，不传递\
+  \ `content-type`、`authorization` 标头、必需的媒体类型或压缩格式。\n\n#### 错误的头部\n\n传递错误的头部（例如，对于\
+  \ `JSON` 有效载荷，传递 `text-html`），并检查 API 响应。响应应指出头部不正确。\n\n使用格式错误/过期的授权令牌来访问 API 资源。响应应告知用户令牌格式错误。\n\
+  \n对于 `OAuth2` 令牌，检查白名单中的重定向。\n\n#### 不支持的类型\n\n对于媒体应用程序，你可以传递不支持的媒体类型，并检查 API 是否能识别它们。响应应显示适当的错误消息。\n\
+  \n\n\n### 响应头\n\n响应头对于 API 的成功至关重要。以下部分涵盖了一些示例。\n\n#### 支持的类型\n\n响应头中的 `content-type`\
+  \ 应基于用于 API 开发的模式。\n\n如果是媒体应用，则应在响应中给出支持的媒体类型。\n\n#### 响应码\n\n对于成功的响应，响应码应为 `200`。对于来自认证服务器的授权调用，响应码应为\
+  \ `301`。针对被测应用寻找类似的示例，并围绕响应码添加一些测试。当 API 暴露给外部世界时，这一点变得尤为关键；因为一个小错误就可能导致业务损失。\n\n\
+  ## 请求体\n\n如果所有设置都正确，例如头部中的元数据，那么测试请求体有很大的发挥空间。但如果请求体不正确并在测试中被遗漏，它将直接影响应用程序的功能。让我们看看作为请求体的一部分可以测试哪些内容。\n\
+  \n### 格式不支持\n\n发送文本格式作为有效载荷并检查响应。API 应仅允许支持的格式。\n\n### 特殊字符\n\n在有效载荷中字符串数据类型的位置发送特殊字符，并检查\
+  \ API 响应。某些外语包含特殊字符，如果 API 支持所有区域设置，则应支持这些字符。\n\n### 超长字符串\n\n对于名称或任何其他字符串，在有效载荷中传入一个非常长的字符串并检查\
+  \ API 响应。API 不应允许长度超过数据库中列大小的字符串。\n\n### 无效方法\n\n使用 `POST` 代替 `PUT`，并检查 API 是否响应请求。如果端点没有\
+  \ API 文档中规定的所需访问方法，API 应抛出错误。\n\n### 无效值\n\n对于整数值，传入小数值。对于布尔值，传入像 `\"true\"`（带引号）这样的字符串。你可以更有创意地发现问题，因为如果操作是将值添加到数据库（例如联系人信息），所有这些值最终都会存入数据库。\n\
+  \n### 数据类型错误\n\n传入字符串值代替整数，并检查 API 响应。API 应适当地抛出错误。\n\n### 空数据/对象\n\n传入一个空的 JSON\
+  \ 对象作为有效载荷并检查响应。同时，传入一个空字符串来检查 API 响应。API 不应允许这些输入。如果操作是添加新数据，空字符串最终会进入数据库。\n\n\
+  ### 必填字段\n\n从有效载荷中移除必填字段并检查 API 响应。如果缺少必填字段，API 应显示适当的错误消息。\n\n### 空值\n\n在有效载荷中发送\
+  \ `null` 作为值并检查响应。API 应显示适当的错误消息。\n\n### 冗余字段\n\n传入冗余字段，例如不需要的字段。同时，传入有效载荷定义中不存在的额外字段并检查响应。API\
+  \ 不应允许额外字段。如果冗余字段不在定义中，则不应被允许。\n\n### 删除已删除的实体\n\n这特指 `DELETE` 方法。一旦条目从数据库中删除，再次调用同一个\
+  \ API 并检查响应。API 应以实体不存在的消息作为响应。这更多的是一个实现细节，你需要为 `DELETE` 端点检查这一点。\n\n### 重复检查\n\n\
+  对于添加操作，你应该根据业务需求检查 API 端点是否启用了重复检查。例如，电子邮件 ID 和电话号码应该是唯一的联系人信息。\n\n你还需要检查更新操作是否会在数据库中创建重复记录。\n\
+  \n## 响应体\n\n响应体是基于输入对预期数据（称为*实际数据*）的验证。响应的大小也可能很大，因此你需要确保给定的 API 能正确处理它。\n\n###\
+  \ 实际数据 vs. 预期数据\n\n假设你正在请求一个联系人列表。响应将包含联系人列表及其基于 API 定义的字段。\n\n### 限制/大小/分页/排序\n\
+  \n你需要确保 API 以指定的格式返回数据。这里也存在分页。还应检查响应的大小，因为它直接影响 API 的性能。\n\n## API 版本测试\n\n此类别包含向后兼容性测试。如果端点发生更改，不应移除旧端点，但当用户点击旧端点时，它应重定向到新端点。\n\
+  \n## 内部 API 与外部 API\n\n外部世界无法访问的 API 称为内部 API。作为标准测试实践的一部分，你需要确保内部 API 不能被外部世界访问。内部\
+  \ API 应进行 IP 白名单设置，名单之外和不可访问的 API 均应受限。\n\n暴露给外部世界的 API 应基于高使用率保持一致、安全且可扩展。监视外部\
+  \ API、找出使用模式并据此制定测试指南也是好的做法。例如，如果外部世界频繁获取联系人列表，那么你需要确保 API 的性能足够好。并且如果外部世界对删除操作感兴趣，那么必须根据地区法律决定是否保留数据副本。\n\
+  \n外部 API 的定义绝不应改变；也就是说，在理想条件下测试绝不应失败。但如果失败，这将是 P0 级别的问题，必须立即修复。你还可以从 API 消费者中挑选测试人员，并请他们帮助进行测试审查。\n\
+  \n对于外部 API，安全测试应包括针对 SQL 注入、远程代码执行等方面的测试。\n\n## 消费者驱动的契约测试\n\nCDCT 适用于外部 API。它们通常是供应商提供给外部世界的服务，例如天气或货币转换。API\
+  \ 的定义成为契约，消费者驱动这些 API 的测试。消费者添加测试自动化并与供应商共享。反过来，供应商将这些测试作为 CI/CD 管道的一部分运行，任何危险信号都会被严肃对待，并必须在几小时（若非几分钟）内修复。\n\
+  \n## 负面测试的重要性\n\n负面测试是 API 测试中非常重要的一部分，因为它能暴露 API 实现中的弱点。建议进行足够的负面测试，以确保用户交互干净，并且不允许用户将垃圾数据推送到应用程序中。负面测试有助于发现可能导致应用程序崩溃的错误。例如，在文件上传\
+  \ API 中，如果未设置大小限制，则用户可能上传大文件，最终导致应用服务器崩溃。另一个例子是允许将产品成本设为零的购物车应用程序。负面测试对于银行、金融和保险等领域尤其重要，如果未进行此类测试，企业可能会与客户产生各种法律纠纷。测试方法的讨论不在本书的范围内，但测试人员应勤勉尽责，找出所有可能对业务构成威胁的场景。\n\
+  \nAPI 测试应彻底进行，因为它会影响整个应用程序，包括前端和后端。如果 API 测试做得不好，后端将充满无用的垃圾数据。如果对用户输入的响应没有经过充分测试，那么当用户犯错、故意传入无效值或输入垃圾数据时，前端就会出现问题。\n\
+  \n\n好的，作为一名高级文档工程师和翻译员，我将遵循您提供的注意事项和示例，将给定的英文文本翻译成中文。\n\n\n## 总结\n\n在本章中，您学习了在 API\
+  \ 层需要测试哪些内容，包括请求头、请求体和响应体。您还学习了负面测试、内部 API 与外部 API 的比较，以及消费者驱动的契约测试。在下一章中，您将研究一个良好的测试脚本。\n\
+  \n"
+- "# 7. 良好的测试脚本\n\n在前面的章节中，您对 API 测试、Web 应用程序架构、基于令牌的身份验证、工具、框架、类库以及测试金字塔有了深入的了解。在上一章中，您学习了在给定\
+  \ API 上测试什么。在本章中，您将学习良好测试脚本的组成部分以及良好测试脚本的编写指南。\n\n在本章结束时，您将知道一个好的测试脚本应该包含哪些内容，以及编写良好且可读性高的测试脚本的指南。这些指南将有助于代码审查，并节省软件开发人员和审查者之间的大量时间。\n\
+  \n对于软件开发人员来说，编写良好的代码至关重要，这样代码才能易于审查、更快地调试，并能快速适应任何新的更改。同时，代码应该更简单、占用更少内存且执行速度更快。\n\
+  \n对于软件测试人员来说，测试脚本应具有可读性、执行速度快、占用内存少、步骤与用户交互相似，并且易于审查。\n\n在开始搭建测试框架之前，最好先定义测试脚本的组成部分和一套指南，这些指南应被遵循，以编写一个具备良好测试脚本所有特征的高效测试脚本。这将有助于代码审查并加快测试脚本的编写速度。\n\
+  \n让我们讨论一下良好测试脚本的组成部分，以及您可能会发现适用于任何项目的指南。最好提前设定好指南，以确保它们在您接近完成测试自动化时能够不断完善。这些指南可以在团队会议中达成一致。\n\
+  \n## 测试脚本的组成部分\n\n测试脚本可以被看作是应用于确保被测产品符合行业标准指南的一系列步骤。如果测试脚本没有发现任何问题，则假定该产品已通过质量保证认证，可供最终用户使用。\n\
+  \n在开始测试产品之前，您必须确保产品可用并且已根据测试要求进行配置。一旦您确认配置正确，就按照步骤确保产品在给定配置下运行良好。基于结果，您可以判断产品在给定配置下是否良好，是否符合预期结果，以及是否适合用户测试。配置测试完成后，您需要将产品重置为不同的配置。\n\
+  \n这适用于所有类型的测试，从软件测试到硬件测试。基于此，您可以推导出测试脚本所需的组成部分。\n\n```java\nsetup() {\n// 配置产品\n\
+  }\ntest() {\n// 测试步骤\n// 测试结果验证\n}\nteardown() {\n// 重置配置\n}\n```\n\n### `setup()`\n\
+  \n对于软件 Web 应用程序，setup 负责设置应用程序配置，例如应用程序 URL、用户凭证和用户角色等。\n\n### `test()`\n\n测试步骤涉及用例或工作流（针对任何用户），而测试结果验证则是测试人员为确认测试成功或失败而进行的断言。\n\
+  \n对于 API 测试，测试脚本应与实际的调用相同。例如，如果您正在创建一个联系人，那么测试脚本最多应为两行。第一行是对 API 端点的调用，例如 `post(endpoint,\
+  \ payload);`，下一行是断言响应。\n\n请查看以下示例：\n\n```java\ntestCreateContact() {\npost(endpoint,\
+  \ payload);\nassertThat(actualResponse).isEqualTo(expectedResponse);\n}\n```\n\n\
+  这是一个良好测试脚本的最简单和最佳示例。框架应支持样板代码，以使测试脚本非常简短、有意义且可读。\n\n### `teardown()`\n\n拆卸步骤负责清理测试配置、使会话失效等操作。\n\
+  \n不要在 `tearDown()` 中添加用于删除某些内容以清理数据库的代码行。请与团队讨论更好的方案，因为测试脚本的目的是测试东西，而不是清理数据库。\n\n\
+  对于一个良好的测试脚本，其组成部分不应超过绝对必要的范围。它必须简单，代码行数最少。使其复杂化会增加调试时间并且难以维护。\n\n## 指南\n\n拥有一套指南有助于保持测试自动化的标准，同时它也给您提供了改进的机会。以下部分提供了编写良好测试自动化脚本的指南。这些指南是标准化的，可以应用于\
+  \ UI 测试（UI 测试脚本应有一套额外的指南，因为它处理浏览器 DOM 元素）、API 测试或您可能想要应用的任何其他测试层。\n\n### 一次性编写测试\n\
+  \n避免多次编写和推送（推送至代码仓库）同一个测试。只有在根据指南和编码标准进行过自我审查后，才应将其推送到代码仓库。（我们将在下一章讨论编码指南。）\n\n\
+  这能提高您的自信心和一次性编写代码的习惯。这也有助于代码审查。\n\n### 记录测试目标\n\n使用 TestNG 的 `@Test` 注解及 `description`\
+  \ 标签（或任何其他支持文档的工具，也可以放在注释中）。测试描述应尽可能简短，并能传达测试的含义。\n\n请看以下代码行：\n\n```java\n@Test\
+  \ (description = \"验证添加联系人成功。\")\n```\n\n### 保持小巧\n\n测试脚本应针对单个目标编写。并据此命名。\n\n不要在一个测试中混合不同类型的断言。否则，如果其中一个断言失败，即使所有其他断言都通过，也会假定测试失败。另一方面，使用单个断言可以隔离问题，从而有助于更快地发现问题。\n\
+  \n一次只测试 API 的一部分，或一次只测试一项功能（如果 API 要做的额外事情很少，理想情况下，微服务不会出现这种情况）。例如，在一个测试中检查请求头，在另一个测试中检查响应；在一个测试中测试模式，在另一个测试中测试响应体。\n\
+  \n### 使用 `assertj` 进行断言\n\n您在第 4 章中了解了 `assertj`。您应该使用业界最佳的断言库，因为它涵盖了广泛的响应类型。\n\n\
+  `assertj` 是基于 Java 的测试框架中最好的断言库之一。它具有流畅的断言支持，可提高可读性。\n\n考虑以下示例：\n\n```java\nLinkedList\
+  \ expectedContactColumnName\n= new LinkedList(\nArrays.asList(\n\"名\",\n\"姓\",\n\
+  \"邮箱\",\n\"联系电话\"\n)\n);\nassertThat(contact.getContactColumnName()).isEqualTo(expectedContactColumnName);\n\
+  ```\n\n注意\n\n不要混合使用像 TestNG 和 JUnit 这样的断言库。只使用 `assertj`。\n\n### 使用 `log4j`\n\n\
+  您在第 4 章中了解了 `log4j`。您可以利用 `log4j` 来实践更好的日志记录。假设您需要生成一份报告，说明执行了哪些测试、测试步骤以及测试失败的信息被适当记录下来，从而传达失败消息。\n\
+  \n考虑以下示例：\n\n```java\nlog.info(\"测试 [{}] \\n 步骤: \\n [{}]\", description, steps);\n\
+  ```\n\n注意\n\n不要使用 `System.out.println()`，因为它会拖慢整体测试执行速度。\n\n\n\n### 测试顺序\n\n你不应在测试脚本或测试框架中定义测试的执行顺序。如果第一个测试失败，由于前置条件未达到预期，依赖它的测试应被跳过或假定为失败。\n\
+  \n测试的目标是尽早发现软件应用程序中的缺陷，如果为了缩短测试脚本工作量而使流程复杂化，就无法实现这一目标。\n\n每个测试类最好只包含一个测试。避免出现像下面这样的测试框架：\n\
+  \n```\npublic class ContactCRUDTest {\n    public void createContactTest () {\n\
+  \        // 创建联系人\n        assertThat(response).equals(200);\n    }\n    public\
+  \ void updateContactTest () {\n        // 更新上述联系人\n        assertThat(response).equals(200);\n\
+  \    }\n}\n```\n\n这是一个 CRUD 测试类，你先创建了一个联系人，然后更新同一个联系人。这意味着如果创建联系人测试失败，更新联系人会被跳过。我们不希望这种情况发生，因为只是创建联系人功能不正常，但更新联系人功能可能是正常的。\n\
+  \n### 测试步骤间避免干预\n\n连接数据库并进行断言是一种常见做法。你应该避免在测试脚本中做多件事。\n\n一个测试脚本是一系列用户步骤。用户输入某些内容并期望得到某些输出。用户不会直接连接数据库或任何其他第三方系统。这些都是\
+  \ API 的任务，或者是由基于 API 调用运行的后台进程来处理，并将结果提供给 API。\n\n最好避免类似下方高亮显示的代码：\n\n```\npublic\
+  \ class ContactListTest {\n    public void contactListTest () {\n        login();\n\
+  \        // 此处执行一些步骤\n        assertThat(actualResult).equals(expectedResult);\n\
+  \        connect.db().getValues();\n        assertThat(value1).equals(value2);\n\
+  \        connect.shell().retrieveValues();\n        logout();\n    }\n}\n```\n\n\
+  不要在测试过程中连接数据库或任何其他系统（如 Shell），因为这不是高效的测试。在 API 调用之后连接数据库并检索结果会拖慢总体执行时间；如果数据库密码更改，你的测试就会失败。连接\
+  \ Shell 也是如此。\n\n### 避免硬等待\n\n有时在开发周期中 API 响应过慢，而开发者正忙于修复 API 响应时间。在此期间，很容易想在断言之前向测试脚本中添加延迟。无论如何，你都不应该这样做。首先，你无法知道响应时间是否已修复，而且可能会忘记移除休眠时间。其次，它会影响整体测试执行时间。\n\
+  \n避免使用 `Thread.sleep();`\n\n### 始终使用断言\n\n回顾本章前面部分提到的测试组件。测试脚本应至少包含一个断言。没有断言的测试实际上不是测试，而是一组没有目标的执行步骤。\n\
+  \n测试的全部意义在于发现缺陷。没有断言，测试就毫无意义。\n\n### 避免过度测试\n\n始终编写那些有可能发现缺陷的测试。先测试正常路径，再进行负面测试。在编写任何测试脚本之前，先考虑用户。额外的测试会导致执行时间更长，并占用测试维护的时间和资源。\n\
+  \n### 不要在一个测试中导入另一个测试\n\n几乎所有测试中都可能出现相似的代码。例如，几个测试中的断言可能类似。断言是测试脚本的一部分。可能相同的断言也用于其他测试。断言是测试脚本的组成部分。每个测试都应有独立的断言；否则，如果测试失败，你需要调试问题。此外，你最终会陷入代码操控，编写各种\
+  \ if-then 条件。因此，最好每个测试都有独立的断言。\n\n不要在测试类中编写辅助函数，例如获取当前时间的毫秒数，或在其他测试类中使用的相同断言集合。始终使用标准的辅助类，并将其导入到你的基础测试中。\n\
+  \n在一个测试方法中调用另一个测试方法看起来可能很方便，但你应该避免这样做。测试类中的测试方法应作为测试执行的一部分来运行。\n\n### 界定测试范围\n\n\
+  理解测试范围很重要。在团队内讨论，确定哪些内容不应测试。如果没有确定好测试范围，你最终会编写出可能不需要或没有影响的测试。这会增加整体测试执行时间。\n\n测试人员应善于利用\
+  \ CPU 时间和内存占用。\n\n### API 测试覆盖率\n\n确保 API 测试覆盖率包括用户角色和权限。你应按照指南/契约测试外部 API。务必检查响应中的数据类型和值，例如字符串与整数、空值与零，或空值。\n\
+  \n测试单个 API。同时构建端到端测试，组合多个 API。如果多个其他 API 的响应中出现类似数据，则在给定的 API 中比较这些数据。你很有可能会发现回归问题。\n\
+  \n### 提供简短命令\n\n利用 Maven 的强大功能，在 `pom.xml` 中配置测试套件。为团队成员提供执行测试的简短命令。使用 Maven Profiles\
+  \ 创建测试套件。这就像编写 CLI（命令行）应用程序一样。\n\n```\ne2e\n```\n\n### 不要使用 `try{} catch{}`\n\n\
+  不要在测试脚本内部捕获 `AssertErrors` 或任何其他异常。否则你可能会遗漏 API 的实际行为。\n\n## 总结\n\n在本章中，你学习了优秀测试脚本的组成部分，以及在编写良好测试脚本时应遵循的指南。在下一章中，你将学习编码规范。\n\
+  \n"
+- '# 8. 编码规范
+
+
+  延续上一章的内容，本章将介绍编写良好且可读的测试脚本时应遵循的编码规范，以及测试框架的一些编码最佳实践。
+
+
+  本章将使你意识到那些在项目生命周期中经常被忽视且事后未曾考虑的事项，但如果加以运用，将显著提升测试自动化的质量和愉悦感。本章的灵感来源于工作时间内通过相互审阅代码并发现缺陷所积累的各种经验。
+
+
+  在本章结束时，你应该知道如何编写易于阅读的优秀代码。在工作场所实施最佳实践时，这些规范将有助于代码审查，并节省测试开发工程师和审查者之间的大量时间。
+
+
+  编码最佳实践和规范也可以在团队会议上达成一致。以下章节中的信息适用于任何项目。
+
+
+  编码最佳实践既适用于测试类，也适用于支持代码，有助于使测试代码保持整洁和可读性。
+
+
+
+
+  ## 编码最佳实践
+
+
+  测试框架会随着每个开发项目而演进。一些组织制定了自身标准测试框架，要求所有开发团队必须使用。其他团队则根据开发项目需求自行开发框架。每种方法各有利弊。
+
+
+  为组织开发框架有其自身挑战，而为团队定制框架则更易于管理。对于定制框架，当少数团队依赖基类时，可以轻松进行修改。而对于标准框架，对基类的任何修改都需获得所有团队批准，一旦出现问题，版本发布就不可避免会延迟。
+
+
+  在考虑为特定团队/项目使用标准测试框架还是定制框架时，遵循编码最佳实践至关重要，这样才能确保团队内外的人员都能无障碍地使用基类。
+
+
+  每个组织都有针对项目的标准编码规范。代码审查委员会会要求你遵循这些准则。但编写更优质代码是软件工程师的职责。除了标准编码最佳实践外，如果你正在开发 API 测试框架，还需要考虑其他一些事项。
+
+
+  让我们讨论一下 API 测试框架的一些编码最佳实践。这些实践同样适用于 UI 测试框架以及任何其他测试框架。
+
+
+  ### 类命名规范
+
+
+  类名应始终使用单数形式。命名需根据面向对象编程原则来描述对象。例如，如果你要存储联系人信息，类名应为 `Contact`，而非 `Contacts`。类名应根据需求准确传达其用途。
+
+
+  ### 方法命名规范
+
+
+  遵循小驼峰命名法。保持简单直接。对于 HTTP 方法，应命名为 `get()`、`post()`、`put()`、`delete()` 等。这些方法将从测试脚本中调用。目标是确保测试脚本完全遵循用户与应用程序交互的方式。工具方法应以操作开头，例如
+  `sortAscending()` 和 `sortDescending()`。方法名不应使用复数形式，除非返回类型是列表或数组。
+
+
+  ### 变量命名规范
+
+
+  遵循小驼峰命名法。变量名应能准确反映其含义。例如，如果变量是列表，应命名为 `responseHeaders`（注意名称使用复数形式）。对于单值变量，可以使用
+  `responseBody`、`responseContactType`、`responseStatusCode`、`jwtToken` 等。
+
+
+  ### 常量命名规范
+
+
+  常量应全部使用大写字母。这有助于与其他变量区分开来。
+
+
+  ### 提供用户操作
+
+
+  为操作提供实际方法，例如 `login()`；`logout()` 和 `authorize()`；这有助于提高测试脚本的可读性。
+
+
+  使用带有适当前缀的 getter 和 setter 方法：`getResponse()`；`getJwtToken()`；`getJSON()`；`getTimeInMilliSeconds()`；`getCurrentDate()`；`setTestConfig()`；`setJwtToken()`。
+
+
+  ### 简洁性
+
+
+  不要让类或方法变得复杂。较好的做法是让类或方法只负责单一职责。你可以编写更多只返回单一结果的方法。将它们组织起来，以便于重构。
+
+
+  ### 缩进
+
+
+  缩进能提高代码可读性。在构建之后，或推送到代码仓库之前，使用代码自动格式化功能。使用以下 Maven 插件：
+
+
+  ```
+
+  com.coveo
+
+  fmt-maven-plugin
+
+  2.5.1
+
+
+  format
+
+  ```
+
+
+  除上述内容外，关于测试断言和测试脚本的命名规范，我还有一些额外的指导原则。我们将在以下章节中讨论。
+
+
+  ### 测试断言
+
+
+  断言的最佳位置是在测试脚本的末尾。
+
+
+  不要在测试框架/辅助类/工具类中包含任何断言辅助方法。让第三方断言库（`assertj`）或单元测试框架（`JUnit`、`TestNG` 等）来完成它们的工作。
+
+
+  ## 测试类命名规范
+
+
+  根据用例为每个测试类添加前缀。例如，如果你在测试 CRUD 操作，请按照表 8-1 中的规范进行命名。
+
+
+  **表 8-1** 测试类命名规范
+
+
+  | 不推荐 | 推荐 | 备注 |
+
+  | --- | --- | --- |
+
+  | `ContactTests`, `ContactOperationsTest`, `ContactCreateReadUpdateDeleteTest` |
+  `CreateContactTest`, `ReadContactTest`, `UpdateContactTest`, `DeleteContactTest`
+  | 测试名称应基于用户操作，不宜过长，不应过于技术化，也不应听起来像单元测试。最好让测试类只负责单一职责，而不是在一个类中执行多项测试。 |
+
+
+  最好定义规则并与团队/架构师进行讨论，以便为即将进行或正在进行的测试项目奠定良好的基础。
+
+
+  ## 测试方法命名规范
+
+
+  根据测试摘要为每个测试方法添加前缀。例如，如果你要测试 `create contact`，最好按照表 8-2 中的规范进行命名。
+
+
+  **表 8-2** 测试方法命名规范
+
+
+  | 不推荐 | 推荐 | 备注 |
+
+  | --- | --- | --- |
+
+  | `testResponesOfCreateContact()`; | `testAddContact()`; | 测试名称应基于用户操作，不宜过长，不应过于技术化，也不应听起来像单元测试。
+  |
+
+  | `testAddAndUpdateContact()`; | `testAddContact()`; | 每次只测试一个用例。 |
+
+  | `test_add_contact()`; | `testAddContact()`; | 不要使用下划线；采用小驼峰命名法，或遵循团队/组织的编码规范。
+  |
+
+  | `testNullValuesCreateContact()`; | `testAddContactFirstNameNullValue()`; | 在测试方法名后添加实际值的后缀；这有助于在测试失败时直接理解问题所在。同时，确保你已妥善处理异常。
+  |
+
+  | `testInvalidHeaderCreateContact()`; | `testAddContactInvalidAuthToken()`; | 根据测试摘要命名测试方法，有助于毫不费力地快速定位测试/需求失败的原因。
+  |
+
+
+  测试方法命名规范非常重要，因为你们在采用 Scrum 工作模式；你需要尽早发现缺陷。能够快速解读失败原因，而不是猜测测试脚本中哪里出了错，这一点至关重要。
+
+
+  ## 测试包命名规范
+
+
+  Maven 项目或其他任何项目，都必须有包结构或文件夹结构；包名或文件夹名应以 `tests` 或 `tests.impl` 结尾（如果你在实现基础测试或主测试）。最好按照表
+  8-3 中的规范进行命名。
+
+
+  **表 8-3** 测试包命名规范
+
+
+  | 不推荐 | 推荐 | 备注 |
+
+  | --- | --- | --- |
+
+  | `com.contact.mgmt.tests.crud.tests` | `com.contact.mgmt.api.tests` | 不要在包名中重复出现
+  "tests" 文本；它应位于层级结构的末尾。 |
+
+  | `com.contact.mgmt.tests.crud` | `com.contact.mgmt.api.tests` | 除非你在实现基类，否则始终让
+  "tests" 文本作为包名的最后一部分。 |
+
+  | `com.contact.mgmt.crud_tests` | `com.contact.mgmt.api.tests` | 不要在包名中使用下划线。 |
+
+  | `com.contact.mgmt.crud-tests` | `com.contact.mgmt.api.tests` | 不要在包名中使用连字符。 |
+
+  | `com.contact.mgmt.crud..impl.tests` | `com.contact.mgmt.api.tests.impl` | 当测试实现了基础测试或主测试时。
+  |
+
+
+  在每个测试包中使用 `api.tests` 或 `api.tests.impl` 作为后缀也是好的做法。包名应全部小写，如果内容异构则使用单数形式，如果内容同质则使用复数形式。
+
+
+  我们已经讨论了很多关于编码最佳实践和指南的内容，但你是否与团队沟通了这些信息？这就是文档的重要性所在。保持良好的文档记录，这是团队交付高质量成果所必需的。
+
+
+
+
+  #### 文档
+
+
+  框架开发完成且示例测试脚本按预期运行后，下一步就是记录如何用新类/方法/变量/常量/属性/测试数据等扩展框架，以及如何添加新的测试脚本。记录所有最佳实践，包括上述章节讨论的所有内容。这将有助于任何新团队成员快速上手，也能在日后作为指导手册使用。
+
+
+  可以使用 Google Docs、Confluence 或 Wiki 等文档工具。也可以使用 GitHub 仓库，采用 Markdown 格式。
+
+
+  文档评审应由 QA 主管或 QA 架构师负责。
+
+
+  ## 总结
+
+
+  在本章中，您了解了编写测试脚本时应遵循的编码最佳实践、指导原则以及测试脚本命名约定。您学到了若要有效沟通，文档化是让每个人及时了解工作方式的好方法。这也能避免讨论或团队会议中出现歧义。下一章，您将从零开始进行测试框架开发。
+
+
+  '
+- "# 9. 组织测试框架\n\n在前几章中，您学习了 API 测试的若干概念，包括编码最佳实践、优秀测试脚本的要素以及 API 的测试内容。本章中，您将学习测试自动化框架的组成部分及其设计考量。\n\
+  \n本章结束时，您将了解一个 API 测试框架应包含哪些内容，并能从零开始编写测试框架。\n\n框架能让软件工程师用更少的代码行数更快、更轻松地编写代码。它们能提高源代码和软件的质量，并能提升生产力。一个好的框架可以减少样板代码。优秀的框架有助于编写整洁的代码。\n\
+  \n> **注意**  \n> 自动化开发人员会花费大量时间开发测试脚本。如果开发耗时过长，则需修复测试框架。\n\n使用测试框架的目标是编写更易读、可维护的整洁测试脚本。测试脚本应简短，并遵循第\
+  \ 7 章\"测试脚本的组成部分\"一节中提到的指导原则。测试框架应可在其他团队间复用，并能针对新需求进行扩展。\n\n您将为联系人管理应用开发测试框架。有关部署该应用的说明，请参考附录\
+  \ B。\n\n接下来，让我们在以下小节中着手框架需求。\n\n## 框架需求\n\n框架应允许您通过所需的身份认证向服务器发送请求，并能读取响应以进行断言。它还应支持不同的测试配置设置。若发生任何错误，应能抛出具用户友好提示的异常。框架还应支持日志记录。非强制性需求包括支持\
+  \ Sonar 等静态代码分析工具。\n\n图 9-1 展示了 API 测试典型测试框架的组成部分。左侧是组件，右侧是对应的说明。\n\n![](img/525090_1_En_9_Fig1_HTML.png)\n\
+  \n*测试框架的组成部分*\n\n让我们逐一了解这些组件，以及如何为 API 测试开发相应的组件。\n\n## 请求\n\n请求组件用于通过 HTTP 的 `GET`、`POST`、`PUT`、`DELETE`、`PATCH`、`HEAD`、`OPTION`、`CONNECT`\
+  \ 和 `TRACE` 方法向服务器发送请求。假设您想获取所有活跃联系人的列表，您应能利用此组件向服务器发送自定义请求。\n\n这是一个重要组件，因此需确保其设计简单易扩展，实现干净易用。除运用坚实的设计原则外，您还可以使用标准设计模式。假设您想添加对其他\
+  \ HTTP 方法及自定义参数的支持，开发者无需重写整个组件，而可以利用现有设计并扩展对新需求的支持。\n\n### 响应\n\n这是服务器发送给客户端的响应。虽然响应有多种格式，但最常用的是\
+  \ JSON 和 XML。框架应能将响应以给定格式存储，以便进一步处理或在测试脚本中进行断言。此组件同样重要，因此其设计应能支持新需求。\n\n## 异常\n\n\
+  请求和响应在运行时可能抛出异常，因此您需要一种自定义异常处理技术，能在异常发生时给出友好的提示信息。您只需两个异常类别，如请求异常和响应异常，即可在调试时简化操作。\n\
+  \n## 配置\n\n测试框架需要测试配置、应用端点等信息。这由 Spring 配置支持，与上述组件类似，若要添加新配置，只需添加一个新类并在 Base Test\
+  \ 中创建一个实例即可。\n\n## 用户认证\n\n通常，用户认证是请求组件的隐式部分。但您需要使其明确可见，以便日后如需修改，可在不影响或不触碰其他组件的情况下完成。若要用不同认证类型进行测试，添加所需支持会更加容易。\n\
+  \n## 处理器\n\n您需要一个处理器，以便以易于理解的方式处理给定的请求和响应。处理器是一个非常重要的组件，因为它是暴露给测试脚本的代码。在编写测试脚本时，您需要以类似流式\
+  \ API 的方式编写处理器类。\n\n例如，对于给定的请求，您可能希望在一行代码中完成所有操作，如下所示：\n\n```\nrequest().get(getUpdateContact(),\
+  \ 1001);\n```\n\n这是通过 HTTP `GET` 方法向服务器发送的请求。端点是 `/contact/{contactId}`。\n\n对于响应，您可以这样操作：\n\
+  \n```\nresponse().getResponse().getStatusCode();\n```\n\n这是来自服务器的响应，您正在读取返回给客户端的状态码。\n\
+  \n## 模型\n\n借助 Jackson API，JSON 到 Java 对象的映射变得简单，因此您需要一个模型类来将响应 JSON 存储到 Java 对象中。\n\
+  \n可使用 `https://freecodegenerators.com/code-converters/json-to-pojo` 轻松地将 JSON 响应转换为\
+  \ Java POJO。只需将响应粘贴到 JSON 中，然后单击\"生成\"按钮，即可获得所需的 Java POJO。添加空构造函数和全参构造函数，并添加 getter\
+  \ 和 setter 方法。如果 JSON 包含子对象或数组，它会显示一个新类。对每个类都执行相同操作。\n\n请注意，没有偏好特定的转换器。由您自行选择。只需确保添加所需的构造函数以及\
+  \ getter/setter 方法即可。\n\n## 测试框架\n\n您需要一个 XUnit 测试框架，该框架应支持开发符合第 7 章\"测试脚本的组成部分\"\
+  一节中讨论的优秀测试脚本规范的测试脚本。它应包含 `setup()`、`test()` 和 `tearDown()`。测试框架还应支持在需要时并行运行测试。\n\
+  \n\n\n### 测试断言\n\n你需要一个对集合或数据结构有良好支持且能流畅进行断言操作的测试断言框架。`Assertj` 就是一个支持良好的测试断言 API。\n\
+  \n例如，对于下面代码中给出的响应码，你可能会想进行如下断言：\n\n```\nassertThat(response().getResponse().getStatusCode()).isEqualTo(200);\n\
+  ```\n\n## 日志记录器\n\n拥有日志记录器支持是好的，但对于编写测试脚本来说并非强制性要求。`Log4j` 在 Java 项目中广泛用于日志记录，在调试时尤其有用。\n\
+  \n## 工具类\n\n测试脚本可能会有生成毫秒/秒/分钟/小时等时间戳的需求，或者你可能需要对响应进行排序或执行应用程序测试中的其他常规需求。所有这些都可以归为测试框架工具组件的组成部分。\n\
+  \n#### 测试执行\n\n你可能需要单独执行一个测试，但更多时候是作为一个测试套件执行，或者你只想执行一个测试类中的不同测试方法。理想情况下，测试框架会隐式提供所有这些能力。如果没有，那么你需要自行提供相应支持。\n\
+  \n## 调试配置\n\n`Maven` 支持设置调试配置。如果你使用的不是 Java 语言，则需要支持可按需启用的调试功能。\n\n这不是强制性要求，但有它会很好。如果使用一些标准的打包工具，这种支持会隐式提供。\n\
+  \n### 测试驱动类\n\n你需要一个基础测试类，用于存放每个测试脚本都会用到的公共代码。基础测试类为测试脚本处理所有繁重的工作，这有助于编写简洁清晰且代码行数更少的测试脚本。整个测试脚本可以继承基础测试类，并高效地完成测试用例的工作。\n\
+  \n现在你已经了解了 API 测试框架的所有组件。接下来让我们在以下章节中进行实现。先从打包和代码管理工具 Maven 开始。\n\n## 搭建 Maven 项目\n\
+  \n你需要一个 Maven 项目来管理测试项目，并用于构建、安装以及执行测试脚本/套件。按照附录 A 安装 Maven。\n\n在你的主目录下创建一个名为 `learn-api-test`\
+  \ 的工作空间目录，并在终端窗口中执行以下命令：\n\n```\n$ mvn archetype:generate -DgroupId=com.learn.api.testing\
+  \ -DartifactId=api-test -DarchetypeArtifactId=maven-archetype-quickstart -DarchetypeVersion=1.4\
+  \ -DinteractiveMode=false\n```\n\n该命令会在当前目录下创建一个名为 `api-test` 的项目。\n\n让我们在下一节中添加依赖项。这将有助于开发测试框架的各个组件。\n\
+  \n## 依赖项与插件\n\n你将使用 `RestAssured` 处理 API 请求，使用 RestAssured 的 Response 进行断言，并使用 `Log4j`\
+  \ 处理与日志相关的需求。`TestNG` 是提供测试套件/并行测试执行等支持的测试框架；Java Spring Config 用于测试和应用程序配置，以读取测试属性并设置测试环境；`Assertj`\
+  \ 作为流畅的断言 API；Jackson 作为响应对象存储。你将使用这些对象来存储响应，并在测试断言时检索它。Maven 编译器插件用于编译特定 Java 版本的代码。Maven\
+  \ Surefire 插件用于测试执行和调试。还有一个可选的代码格式化插件。\n\n创建好 Maven 项目后，按照以下章节所述，将依赖项添加到 `pom.xml`\
+  \ 中。\n\n### RestAssured\n\n你将使用 `RestAssured` 来测试 API 端点。使用版本 `4.5.0`。\n\n```\n\
+  <dependency>\n    <groupId>io.rest-assured</groupId>\n    <artifactId>rest-assured</artifactId>\n\
+  \    <version>4.5.0</version>\n    <scope>test</scope>\n</dependency>\n```\n\n###\
+  \ Log4j\n\n对于记录日志消息，使用 Log4j。使用版本 `2.17.1` 及以上。请检查安全漏洞^(³⁶)。\n\n```\n<dependency>\n\
+  \    <groupId>org.apache.logging.log4j</groupId>\n    <artifactId>log4j-api</artifactId>\n\
+  \    <version>2.17.1</version>\n</dependency>\n<dependency>\n    <groupId>org.apache.logging.log4j</groupId>\n\
+  \    <artifactId>log4j-core</artifactId>\n    <version>2.17.1</version>\n</dependency>\n\
+  ```\n\n### TestNG\n\n编写测试脚本时，使用 `TestNG` 版本 `7.5`。\n\n```\n<dependency>\n    <groupId>org.testng</groupId>\n\
+  \    <artifactId>testng</artifactId>\n    <version>7.5</version>\n    <scope>test</scope>\n\
+  </dependency>\n```\n\n### Spring Framework\n\n测试配置时，使用 Spring Framework 版本 `5.3.15`。\n\
+  \n```\n<dependency>\n    <groupId>org.springframework</groupId>\n    <artifactId>spring-context</artifactId>\n\
+  \    <version>5.3.15</version>\n</dependency>\n<dependency>\n    <groupId>org.springframework</groupId>\n\
+  \    <artifactId>spring-beans</artifactId>\n    <version>5.3.15</version>\n</dependency>\n\
+  ```\n\n### Assertj\n\n对于测试断言，使用 `Assertj` `3.9.1`。\n\n```\n<dependency>\n    <groupId>org.assertj</groupId>\n\
+  \    <artifactId>assertj-core</artifactId>\n    <version>3.22.0</version>\n    <scope>test</scope>\n\
+  </dependency>\n```\n\n### Jackson-Databind\n\n为了从响应中读取输出并将其存储到 Java Bean 中以供断言，使用\
+  \ `Jackson-Databind`。使用版本 `2.13.1`。\n\n```\n<dependency>\n    <groupId>com.fasterxml.jackson.core</groupId>\n\
+  \    <artifactId>jackson-databind</artifactId>\n    <version>${jackson.version}</version>\n\
+  </dependency>\n```\n\n### Maven 编译器插件\n\n使用 Maven 编译器插件来编译 Maven 项目的源代码。根据你的项目需求指定\
+  \ Java 版本的来源和目标。\n\n```\n<plugin>\n    <groupId>org.apache.maven.plugins</groupId>\n\
+  \    <artifactId>maven-compiler-plugin</artifactId>\n    <version>3.9.0</version>\n\
+  \    <configuration>\n        <source>1.8</source>\n        <target>1.8</target>\n\
+  \    </configuration>\n</plugin>\n```\n\n### Surefire 插件\n\n使用 Surefire 插件来执行测试。你可以指定报告存储的目录以及是否打印摘要的布尔标志。将其设置为\
+  \ `true` 会在控制台打印测试执行的摘要。\n\n```\n<plugin>\n    <groupId>org.apache.maven.plugins</groupId>\n\
+  \    <artifactId>maven-surefire-plugin</artifactId>\n    <version>2.22.0</version>\n\
+  \    <configuration>\n        <printSummary>true</printSummary>\n        <reportsDirectory>test-output</reportsDirectory>\n\
+  \        <testFailureIgnore>true</testFailureIgnore>\n    </configuration>\n</plugin>\n\
+  ```\n\n如果启用打印摘要（`printSummary` 设置为 `true`），则会在控制台显示测试执行结果的摘要。示例如下：\n\n```\nTests\
+  \ run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 2.638 s - in com.contact.mgmt.user.GetCurrentUserTest\n\
+  ```\n\n测试执行报告将存储在 `/test-output` 文件夹中。\n\n为了进行调试，你可以启用 `debugForkedProcess`^(³⁷)。它会在\
+  \ 5005 端口进行监听，你可以使用调试指针在 Intellij 中启动调试器。\n\n### Java 代码格式化插件\n\n`fmt-maven-plugin`\
+  \ 插件在你执行测试时进行格式化。如果你有内部的格式化或代码检查工具，请不要使用此插件。\n\n```\n<plugin>\n    <groupId>com.coveo</groupId>\n\
+  \    <artifactId>fmt-maven-plugin</artifactId>\n    <version>2.13</version>\n  \
+  \  <executions>\n        <execution>\n            <goals>\n                <goal>format</goal>\n\
+  \            </goals>\n        </execution>\n    </executions>\n</plugin>\n```\n\
+  \n请查看位于 [`https://github.com/Apress/Learn-API-Testing`](https://github.com/Apress/Learn-API-Testing)\
+  \ 的完整 `pom.xml` 文件。\n\n\n\n## 请求\n\n你需要开发能够获取请求参数并提供`RestAssured`响应对象的代码。`request`包需要具备未来扩展的余地，因此设计时需考虑可扩展性并遵循设计原则。\n\
+  \n所有请求方法的共同点在于它们都将返回`RestAssured`响应对象。因此，你可以对此进行抽象，并将其放入接口或抽象类中，并利用工厂设计模式来简化对象创建。这也有助于扩展性。如果你想添加新的请求类型，只需添加实现类，其余部分保持不变。\n\
+  \n每个请求都有`URL`和`token`；少数请求还有额外参数，如查询字符串或`payload`。这些可以在抽象类中进行抽象。\n\n现在，你需要编写实现类。由于你使用的是`RestAssured`，该类将包含返回`RestAssured`响应对象的`RestAssured`\
+  \ API 代码。\n\n对于负面测试，输入可能是无效的。此时，实现类将抛出异常，例如无效`payload`抛出`JSONException`，无效查询参数抛出`IllegalArgumentException`。因此，你需要在实现的抽象类或接口中添加异常。\n\
+  \n你已阅读过第 4 章中的`RestAssured`测试脚本。在实现类中，你可以使用相同的代码。唯一的变化是，现在它将由测试脚本调用，而不是作为测试脚本直接执行。\n\
+  \n让我们快速浏览一下示例代码片段。\n\n请求抽象通过一个抽象类完成，其代码如下：\n\n```java\npublic abstract class HttpRequest\
+  \ {\n    private String url;\n    private String token;\n    private Map query;\n\
+  \    private File payload;\n    // getters and setters\n    public abstract Response\
+  \ request() throws InvalidRequestException;\n}\n```\n\n接下来，你需要添加实现类。查看下面的代码片段。你使用了`RestAssured`\
+  \ API。\n\n```java\npublic class GetRequestImpl extends HttpRequest {\n    @Override\n\
+  \    public Response request() {\n        Response response;\n        try {\n  \
+  \          response =\n                given()\n                    .header(\"Authorization\"\
+  , \"Bearer \" + getToken())\n                    .contentType(\"application/json\"\
+  )\n                    .when()\n                    .get(getUrl());\n        } catch\
+  \ (JSONException | IllegalArgumentException e) {\n            log.error(\"error\
+  \ occurred while requesting \" + getUrl());\n            throw new InvalidRequestException(\"\
+  there is some problem with the request.\", e);\n        }\n        return response;\n\
+  \    }\n}\n```\n\n该实现类实现了抽象方法，并将用于测试脚本中以触发请求。它抛出了`InvalidRequestException`。\n\n\
+  接下来，你需要创建一个`Factory`类，它将提供请求对象。以下是示例代码片段：\n\n```java\npublic class HttpMethodFactory\
+  \ {\n    public HttpRequest build(HttpMethodType type) {\n        return type.createHttpRequest();\n\
+  \    }\n}\n```\n\n它使用 Java 枚举根据请求类型创建所需对象。以下是枚举的示例代码片段：\n\n```java\npublic enum\
+  \ HttpMethodType {\n    GET {\n        @Override\n        public HttpRequest createHttpRequest()\
+  \ {\n            return new GetRequestImpl();\n        }\n    },\n    // few more\
+  \ here\n    ;\n    public abstract HttpRequest createHttpRequest();\n}\n```\n\n\
+  这段代码根据输入创建实现类的实例。\n\n你正在使用工厂设计模式，并通过`Factory`类来限制请求对象的创建。总体思路是，你需要编写易于理解、可扩展且遵循良好设计原则的请求组件代码。\n\
+  \n最后一部分是`Base Test`如何处理请求对象。为此，你需要创建一个请求处理器类。查看下面的代码片段：\n\n```java\npublic class\
+  \ RequestProcessor {\n    private String jwtToken;\n    private Response response;\n\
+  \    // getter and setter\n    public void get(String endpoint) {\n        HttpRequest\
+  \ httpGet = new HttpMethodFactory().build(HttpMethodType.GET);\n        this.response\
+  \ = httpGet.setToken(jwtToken).setUrl(endpoint).request();\n    }\n}\n```\n\n该类为测试类提供了使用模式。\n\
+  \n请求应以有意义的方式打包在一起，以便任何使用 API 框架的人都能轻松找到所需内容。\n\n请查看 GitHub 项目中`request`包的完整源代码：`https://github.com/Apress/Learn-API-Testing`。\n\
+  \n\n\n`RestAssured`请求返回`Response`对象。`Response`对象可以是 JSON 对象或数组。因此，你需要一种方法来存储和读取响应以进行断言。\n\
+  \n由于你使用`Jackson`作为存储和读取响应的 Bean，代码应具备良好的可扩展性以应对未来需求。例如，如果你发现更好的新库或 API，应能在不大量修改源代码的情况下添加对其的支持。\n\
+  \n你需要为每种 Java POJO 对象类型创建一个接口，并编写实现类来完成实际工作。这样，如果将来发现某个新库或 API 很有用，你只需快速添加对其的支持，而无需修改任何现有代码。\n\
+  \n联系人管理应用的响应包含一个联系人模型，该模型由`Jackson-Databind`处理。这些类型各自返回不同的对象类型。联系人模型将返回`Contact`和`List<Contact>`。\n\
+  \n你需要为每种响应类型开发一个抽象类，并且需要一个`Response`对象的 getter 和 setter，以便在测试脚本中获取/设置响应。观察响应类型，你会发现有两种不同的响应类型。因此，需要两个抽象类，每个抽象类都有自己的实现类。这是你在请求包中实现工厂设计模式的一个很好的例子。但现在你需要从一个单一来源获取对象，因此这是使用抽象工厂设计模式的最佳场景(³⁹)。\n\
+  \n你需要在此处额外创建几个类：一个`AbstractFactory`类和一个`FactoryCreator`类。为了符合设计原则，每个抽象类都必须实现请求类型接口，我们称之为`ResponseMarket`。\n\
+  \n让我们看看这些类的代码片段。\n\n以下是抽象类：\n\n```java\npublic abstract class ContactResponse implements\
+  \ ResponseMarker {\n    private Response response;\n    // getter and setter\n \
+  \   public abstract Contact getContact() throws InvalidResponseException;\n}\n```\n\
+  \n`Implementation`类包含`Jackson-Databind`代码并抛出`InvalidResponseException`：\n\n```java\n\
+  public class ContactResponseImpl extends ContactResponse {\n    @Override\n    public\
+  \ Contact getContact() {\n        ObjectMapper objectMapper = new ObjectMapper();\n\
+  \        Contact contact;\n        try {\n            contact = objectMapper.readValue(getResponse().asString(),\
+  \ Contact.class);\n        } catch (JsonProcessingException e) {\n            log.error(\"\
+  error occurred while reading the response array.\");\n            throw new InvalidResponseException(\"\
+  there is some problem with the response.\", e);\n        }\n        return contact;\n\
+  \    }\n}\n```\n\n`Factory`类的代码与请求工厂类几乎相似。唯一的区别是你从抽象工厂创建工厂，因此需要一个名为`FactoryCreator`的额外类。参见以下代码：\n\
+  \n```java\npublic class ResponseFactoryCreator {\n    private ResponseFactoryCreator()\
+  \ {}\n    public static ResponseAbstractFactory getFactory() {\n        return new\
+  \ ResponseFactory();\n    }\n}\n```\n\n最后是响应处理器，它被测试脚本使用。响应处理器处理从服务器发送到响应对象中的响应。查看以下代码片段，了解响应是如何被处理的：\n\
+  \n```java\npublic class ResponseProcessor {\n    ResponseAbstractFactory responseFactory\
+  \ = ResponseFactoryCreator.getFactory();\n    private Response response;\n    //\
+  \ getter and setter\n    public Contact getResponseContact() {\n        return responseFactory.getContactResponse().setResponse(this.response).getContact();\n\
+  \    }\n    // few more here\n}\n```\n\n高亮行展示了通过响应工厂创建者类创建的响应工厂的使用方式。\n\n如上所述，其总体思路是你需要编写易于理解、可扩展且遵循良好设计原则的响应组件代码。毋庸置疑，这有助于构建模块化和可重用的代码。\n\
+  \n请查看 GitHub 项目中响应包的完整源代码：[`https://github.com/Apress/Learn-API-Testing`](https://github.com/Apress/Learn-API-Testing)。\n\
+  \n## 异常\n\n当你传递无效的请求参数或发生错误时，请求和响应组件会抛出异常。因此，你需要添加用户友好的异常类，这些异常在抛出时带有友好的消息，有助于理解具体出了什么问题。\n\
+  \n你需要创建`InvalidRequestException`和`InvalidResponseException`类文件，它们继承自标准的`RuntimeException`异常类。让我们看看这些类的代码片段：\n\
+  \n```java\npublic class InvalidRequestException extends RuntimeException {\n   \
+  \ public InvalidRequestException(String errorMessage, Throwable err) {\n       \
+  \ super(errorMessage, err);\n    }\n}\n\npublic class InvalidResponseException extends\
+  \ RuntimeException {\n    public InvalidResponseException(String errorMessage, Throwable\
+  \ err) {\n        super(errorMessage, err);\n    }\n}\n```\n\n最好使用自定义异常，以提高代码的可读性，而且最重要的是，它有助于调试。\n\
+  \n## 配置\n\n你需要配置项目。这有助于在相同端点上测试多个环境，使用相同或不同的数据集。配置类通常位于`src/test/java`下。\n\n让我们在以下部分中了解所需的配置类。\n\
+  \n### 属性文件\n\n在`src/test/resources`下的`properties`目录中创建特定于环境的属性文件。属性文件将特定于每个环境。例如，`dev.properties`用于开发环境，`test.properties`用于测试环境，`stage.properties`用于预发布环境，`prod.properties`用于生产环境。这些属性文件包含不同环境的测试数据。\n\
+  \n添加另一个名为`REST-endpoints.properties`的文件。这将存储联系人管理应用的端点。\n\n在`<env>.properties`文件中添加以下测试属性。目前，你将对所有环境只使用一个\
+  \ URL。但在实际应用中，你会有不同的环境和不同的 URL，因此`url`属性将相应更改。\n\n```properties\n### URL\nurl=http://localhost:8080/app\n\
+  ```\n\n在`REST-endpoints.properties`文件中添加以下属性；这些是联系人管理示例 Web 应用的端点：\n\n```properties\n\
+  ### REST Endpoints\n### Authentication\nlogin=POST,/auth/authenticate\n### Add Contact\n\
+  contact.add=POST,/api/v1/contacts\n### Contact List\ncontact.list=GET,/api/v1/contacts\n\
+  ### Find Contact\ncontact.find=GET,/api/v1/contacts/{id}\n### Update Contact\ncontact.update=PUT,/api/v1/contacts/{id}\n\
+  ### Delete Contact\ncontact.delete=DELETE,/api/v1/contacts/{id}\n```\n\n查看位于[`https://github.com/Apress/Learn-API-Testing`](https://github.com/Apress/Learn-API-Testing)的配置属性。\n\
+  \n我们将在以下部分中讨论配置类。\n\n\n\n### Spring\n\nJava Spring 配置用于加载属性文件。这有助于在运行测试时设置特定于环境的测试数据。\n\
+  \n例如，如果您想从命令行提示符在特定环境中运行冒烟测试，可以将值传递给给定变量 `Denv=<environment>`，然后`<environment>.properties`\
+  \ 文件中存在的测试数据将被加载用于测试执行。\n\n在 `src/test/java` 中创建一个名为 `com.contact.mgmt.api.config`\
+  \ 的包，并创建一个名为 `SpringBeanConfiguration` 的 Java 文件。添加以下代码行：\n\n```\n@Configuration\n\
+  @ComponentScan\npublic class SpringBeanConfiguration {\n@Bean\npublic static PropertySourcesPlaceholderConfigurer\
+  \ propertyConfig() {\nreturn new PropertySourcesPlaceholderConfigurer();\n}\n}\n\
+  ```\n\n这是 `org.springframework` 为属性文件配置提供的标准代码。\n\n接下来，您需要创建一个配置类，它将在运行时使用属性文件。在同一包中创建另一个名为\
+  \ `TestConfig` 的 Java 文件，并添加以下代码行：\n\n```\n@Configuration\n@PropertySource(\"classpath:properties/${env}.properties\"\
+  )\npublic class TestConfig {\n@Value(\"${url}\")\nprivate String url;\npublic String\
+  \ getUrl() {\nreturn url;\n}\n}\n```\n\n检查注解 `@PropertySource`。它包含属性文件的路径，该文件将用于设置特定于环境的测试数据。\n\
+  \n环境变量 `${env}` 的值将从命令提示符中获取，其值分别为 `dev`、`test`、`stage` 和 `prod`。\n\n请查看以下示例。在此命令中，环境设置为\
+  \ `test`。这是将要执行测试的测试环境。\n\n```\n-Denv=test\n```\n\n### 应用程序配置\n\n您需要访问联系人管理端点，为此您需要创建另一个配置文件。将其命名为\
+  \ `ContactManagementConfig.java`，并在包 `com.contact.mgmt.api.config` 中创建一个 Java 类。此类将用于读取\
+  \ API 端点。以下是 `ContactManagementConfig` 类的示例代码片段：\n\n```\n@Configuration\n@PropertySource(\"\
+  classpath:properties/REST-endpoints.properties\")\npublic class ContactManagement\
+  \ {\n@Value(\"${login}\")\nprivate String LOGIN;\n@Value(\"${contact.add}\")\nprivate\
+  \ String ADD_CONTACT;\npublic String authentication() {\nreturn LOGIN.split(\",\"\
+  )[1];\n}\npublic String addContact() {\nreturn ADD_CONTACT.split(\",\")[1];\n}\n\
+  }\n```\n\n第一行读取端点属性文件；这是在 Spring 配置中读取属性文件的标准方式。\n\n第二行从 REST API 端点属性文件中读取属性 `login`\
+  \ 并将其存储到局部变量 `LOGIN` 中。\n\n认证由以下代码行完成：\n\n```\npublic String authentication() {\n\
+  return LOGIN.split(\",\")[1];\n}\n```\n\n它将登录端点 `auth/authenticate` 返回给调用方。您调用 `split`\
+  \ 是因为您需要读取逗号后面的字符串，即实际的端点。请查看下一节中的 `REST-endpoints.properties` 以了解属性内容。\n\n### 应用程序上下文\n\
+  \n您需要设置 Spring 应用程序上下文。`ApplicationContext.java` 为您完成了所需的工作。它使您能够访问从测试脚本调用的 `TestConfig`\
+  \ 和 `ContactManagement` 对象。将此类添加到与其他配置文件相同的包 `com.contact.mgmt.api.config` 下。\n\n\
+  ### 应用程序配置\n\n应用程序配置将借助 `ApplicationContext`（它返回 URL）和 `ContactManagementConfig`（它返回端点）帮助提供应用程序的完整\
+  \ URL。请查看以下 `AppConfig.java` 的代码片段。此类也需要添加到 `com.contact.mgmt.api.config` 包中。\n\n\
+  ```\npublic class AppConfig {\nprivate static ApplicationContext applicationContext\
+  \ = new ApplicationContext();\npublic static String getUrl() {\nreturn applicationContext.getUrl();\n\
+  }\npublic static ContactManagementConfig getContactManagementConfig() {\nreturn\
+  \ applicationContext.getContactManagementConfig();\n}\n}\n```\n\n### 测试脚本的完整 URL\n\
+  \n现在您需要在测试脚本中获取端点的完整 URL。这可以通过一个枚举类完成，如下面的 `ContactManagement.java` 代码片段所示。将此类添加到与前面部分添加的其他配置类相同的包中。您将在下一章编写第一个测试脚本时看到此类的用法。\n\
+  \n```\npublic enum ContactManagement {\nADD_CONTACT {\n@Override\npublic String\
+  \ url() {\nreturn AppConfig.getUrl() + AppConfig.getContactManagementConfig().addContact();\n\
+  }\n},\nUPDATE_CONTACT {\n@Override\npublic String url() {\nreturn AppConfig.getUrl()\
+  \ + AppConfig.getContactManagementConfig().updateContact();\n}\n},\nFIND_CONTACT\
+  \ {\n@Override\npublic String url() {\nreturn AppConfig.getUrl() + AppConfig.getContactManagementConfig().findContact();\n\
+  }\n},\nGET_ACTIVE_CONTACTS {\n@Override\npublic String url() {\nreturn AppConfig.getUrl()\
+  \ + AppConfig.getContactManagementConfig().getActiveContacts();\n}\n},\nDELETE_CONTACT\
+  \ {\n@Override\npublic String url() {\nreturn AppConfig.getUrl() + AppConfig.getContactManagementConfig().deleteContact();\n\
+  }\n};\npublic abstract String url();\n}\n```\n\n查看位于 [`github.com/Apress/Learn-API-Testing`](https://github.com/Apress/Learn-API-Testing)\
+  \ 的配置类的完整源代码。\n\n### 测试数据\n\n您需要测试数据来测试应用程序。例如，对于登录和获取令牌，您需要有一个认证载荷。要创建或更新联系人，您需要一个请求载荷。\n\
+  \n以下各节展示了存储测试数据的示例。\n\n#### JSON 文件\n\n在 `src/test/resources` 下添加一个名为 `authentication`\
+  \ 的文件夹，创建一个名为 `adminPayload.json` 的 JSON 文件，并向该 JSON 文件添加以下内容：\n\n```\n{\n\"userName\"\
+  : \"admin\",\n\"password\": \"test123\"\n}\n```\n\n这是 `auth/authenticate` 用于认证服务器的\
+  \ `userName` 和 `password` 载荷。这是该联系人管理应用中唯一的用户。\n\n`auth/authenticate` 将在成功登录后发送\
+  \ JWT。\n\n#### POST 和 PUT HTTP 方法的载荷\n\n在 `src/test/resources` 下添加一个名为 `payload/contact`\
+  \ 的文件夹，创建名为 `contact.json` 和 `updateContact.json` 的 JSON 文件，并向 JSON 文件添加以下内容。您将在测试脚本中将这些\
+  \ JSON 文件用作 `POST` 和 `PUT` 请求的载荷。\n\n`contact.json`：\n```\n{\n\"firstName\": \"\
+  Jagdeep\",\n\"lastName\": \"Jain\",\n\"email\": \"jj@gmail.com\"\n}\n```\n\n`update_contact.json`：\n\
+  ```\n{\n\"firstName\": \"Praveen\",\n\"lastName\": \"Jain\",\n\"email\": \"pj@gmail.com\"\
+  \n}\n```\n\n查看 GitHub 项目中位于 [`github.com/Apress/Learn-API-Testing`](https://github.com/Apress/Learn-API-Testing)\
+  \ 的完整源代码。\n\n\n\n## 用户认证\n\n认证是测试脚本的入口点。每个测试脚本都从设置用户认证开始，然后访问端点。该类封装了`RestAssured`\
+  \ API，并提供用于访问端点的`JWT`令牌。它会返回`RestAssured`响应对象，从中你可以获取`JWT`令牌。\n\n在`com.contact.mgmt.api.auth`下创建一个名为`Authentication`的类。以下是展示认证过程的`RestAssured`代码：\n\
+  \n```\npublic Authentication init() {\nString endPoint = getTestConfig().getUrl()\
+  \ + getContactManagement().authentication();\ntry {\nString requestPayload = \"\
+  src/test/resources/authentication/adminPayload.json\";\nResponse response =\ngiven()\n\
+  .body(new File(requestPayload))\n.contentType(\"application/json\")\n.when()\n.post(endPoint);\n\
+  this.response = response;\nthis.jwtToken = response.getHeader(\"Authorization\"\
+  );\nsetJwtToken(this.jwtToken);\n} catch (JSONException | IllegalArgumentException\
+  \ e) {\nlog.error(\"认证过程中发生错误。\");\nthrow new InvalidRequestException(\n\"认证时出现问题。\"\
+  , e);\n}\nreturn this;\n}\n```\n\nJSON 负载是以文件形式传递的，因此请求体中包含`File`对象。\n\n`application/json`是负载的内容类型。\n\
+  \n`url`是被测应用的 URL。\n\n查看 GitHub 项目中的认证类，地址为\n\n[`https://github.com/Apress/Learn-API-Testing`](https://github.com/Apress/Learn-API-Testing)。\n\
+  \n## 处理器\n\n这是测试框架中最重要的部分。它帮助你用最少的代码行编写清晰的测试脚本。你需要一种流畅的方式来访问请求和响应。我在之前讨论请求和响应类时已经介绍过请求和响应处理器。\n\
+  \n`RequestProcessor`类用于从测试脚本请求资源。它包含从测试脚本调用的 HTTP 方法。\n\n`ResponseProcessor`类处理响应，以便进行流畅的断言。这些类充当了`RestAssured`\
+  \ API、响应处理器实现和测试脚本之间的桥梁。\n\n你将在下一章中探索其用法。\n\n## 模型\n\n`Jackson-Databind`用于 JSON\
+  \ 到 Java 对象的转换，为此你需要一个能够将响应存储为 Java 对象的模型类。因此，你需要创建一个`Contact`模型作为 POJO（Plain Old\
+  \ Java Object）。\n\n请查看`Contact` POJO 的模型包。它将存储由`Jackson-Databind`处理过的响应。\n\n## 测试框架\n\
+  \n你期望测试框架能为你完成所有常规工作。`TestNG`是 Java 社区中流行的测试框架之一。我们来了解它对于高效测试用例开发和执行需要哪些条件。\n\n\
+  你需要添加一个测试 XML 文件来设置测试套件。需要在 Maven 配置文件中添加该文件，以便执行测试套件。\n\n在`src/test/resources/test-suite/`文件夹下创建一个名为`build-acceptance-tests.xml`的新文件，并向其中添加以下内容。你将在下一章中添加测试名称。\n\
+  \n在`pom.xml`中添加以下代码行来测试测试套件：\n\n```\nbuildAcceptance\n\norg.apache.maven.plugins\n\
+  maven-surefire-plugin\n${maven.surefire.plugin.version}\n\nsrc/test/resources/test-suites/build-acceptance-tests.xml\n\
+  ```\n\n在前面的章节中，你已经将所需的所有组件添加到了测试框架中。\n\n你可以从 GitHub 仓库下载完整的源代码，地址为 [`https://github.com/Apress/Learn-API-Testing`](https://github.com/Apress/Learn-API-Testing)。\n\
+  \n## 日志记录器\n\n将`log4j.xml`文件添加到`src/java/main/resources`目录下，将`log4j-test.xml`文件添加到`src/test/java/resources`目录下，并添加以下代码行。这是用于控制台日志记录的配置。该配置不言自明。如需更多信息，请参阅官方文档\
+  \ [`https://logging.apache.org/log4j/2.x/manual/configuration.html`](https://logging.apache.org/log4j/2.x/manual/configuration.html)。\n\
+  \n```\n%-5p | %d{yyyy-MM-dd HH:mm:ss} | [%t] %C{2} (%F:%L) - %m%n\n```\n\n重要的是要理解日志级别；你对`com.contact.mgmt`包下的所有文件使用`info`日志级别，对`org.springframework`使用`error`日志级别。\n\
+  \n## 工具类\n\n你需要一个用于执行常规工作（如对响应进行排序等）的工具类。该类可以添加到`src/main/java`下的`util`包中。以下是`Util`类的示例代码片段：\n\
+  \n```\npublic class Util {\nprivate Util() {}\npublic static List sortList(List\
+  \ list) {\nCollections.sort(list);\nreturn list;\n}\n}\n```\n\n将函数设置为静态，使其无需创建类的实例即可被调用。\n\
+  \n#### 测试执行\n\n`TestNG`和 Maven 对测试执行提供了出色的支持。你可以在`TestNG`中创建测试套件，并将此测试套件作为 XML 文件提供给\
+  \ Maven 配置文件。Maven 有多种选项来执行测试套件和测试用例。即使在方法级别，只要测试方法没有依赖关系，你也可以执行测试。\n\n## 调试配置\n\
+  \n在 Maven Surefire 标题下添加依赖项和插件时，你已经了解到，如果将`debugForkedProcess`标志设置为`true`，则可以调试测试执行路径。在下一章编写第一个测试脚本时，你将探索调试功能。\n\
+  \n## 测试驱动器\n\n测试驱动器是一个概念，用于通过提供测试脚本执行常规任务所需的所有有用方法来驱动测试脚本。你将在下一章中开发`BaseTest`类，它包含测试脚本所需的所有常规方法。`BaseTest`类是测试脚本的驱动器。\n\
+  \n## 总结\n\n在本章中，你了解了测试框架的组件以及如何组织它们。你添加了所需的断言、测试依赖项，以及编写测试脚本所需的所有其他组件。你添加了测试 API\
+  \ 端点所需的所有组件，例如请求、响应、HTTP 认证以及 HTTP 方法`GET`、`POST`、`PUT`和`DELETE`。你还添加了读取响应以及请求和响应在测试脚本中如何处理的支持。借助\
+  \ Spring Bean 配置，你了解到可以在不同环境中执行测试。\n\n在下一章中，你将编写第一个测试脚本，执行它，并检查结果。\n\n"
+- "# 第一个测试脚本\n\n在上一章中，你从头开始开发了一个测试框架。本章是上一章的延伸。现在你将开发第一个测试脚本，执行它，并验证结果。\n\n在本章结束时，你应该具备良好的知识，能够编写出开发时间短、易于开发且具备优秀测试脚本所有特征的测试脚本。\n\
+  \n要使测试框架成功，测试人员应该能够编写出可读性强、代码行数少且开发时间短的测试脚本。\n\n正如上一章所述，测试脚本应尽可能使用最少的代码行，并遵循第 7\
+  \ 章\"测试脚本组件\"部分提到的指南。\n\n以下部分为开发测试脚本奠定了基础。\n\n\n\n## 编写你的第一个测试\n\n一个测试脚本包含以下测试端点的步骤：\n\
+  \n1.  应用程序 URL。\n2.  登录用户详情。\n3.  身份认证。\n4.  JWT 令牌。\n5.  将 JWT 令牌作为请求标头传递给请求。\n\
+  6.  使用所需的查询、负载等请求端点。\n7.  读取响应。\n8.  对响应对象执行断言。\n\n对于测试脚本，这些步骤应该是无缝的，并且应该包含存储应用程序\
+  \ URL、用户详情、JWT 令牌、在请求中传递等的局部变量。你已经借助 Java Spring 配置，将测试配置以配置类的形式开发了一套机制。请求和响应处理器将负责处理请求和响应。断言应该是测试脚本的一部分，不能是通用代码。\n\
+  \n所有这些步骤对于每个测试脚本都是必需的，因此你可以将这些步骤放在一个公共类中，然后从测试脚本中调用这些公共代码。将这个公共类命名为`BaseTest.java`。\n\
+  \n接下来，让我们在以下部分中处理`BaseTest.java`类。\n\n### 基础测试\n\n在上一章中，你从零开始开发了框架。现在，让我们对它进行扩展。\n\
+  \n在`src/test/java`路径下的包`com.contact.mgmt.api.tests`中添加`BaseTest.java`，并添加用于身份认证、请求方法和捕获响应的代码。每个测试脚本都将继承`BaseTest`类。\n\
+  \n#### 身份认证\n\n身份认证非常简单，在`BaseTest`类中只需一行代码：\n\n```\nprotected void authentication()\
+  \ {\nthis.jwtToken = new Authentication().init().getJwtToken();\n}\n```\n\n`BaseTest`类将\
+  \ JWT 存储在局部变量中，供请求处理器使用。\n\n#### 请求处理器\n\n请求处理器应该是流畅的，这有助于编写更少的代码。初始化请求处理器并添加以下方法：\n\
+  \n```\nprivate RequestProcessor requestProcessor;\nprotected RequestProcessor request()\
+  \ {\nrequestProcessor = new RequestProcessor();\nrequestProcessor.setJwtToken(this.jwtToken);\n\
+  return requestProcessor;\n}\n```\n\n该方法返回请求处理器对象，并有助于对请求方法进行流畅调用。\n\n#### 响应处理器\n\
+  \n一旦 API 向服务器请求了资源，你需要一种方法来存储服务器响应。请求处理器对象包含响应对象。你需要在请求处理器中设置响应对象。\n\n以下方法负责为测试脚本处理响应：\n\
+  \n```\nprotected ResponseProcessor response() {\nResponseProcessor responseProcessor\
+  \ = new ResponseProcessor();\nthis.response = requestProcessor.getResponse();\n\
+  responseProcessor.setResponse(this.response);\nreturn responseProcessor;\n}\n```\n\
+  \n该方法返回响应处理器对象，并有助于对响应方法进行流畅调用。\n\n除此之外，你还可以添加`getJwtToken()`、`setJwtToken()`、`getResponse()`和`setResponse()`方法。这将在负面测试中非常有用。\n\
+  \n这就是编写一个测试脚本所需的全部内容。请查看 GitHub 项目[`https://github.com/Apress/Learn-API-Testing`](https://github.com/Apress/Learn-API-Testing)中`auth`、`config`和`BaseTest`类的源代码。\n\
+  \n### 第一个测试\n\n让我们来处理`创建联系人`测试用例。以下是使用 API 端点创建联系人的步骤：\n\n1.  使用管理员身份登录。\n2.  获取\
+  \ JWT 令牌。\n3.  调用 HTTP `POST`方法，向创建联系人 API 端点`/api/v1/contacts`发送包含以下负载的请求\n\n \
+  \   ```\n    {\n    \"firstName\": \"Jagdeep\",\n    \"lastName\": \"Jain\",\n \
+  \   \"email\": \"jj@gmail.com\"\n    }\n    ```\n\n    并将 JWT 作为 Bearer 令牌传递到 Authorization\
+  \ 标头中。\n\n4.  验证响应状态码为 201。\n\n你需要一个有效的 JWT、新联系人的负载以及端点。这些都包含在`BaseTest`类中。\n\n\
+  在开始编写测试脚本之前，你需要在`src/test/resources/`路径下添加负载 JSON，创建`payload/contact/`文件夹结构，并添加`contact.json`文件，该文件包含你想要添加到联系人管理应用程序中的联系人详情。\n\
+  \n创建一个名为`CreateContactTest.java`的新测试类 Java 文件，使其继承`com.contact.mgmt.api.tests`包下的`BaseTest`类。\n\
+  \n回顾第 7 章，你需要添加`setup()`和`test()`。目前，你不需要`tearDown()`，因为你没有重置任何配置。由于你使用 JWT 进行身份认证，令牌在时间戳过期之前都有效。因此，如果你强制使令牌失效或将其列入黑名单，测试脚本将开始失败，因为测试是并行运行的。你不希望强制使令牌失效。\n\
+  \n最好是在测试套件执行完毕后再运行无效 JWT 测试。此外，如果安全测试已经将身份认证作为安全测试计划的一部分进行了测试，这可能会是重复工作。\n\n以下是测试脚本中的代码片段：\n\
+  \n```\npublic class CreateContactTest extends BaseTest {\n@BeforeTest\npublic void\
+  \ setup() {\nauthentication();\n}\n@Test(description = \"verify response of POST\
+  \ /api/v1/contacts\", priority = 1)\npublic void testAddContact() {\nString NEW_CONTACT\
+  \ = \"src/test/resources/payload/contact\" + \"/contact\" + \".json\";\nrequest().post(ContactManagement.ADD_CONTACT.url(),\
+  \ new File(NEW_CONTACT));\nassertThat(response().getResponse().getStatusCode()).isEqualTo(201);\n\
+  assertThat(response().getResponse().getStatusLine()).isEqualTo(\"HTTP\" + \"/1.1\
+  \ \" + \"201 \");\n}\n}\n```\n\n在`setup()`方法中，你调用`authentication()`方法来获取 JWT 令牌。`BaseTest`类会将\
+  \ JWT 令牌存储在实例变量中。\n\n在`testAddContact()`方法中，由于在`BaseTest`类的上下文中已经拥有了 JWT 令牌，你现在可以对联系人管理应用程序调用\
+  \ HTTP `POST`方法来创建一个联系人。\n\nHTTP 请求如测试方法中高亮显示的代码所示。你可以看到它是一个流畅的调用，这提高了测试脚本的可读性，并缩短了开发时间。\n\
+  \n你还希望团队中的每个人都能一眼理解测试，因此需要添加描述。\n\n以下代码行展示了如何在一行中添加测试摘要。这应该是软件测试自动化最佳实践的一部分。\n\n\
+  ```\n@Test(description = \"verify response of POST /api/v1/contacts\", priority\
+  \ = 1)\n```\n\n看一下测试脚本。它只是一个单行测试。你只需调用`POST` HTTP 方法，然后执行断言。所有常规操作都由`BaseTest`类处理。这就是你今后为其余端点编写测试脚本的方式。\n\
+  \n请查看 GitHub 位置[`https://github.com/Apress/Learn-API-Testing`](https://github.com/Apress/Learn-API-Testing)上的完整源代码。\n\
+  \n你已经开发了第一个测试，如果按这个速度继续，几分钟内，许多测试就会准备就绪；它们都属于某个测试套件或其它套件。\n\n让我们在下一节中讨论如何开发一个测试套件。\n\
+  \n#### 测试套件\n\nTestNG 提供了各种选项，可以帮助你根据需求配置测试套件。让我们探讨如何做到这一点。\n\n\n\n### TestNG XML\n\
+  \n你需要先在`/resources/test-suite/`文件夹下创建一个 TestNG XML 文件。创建一个`build-acceptance.xml`文件，并添加以下内容：\n\
+  \nTestNG 有助于在`test`、`class`或`method`级别并行执行测试。你可以在 XML 中的`parallel`参数中指定级别，还可以通过`thread-count`参数指定线程数。\n\
+  \n你还需要在`pom.xml`的`build`标签内指定 TestNG XML 文件的路径。当在 Maven 命令中包含某个 profile 时，它会执行该\
+  \ TestNG 文件中指定的测试套件。\n\n以下是 Maven profile 的代码片段：\n\n```\ne2e\n\norg.apache.maven.plugins\n\
+  maven-surefire-plugin\n${maven.surefire.plugin.version}\n\nsrc/test/resources/test-suites/build-acceptance.xml\n\
+  \n```\n\n请查看 GitHub 上完整的`pom.xml`：[`https://github.com/Apress/Learn-API-Testing`](https://github.com/Apress/Learn-API-Testing)。\n\
+  \n## 执行测试\n\n一旦你为某个特性开发了测试脚本，就可以创建测试套件，并通过一条命令执行所有测试。以下部分展示了如何执行测试套件以及单个测试脚本。\n\n\
+  ### 执行测试套件\n\n在终端窗口中执行以下命令来运行测试套件：\n\n```\n$ mvn clean test -Pe2e -Denv=test\n```\n\
+  \n`mvn clean test`是执行测试的标准命令。\n\n`mvn -Pe2e`用于传递 Maven profile，该 profile 已配置了 TestNG\
+  \ XML。\n\n`-Denv`用于传递执行测试脚本的目标环境。\n\n### 执行单个测试\n\n在终端窗口中执行以下命令来运行单个测试：\n\n```\n\
+  $ mvn clean test -Dtest=CreateContactTest -Denv=test\n```\n\n由于你使用 Maven 作为构建和打包工具，因此可以调用所有可用的\
+  \ Maven 命令。\n\n`-Dtest`用于传递测试类名。\n\n如需更多命令，请参考 Maven 文档^(⁴¹)。\n\n## 执行结果\n\nTestNG\
+  \ 提供了良好的 HTML 格式执行结果报告。让我们在下一节中查看 TestNG 的执行报告。\n\n### TestNG 报告\n\n在第 9 章中，你已在“依赖和插件”部分配置了`/test-output`文件夹下的\
+  \ TestNG 报告。打开`index.html`文件，检查如图 10-1 所示的执行结果。\n\n![](img/525090_1_En_10_Fig1_HTML.png)\n\
+  \n上述图片展示了从`index.html`文件中获取的 Surefire 套件执行结果。选中的是“信息”下的“时间”。结果显示，`testAddContact`方法和`CreateContactTest`类的总运行时间为\
+  \ 131 毫秒。页面顶部有“切换复古主题”按钮。\n\n**图 10-1** Surefire 测试结果\n\n在左侧“结果”菜单下，你可以看到`1 method,\
+  \ 1 passed`，同时也能看到该方法的名称。\n\n## 日志记录\n\n在开发测试时，你不可避免地想要检查请求和响应。RestAssured 提供了一个可用于查看执行日志的方法：\n\
+  \n### `log().all()`\n\n```\ngiven().log().all()\n.header(\"Authorization\", \"Bearer\
+  \ \" + auth)\n.contentType(\"application/json\")\n.when()\n.get(url, param);\n```\n\
+  \n上述代码片段展示了如何在请求代码中使用`log().all()`。\n\n执行结果如下控制台输出所示：\n\n```\n[INFO] Running com.contact.mgmt.api.tests.CreateContactTest\n\
+  Request method:    POST\nRequest URI:    http://localhost:8080/app/api/v1/contacts\n\
+  Proxy:          \nRequest params:    \nQuery params:      \nForm params:       \n\
+  Path params:       \nHeaders:          Authorization=Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJhZG1pbiIsImV4cCI6MTY0NTI2MTUwNCwiaWF0IjoxNjQ1MjU5NzA0fQ.pHl3OBgOBejSv8sJ4LIKgdQFxnQacMyLKyoK96QuXcw\n\
+  Accept=*/*\nContent-Type=application/json\nCookies:                 \nMultiparts:\
+  \            \nBody:\nsrc/test/resources/payload/contact/contact.json\n[INFO] Tests\
+  \ run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 4.128 s - in com.contact.mgmt.api.tests.CreateContactTest\n\
+  ```\n\n## 响应时间\n\nRestAssured 提供了`time()`和`timeIn()`方法，可用于测量响应时间。如果你想确保响应时间不超过最大响应时间，这些方法还可以用于断言。\n\
+  \n请查看以下代码行：\n\n```\nResponse response =\ngiven()\n.body(payload)\n.header(\"Authorization\"\
+  , \"Bearer \" + auth)\n.contentType(\"application/json\")\n.when()\n.post(url);\n\
+  log.info(response.time());\nlog.info(response.timeIn(TimeUnit.SECONDS));\n```\n\n\
+  这将打印出响应时间。`TimeUnit`还有其他选项，因此你可以获取`MILLISECONDS`、`MICROSECONDS`、`NANOSECONDS`、`DAYS`、`HOURS`和`MINUTES`等时间单位。\n\
+  \n## 调试\n\n当单个测试或测试套件偶尔失败时，你需要调试测试脚本。以下步骤有助于在 Intellij IDE 中设置调试器：\n\n1.  点击 **运行**\
+  \ ➤ **编辑配置**。\n2.  点击加号图标（+）并选择 **远程 JVM 调试***。\n3.  将名称设置为`api-test-config`。\n\
+  4.  将主机更新为`localhost`，端口设置为`5005`（如果尚未设置）。\n5.  点击 **确定**。\n\n这些步骤创建了一个调试配置，用于后续的调试过程。\n\
+  \n打开`pom.xml`，并将`<debugForkedProcess>true</debugForkedProcess>`更新为`true`。\n\n现在在命令行中执行测试。终端窗口将显示以下信息：\n\
+  \n```\n\nT E S T S\n\nListening for transport dt_socket at address: 5005\n```\n\n\
+  一旦控制台显示测试正在监听端口`5005`，请点击 IDE 中的调试器图标。如果你设置了调试断点，测试将在断点处停止，你可以选择继续或结束测试。\n\n在 IDE\
+  \ 中，它将如图 10-2 所示。\n\n![](img/525090_1_En_10_Fig2_HTML.jpg)\n\n上图展示了 API 测试调试时的命令提示符，显示与目标\
+  \ VM 的连接和断开，地址为`localhost:5005`，传输方式为`socket`。顶部有“控制台”和“调试器”选项卡，当前选中了“控制台”选项卡。\n\
+  \n**图 10-2** Intellij IDE 控制台\n\n## 总结\n\n在本章中，你学习了如何扩展测试框架并添加了一个`BaseTest`类，该类负责测试脚本所需的基础工作。你还添加了\
+  \ TestNG XML 来创建测试套件。你学习了如何运行单个测试以及测试套件，还了解了如何查看执行报告。你现在知道了 RestAssured 的`log().all()`和`response.time()`方法，以及如何调试测试执行。\n\
+  \n本章正式结束了 API 测试的学习。在下一章中，你将学习如何查看和使用 API 文档进行 API 测试。\n\n脚注 1\n\n\n\n"
+- "# 11. API 文档\n\n从第 2 章到第 10 章，你学习了关于 Web 应用程序、其架构、认证、请求、响应、实践、标准以及有效测试自动化的指南。你探索了诸如\
+  \ `cURL`、`Postman` 和 `RestAssured` 等不同工具。现在你了解了 API 测试范式（内部/外部 API、消费者驱动契约测试等）。借此，你学会了如何执行\
+  \ API 测试。然而，你尚未涉及测试人员如何获知 API 中需要测试的内容。如果端点、负载或模型发生变更，测试人员如何得知这些新变化？在本章中，你将探索 API\
+  \ 文档，这些文档将使用 Swagger UI^(⁴²) 开发，并学习如何阅读文档，这在编写测试脚本时将非常有用。\n\n学完本章后，你将深入理解如何使用 Swagger（软件行业中最流行的\
+  \ API 文档工具之一）阅读 API 文档。\n\n任何 API 开发团队为端点构建文档都是一种标准实践。当 API 端点对外部世界开放时，这一点尤其有用。\n\
+  \nAPI 文档应是编写 API 测试的强制性要求之一。在接下来的章节中，你将探讨 API 文档的必要性，以及如何阅读 Swagger API 文档以更好地理解和进行测试。\n\
+  \n## 必要性\n\n在敏捷方法中，我们将需求定义为用户故事。例如，假设亚马逊移动应用的用户想要将商品添加到愿望清单。这个简单的单行故事能帮助开发团队在提供可工作代码之前理解需求。\n\
+  \n一旦故事开发开始，就会产生大量开发工件，它们会被编译成描述 API 的文档。该文档会在其他团队之间共享和使用。如果某个人自行开发了这样的文档，他们很可能会根据自己的有限理解来编写，然后将其传递给使用\
+  \ API 端点的团队。在最坏的情况下，文档的清晰度问题会导致大量反复沟通。此外，如果任何定义发生变更，但开发人员忘记在文档中更新此更改，这将对使用该文档的团队构成噩梦。而这还只是关于试图访问\
+  \ API 的开发人员。当文档到达测试人员手中时，如果定义再次发生更改（在敏捷开发中，变更不可避免），将会影响产品发布并增加测试成本。\n\n另一个重要点是，每个团队可能采用不同的文档风格。因此，如何有效沟通是另一个需要关注的方面。\n\
+  \n你需要一种标准化的 API 文档方法。API 文档的标准不仅有助于使用 API 的开发团队，还能帮助其他利益相关者正确理解 API 的行为。\n\n在下一节中，你将探索\
+  \ Swagger UI，它不仅为开发团队提供了出色的功能，而且具有高度的可配置性。\n\n## Swagger\n\nSwagger 的最大优势在于它提供了一种自描述端点结构的方法。\n\
+  \n请参考附录 B 启动联系人管理应用 Swagger。它将如图 11-1 所示。\n\n![](img/525090_1_En_11_Fig1_HTML.png)\n\
+  \nSwagger 网站上用户界面图像的标题为“联系人管理应用程序”。与联系人管理相关的操作被标记为 `GET`、`POST`、`GET`、`PUT` 和 `DELETE`，其右侧带有锁定图标。它们的路径为\
+  \ `/app/api/v1/contacts`。\n\n图 11-1\n\nSwagger 用户界面\n\n在图 11-1 中，API 文档显示了五个端点。它还以可视化且色彩丰富的方式展示了\
+  \ API 端点。图中包含 HTTP 方法、端点 URI 以及关于 API 端点作用的简短描述。\n\nSwagger 中的联系人管理端点是安全的，它需要持有者令牌进行授权。只有有效的\
+  \ JWT 才能访问安全的 API，你可以通过 `cURL` 命令获取 JWT。\n\n在终端窗口中输入以下命令：\n\n```\n$ curl -d '{\"\
+  userName\": \"admin\", \"password\": \"test123\"}' -H 'Content-Type: application/json'\
+  \ http://localhost:8080/app/auth/authenticate -v\n```\n\n复制 JWT，然后点击 Swagger UI\
+  \ 中的“授权”按钮。这将打开一个对话框，如图 11-2 所示。\n\n![](img/525090_1_En_11_Fig2_HTML.jpg)\n\nSwagger\
+  \ 网站上授权部分的图像。在授权分配栏中输入了一串数字和字母。底部有“授权”和“关闭”按钮。\n\n图 11-2\n\nSwagger 授权\n\n在对话框中输入带有前缀\
+  \ `Bearer` 的 JWT，点击“授权”，然后点击“关闭”按钮。现在你可以检查 API 端点的详细信息了。在 Swagger 中拥有授权使得端点 `cURL`\
+  \ 命令更加完整。你可以直接使用 Swagger UI 页面上提供的这些 `cURL` 命令进行测试。\n\n除了端点表示之外，它还显示了应用中使用的实体或模型。页面底部显示了一个联系人模型。参见图\
+  \ 11-3。它包含用于请求和响应的联系人模型。展开模型可以查看相应的请求和响应负载。\n\n![](img/525090_1_En_11_Fig3_HTML.jpg)\n\
+  \nSwagger 网站上模型的图像，分别为 `ContactReq` 和 `ContactRes`。\n\n图 11-3\n\nSwagger 模型\n\n\
+  Swagger UI 是可配置的，如果你不想与其他团队共享某些细节，可以隐藏它们。隐藏那些测试不需要或不曾被其他团队请求的信息。否则，这些信息会引发大量问题，并且测试额外项目将耗费大量时间。\n\
+  \n现在我们来详细了解第一个端点，它用于获取所有联系人的列表。该端点是 `GET /api/v1/contacts`。点击该端点。\n\n端点的详细信息如图 11-4\
+  \ 所示。你可以看到响应代码及其对应的有效模型描述。测试人员需要在这里记下每个响应代码与响应的含义。测试人员必须推导出代表这些响应的场景。\n\n![](img/525090_1_En_11_Fig4_HTML.png)\n\
+  \nSwagger 网站上联系人 `GET` 操作的图像。地址为 `/app/api/v1/contacts`。响应内容类型选择为 `application/json`。在响应下方，展示了包含电子邮件地址、名字、姓氏和\
+  \ ID 等信息的代码行。\n\n图 11-4\n\n`GET` 请求\n\n\n\nSwagger 还为您提供了试用 API 的选项。点击 **“Try it\
+  \ out”**（试用）按钮，它将为您提供执行 API 的选项。这是一个非常酷的功能，可以毫不费力地检查 API 实现的结果。简而言之，它让您能够了解 API\
+  \ 在给定输入下的行为方式。\n\n点击 **Execute**（执行）按钮，您将看到如图 11-5 所示的界面。\n\n![](img/525090_1_En_11_Fig5_HTML.png)\n\
+  \nSwagger 网站上示例响应的图片。响应内容类型选择为 `application/json`。界面展示了请求 URL、服务器响应、响应体和响应头，以及电子邮件地址、名、姓和\
+  \ ID 等个人信息。\n\n**图 11-5**  \nSwagger 响应\n\n图 11-5 展示了一个完整的 `cURL` 命令，包括 bearer token。您可以直接使用此命令，无需任何更改，它将按预期工作。\n\
+  \n检查响应。它包含请求 URL、服务器响应头和响应体。您可以下载响应体，并在测试脚本断言中将其用作预期的 JSON。\n\n查看图 11-6 中的模型。它展示了联系请求模型和响应模型。\n\
+  \n![](img/525090_1_En_11_Fig6_HTML.png)\n\n在 Swagger 网站的“Models”（模型）部分下，使用必要信息创建联系人时\
+  \ `ContactReq` 和 `ContactRes` 的图片。字符串输入用于电子邮件、名、姓，整数用于 ID。\n\n**图 11-6**  \nSwagger\
+  \ 请求和响应模型\n\n创建联系人时，一个自动生成的 `id` 由后端代码分配，这就是为什么它在 Swagger UI 中不是必填项且未显示的原因。\n\n\
+  联系人响应模型有一个 `id`，当您执行 HTTP `GET` 请求列出所有联系人时会检索到它。\n\n该模型还包含必填字段的信息，您可以使用这些信息来编写必填字段的测试计划。您还可以检查模型中参数的数据类型。这些信息可用于编写有关数据类型的测试。\n\
+  \n查看图 11-7 中用于更新联系人的 HTTP `PUT` 请求。它需要在 URL 中提供一个由用户提供的参数。\n\n![](img/525090_1_En_11_Fig7_HTML.png)\n\
+  \nSwagger 网站上用于更新联系人信息的 PUT 操作的图片。地址是 `/app/api/v1/contacts/{ID}`。“Parameters”（参数）下的\
+  \ ID 字段和“Responses”（响应）下的代码提示显示为空。顶部有一个“Try it out”按钮。\n\n**图 11-7**  \nSwagger\
+  \ PUT 请求\n\nSwagger 提供了 `id` 字段。您可以传入 `id` 并尝试 API，它将流畅运行。您可以直接复制 `cURL` 命令，无需任何更改，并在终端窗口中执行。\n\
+  \n让我们尝试查找联系人；见图 11-8。您需要提供联系人 `id`，Swagger UI 将显示通过 API 检索到的联系人。检查图 11-8 中显示的响应体。\n\
+  \n![](img/525090_1_En_11_Fig8_HTML.png)\n\nSwagger 网站上用于查找联系人信息的 GET 操作的图片。“Parameters”（参数）下的\
+  \ ID 字段已准备好执行，输入为 1000。“Response”（响应）下的 `Curl` 和 `Request URL` 字段，以及“Code”（代码）下的响应体和响应头，都包含了运行该操作所需的数据和代码。\n\
+  \n**图 11-8**  \nSwagger 查找联系人的 GET 请求\n\n至此，您已经完成了 Swagger 的概述。您学到的是，API 文档为测试计划提供了种子，测试人员可以利用它来编写\
+  \ API 测试计划。API 文档让测试人员的工作变得轻松得多。他们无需猜测响应，现在可以尝试并理解 API 行为，从而执行有效的测试自动化。\n\n## 总结\n\
+  \n在本章中，您了解了 API 文档的必要性。您探索了用于 API 文档的 Swagger UI。您现在明白，团队拥有 API 文档对于更好地理解 API 端点的行为至关重要，并且它确实有助于实现良好的测试覆盖率。如果端点对外部世界公开，那么\
+  \ API 文档对于组织的成功来说是必不可少的。在下一章中，您将学习一个购物车应用程序的案例研究。\n\n脚注 1\n\n"
+- "# 12. 案例研究：购物车 API\n\n您在前几章中已经涵盖了 API 测试。在本章中，您将在一个购物车项目中应用您的新知识。您将学习软件行业如何实际进行\
+  \ API 测试。\n\n在本章结束时，您应该能够将这些知识应用于您当前负责的项目。\n\n附录 C 详细介绍了您将在案例研究中使用的购物车应用程序的部署方法。\n\
+  \nOne Klick Shop Inc.^(⁴³) 是在线销售数字商品的先驱。他们有一个大团队，全年无休，每天 24 小时工作。\n\nOne Klick Shop\
+  \ Inc. 经过一段时间的发展，已从单体架构转变为 RESTful 架构。它还采用了基于 JWT token 的身份验证方案，用于在其网站上验证每个用户的身份。\n\
+  \n在在线购物行业，使用新技术是一个艰难的决定。时机至关重要，因为新功能发布延迟几天就可能导致竞争对手获得明显的竞争优势。即使是一个小错误，其成本也可能远超项目的整体预算。\n\
+  \n让我们在以下部分中了解开发团队是如何完成新 API 测试的。\n\nJay^(⁴⁴）最近作为测试开发工程师加入了开发团队，并被分配了测试新端点的工作。\n\n\
+  新团队名为 NeuKode^(⁴⁵），并决定采用三周的冲刺周期。CI/CD 将在开发和测试环境中设置，代码将在每次提交时部署。计划是在冲刺结束时检查，当 CI/CD\
+  \ 一切正常时，代码将被部署到预发布环境。在预发布环境测试一周后，代码将被发布到生产环境。最小可行产品（MVP）预计在 12 周内上市，计划是每个月将代码库发布到生产环境。\n\
+  \n## 功能列表\n\n以下是 MVP 的功能列表：\n\n1.  新的认证方案（基于 JWT token 的身份验证）\n2.  用户管理 CRUD 操作\n\
+  3.  身份验证和授权（用户角色和权限）\n4.  地址管理（账单/送货）\n5.  支付详情\n6.  产品目录\n7.  购物车\n8.  订单管理\n\n\
+  \n\n## QA 职责矩阵\n\n让我们设想一个场景来说明这在现实中如何运作。Jay 是一位资深团队成员。他需要两名精通 Java 的团队成员，要求具备一到三年的软件测试经验，或具备良好的软件测试理论知识。\n\
+  \nJay 告诉他的团队，他在编写测试框架方面经验丰富。他是 Java 及相关技术的专家，并且将成为测试框架代码的主要负责人。他的职责之一是为测试工程师提供支持，确保团队中的每个人都能快速高效地编写测试脚本。\n\
+  \n他向管理层传达了表 12-1 所示的职责矩阵。\n\n**表 12-1** 职责矩阵\n\n| 经验级别 | 职责 |\n| --- | --- |\n|\
+  \ 0 到 1 年 | • 编写测试脚本 • 监控测试执行 |\n| 1 到 5 年 | • 包含上述职责 • 修复测试脚本故障 • 报告缺陷 • 验证缺陷 •\
+  \ 记录故障 |\n| 6 到 10 年 | • 包含上述职责 • 向框架添加代码 • 记录用法 • 制定测试计划 • 管理测试环境 • 调试生产问题 |\n\
+  | 10 年及以上 | • 包含上述职责 • 框架设计 • 代码审查 • 参与产品路线图制定 • 参与产品架构讨论 • 审查设计 • 概念验证 • 与客户讨论\
+  \ |\n\n现在，让我们来看看冲刺周期。\n\n## 冲刺 #\n\n团队就冲刺周期及相关活动达成一致，详见 12-2 表。\n\n**表 12-2** 冲刺计划\n\
+  \n| 冲刺 | 周数 | 开发/测试/DevOps | 生产发布 |\n| --- | --- | --- | --- |\n| 第一次 | 3 | • 基础设施搭建\
+  \ • 待办事项梳理、故事点评估和冲刺规划 • 故事细化、开发和测试 • 冲刺演示 • 待办事项梳理、故事点评估和冲刺规划 • 部署到预发布/用户验收测试环境\
+  \ | |\n| 第二次 | 3 | • 产品管理反馈，在预发布环境测试 • 故事细化、开发和测试 • 冲刺演示 • 待办事项梳理、故事点评估和冲刺规划 • 部署到预发布/用户验收测试环境\
+  \ | **生产部署 - 发布 I** |\n| 第三次 | 3 | • 产品管理反馈，在预发布环境测试 • 故事细化、开发和测试 • 冲刺演示 • 待办事项梳理、故事点评估和冲刺规划\
+  \ • 部署到预发布/用户验收测试环境 | **生产部署 - 发布 II** |\n| 加固冲刺 | 3 | • 产品管理反馈，在预发布环境测试 • 故事细化、开发和测试\
+  \ • 冲刺演示 • 待办事项梳理、故事点评估和冲刺规划 • 部署到预发布/用户验收测试环境 • 缺陷修复、回归测试，并在预发布/用户验收测试环境签署确认 |\
+  \ **生产部署 - GA 发布** |\n\n基于此矩阵，生产部署在每个冲刺周期进行。\n\n现在，我们来探讨目标设定在此过程中如何发挥关键作用。\n\n###\
+  \ 目标设定\n\nJay 还为自己设定了目标，例如哪些活动和方面需要委托给其他工程团队。除了项目目标之外，这些是额外的目标。他与经理讨论了这些目标并达成了共识。\n\
+  \n1.  在每个冲刺周期，他向性能测试团队索取应用性能报告。\n2.  在每个冲刺周期开始时，他与用户体验团队联系，从客户的角度更好地理解功能特性。\n3.\
+  \  他改进测试框架基础代码，使其具备可扩展性以适应新项目。\n4.  他与产品管理团队/测试版客户讨论当前进展。\n\n除此之外，他还为自己设定了自我提升的目标。\n\
+  \n1.  通过在团队内外部分享和学习测试流程及活动，改进整体测试方法。\n2.  每月根据自己正在做的事情撰写一篇博客。\n\n## 冲刺一\n\n作为冲刺的前奏，团队进行了快速站会，并提出了以下将在所有冲刺中使用的项目。\n\
+  \n### 冲刺指南\n\n团队就以下项目达成一致。\n\n#### 完成定义\n\n开发团队最终确定了“完成”的定义，以便每个可交付成果在上线前都被计数并最终确定。\n\
+  \nJay 记下这些笔记并钉在办公桌上，以便在结束给定冲刺的故事/功能测试时记住该定义。\n\n#### 故事点评估\n\n开发团队还最终确定了他们将用于对故事进行\
+  \ T 恤尺码法（估算）评估的故事点评估方法。\n\n#### 待办事项梳理\n\nScrum 主管 Niel Knight⁴⁶ 也协助安排了待办事项梳理会议的日程。会议决定，在每个冲刺结束时，团队将聚集讨论下一个冲刺的待办事项。产品经理\
+  \ Keith Strong⁴⁷ 将主持该会议，根据他与测试版客户的讨论以及市场调研，讨论并确定故事的优先级。\n\nScrum 主管 Neil Knight\
+  \ 还分享了一个仪表盘，其中包含各种进度图表（例如冲刺速度）。Jay 将显示当前缺陷状态的图表添加为书签。他随时了解在任何时间点处于打开/关闭状态的缺陷数量，以及是否有任何可以帮助关闭缺陷的事情。\n\
+  \n#### 故事细化\n\nKeith Strong 安排了关于将在冲刺中处理的故事的会议。\n\nJay 仔细阅读这些故事并做笔记。这有助于他在会议期间澄清疑问，并有助于进行有效的测试。\n\
+  \n### QA 任务\n\nJay 在冲刺 #1 开始时启动了一些事项。这些是后续冲刺中将会需要的内容。\n\n#### 文档\n\n他做的第一件事就是在 Confluence⁴⁸\
+  \ 上创建一个名为“OneKlickShop 测试”的文档，确保任何加入团队的人都能随手获得所有资料。同时，团队成员在产品开发期间或之后，可以随时参考此文档。\n\
+  \n他在主页面下创建了几个子页面。\n\n以下是带有简短描述的子页面列表：\n\n1.  **测试环境设置** - *IP/URL/SSH/代理详细信息*\n\
+  2.  **应用设置** - *所需软件安装及必要配置设置*\n3.  **测试目标** - *测试结果应达到的目标*\n4.  **CI/CD** - *Jenkins\
+  \ URL 和作业详情，以及测试执行周期和测试结果信息*\n5.  **代码质量** - *这将有助于发现测试源代码中的问题。*\n6.  **完成定义** -\
+  \ *这些是基于团队会议就故事关闭达成一致的点。*\n7.  **测试框架指南** - *本文档描述如何编写有效的测试脚本。*\n8.  **编码指南** -\
+  \ *本文档描述如何编写更好的测试代码。*\n9.  **代码审查指南** - *无需投入大量精力，这些标准点有助于快速进行测试代码审查。*\n10. **功能测试**\
+  \ - *需要执行的功能测试*\n11. **非功能测试** - *非功能测试，如安全测试和性能测试*\n12. **测试数据** - *如何获取测试数据以及为测试开发测试数据的过程*\n\
+  13. **API 测试指南** - *这些指南有助于在不过度深入故事/功能细节的情况下进行有效测试*\n14. **UI 测试指南** - *这些指南有助于在不过度深入故事/功能细节的情况下进行有效测试*\n\
+  15. **性能测试指南** - *需与产品管理部门讨论*\n16. **安全测试指南** - *需与产品管理部门讨论*\n17. **测试计划** - *所有测试计划的集中存放位置*\n\
+  18. **功能交付时间表** - *包含每个版本对应的 JIRA 故事*\n\n他给自己记了一笔：文档需要随时更新。\n\n\n\n#### 测试环境\n\n\
+  Jay 开始着手搭建测试基础设施。他提交了一个 IT 工单，申请一台用于所有测试需求的测试虚拟机。他还将一个 Confluence 页面上列出了搭建该应用所需的全部软件开发工具。\n\
+  \nJay 获得测试虚拟机后，便开始搭建测试环境。\n\n#### 搭建应用程序\n\n开发团队并行工作，并提供了构建应用的初始代码提交。他按照命令操作，开始在测试环境中搭建应用程序。\n\
+  \n#### 质量保证工具\n\nJay 使用以下工具进行测试自动化、测试用例管理并提升测试人员效率。\n\n- **Jenkins**：`www.jenkins.io/download/`\
+  \ 用于执行测试自动化以及发现应用中的回归缺陷。\n- **Testlink**：`https://hub.docker.com/r/bitnami/testlink`\
+  \ 用于测试用例管理。Testlink 相比其他测试管理工具有诸多优势，例如，你可以从测试套件中选择测试来创建测试计划，可以将任务分配给质量保证人员，并且有多种便捷的报表可用。此外，测试用例还可以导出到工作文档。\n\
+  \n测试执行支持手动/自动化选项，这有助于轻松了解自动化覆盖率。\n\n为了追踪用户故事与测试用例之间的关联，Jay 在 JIRA 中使用了一个名为`test_script`的标签，并计划在故事测试完成后更新\
+  \ JIRA。同时，测试用例会通过 JIRA 前缀在 Testlink 中创建，这有助于轻松找到相关的测试。\n\n可以在 Testlink 中创建需求，这也实现了可追溯性。它还能说明哪些测试是在哪个构建版本上执行的。该工具提供了相当丰富的信息。\n\
+  \nJay 知道，如果配置了 SonarQube，就能很容易地发现代码问题（如果存在的话）。SonarQube 从编码规范和 Java 概念的角度检查源代码质量。\n\
+  \n- **SonarQube**：`www.sonarqube.org/downloads/` 用于检查测试代码质量。\n\nJay 配置了一个代码质量检查工具。他搭建了一个\
+  \ SonarQube Docker 容器，并在测试框架的`pom.xml`中添加了必要的配置。\n\n```\norg.sonarsource.scanner.maven\n\
+  sonar-maven-plugin\n${sonar.version}\n```\n\n按照 SonarQube 网站上的文档完成安装后，他通过使用以下命令扫描项目来测试配置是否成功：\n\
+  \n```\nmvn sonar:sonar \\\n-Dsonar.projectKey=eshop \\\n-Dsonar.host.url=http://0.0.0.0:9000\
+  \ \\\n-Dsonar.login=\n```\n\n#### 持续集成/持续部署\n\nCI/CD 解决了基础设施问题，无需手动集成和部署应用源代码。如今，它已成为每个软件开发团队不可或缺的一部分。\n\
+  \n开发团队并行工作，着手配置相关事宜以便开始处理源代码。他们创建了一个用于应用开发的 GitHub 项目。\n\nJay 也在 GitHub 上创建了一个测试仓库，添加了一个项目，并将\
+  \ Jenkins 与 GitHub 仓库进行配置。他还添加了一项配置，使得每次在 GitHub 仓库中提交代码时都能执行测试。他毫不拖延地测试了 Jenkins\
+  \ 的配置，以确保下一个冲刺阶段不会出现意外。\n\n项目经理要求 Jay 将测试项目推送到开发仓库中，并在测试项目中使用相同的依赖项。Jay 澄清说，测试代码不是可交付的产品。测试人员不应该花时间解决依赖关系。例如，如果开发团队使用的是某个旧版本的\
+  \ Spring，但测试框架需要新版本，那么让测试框架代码向后兼容将是在浪费时间。\n\n#### 目标特性\n\n根据特性列表和产品待办事项列表，决定在第一个冲刺阶段开发以下特性：\n\
+  \n- 新的认证方案（基于 JWT 令牌的认证）\n- 用户管理 CRUD 操作\n- 认证与授权（用户角色和权限）\n\n#### API 端点\n\n开发团队提供了端点\
+  \ Swagger 文档的草稿版本。相应地，Jay 开始着手制定测试计划和参考需求文档。\n\n#### 单元测试\n\nJay 了解测试金字塔。他向开发团队索要单元测试报告，以便了解测试覆盖率。然后，他可以着手进行功能测试的覆盖工作。\n\
+  \nJay 搭建了测试环境，并将测试框架的初始代码提交到了测试仓库。这是开始编写测试脚本所必需的。\n\n#### 测试计划制定\n\n基于与产品经理的故事讨论以及故事梳理会议，Jay\
+  \ 开始制定测试计划。他创建了一份测试文档，并与团队共享。这样做的目的是为了尽早获得反馈（如果有的话）。\n\nJay 就测试期望和范围召开了一个简短会议，以确保他不会浪费时间测试当前项目阶段不需要的内容，例如与有效载荷中是否存在冗余字段相关的风险。\n\
+  \n策略是首先完成快乐路径，如果冲刺阶段时间允许，再进行详尽的测试。\n\n讨论还指出，需求到测试用例的可追溯性并不能保证没有遗漏测试。它只是一个报告，用于检查某个特性是否被测试人员完全遗漏，或者其他情况。\n\
+  \n基于各种讨论，Jay 制定了以下内容的计划：\n\n1.  故事\n2.  测试摘要\n3.  前置条件\n4.  输入值\n5.  测试执行步骤\n6.\
+  \  预期结果\n7.  实际结果\n\n测试计划位于 `https://github.com/Apress/Learn-API-Testing`。\n\n测试需要数据。Jay\
+  \ 在制定测试计划的同时，也开始准备测试数据。\n\n#### 测试数据准备\n\n在这个冲刺阶段，开发团队的目标是完成用户管理的 CRUD API 端点，并实现认证和授权。\n\
+  \nJay 使用 `www.mockaroo.com` 提供的测试数据生成工具创建测试数据。这是生成 API 测试数据的最佳工具之一。免费版本已经足够好用，但付费版本也不贵。\n\
+  \n根据测试计划，他创建了几个用于测试端点的有效载荷。\n\n#### 手动测试脚本\n\nJay 在冲刺阶段零就设置了 `www.testlink.org`\
+  \ 用于测试用例管理。他已经创建了项目，现在正将电子表格中的测试用例添加到 Testlink 项目中（在根据 Testlink 要求更新电子表格格式之后）。\n\
+  \n测试用例有一个“是否自动化”字段，他暂时保持未选中状态，因为他还需要处理测试自动化脚本。\n\n#### Postman\n\n开发团队提供了可运行的 API\
+  \ 端点。Jay 迅速在 Postman 中设置了所有场景。这有助于他在开发人员遗漏某些场景时快速提供反馈。\n\n他为高级用例开发了 Postman 集合，并将其推送到仓库，这样开发人员就可以拉取这些集合并在本地环境中运行测试。\n\
+  \n他还与团队分享了 GitHub 地址：`https://github.com/Apress/Learn-API-Testing`。\n\n\n\n####\
+  \ 测试自动化\n\nJay 使用 Postman 脚本完成了第一轮测试，随后开始编写测试自动化脚本。他邀请了其他测试工程师协助为给定的 API 端点编写测试脚本。\n\
+  \nJay 根据表 12-3 中列出的类别制定了测试自动化脚本指南。他向团队强调，需要基于这些类别来开发测试用例。\n\n**表 12-3** 测试类别\n\n\
+  | JWT 载荷 | 用户载荷, 管理员载荷 |\n| --- | --- |\n| 管理员 | 对用户进行增删改查 |\n| 认证与授权 | 管理员, 用户\
+  \ |\n| 用户 | 添加、更新、查找账单详情；添加、更新、查找配送详情；添加、更新、查找支付详情 |\n| 响应体 | 实际数据与预期数据对比；页码, 每页数量\
+  \ |\n| Schema 校验 | 用户 Schema |\n| 错误消息 | 用户增删改查 |\n| 请求头 | 支持的格式；响应状态码 |\n| 响应体\
+  \ | 不支持的格式；特殊字符；过长字符串；无效方法；无效值；错误数据类型；空数据/载荷；必填字段；空值；多余字段；删除已删除实体；重复性检查；限制/大小/分页/排序\
+  \ |\n\n对于 JSON Schema 校验，Jay 在 `UserSchemaTest` 类中引入了 hamcrest assert 库。\n\n```java\n\
+  import static org.hamcrest.MatcherAssert.assertThat;\n```\n\n以下是代码片段：\n\n```java\n\
+  @Test(description = \"verify user schema\", priority = 1)\npublic void testUserSchema()\
+  \ {\n    File file = new File(USER);\n    request().get(OneKlickShop.FIND_USER.url(),\
+  \ query);\n    assertThat(response().getResponse().getBody().asString(), matchesJsonSchema(file));\n\
+  }\n```\n\n经过代码评审会议后，Jay 和他的团队将代码合并到主分支。同时，Jay 还根据测试脚本的开发进度，在电子表格和 Testlink 这两处位置，将测试计划列中的状态更新为\"\
+  已自动化\"。\n\n代码位于 [`https://github.com/Apress/Learn-API-Testing`](https://github.com/Apress/Learn-API-Testing)。\n\
+  \n#### 测试套件\n\nJay 创建了一个名为 `build-acceptance` 的测试套件，并将所需的 TestNG XML 文件添加到测试仓库中。该测试套件包含与当前\
+  \ Sprint 功能相关的测试。\n\n#### 并行测试执行\n\n为了加快测试周期，Jay 在 TestNG XML 测试套件文件中配置了并行测试执行。他还通过\
+  \ `jvisualvm`（一种基于 Java 应用的性能监控工具）验证了线程数量，如图 12-1 所示。\n\n![](img/525090_1_En_12_Fig1_HTML.png)\n\
+  \n一张通过适用于 macOS 的 Java VisualVM 工具验证并行测试执行的图片。观察到 21 个活跃线程的状态。其中 11 个线程正在运行，6 个处于\
+  \ Park 状态，3 个处于 Wait 状态。最后一个线程没有显示状态。另外两个未显示的状态是 Sleeping 和 Monitor。\n\n**图 12-1**\
+  \ 并行测试\n\n#### 测试执行\n\nJenkins 已在测试代码的 GitHub 仓库上配置完成。Jay 将其设置为每天午夜在最新的开发分支上运行，以发现可能存在的回归问题。\n\
+  \nAlap（团队中的另一位 QA）在 Sprint 即将结束前检查了 Jenkins 上自动化测试的运行失败情况。他发现有几个与响应体测试类别相关的测试失败了。他立即通知了相关的开发人员，他们确认了该缺陷。\n\
+  \nJay 和团队还发现，更新用户操作仅对 `firstname` 和 `username` 字段生效，其余字段未更新，但激活/停用用户的测试是通过的。\n\n\
+  ```java\n@Test(description = \"verify response of PUT /api/v1/users/{id}\", priority\
+  \ = 4)\npublic void testActivateUser() {\n    query.put(\"id\", USER_ID);\n    String\
+  \ USER_UPDATE = \"src/test/resources/payload/user/activateUser.json\";\n    request().put(OneKlickShop.UPDATE_USER.url(),\
+  \ new File(USER_UPDATE), query);\n    assertThat(response().getResponse().getStatusCode()).isEqualTo(200);\n\
+  \    assertThat(response().getResponse().getStatusLine()).isEqualTo(\"HTTP\" + \"\
+  /1\" + \".1 200 \");\n}\n```\n\n他审查了测试用例，发现唯一的断言是检查响应状态码。他创建了一个任务，计划在下一个 Sprint\
+  \ 中更新该测试脚本。\n\n随后，Alap 将这些缺陷报告到缺陷跟踪系统中以待分类，因为这些缺陷并非阻塞性问题；它们将被添加到待办事项列表中以供进一步确定优先级。\n\
+  \n团队中的每个人都监控着 Jenkins 的自动化测试任务。Jay 现在配置了 Jenkins，以便在测试失败时发送邮件通知。\n\n#### 前端团队\n\n\
+  由于认证与授权以及用户管理的 API 已完全测试通过，Jay 联系了前端团队，以确保在消费 JWT 令牌以及他们用于 UI 开发的 API 时没有问题。他与 Sam（前端团队的\
+  \ QA）讨论了 API 的使用情况及可能存在的问题。Sam 表示 API 没有问题，但同时指出 UI 也会在客户端添加错误检查，这样只有当请求有效时才会发送到服务器。Jay\
+  \ 做了记录，并告知他的团队，错误处理将在客户端进行，由 UI 开发团队负责。\n\n## 第 Nth 个 Sprint\n\n在后续的 Sprint 中，Jay\
+  \ 遵循相同的流程：准备测试计划、让团队评审、将测试用例添加到 Testlink、开发 Postman 测试，以及根据他在第一个 Sprint 中定义的类别，使用\
+  \ RestAssured 开发自动化测试脚本。他还修复了上一个 Sprint 中的测试脚本，并承担了阶段测试和发布测试的工作。\n\n### Sprint 演示反馈测试\n\
+  \n在每个 Sprint 结束时，Scrum Master 会组织 Sprint 演示会议，产品管理部门会向开发团队提供反馈。产品经理使用与生产环境高度相似的预发布环境进行测试。Jay\
+  \ 在 JIRA 中报告问题并添加到产品待办事项列表中。\n\nJay 将反馈意见整合到测试计划中，以便进行进一步的功能测试。\n\n## 加固 Sprint\n\
+  \n在加固 Sprint 中，Jay 完成了日常工作。同时，他审查了缺陷待办事项列表。他安排了缺陷分类会议，并最终确定了缺陷列表。这些缺陷需要在生产环境发布前修复。\n\
+  \n开发团队修复了所有缺陷，并在开发环境和测试环境测试通过后，将代码部署到预发布环境。\n\n来自 UI 团队的 QA Sam 也告知，UI 开发已完成并部署到预发布环境。\n\
+  \nJay 和 Sam 的下一步任务是进行发布测试，以确保产品上线时不存在 P0/P1 级别的缺陷。\n\n\n\n### 发布测试\n\n开发与测试环境已配置好\
+  \ CI/CD，并且每次提交都会执行测试。现在，由于所有功能都已开发完成，所需缺陷也已修复，Jay、Sam 以及 QA 团队完成了测试脚本的开发。所有测试都已传递到开发环境和测试环境中。代码被部署到预发布环境。Jay\
+  \ 和 Sam 在预发布环境上运行了自动化测试。他们还手动执行了临时冒烟测试，并确认代码可以迁移到生产环境。\n\nJay 和 Sam 对生产版本发布表示认可，随后\
+  \ DevOps 将代码部署到生产环境。此后，Jay 和 Sam 在生产环境中执行了最后一轮冒烟测试。他们创建了一个测试用户和一个虚拟订单。**生产部署 - GA\
+  \ 发布** 已完成，产品经理向所有利益相关者和 Beta 客户发送了发布邮件。\n\n生产部署完成后，团队中的每个人都很高兴地看到，通过在开发周期早期发现回归问题，自动化测试节省了大量测试时间。\n\
+  \nJay 通知外部团队，测试代码位于 GitHub 仓库的 `https://github.com/Apress/Learn-API-Testing`，欢迎对测试框架和源代码提出任何意见，以便在下一个项目中进行改进。\n\
+  \n## 总结\n\n在本章中，你学习了如何借助购物车 API 在软件开发项目中进行 API 测试。你了解了 QA 责任矩阵、目标设定、Sprint 指南、涉及文档的\
+  \ QA 任务、测试环境、CI/CD 搭建、测试计划制定、测试数据准备、手动测试脚本、Postman 在功能测试中的重要性、测试自动化以及并行测试套件执行。你还学习了如何在\
+  \ Sprint 结束时进行发布测试。本章至此结束了对软件行业中 API 测试的讲解。\n\n\n\n脚注 1 2 3 4 5 6 7 8 9 10 11 12\
+  \ 13 索引\n\nA\n- 敏捷开发\n- 亚马逊移动应用\n- 基于 API 的软件应用程序\n- API 开发\n- 使用 Swagger 的 API\
+  \ 文档开发工件标准\n- 参见 Swagger\n- API 端点\n- API 测试覆盖率\n- API 测试优势\n- API 测试范式\n- 认证\n\
+  - 后端/中间层业务工作流\n- CDCT\n- GUI *对比* API 测试开发\n- 标头测试\n- 参见 标头测试\n- HTTP(S)\n- 内部 *对比*\
+  \ 外部 API\n- Klick Shop 公司\n- 负面测试\n- 请求体\n- 参见 请求体\n- 请求方法\n- 响应体\n- ROI\n- 模式验证\n\
+  - 测试覆盖率\n- 测试框架\n- 参见 测试框架，API 测试\n- 测试计划\n- 测试脚本\n- 工具\n- 类型\n- 用例\n- 工作流\n- API\
+  \ 测试范式\n- 应用程序编程接口 (API)\n    - 在中间层基于服务的模型中\n    - 测试\n    - 参见 API 测试\n    - 典型的基于服务的软件应用架构\n\
+  \    - 典型的 Web 应用\n- Assertj\n- Assertj 3.9.1\n- 认证端点\n- 认证\n- API 测试应用\n    - 与授权\n\
+  \    - 与授权服务\n    - 基本认证\n    - HTTP 认证\n    - OAuth 2.0\n    - 基于 OAuth2 的认证\n\
+  \    - Postman\n    - 基于会话的认证\n    - 测试脚本中的标准认证机制\n    - 基于令牌/JWT 的认证\n- 授权\n  \
+  \  - ABAC\n    - RBAC\n\nB\n- 待办事项清单梳理\n- `BaseTest` 类\n    - 认证\n    - 创建联系人测试用例\n\
+  \    - 请求处理器\n    - 响应处理器\n- 基本认证\n- 黑盒测试\n\nC\n- 缓存\n- 客户端-服务器架构\n- 客户端 URL (cURL)\n\
+  \    - 认证\n    - `DELETE` 方法\n    - `GET` 方法\n    - Linux 工具\n    - `POST` 方法\n\
+  \    - `PUT` 方法\n- 编码最佳实践与指南\n    - 类命名约定\n    - 常量命名约定\n    - 自定义框架文档\n    - 缩进\n\
+  \    - 方法命名约定\n    - 为操作提供实际方法\n    - 简洁性\n    - 测试断言\n    - 测试类命名约定\n    - 测试方法命名约定\n\
+  \    - 测试包命名约定\n    - 变量命名约定\n- 编码指南\n- 合规性测试\n- 优秀测试脚本的组成部分\n    - 设置步骤\n    -\
+  \ 拆卸步骤\n    - 测试步骤\n- 配置类\n    - 应用配置\n    - 测试脚本的完整 URL\n    - Java Spring 配置\n\
+  \    - 属性文件\n    - Spring 应用上下文\n    - 测试数据\n- 消费者驱动的契约测试 (CDCT)\n- 持续集成/持续部署 (CI/CD)\n\
+  - Curl\n\nD\n- 调试配置\n- `DELETE` 方法\n- 文档\n- 文档工具\n\nE\n- 错误码\n- 外部 API\n\nF\n- 第一个测试脚本\n\
+  \    - 基础测试\n    - `BaseTest.java` 类\n    - 调试配置\n    - 执行测试\n    - 执行结果\n    -\
+  \ Java Spring 配置\n    - 日志记录\n    - 响应时间\n    - 测试端点的步骤\n    - 测试套件\n- 框架/库\n  \
+  \  - Assertj\n    - HashMap\n    - Jackson-Databind\n    - Java Spring\n    - Log4j\n\
+  \    - TestNG\n- 前端团队\n- 功能测试\n\nG\n- 通用标头\n- `GET` 方法\n- `GET` 请求\n- GitHub\n-\
+  \ 优秀测试脚本的组成部分\n- 参见 优秀测试脚本的组成部分\n- 指南\n- 参见 优秀测试脚本指南\n    - 面向软件开发人员\n    - 面向软件测试人员\n\
+  - 灰盒测试\n- GUI 自动化测试\n- 优秀测试脚本指南\n    - 始终使用断言\n    - API 测试覆盖率\n    - 避免硬等待\n  \
+  \  - 记录测试目标\n    - 不要将一个测试导入另一个测试\n    - 不要过度测试\n    - log4j\n    - 测试步骤之间无干预\n\
+  \    - 测试顺序\n    - 为团队成员提供简短命令\n    - 单一断言\n    - 单次尝试测试\n    - 测试边界\n- GUI 测试\n\
+  \nH\n- 强化冲刺\n- HashMap\n- 标头\n- 标头测试\n    - 请求标头\n    - 参见 请求标头\n    - 响应标头\n- Hibernate\n\
+  - HTTP 认证\n- HTTP `DELETE` 请求\n- HTTP `GET` 请求\n- HTTP 标头，在 Google Chrome 网络标签页中\n\
+  - HTTP `POST` 请求\n- HTTP 协议\n- HTTP `PUT` 请求\n- HTTP 请求\n    - 请求体\n    - 请求标头\n\
+  \    - 请求方法\n    - 资源地址\n- 超文本传输协议 (HTTP)\n    - 应用层协议\n    - 客户端\n    - 客户端-服务器通信\n\
+  \    - 获取标头\n    - HTTP 0.9\n    - HTTP 1.1 版本\n    - HTTP 2.0 协议\n    - 请求\n  \
+  \  - 参见 HTTP 请求\n    - 响应\n    - 参见 响应，HTTP\n    - 服务器确认\n    - 步骤，TTP 连接\n\nI\n\
+  - 缩进\n- Intellij IDE 控制台\n- 内部 API\n- `isDeleted` 标记\n\nJ, K\n- Jackson-Databind\n\
+  - 基于 Java 的应用\n- Java 代码格式化插件\n- Java Spring\n- Java Spring 配置\n- Jenkins\n- JSON\
+  \ 文件\n- JSON 响应\n- JSON Web 令牌\n- JUnit\n- 基于 JWT 令牌的认证方案\n\nL\n- Log4j\n\nM\n-\
+  \ Maven 编译器插件\n- Maven Surefire 插件\n- 消息测试\n- 微服务架构\n- 微服务，*对比* 单体式架构\n- 最小可行产品\
+  \ (MVP)\n- 单体式，*对比* 基于微服务的架构\n- 单体式应用\n\nN\n- 负面测试\n- NeuKode\n- 非功能测试\n- 非强制性需求\n\
+  \nO\n- OAuth 1.0\n- OAuth 2.0\n- 对象关系映射 (ORM)\n- OneKlickShop 测试\n\nP\n- 并行测试执行\n\
+  - 传递错误标头\n- 性能测试\n- `POST` 方法\n- `POST` 请求\n- Postman\n    - 优势\n    - 断言\n    -\
+  \ 认证\n    - 基于浏览器/桌面的软件应用\n    - 集合\n    - 全局变量/环境变量\n    - 请求\n    - 参见 请求，Postman\n\
+  \    - 脚本\n    - 测试参数\n    - 工作空间\n- `POST` 请求\n- `PUT` 方法\n- `PUT` 请求\n\nQ\n- QA\
+  \ 工具\n\nR\n- 发布测试\n- 表述性状态转移 (REST)\n- 请求体\n    - `DELETE` 方法\n    - 重复检查\n    -\
+  \ 空数据/对象格式\n    - 不支持的错误数据类型\n    - 无效方法\n    - 无效值\n    - null\n    - 冗余字段\n  \
+  \  - 必填字段\n    - 特殊字符\n    - 非常长的字符串\n- 请求标头\n    - 正确标头\n    - 功能测试\n    - 错误标头\n\
+  \    - 缺少标头\n    - 不支持的媒体类型\n- `RequestProcessor` 类\n- 请求，Postman\n    - 认证\n  \
+  \  - 控制台\n    - 删除请求\n    - `GET` 请求\n    - HTTP 方法\n    - `PUT` 请求\n    - 请求变量\n\
+  - 资源地址\n- 响应体\n    - 实际 *对比* 预期数据\n    - API 版本测试\n    - 限制/大小/分页/排序\n- 响应码\n- 响应标头\n\
+  \    - 响应码\n    - 支持的媒体类型\n- 响应对象\n- 响应，HTTP\n    - HTTP `GET` 响应\n    - 响应体\n \
+  \   - 响应码\n    - 响应标头\n    - 状态行\n- 责任矩阵\n- REST 应用架构\n- `RestAssured`\n    - 使用\
+  \ cURL 和 Postman 的 API 测试\n    - 特性\n    - Maven 项目\n    - 开源 REST API 测试框架\n  \
+  \  - 响应对象\n- RestAssured 项目\n- `RestAssured` 测试脚本\n- `REST-endpoints.properties`\n\
+  - RESTful 架构\n- RESTful 服务\n- 基于角色的访问控制 (RBAC)\n- 角色，基于 OAuth2 的认证\n\nS\n- 规模测试\n\
+  - 模式验证\n- 安全测试\n- 基于会话的认证\n- 购物车应用\n    - MVP 的功能\n    - Klick Shop 公司\n    - 责任矩阵\n\
+  \    - 冲刺周期及相关活动\n- 软件应用\n- 软件开发\n- 软件开发测试工程师 (SDET)\n- 软件 Web 应用\n- 参见 Web 应用\n\
+  - Sonar\n- SonarQube\n- `SpringBeanConfiguration`\n- 冲刺演示反馈测试\n- 无状态性\n- 状态码\n-\
+  \ 用户故事梳理\n- 用户故事点数方法\n- Surefire 插件\n- Swagger\n    - 优势\n    - API 文档\n    - 授权\n\
+  \    - 联系人管理应用\n    - 联系人管理端点\n    - 联系人模型端点\n    - HTTP `PUT` 请求\n    - `PUT` 请求\n\
+  \    - 请求和响应模型\n    - 响应 UI\n\nT\n- 目标特性\n- 测试自动化\n- 测试用例管理\n- 测试覆盖率\n- 测试环境\n-\
+  \ 测试执行\n- 测试框架，API 测试\n    - `build-acceptance-tests.xml`\n    - 配置类\n    - 参见 配置类\n\
+  \    - 调试配置\n    - 异常\n    - 框架需求\n    - 参见 测试框架需求，API 测试\n    - 日志器\n    - 模型类\n\
+  \    - 处理器\n    - 请求响应\n    - 测试驱动\n    - 测试执行\n    - TestNG\n    - 用户认证\n    -\
+  \ 工具包\n- 测试框架需求，API 测试\n    - 组件\n    - 调试配置\n    - 依赖项和插件\n    - 异常日志器支持\n    -\
+  \ Maven 项目\n    - 模型类\n    - 处理器\n    - 请求响应\n    - 测试断言\n    - 测试配置\n    - 测试驱动\n\
+  \    - 测试执行\n    - 测试框架\n    - 用户认证\n    - 工具\n- Testlink\n- TestNG\n- TestNG XML\
+  \ 文件\n- 测试计划开发\n- 测试金字塔\n- 测试脚本\n- 测试套件\n- 基于令牌的认证\n\nU, V\n- 统一接口\n- 单元测试\n- 不支持的媒体类型\n\
+  - URL 重写\n- 用户认证\n\nW\n- Web 应用\n    - 认证\n    - 参见 认证\n    - 定义\n    - 演进\n   \
+  \ - HTTP\n    - 参见 超文本传输协议 (HTTP)\n    - 单体式与微服务架构\n    - 类型\n    - RESTful 架构\n\
+  \    - 参见 RESTful 架构\n    - Web 1.0\n    - Web 2.0\n    - Web 3.0\n    - Web 4.0\n\
+  - 白盒测试\n- 工作空间\n- 万维网\n\nX, Y, Z\n- XUnit 测试框架\n\n脚注 1 2\n"
