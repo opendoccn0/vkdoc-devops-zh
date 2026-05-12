@@ -1,0 +1,2410 @@
+- '
+
+  '
+- "# ISBN 978-1-4842-3935-3  \ne-ISBN 978-1-4842-3936-0  \n\n<https://doi.org/10.1007/978-1-4842-3936-0>\
+  \  \n\n国会图书馆控制编号：2018962734  \n© Kinnary Jangla 2018  \n\n本作品受版权保护。出版商保留所有权利，无论涉及材料整体或部分，特别是翻译、重印、插图复用、朗诵、广播、缩微复制或以任何其他物理方式复制，以及通过电子改编、计算机软件或目前已知或以后开发的类似或不同方法进行传输、信息存储与检索的权利。\
+  \  \n\n本书中可能出现的商标名称、标识和图片。为避免在每个商标名称、标识或图片出现时均使用商标符号，我们仅在编辑意义上并以维护商标所有者利益的方式使用这些名称、标识和图片，并无意侵犯商标权。本出版物中对商品名称、商标、服务标记及类似术语的使用，即使未明确标识，也不应被视为对其是否受专有权利保护的意见表达。\
+  \  \n\n尽管本书中的建议和信息在出版时被认为是真实准确的，但作者、编辑及出版商均不对可能存在的任何错误或遗漏承担法律责任。出版商对本书所含材料不作任何明示或暗示的担保。\
+  \  \n\n本书通过 Springer Science+Business Media New York 向全球图书贸易发行，地址：233 Spring Street,\
+  \ 6th Floor, New York, NY 10013。电话：1-800-SPRINGER，传真：(201) 348-4505，电子邮箱：`orders-ny@springer-sbm.com`，或访问\
+  \ `www.springeronline.com`。Apress Media, LLC 是一家加利福尼亚州有限责任公司，其唯一成员（所有者）为 Springer\
+  \ Science+Business Media Finance Inc (SSBM Finance Inc)。SSBM Finance Inc 是一家特拉华州公司。\
+  \  \n\n*献给所有在为掌握新软件工具而努力奋斗的工程师们！*\n\n"
+- "# 引言\n\n我萌生撰写本书的想法，源于我在 Pinterest 工作的第一年学习 Docker 的经历。互联网上虽然有大量相关内容，但往往结构松散，有时甚至存在错误和不准确之处。本书将帮助你理解\
+  \ Docker 的基础知识。要深入理解任何事物，最好从基本概念入手。过去几年间，科技公司的需求发生了显著变化。本书将帮助你理解软件行业对 Docker 的需求，以及\
+  \ Docker 如何缓解该行业的成长阵痛。  \n\n我试图通过先解释基本原理，再深入 Docker 具体内容的方式来构建本书。希望这能帮助你理解 Docker\
+  \ 的基础知识。  \n\n同时，我也希望本书对希望快速掌握 Docker 的学生和工程师都能有所裨益。  \n\n以下章节提供了本书的概览。\n\n"
+- '# 第 1 章：容器
+
+
+  本章聚焦于 Docker 的核心——容器。但什么是容器？它们与虚拟机有何不同？Docker 为何采用容器技术，其优势是什么？容器化的优点与挑战有哪些？在本章结尾，你将了解到
+  Docker 的底层技术。
+
+
+  '
+- '# 第 2 章：Docker
+
+
+  本章重点阐述软件行业如何演变，以及是什么催生了对容器（进而对 Docker）的需求。在本章中，你将了解 Docker 的历史及其现今的一些基本用例。
+
+
+  ## 第 3 章：单体架构 vs. 微服务
+
+
+  由于本书侧重于使用 Docker 调试微服务，本章将讨论微服务的演进、单体架构与微服务之间的差异，以及两者的优点与挑战。它将帮助你理解，当你处理多个需要相互通信的服务时，调试为何会变得异常困难。
+
+
+  '
+- '# 第 4 章：Docker 基础
+
+
+  本章将带你迈出开始使用 Docker 的第一步。本节讨论 Docker 领域的术语、Docker 的底层架构、如何安装 Docker 以及一些基本的 Docker
+  命令。本章是你踏入 Docker 领域的首选指南。
+
+
+  '
+- '# 第 5 章：Docker 镜像
+
+
+  本章深入探讨 Docker 镜像是什么以及它们是如何创建的。它检查了 Dockerfile——其中包含了构建 Docker 镜像的所有指令。然后，深入讲解如何构建
+  Docker 镜像，最后深入探讨 Docker 容器。我鼓励你花些额外时间来理解 Dockerfile、Docker 镜像和 Docker 容器的作用。我还建议你透彻掌握本章内容。
+
+
+  '
+- '# 第 6 章：Docker Compose
+
+
+  本章专门介绍 Docker Compose 工具。它连接所有服务，并帮助端到端地运行应用程序。在此，你将学到 Docker Compose 的方方面面：如何安装、如何使用，以及后台发生的情况。
+
+
+  '
+- '# 第 7 章：使用 Docker 调试微服务
+
+
+  这正是本书的最终目标。本章是本书的核心，也是篇幅最长的一章。它解释了什么是分布式环境及其挑战。随后，通过解释不同的相关调试技术，深入讲解如何调试一个端到端的真实用例。
+
+
+  '
+- "# 第 8 章：Docker 高级用例\n\n在探讨了如何调试基于微服务架构的应用程序之后，本章讨论 Docker 的一些高级用例。它介绍了 Docker 在生产环境中的使用、使用\
+  \ Docker 进行编排，并提供了一些有助于你掌握该软件的技巧与窍门。\n\n## 致谢\n\n写书需要团队合作。我很幸运能找到一个由 Michael Erwin\
+  \ 和 James Markham 等严谨技术审校者组成的团队，他们彻底修改了我的内容，确保本书内容完全最新。感谢 Apress 给予的机会，以及 Nancy\
+  \ Chen 为协调工作和督促我按时完成所付出的辛勤努力。  \n\n本书耗时甚久才完成。在过去几个月中，我曾多次想要放弃。是我丈夫 Abhinav Vora\
+  \ 的推动和支持最终让我冲过终点线。我对你感激不尽，Abhinav Vora。  \n\n感谢我所有的家人和朋友，感谢你们对我过去几个月无法投入足够时间和精力陪伴你们的耐心与理解。你们的支持与激励是我前进的动力。\n\
+  \n### 关于作者和关于技术审校者\n\n### 关于作者\n\n### 关于技术审校者\n\n"
+- "# 1. 容器\n\n> *容器是用于储存、包装和运输产品的任何容器或外壳。*  \n>  \n> 维基百科，“容器”，<https://en.wikipedia.org/wiki/Container>，2018\
+  \ 年。\n\n在本章中，你将学习容器的基础知识以及它们在软件行业中的应用。你还将了解容器与虚拟机的区别，并发现使用容器的一些优缺点。本章将为你深入学习 Docker\
+  \ 铺平道路。\n\n\n\n"
+- '# 是什么和为什么？
+
+
+  如今在软件公司工作，你不可能没听说过软件容器：Docker、Kubernetes、Mesos 以及许多其他相关技术。但在深入探讨这些之前，我们先来看看世界中究竟是什么变化导致了容器的需求。
+
+
+  当你在特定环境下运行某个程序，而生产环境中支持该程序的环境却与之不同时，问题就出现了。你使用某个特定版本的编程语言进行测试，但生产环境中运行的是不同版本，由于缺乏向前或向后的兼容性，就会发生一些奇怪的事情。或者，你依赖某个特定版本的
+  SSL 库，而生产环境安装的却是另一个版本。网络拓扑或安全策略也可能不同。这些不一致性会引发各种问题。我们先退一步思考。容器这个词的传统含义是什么？容器又如何解决这个问题？
+
+
+  “容器是指用于存储、包装和运输产品的任何容器或围护结构”，对吧？现在让我们把这个概念应用到软件上。
+
+
+  容器技术的概念正是利用了运输中集装箱的相同范式。其理念是，在集装箱发明之前，制造商必须准备好以多种运输方式——轮船、火车或卡车——运送货物，并使用不同尺寸的容器和包装。通过标准化集装箱，货物可以在不同运输方式之间无缝转移，无需任何额外准备。在这种标准出现之前，大量运输任何货物都是一个复杂而费力的过程。
+
+
+  软件容器的承诺本质上是一样的。你不再需要打包完整的操作系统 (OS) 和你的软件（以及你的软件所依赖的软件），而是简单地将你的代码及其依赖项打包成一个镜像，该镜像可以随处运行。而且由于这些镜像通常非常小，你可以在单台计算机上打包大量容器。
+
+
+  简单来说，一个容器包含一整套运行时环境：一个应用程序，以及运行它所需的所有依赖项、库、其他二进制文件和配置文件，全部捆绑在一个包中。通过容器化应用程序平台及其依赖项，操作系统发行版和底层基础设施的差异就被抽象掉了。
+
+
+  通过允许将软件代码准备好放入现成的软件容器中，代码可以快速迁移，在运行 Linux 操作系统的服务器上运行，或连接起来在云端运行分布式应用程序。这种方法还有一个好处，即加速测试过程，并构建大型、可扩展的云应用程序。虽然这种方法在软件开发领域已经存在多年，但近年来随着
+  Linux 和云计算的发展，它变得更加流行。早期采用容器方法的项目包括 *BSD Jails*、*Solaris Zones* 和 *Unix V7*。
+
+
+  ## 容器 vs. 虚拟机
+
+
+  听说过 *虚拟化* 或 *虚拟机* 这些术语吗？首先，什么是虚拟机 (VM)？在当今这个协作和远程工作已司空见惯的时代，虚拟化是关键。从历史上看，随着服务器处理能力和容量的增长，裸机应用程序无法利用这些新丰富的资源。于是，虚拟机应运而生，其设计思路是在物理服务器之上运行软件，以模拟特定的硬件系统。
+
+
+  从根本上说，虚拟机就是一个应用程序！通常称为 `hypervisor`（虚拟机监视器），它模拟一个操作系统。`虚拟机监视器` 是一个程序，它使你能够在单个硬件上托管多个不同的虚拟机。虚拟机中的一切都是自包含的，并且通常拥有它所模拟的操作系统的所有能力。
+
+
+  听起来像一台假计算机，不是吗？然而，有一些重要的区别。虚拟机确实是完全虚拟的，因为它除了提供它的存储驱动器外，没有自己的任何硬件。更现代、更复杂的虚拟机由服务器设置支持。
+
+
+  虚拟化服务通常由特定公司提供，例如 VMware。
+
+
+  然而，容器与虚拟机相比又如何呢？它们是同一回事吗？何时使用哪种技术？真正的关键区别是什么？
+
+
+  虚拟机占用大量系统资源。每个虚拟机不仅运行一个完整的操作系统副本，还运行该操作系统所需的所有硬件的虚拟副本。这很快会累积成大量的 RAM 和 CPU 周期。相比之下，容器所需的只是一个操作系统、支持程序和库以及运行特定程序所需的系统资源的足够部分。
+
+
+  这在实践中意味着，使用容器，你在单台服务器上可以部署的应用程序数量远多于使用虚拟机。
+
+
+  操作系统虚拟化在过去十年中越来越受欢迎，它使得软件在从一个服务器环境迁移到另一个环境时能够可预测且良好地运行。但容器提供了一种在单台服务器或主机操作系统上运行这些隔离系统的方法。
+
+
+  容器位于物理服务器及其主机操作系统之上，例如 Linux 或 Windows。每个容器共享主机操作系统内核。只有二进制文件和库是从头开始创建的。因此，容器异常“轻量”——它们的大小只有兆字节，启动只需几秒钟，而虚拟机则需千兆字节和几分钟。
+
+
+  容器还减少了管理开销。由于它们共享一个公共操作系统，因此只需维护和关注一个操作系统的错误修复、补丁等。这个概念类似于我们在虚拟机监视器主机上的体验：管理点更少，但故障域略高。简而言之，容器比虚拟机更轻量，也更具可移植性。
+
+
+  虚拟机和容器在几个方面有所不同，但主要区别在于，容器是在操作系统上运行的隔离进程，通过命名空间实现。而使用虚拟机，硬件被虚拟化以运行多个操作系统实例。容器的速度、敏捷性和可移植性使其成为又一个有助于简化软件开发的工具。
+
+
+  图 1-1 提供了容器和虚拟机的比较。
+
+
+  ![../images/465114_1_En_1_Chapter/465114_1_En_1_Fig1_HTML.jpg](img/465114_1_En_1_Fig1_HTML.jpg)
+
+
+  图 1-1
+
+  容器 vs. 虚拟机
+
+
+  ## 容器化应用程序的优缺点
+
+
+  让我们从理解传统上应用程序是如何运行开始。这将帮助我们理解什么不是容器化。
+
+
+  ### 在主机上运行应用程序
+
+
+  传统上，你会将应用程序安装到主机上，并直接从主机的文件系统运行它。该应用程序运行的环境将包括主机的文件系统、网络接口、端口、设备等。要让应用程序工作，你还需要应用程序所依赖的其他软件包。你可能还希望系统上运行同一软件包的不同版本。
+
+
+  除此之外，在主机上运行服务的多个实例可能会变得棘手，因为应用程序默认可能绑定到特定的网络端口；其他服务可能绑定到同一网络端口；服务可能必须在启动时读取配置文件；等等。
+
+
+
+
+  ### 在虚拟机上运行应用
+
+
+  在虚拟机上运行应用可以克服某些直接在主机操作系统上运行应用的弊端。虚拟机同样运行在宿主机上，但它拥有自己的内核、文件系统、网络接口等。这使得将操作系统内的几乎所有内容与宿主机分离开来变得容易。
+
+
+  由于虚拟机是一个独立的实体，你不会遇到在硬件上直接运行应用时出现的那些不灵活的问题。你可以通过启动十个不同的虚拟机，在宿主机上运行一个应用十次。每个虚拟机上的服务可以监听同一个端口号而不会造成冲突，因为每个虚拟机都可以拥有不同的
+  IP 地址，就像是一台完全不同的计算机，只不过它并非实物。
+
+
+  同样地，如果你需要关闭一台宿主机，你可以将虚拟机迁移到另一台宿主机上（前提是你的虚拟化环境支持该功能），或者直接关闭它，然后在新宿主机上重新启动。
+
+
+  在虚拟机中运行应用的每个实例，其缺点是资源消耗大。你的应用可能只需要几兆字节的磁盘空间即可运行，但整个虚拟机可能会占用数千兆字节的空间。此外，虚拟机的启动时间和
+  CPU 消耗几乎肯定高于应用本身所需的消耗。
+
+
+  容器提供了一种替代方案，让你无需直接在宿主机或虚拟机中运行应用，从而使应用更快速、更便携、更具可扩展性。
+
+
+  ### 使用容器的优势
+
+
+  容器兼具资源效率和使用的灵活性。虽然虚拟机占用数千兆字节的空间，但容器的大小在几十到几百兆字节的范围内。由于无需运行多个操作系统副本，一台服务器可以承载的容器数量远多于虚拟机数量。灵活性则源于容器能够携带其所需的所有文件。与在虚拟机中运行的应用一样，它可以拥有自己的配置文件和依赖库，以及独立于宿主机配置的网络接口。因此，与直接安装的应用相比，容器化应用更容易迁移，并且无需争用端口号等资源，因为它们各自运行在拥有独立网络接口的容器中。
+
+
+  由于容器能够容纳应用及其运行所需的依赖项，其启动时间、磁盘空间消耗和处理能力远低于虚拟机。容器也像虚拟机那样拥有独立的内核。使用容器可以减少开发、测试和部署应用及服务所需的时间。测试和缺陷跟踪也变得更简单，因为在测试服务器上运行应用与在生产环境中运行无异。
+
+
+  容器是一种非常经济高效的解决方案，并可能帮助你降低运营和开发成本。基于容器的虚拟化对于微服务、开发运维和持续部署来说是一个绝佳的选择。
+
+
+  ### 使用容器的挑战
+
+
+  与传统虚拟机相比，基于容器的虚拟化的主要缺点之一是安全性。容器共享宿主操作系统的内核和其他组件。这意味着容器之间的隔离性不如拥有各自操作系统的虚拟机。如果内核存在漏洞，可能会危及所有容器的安全。虚拟机只共享虚拟机监控程序，这使得它们比共享内核的容器更不容易受到攻击。
+
+
+  虽然多种操作系统类型的虚拟机可以共存于同一台服务器上，但你必须启动一台新服务器，才能运行不同操作系统的容器。对于复杂的企业级应用来说，这可能是一个严重的限制。
+
+
+  除此之外，在维持足够网络连接的同时，以充分隔离的方式部署容器也可能很棘手。另外，根据设计，容器默认无法看到其他容器。那么，当你希望你的容器与另一个容器紧密协作时会发生什么？例如，如果你的服务需要访问数据库服务器怎么办？
+
+
+  这些问题中的一部分由 Docker 解决，你将在下一章中了解相关内容。
+
+
+  ## 总结
+
+
+  本章介绍了容器的基础知识、它们在软件行业中的用途，以及它们与虚拟机的区别。还描述了在宿主机、虚拟机和容器上运行应用之间的差异。讨论了使用容器的优势和挑战。
+
+
+  本章为你铺平了道路，如果你对虚拟化世界不熟悉，你可以从零开始，通过比较当今所有可用选项之间的差异，以及软件行业为何倾向于容器化而非其他可用选项的原因，来学习。
+
+
+  '
+- '# 2. Docker
+
+
+  > *Docker 是“码头装卸工”的另一个说法。码头装卸工：指受雇于港口，负责装卸船只的人员。*
+
+  >
+
+  > [`https://www.collinsdictionary.com/us/dictionary/english/docker`](https://www.collinsdictionary.com/us/dictionary/english/docker)
+
+
+  在上一章中，你了解了什么是容器，以及它们与虚拟机之间的区别。你还了解了容器的一些优势以及使用它们所面临的挑战。
+
+
+  Docker 为容器带来的一些问题提供了解决方案。但为什么 Docker 直到最近几年才如此成功？我们对此稍作探究。
+
+
+  在本章中，你将了解 Docker 的演变过程以及软件行业广泛采用它的原因。你将学习 Docker 的一些基础知识、一些基本用例以及它的一些主要组件。我们将在未来的章节中对此进行更深入的探讨。
+
+
+
+
+  '
+- '# 历史
+
+
+  尽管容器化和 Docker 对你来说可能听起来很新颖，但有趣的是，它们实际上并不新鲜。容器的概念可以追溯到 Unix 早期，当时就有了 `chroot` 命令。听起来耳熟吗？Docker
+  软件最初是基于 2008 年推出的 Linux 容器构建的。
+
+
+  正如你从阅读第 1 章所知，容器化应用共享一个通用的操作系统（OS）内核，无需每个实例都运行自己独立的系统。一个应用可以在几秒钟内部署，并且比基于虚拟机监控程序的虚拟化使用更少的资源。然而，由于应用严重依赖一个通用的操作系统内核，这种方法仅适用于共享完全相同操作系统版本的应用。Docker
+  找到了一种解决此限制的方法。
+
+
+  Docker 于 2013 年由 dotCloud 公司作为开源项目发布。dotCloud 是一家总部位于旧金山的技术初创公司，由法裔美国开发者兼企业家**所罗门·海克斯**创立。它严重依赖命名空间和控制组来确保资源隔离，并打包一个应用及其依赖项，这些功能大多是
+  Linux 内核的特性。正是这种将依赖项打包成集群的方式，使得应用能够在不同平台上运行并保持一定的可移植性。这也允许开发者在他们选择的平台上，使用他们选择的语言进行开发。这种灵活性正是近年来吸引大量关注的原因。
+
+
+  Docker 在许多试图为开发者构建测试和开发环境（这些环境能够在多个方面复制生产系统）的快速成长公司中变得极其著名。如今，Docker 已被一些知名公司使用，包括
+  PayPal、Spotify、Yelp 和 Pinterest，这些公司都发现该软件的价值。
+
+
+  让我们根据《容器杂志》来看一下 Docker 里程碑的时间线。Docker 源码于 2013 年 3 月作为开源软件发布。不用说，此后所有人都可以访问它。大约一年后，Docker
+  构建了 `libcontainer` 框架，并切换到了该框架。大约在同一时间，随着 Docker 持续流行，对编排工具的需求增加了。为了使 Docker 容器能够扩展，编排框架是关键。2014
+  年 6 月，谷歌推出了 Kubernetes，这帮助了 Docker 的扩展。同年晚些时候，亚马逊推出了 EC2 容器服务，这是一种基于云的容器即服务。2015
+  年 6 月，旨在推广容器相关开放标准的开放容器倡议启动。一年后，Docker 收购了一家研究 unikernel 技术的小型公司 Unikernels。到 2016
+  年 6 月，Docker 在容器生态系统中已经非常流行。它在其平台中包含了 Swarm 编排器，尽管它是可替换的。同年晚些时候，Docker 开始支持所有版本的
+  Microsoft Windows。到 2016 年，Docker 取得了极大的成功，主要公司开始将其广泛用于最重要的用例。
+
+
+  现在我们已经回顾了 Docker 如何在业界取得成功，让我们更深入地探讨 Docker 是什么以及它解决了哪些用例。
+
+
+  ## 什么是 Docker？
+
+
+  Docker 既是生产名为 Docker 软件的公司名称，也是现在被称为 Moby 的开源项目。当有人提到 *Docker* 时，他或她可能指的是这三者中的任何一个。让我们试着了解每一个。
+
+
+  Docker 是一种在 Linux 和 Windows 上运行的软件。它是一种旨在通过使用容器来更轻松地创建、部署和运行应用的工具。该软件是作为 GitHub
+  上 Moby 开源项目的一部分进行开放开发的。
+
+
+  Docker 是一种主要面向开发者设计的工具，以便他们可以专注于在自己选择的平台上进行开发，而不必担心应用程序最终将在哪个操作系统上运行。它允许他们运行端到端的工作流程，而无需涉足他们不了解的服务。换句话说，它帮助他们相当容易地获得整个堆栈的更清晰视图。此外，运行
+  Docker 容器没有额外的内存开销，因此运行多个服务的多个 Docker 容器会产生非常低的开销。
+
+
+  理解 Docker 的不同组成部分将有助于我们全面了解 Docker 的构成，然后再深入探讨其中任何一个部分。Docker 架构将在第 4 章中详细解释。
+
+
+  ### Docker 运行时和编排引擎
+
+
+  Docker 引擎是运行和编排容器的基础设施管道软件。这意味着所有 Docker 公司和第三方产品都插入到 Docker 引擎中并围绕它构建。它结合了用于构建和管理应用堆栈的工作流程。正是这种底层的客户端-服务器技术使用
+  Docker 的组件和服务来构建和运行容器。它由 Docker 守护进程（一种长期运行的程序服务器）、一个 REST API（指定程序可以用来与守护进程通信并告诉它做什么的接口）以及
+  CLI（通过 API 与 Docker 守护进程通信的命令行界面）组成。许多 Docker 应用都使用底层的 API 和 CLI。
+
+
+  换句话说，Docker 引擎是一个程序，它根据 Docker 镜像文件创建并运行 Docker 容器。那么，接下来让我们快速了解一下什么是 Docker 镜像文件。
+
+
+  ## Docker 镜像
+
+
+  Docker 镜像不仅仅是一个文件；它更像是一个文件系统。这个文件系统由多个层组成，每个层包含该层内容的文件，这些文件是不可更改的。换句话说，它是 *不可变的*。它本质上是
+  Docker 容器的一个快照。
+
+
+  Docker 镜像是使用 `build` 命令创建的。它们生成一个容器并存储在 Docker 注册表中。镜像可能会变得相当大。因此，它们被设计为由其他镜像的层组成，从而在通过网络传输镜像时可以发送最少数量的数据。
+
+
+  为了用编程隐喻更清楚地解释这一点，如果镜像是一个类，那么容器就是一个类的实例——一个运行时对象。容器是环境的轻量级和可移植封装，你可以在其中运行应用程序。
+
+
+  镜像是使用 Dockerfile 创建的。让我们看看 Dockerfile 是什么。稍后，我们将在第 5 章中详细学习如何从 Dockerfile 构建 Docker
+  镜像。现在，让我们快速了解一下 Dockerfile 是什么。
+
+
+  ## Dockerfile
+
+
+  一切从 Dockerfile 开始。它是一个文本文档，包含一组构建引擎可以理解的用于组装镜像的指令或命令。
+
+
+  Dockerfile 定义了容器内环境中包含的内容。对资源的访问、映射卷、传递参数、复制必须位于容器内的文件等，都放在这个文件中。创建 Dockerfile 后，您必须构建它以创建容器的镜像。镜像只是
+  Dockerfile 中所有已执行指令的快照。一旦构建了此应用程序镜像，您就可以预期它在使用相同内核的任何机器上运行。
+
+
+
+
+  ## 为何应使用 Docker？
+
+
+  Docker 能以极小的开销实现应用隔离。凭借低内存占用节省空间，它具备一些强大的优势。
+
+
+  首先，你可以受益于 Docker 提供的额外抽象层（其中代码及其依赖项被打包在一起）。另一个显著优势是，得益于 Docker 的轻量级特性，单台机器上运行的容器数量远超仅靠虚拟化技术所能达到的规模。
+
+
+  另一个重要优势在于，容器可以在数秒内启动和关闭。Docker 官方 FAQ 对 Docker 为传统容器增添了哪些功能进行了很好的概述。
+
+
+  让我们来看看一些关键用途。
+
+
+  ### Docker 的关键用例
+
+
+  以下是 Docker 支持的一些关键用例，这些用例有助于提升环境的一致性。
+
+
+  #### 配置管理
+
+
+  简化配置是 Docker 的主要用例之一。它提供的功能之一是能够在任何操作系统或其他基础设施上，使用其自身的配置运行任何应用或平台。Docker 能够将你的环境与配置一起编码、打包并部署。
+
+
+  #### 代码管道管理
+
+
+  当你的应用配置得到简化后，代码管理也会变得更加简单。代码在最终交付前会经历多个不同的环境。它首先存在于开发者机器上进行测试，然后进入测试环境，可能部署在测试机器上。只有在此之后，它才会到达生产服务器。
+
+
+  所有这些环境在基础设施、设置、配置等方面各不相同。借助 Docker，可以在这些不同阶段提供一致的环境，从而简化开发和部署流程。Docker 镜像易于启动的特性有助于你在运行时环境中保持一致性。
+
+
+  #### 开发者生产力
+
+
+  如前所述，应用交付的生命周期会经历多个阶段，从开发者机器一直延伸到生产服务器。在各个阶段，我们主要致力于确保测试环境与生产环境之间的一致性。
+
+
+  为此，每项服务都必须反映它在生产环境中的运行方式。要实现这一点，测试环境需要所有依赖服务，而这些服务最终会占用大量空间。
+
+
+  Docker 在此处派上用场，它通过不增加内存占用来允许更多的服务同时运行。Docker 的共享代码卷使其可供容器的主机操作系统使用，这有助于支持低内存使用。
+
+
+  这对开发者来说效果极佳，因为他们可以在自己选择的平台上使用自己偏好的代码编辑器来开发应用，而无需担心该应用在生产环境中运行的操作系统。这也帮助开发者避免陷入他们并不真正理解的服务的细枝末节，同时仍然能够测试端到端场景，这潜移默化地帮助他们更好地理解整个技术栈。
+
+
+  #### 更快部署
+
+
+  在虚拟机出现之前，启动新硬件是一个非常繁琐且耗时的过程。有了虚拟机，这个过程变得稍微容易一些，而有了 Docker，这个过程则变得异常简单。
+
+
+  创建和销毁 Docker 容器、启动新容器等操作，在 Docker 下变得极其简单，更不用说成本更低，这反过来又实现了更好的资源分配。
+
+
+  #### 应用隔离
+
+
+  当多个微服务驱动一个应用时，这些服务很可能会依赖共同的库和包，但可能是不同的版本。如果你要在单台机器上启动一个应用，要让所有这些服务都启动并运行以启动应用，几乎是不可能的，因为各种依赖项之间存在版本冲突。
+
+
+  因此，将这些微服务隔离在各自的环境中，只包含它们自身不与其他服务冲突的依赖项和配置，就能让该服务独立运行。将所有这些微服务设置到它们独立的 Docker 容器中，并让这些容器相互通信，似乎是让应用无缝启动和运行的理想解决方案。
+
+
+  #### 持续集成与持续部署
+
+
+  Docker 具备镜像版本管理的能力。这意味着你可以设置你的 Docker 容器，使其从代码仓库拉取新代码，进行构建，打包成 Docker 镜像，并将这个新镜像推送到你的镜像仓库。然后，你的部署工具可以从镜像仓库拉取最新的镜像，部署到测试环境，最终推广到生产环境。你可以每次仓库中有新代码时执行此操作，也可以根据部署代码的频率要求，按特定频率执行。
+
+
+  #### 跨机器的一致环境
+
+
+  你多久会遇到一次某些东西在你同事的机器上能运行，但在你机器上却不行的情况？Docker 通过在镜像文件中设置一致的环境变量和配置设置，帮助你完全避免这种情况，从而使你和同事的机器看起来相同，没有任何其他可能影响应用或服务运行的变量。
+
+
+  ## 总结
+
+
+  在本章中，你了解了 Docker 是如何发展的，它如何从 2013 年的一个开源项目，发展到收购 unikernels，再到原生运行于 Windows。你了解了软件行业的哪些需求导致了
+  Docker 的广泛采用。你还学习了一些 Docker 基础知识及其组件。我们将在后续章节中深入探讨。
+
+
+  最后，你了解了 Docker 的一些关键用例，从代码管道管理到更快的部署，再到提高开发者生产力。这些只是 Docker 在软件行业中广泛应用的其中一部分用例。
+
+
+  在下一章中，你将了解单体架构与微服务之间的区别，以及何时以及为何要使用其中一种。你还将看到如何将 Docker 与微服务结合使用。
+
+
+
+
+  '
+- "# 3. 单体架构 vs. 微服务架构\n\n> *单体（Monolith）是“一块巨大而直立的单块石头，尤指被雕琢成或用作柱子或纪念碑的石头。”*\n> \n\
+  > 牛津在线词典，词条“monolith”，`https://en.oxforddictionaries.com/definition/monolith`，访问日期：2018\
+  \ 年 10 月 1 日。\n\n`Docker` 为容器带来的一些问题提供了解决方案。但为何直到近几年 `Docker` 才变得如此成功？让我们对此稍作深入探讨。\n\
+  \n在上一章中，你了解了 `Docker` 的演进历程以及它被软件行业广泛采用的原因。你还学习了 `Docker` 的一些基本用例及其组件。\n\n在本章中，我将探讨微服务架构的演进。你将看到单体系统带来的挑战，例如持续部署、测试、扩展等方面的困难，是如何通过采用微服务架构来克服的。你还将了解微服务架构面临的挑战，以及\
+  \ `Docker` 所实现的应用程序隔离是如何提供帮助的。\n\n然而，在深入探讨微服务之前，让我们先理解微服务与面向服务架构之间的关系。两者都是基于分布式系统的架构，但存在一些根本性的差异。\n\
+  \n微服务架构是一种面向服务架构。在这两种架构中，服务都承担着特定的职责。这些服务可以在不同的技术栈上独立开发，并且在两种架构中，开发者都必须应对分布式系统的复杂性。然而，微服务架构将一个应用程序拆分为多个不同的服务，这些服务可以独立开发、扩展、测试和部署；而在面向服务架构中，服务是提供给其他应用程序组件的。面向服务架构必须以单体方式部署，并且所有服务必须遵循相同的通信协议。\n\
+  \n现在，让我们看看微服务是如何演进的。\n\n## 微服务的演进\n\n在开始学习微服务如何演进之前，我们先来看看单体架构带来的挑战，因为正是这些挑战催生了对微服务架构的需求。\n\
+  \n单体应用程序是一个独立的、自包含的软件应用程序，其中应用程序的所有组件（包括用户界面和数据访问代码）都紧密耦合在一个单一程序中。\n\n虽然单体服务易于实现、测试、部署甚至扩展，但随着软件应用程序复杂性的增加，可能会出现许多其他挑战。以下是一些挑战：\n\
+  \n-   独立测试应用程序的不同部分变得越来越困难。\n-   持续部署整个应用程序变得烦琐乏味。\n-   如果你在某个区域修改了一段代码，就必须部署整个服务，这看起来相当耗时且没有必要。\n\
+  -   任何模块中的软件缺陷都可能导致整个服务宕机。单体架构存在单点故障，且非常难以调试。\n-   随着单体应用程序规模的增长，应用程序的启动时间也会随之增加。\n\
+  -   为了在使用了单一技术栈的单体应用中适配新的框架和技术，你必须重写整个应用程序。\n\n为了缓解所有这些潜在的缺陷，微服务架构应运而生。\n\n微服务架构是一种将单体应用拆分为多个相互独立运行但又彼此连接的小型服务的架构。每个微服务都是一个独立的服务或独立的应用程序。一个应用程序中的不同微服务可以基于不同的软件栈构建，并实现自己的架构。更重要的是，在微服务架构中，每个微服务还可以根据需要实现自己的数据库模式，而不是共享单一的数据库模式。它也可以使用最适合其需求的数据库。事实上，微服务应该使用自己的数据库和数据库模式；否则，对共享数据库和模式的依赖并不能真正让服务实现独立。图\
+  \ 3-1 展示了两项服务都使用 `MySQL`，但使用的是其实例。单体被分解为多个服务，每个服务都使用自己的数据库。\n\n![../images/465114_1_En_3_Chapter/465114_1_En_3_Fig1_HTML.jpg](img/465114_1_En_3_Fig1_HTML.jpg)\n\
+  \n**图 3-1** – 微服务架构，其中应用程序被分解为多个服务，每个服务使用自己独立的数据库\n\n与单体架构相比，微服务具有许多优势。微服务架构处理了单体架构的复杂性问题，有助于将单个应用程序划分为多个组件。这使得理解和维护代码库都变得更加容易。由于服务独立运行，它们可以使用最适合需求的框架进行开发。这为开发者提供了极大的灵活性，因为他们可以自由选择最佳方案。不同的模块可以彼此独立部署。服务也可以根据需要扩展。得益于微服务架构带来的模块化，独立测试服务也变得更加容易。\n\
+  \n## 单体架构与微服务架构的对比\n\n表 3-1 提供了单体架构与微服务架构的综合对比视图。\n\n**表 3-1** – 单体架构与微服务架构之间的差异\n\
+  \n| | 单体架构 | 微服务架构 |\n|---|---|---|\n| **1. 维护** | 维护工作随着应用程序的增长而变得复杂。 | 由于微服务是模块化和独立的，因此更易于维护。\
+  \ |\n| **2. 部署** | 随着单体架构不断增长，持续部署变得非常困难。 | 单个服务的部署更容易，并且可以根据需要随时部署服务。 |\n| **3.\
+  \ 测试** | 测试整个单体应用变得非常痛苦。 | 测试单个组件要容易得多。 |\n| **4. 启动时间** | 随着单体架构规模的增长，启动时间也随之增加。\
+  \ | 单个服务的启动时间要快得多，因为它们体积更小。 |\n| **5. 采用新技术** | 单体应用使用单一语言编写，使用单一数据库，并且抵触采用新技术。\
+  \ | 开发者可以自由选择构建微服务的技术。每个微服务也可以使用最适合其需求的数据库。微服务架构允许你利用最新的可用技术。 |\n| **6. 可扩展性** |\
+  \ 扩展复杂的单体应用要困难得多。 | 微服务可以根据需要按需扩展。 |\n\n\n\n## 微服务面临的挑战\n\n虽然微服务解决了单体架构的诸多问题，但也引入了一系列全新的挑战。在微服务架构中，你需要应对分布式系统带来的所有难题。例如，由于微服务架构中的各个服务相互连接，服务间通信必不可少，为此必须建立一条单一、可靠且一致的通信通道，例如使用`HTTP`。\n\
+  \n多个服务意味着需要对它们进行更多的管理。所有服务都必须独立进行健康监控和维护。这些服务需要频繁更新和升级，以满足其依赖项的最新版本要求。\n\n微服务可能拥有各自的日志记录机制。这可能导致产生大量非结构化且可能未被管理的日志数据。面对千兆字节的可用日志数据，检索日志会变得十分困难。\n\
+  \n在特定工作流中排查故障根因时，调试过程可能极其繁琐。为了调试整个工作流，你可能需要启动并运行多个服务，然后进行端到端测试才能确定缺陷所在位置，因为逻辑和数据都是分布式的。服务之间还可能存在循环依赖，这会在调试故障根因时带来极大的困难。\n\
+  \n最后，最显著的问题与版本管理相关。当多个服务依赖于某些库或包，但依赖的是这些库的不同版本时，让这些服务启动并运行就会变得棘手。你的机器上如何能同时拥有同一依赖项的两个版本？如果无法做到，你如何在生产系统或调试环境中管理这些服务的启动与运行？\n\
+  \n例如，设想一个拼写检查应用，它包含三个不同的微服务：服务 A、服务 B 和服务 C。当用户输入一个单词进行拼写检查时，请求被发送至服务 A，该服务依赖于 `JavaScript`\
+  \ 版本 1.8.5、`Python` 版本 2.7 和 `Flask` 版本 0.12.4。服务 B 从服务 A 接收请求，对照字典检查拼写，然后将结果发送给服务\
+  \ C。要让服务 B 启动并运行，你需要 `Flask` 版本 0.10.3。服务 C 接收拼写结果并将其写入数据库以作记录。服务 C 依赖于 `Python`\
+  \ 版本 2.1。\n\n表 3-2 展示了在你的机器上成功启动并运行这些服务所需的依赖项。\n\n**表 3-2** 服务依赖关系\n\n| 服务 A | 服务\
+  \ B | 服务 C |\n| --- | --- | --- |\n| JavaScript v1.8.5 | - | - |\n| Python v2.7\
+  \ | - | Python v2.1 |\n| Flask v0.12.4 | Flask v0.10.3 | - |\n\n如你所见，让服务 A 和服务 B\
+  \ 在同一台机器上运行几乎是不可能的，因为它们都需要不同版本的 `Flask`。同样，由于 `Python` 版本不同，让服务 A 和服务 C 在同一台机器上成功运行也是不可能的。\n\
+  \n这是软件行业中最普遍、最常见的问题之一。一个常见的解决方案可能是更新你的服务，使其使用同一依赖项的相同版本。但在一个拥有数千个微服务的复杂应用中，要跟踪这一点变得极其困难。那么，这里有什么好的解决方案呢？`Docker`。\n\
+  \n在前面的例子中，如果将服务 A、服务 B 和服务 C 隔离在各自的环境中，让它们独立运行，同时允许它们之间的进程间通信，它们就不会相互冲突。`Docker`\
+  \ 正好实现了这一点！\n\n在接下来的几章中，我将深入探讨如何借助 `Docker` 解决这个问题，以及使用 `Docker` 解决相关问题的诸多其他优势。\n\
+  \n## 总结\n\n在本章中，你了解了微服务架构是如何诞生和演进的。单体服务带来的诸多挑战已被微服务架构解决。\n\n你还了解了单体架构与微服务架构之间的区别。你看到了随着应用规模和复杂性的增长，单体架构会带来许多问题，例如持续部署、测试、可伸缩性、启动等方面的困难。而这些问题都被微服务架构优雅地解决了。\n\
+  \n最后，你了解到微服务架构也带来了分布式系统的所有挑战。你看到了如果多个服务依赖于同一依赖项的不同版本，要让它们启动并运行是多么具有挑战性。应用隔离在这里就变得非常有用。而\
+  \ `Docker` 可以帮助我们实现这一点。\n\n在下一章中，我将介绍 `Docker` 的基础知识，并解释其细节，包括相关术语、其架构、如何安装 `Docker`，以及一些入门使用的基本命令。\n\
+  \n"
+- "# 4. Docker 基础\n\n> *必备基础、起点和基本原理*\n\n在本章中，我们将探讨本书前几章中已经使用过、并且在后续章节中将继续使用的 `Docker`\
+  \ 术语。\n\n你将了解 `Docker` 架构的不同组件，包括 `Docker Engine`、`Docker Hub`、`Docker 客户端`、`Docker\
+  \ 主机`和 `Docker 仓库`。你将看到 `Docker 守护进程`如何创建不同的 `Docker` 对象，以及如何使用 `Docker Hub` 拉取现有的\
+  \ `Docker` 镜像，并免费购买、销售或分发镜像。\n\n此外，你还将学习如何在 Mac 操作系统（OS）平台上安装 `Docker`。\n\n我将更深入地研究一些基本的\
+  \ `Docker` 命令，并为每个命令提供使用示例，以便你可以动手实践，然后跟随自己的示例进行操作。\n\n## 术语\n\n在开始学习 `Docker` 的基础知识之前，掌握相关术语非常重要。以下是你将经常遇到的一些关键词和短语，因为你正走在成为\
+  \ `Docker` 专家的道路上！\n\n- **镜像（Image）**：一个 Docker 镜像包含了应用成功运行所依赖的所有依赖项和配置的捆绑包。镜像是在容器内运行的打包文件。镜像一旦创建，便无法更改。换句话说，`Docker`\
+  \ 镜像是不可变的。\n\n- **容器（Container）**：一个 Docker 容器是 Docker 镜像的一个轻量级实例。它是一个正在运行的进程，通过命名空间进行隔离，并使用镜像作为其根文件系统。\n\
+  \n- **Dockerfile**：Dockerfile 是一个文本文件，包含了构建 `Docker` 镜像的指令。\n\n- **构建 Dockerfile**：指执行\
+  \ Dockerfile 中的指令，以创建一个可以在 `Docker` 容器中运行的 `Docker` 镜像。\n\n- **Compose**：指一种命令行工具，它在某种意义上操作一个或多个文件，这些文件是由不同应用/服务的多个\
+  \ `Dockerfile` 组合而成的。使用 `Compose` 工具，你可以运行单个 `YAML` 文件，构建镜像并让它们全部一起运行。\n\n## 架构\n\
+  \n在掌握 `Docker` 之前，让我们深入了解它幕后是如何工作的，以便扎实地理解它的真实运作方式及其不同组件如何相互交互。\n\n首先，让我们看看 `Docker`\
+  \ 的不同组件：\n\n- `Docker` 平台\n- `Docker Engine`\n- `Docker` 架构\n  - `Docker` 客户端\n\
+  \  - `Docker` 守护进程\n  - `Docker` 仓库\n- `Docker` 对象\n  - 镜像\n  - 容器\n  - 服务\n- `Docker\
+  \ Hub`\n\n正如你在前几章中所看到的，`Docker` 的一些优势包括进程和应用程序级别的隔离、可移植性，以及易于部署和测试。许多不同的组件协同工作来支持这些场景。那么，让我们逐一深入探讨这些组件。\n\
+  \n\n\n### Docker 平台\n\nDocker 提供了一个平台，用于将依赖项及其他信息（如环境变量、配置、设置等）捆绑到一个独立的隔离环境中。由于这种隔离性，不同应用程序的依赖项之间不会相互干扰，因此多个应用程序可以在各自的容器中运行。这些容器可以同时运行在同一台宿主机上。容器不同于虚拟机（VM），因为它们不需要管理程序层，可以直接在宿主机的内核上运行。因此，与使用虚拟机相比，单台硬件机器上可以运行更多的容器。\n\
+  \nDocker 平台还提供了管理容器的能力，允许你使用容器开发和测试应用程序。准备就绪后，你也可以使用容器将应用程序部署到生产环境中。\n\n### Docker\
+  \ 引擎\n\nDocker 引擎是一个客户端-服务器应用程序。它由以下三个部分组成，如图 4-1 所示。\n\n![../images/465114_1_En_4_Chapter/465114_1_En_4_Fig1_HTML.jpg](img/465114_1_En_4_Fig1_HTML.jpg)\n\
+  \n图 4-1\n\nDocker 引擎架构\n\n1. 一个服务器进程，也称为守护进程。这是一个持续运行的后台进程，不断监听 REST API 接口，等待处理命令。\n\
+  2. 一个 REST API 接口，程序可以通过该接口与 Docker 守护进程通信。HTTP 客户端可以访问该接口。\n3. 一个客户端，即命令行界面（CLI）。\n\
+  \n使用 Docker 完成任何操作的方式都是通过 Docker 客户端，即通过 CLI 或由命令组成的脚本。然后，客户端通过 REST API 将这些命令传送给作为服务器的\
+  \ Docker 守护进程。接着，Docker 守护进程执行任务，并创建诸如镜像、容器、卷等 Docker 对象。\n\n让我们更深入地了解 Docker 的客户端-服务器架构。\n\
+  \n### Docker 架构\n\nDocker 系统主要由 Docker 客户端、守护进程和仓库组成（图 4-2）。\n\n![../images/465114_1_En_4_Chapter/465114_1_En_4_Fig2_HTML.jpg](img/465114_1_En_4_Fig2_HTML.jpg)\n\
+  \n图 4-2\n\nDocker 客户端-服务器架构\n\n#### Docker 客户端\n\nDocker 客户端是大多数用户与 Docker 交互的主要方式。当你使用\
+  \ CLI 运行命令时，这些命令会通过 Docker API 接口发送给 Docker 守护进程。然后，Docker 守护进程（即 `dockerd`）执行这些命令并创建相关的\
+  \ Docker 对象。Docker 客户端能够与多个 Docker 守护进程通信。\n\n#### Docker 守护进程\n\nDocker 守护进程是一个服务器进程，本质上是持久存在的，并在后台运行。它持续监听\
+  \ REST API 接口，查找并处理传入的命令请求。守护进程可以通过不同类型的 socket 监听 API 接口，例如 Unix、TCP（传输控制协议）和 FD（文件描述符）。\n\
+  \n#### Docker 仓库\n\nDocker 守护进程创建的镜像必须存储在某个位置以便于访问。Docker 仓库就是这样一个位置。存在像 Docker\
+  \ Hub 这样的公共仓库，任何人都可以使用。默认情况下，Docker 会在 Docker Hub 上查找镜像，但也可以配置为使用你自己的私有仓库。\n\n诸如\
+  \ `Docker pull` 之类的命令会从你配置的仓库中检索所需的镜像，而 `Docker push` 则会将镜像推送到相同的已配置仓库。\n\n在 Docker\
+  \ Store 中，你可以免费购买、销售或分发镜像。然后，你可以使用这些镜像在测试或生产环境中部署应用程序。\n\n让我们继续前进，看看到目前为止本书中多次提及的\
+  \ Docker 的各种对象。\n\n### Docker 对象\n\n使用 Docker 会生成不同的对象，这些对象大部分由 Docker 守护进程创建。其中一些对象包括\
+  \ `images`（镜像）、`containers`（容器）、`services`（服务）和 `storage`（存储）。\n\n#### 镜像\n\nDocker\
+  \ 镜像是一个只读文件系统，包含用于创建可运行应用程序的容器的指令。大多数情况下，Docker 镜像基于另一个镜像并进行定制。你可以使用发布在公共仓库（如 Docker\
+  \ Hub）中的现有镜像，也可以创建自己的镜像。\n\n`Dockerfile` 用于构建 Docker 镜像。`Dockerfile` 包含 Docker 守护进程能够理解的简单指令，用于创建镜像并运行它。\n\
+  \nDocker 镜像是与 `Dockerfile` 中每条指令相对应的层。Docker 镜像之所以非常轻量，部分原因在于，当你修改 `Dockerfile`\
+  \ 的一部分时，只会修改那一层，而不是整个镜像。\n\n#### 容器\n\nDocker 容器是镜像的一个实例。镜像在容器内运行。你可以使用 `stop`、`start`\
+  \ 和 `delete` 命令来管理容器。多个容器可以通过网络相互连接。它们可以连接到存储，并且可以相互通信。\n\n正如你在第 1 章所见，容器比虚拟机轻量得多，因为它们的启动时间非常快。\n\
+  \n为了创建容器，除了容器的配置和设置外，还需要提供一个镜像。当容器被删除时，与容器相关的所有内容（包括状态和存储）也会被删除。\n\nDocker `run`\
+  \ 命令用于运行容器。当你运行此命令时，会发生以下事情：\n\n1. 从配置的仓库中拉取 Docker 镜像。\n2. 创建一个新的 Docker 容器。\n\
+  3. 为该容器分配一个本地文件系统，以便在其本地文件系统中创建和修改文件和目录。\n4. 将容器连接到默认网络，除非你配置了网络选项。容器会被分配一个 IP 地址。\n\
+  5. Docker 开始运行该容器，并将其附加到你的本地终端。这使你能够与该容器进行交互。\n6. 你可以随时使用终端输入停止或移除该容器。\n\n#### 服务\n\
+  \n在分布式应用程序中，应用的不同功能构成了不同的服务。例如，如果你正在构建一个基于用户输入的关键字提供建议的应用程序，你可能需要一个前端服务来接收单词并将其发送到验证该单词合法性的服务。而这个过程可能又会转到另一个执行算法以生成建议等的服务，最后将结果返回给原服务。\n\
+  \n这些都是位于不同 Docker 容器上的不同服务，而这些容器又位于不同的 Docker 守护进程之后。这些 Docker 守护进程通过网络连接并相互交互。对用户来说，这看起来可能像一个单一的应用程序在运行，但在幕后，是多个服务共同实现了整个应用程序的功能。\n\
+  \n所有这些服务作为一个集群协同工作，由不同的管理节点和工作节点管理。每个集群都包含一个 Docker 守护进程。这些守护进程使用 Docker API 相互通信。\n\
+  \n使用 Docker Compose YAML 文件可以让所有这些服务一起启动并运行。稍后，在第 6 章中，你将看到如何详细使用 Docker Compose\
+  \ 工具。\n\n\n\n### Docker Hub\n\n`Docker Hub` 是存储 Docker 镜像的主要位置。它是一个基于云的公共注册中心，你可以从中拉取镜像或将镜像推送到其中。它还链接到\
+  \ `Docker Cloud`。它是镜像发现和分发的集中式存储库。默认情况下，Docker 被配置为使用这个公共注册中心。\n\n用户可以在 `Docker\
+  \ Hub` 上购买或出售 Docker 镜像。或者，用户也可以在 Hub 上免费分发 Docker 镜像。用户可以使用 `Docker Hub` 用户界面或\
+  \ `CLI` 搜索 Docker 镜像。\n\n```\nkinnaryjangla@dev-abc: docker search alpine\nNAME\
+  \                                   DESCRIPTION                                \
+  \         STARS    OFFICIAL    AUTOMATED\nalpine                               \
+  \  A minimal Docker image based on Alpine Linux...     4203     [OK]\nmhart/alpine-node\
+  \                      Minimal Node.js built on Alpine Linux               379\n\
+  anapsix/alpine-java                    Oracle Java 8 (and 7) with GLIBC 2.28 over\
+  \ A...     346                  [OK]\ngliderlabs/alpine                      Image\
+  \ based on Alpine Linux will help you wi...     177\nfrolvlad/alpine-glibc     \
+  \             Alpine Docker image with glibc (~12MB)              162          \
+  \        [OK]\nalpine/git                             A  simple git container running\
+  \ in alpine li...     46                   [OK]\nkiasaki/alpine-postgres       \
+  \         PostgreSQL docker image based on Alpine Linux       42               \
+  \    [OK]\nzzrot/alpine-caddy                     Caddy Server Docker Container\
+  \ running on Alp...     32                   [OK]\neasypi/alpine-arm           \
+  \           AlpineLinux for RaspberryPi                         30\ndavidcaste/alpine-tomcat\
+  \               Apache Tomcat 7/8 using Oracle Java 7/8 with...     30         \
+  \          [OK]\nbyrnedo/alpine-curl                    Alpine linux with curl installed\
+  \ and set as ...     17                   [OK]\netopian/alpine-php-wordpress   \
+  \        Alpine WordPress Nginx PHP-FPM WP-CLI               15                \
+  \   [OK]\nhermsi/alpine-sshd                     Dockerize your OpenSSH-server upon\
+  \ a lightwe...     12                   [OK]\ndavidcaste/alpine-java-unlimited-jce\
+  \   Oracle Java 8 (and 7) with GLIBC 2.21 over A...     11                   [OK]\n\
+  hermsi/alpine-fpm-php                  Dockerize your FPM PHP 7.2 upon a lightweigh...\
+  \     10                   [OK]\nalpine/socat                           Run socat\
+  \ command in alpine container               10                   [OK]\ngraze/php-alpine\
+  \                       Smallish php7 alpine image with some common ...     9  \
+  \                  [OK]\nyobasystems/alpine-xen-orchestra       Xen Orchestra running\
+  \ on Alpine Linux [docke...     8                    [OK]\nmasterroshi/xmrig-alpine\
+  \               Cryptonote CPU Miner wrapped in a Alpine Doc...     8\nspotify/alpine\
+  \                         Alpine image with `bash` and `curl`.                5\
+  \                    [OK]\ntenstartups/alpine                     Alpine linux base\
+  \ docker image with useful p...     5                    [OK]\nfunctions/alpine\
+  \                       Alpine Linux / BusyBox with the OpenFaaS wat...     4\n\
+  govuk/gemstash-alpine                  Gemstash server running on Alpine       \
+  \            3                    [OK]\ncasept/alpine-amd64                    A\
+  \ basic alpine linux image.                         0\nsmartentry/alpine       \
+  \               alpine with smartentry                              0          \
+  \          [OK]\n```\n\n现在我们已经了解了 Docker 实际运作的幕后情况，让我们来看看如何安装它。\n\n### 安装 Docker\n\
+  \n有两种 Docker 版本可供安装。\n\n*   *Docker 社区版 (CE)* ：适用于希望入门并尝试 Docker 的小型社区或个人开发者。\n\n\
+  *   *Docker 企业版 (EE)* ：专为使用 Docker 交付需要扩展的业务关键型应用程序的企业而设计。\n\n为了本书的目的，我们来看看如何安装\
+  \ `Docker CE`。\n\n`Docker CE` 适用于 Mac 和 Windows 操作系统。它也适用于 Amazon Web Services 和\
+  \ Microsoft Azure。\n\n让我们看看如何在 Mac OS 平台上安装 `Docker CE`。在你的机器上安装 Docker 之前，需要满足一些系统要求。你需要一台至少是\
+  \ 2010 年或之后生产的 Mac 机型。此外，你还需要至少 4GB 的 RAM。\n\n![../images/465114_1_En_4_Chapter/465114_1_En_4_Fig5_HTML.jpg](img/465114_1_En_4_Fig5_HTML.jpg)\n\
+  \n图 4-5\n\n“应用程序”文件夹中看到的 Docker 图标\n\n1.  访问 Docker 商店 [`https://store.docker.com/editions/community/docker-ce-desktop-mac`](https://store.docker.com/editions/community/docker-ce-desktop-mac)\
+  \ ，然后点击右侧窗格中的“获取 Docker”，如图 4-3 所示。\n\n    ![../images/465114_1_En_4_Chapter/465114_1_En_4_Fig3_HTML.jpg](img/465114_1_En_4_Fig3_HTML.jpg)\n\
+  \n    图 4-3\n\n    为 Mac 获取 Docker 社区版\n\n2.  一旦你的机器上有了 `dmg` 文件，双击它，然后将 Moby the\
+  \ whale 拖拽到“应用程序”文件夹，如图 4-4 所示。\n\n    ![../images/465114_1_En_4_Chapter/465114_1_En_4_Fig4_HTML.jpg](img/465114_1_En_4_Fig4_HTML.jpg)\n\
+  \n    图 4-4\n\n    将 Moby the whale 拖拽到你的“应用程序”文件夹\n\n3.  在“应用程序”文件夹中，双击 Docker\
+  \ 应用，如图 4-5 所示。\n\n启动 `Docker.app` 后，使用你的系统密码进行授权。你需要管理员权限才能启动不同的 Docker 组件。\n\n\
+  ![../images/465114_1_En_4_Chapter/465114_1_En_4_Fig7_HTML.jpg](img/465114_1_En_4_Fig7_HTML.jpg)\n\
+  \n图 4-7\n\nDocker 安装成功会显示一个包含后续步骤的弹出窗口\n\n4.  顶部状态栏上的 Moby the whale 图标（如图 4-6 所示）表示\
+  \ Docker 正在运行。\n\n    ![../images/465114_1_En_4_Chapter/465114_1_En_4_Fig6_HTML.jpg](img/465114_1_En_4_Fig6_HTML.jpg)\n\
+  \n    图 4-6\n\n    状态栏上的 Docker 图标\n\n5.  如果你已成功安装应用，你还会看到一个包含成功消息、后续步骤和提示的弹出窗口，如图\
+  \ 4-7 所示。\n\n要关闭此弹出窗口，请点击顶部状态栏上的鲸鱼图标。\n\n6.  检查“关于 Docker”，以确保你拥有最新版本。\n\n7.  右键点击状态栏上的鲸鱼图标，将提供设置或修改偏好的选项，如图\
+  \ 4-8 所示。\n\n    ![../images/465114_1_En_4_Chapter/465114_1_En_4_Fig8_HTML.jpg](img/465114_1_En_4_Fig8_HTML.jpg)\n\
+  \n    图 4-8\n\n    右键点击状态栏图标上的 Docker 菜单\n\n现在我们已经将 Docker 安装并运行在我们的机器上，让我们来看一些基本的\
+  \ Docker 命令，这样你就可以进行尝试和实验。\n\n### 基本 Docker 命令\n\n以下是一些你可以开始使用的基本 Docker 命令。\n\n\
+  \n好的，作为一名高级文档工程师和翻译员，我将遵循您提供的注意事项和示例，将给定的英文文本翻译成中文。\n\n\n### `docker container run`\n\
+  \n该命令用于在新的容器中运行命令。当用户运行 Docker `run` 命令时，它会将容器隔离在其环境中，并将配置隔离在其本地文件系统中。\n\nDocker\
+  \ `run` 命令指定一个镜像，以便在该镜像内部运行一个容器。\n\n基本的 `docker container run` 命令格式如下：\n\n```\n\
+  docker container run  [OPTIONS]  IMAGE  [COMMAND]  [ARG...]\n```\n\n`Image` 是您希望在容器内运行的现有镜像。通过\
+  \ `docker container run [OPTIONS]`，开发者可以修改镜像的默认设置。一些选项类型包括：\n\n*   `-d`：您可以选择让容器在后台（分离模式）或前台运行。默认情况下，当未指定\
+  \ `-d` 时，容器在前台运行。\n*   `-a`：前台模式允许您将本地控制台附加到（容器内运行的）进程的标准输入输出上。\n\n### `docker container\
+  \ create`\n\n`docker container create` 命令允许您从先前构建的现有镜像创建新容器。如下所示。`-t` 命令代表 “tty”，它为容器设置一个伪生命周期，而\
+  \ `-i` 命令代表 “interactive”（交互式），它保持标准输入打开，即使它没有被附加。\n\n用法：\n\n```\ndocker container\
+  \ create  [OPTIONS]  IMAGE [COMMAND]  [ARG...]\n```\n\n示例：\n\n```\nkinnaryjangla@dev-abc:~/code/test$\
+  \ docker container create –t -i myApp bash\n38001kjhasd7qhs8whs7sh38729wajsh352191j888dhasg2\n\
+  kinnaryjangla@dev-abc:~/code/test$\n```\n\n### `docker container start`\n\n`docker\
+  \ container start` 命令允许您启动一个新容器或一个先前已停止的容器，如下所示。`-t` 标志代表 “tty”，用于给容器一个伪生命周期。`-i`\
+  \ 标志保持标准输入打开，即使它没有被附加。\n\n用法：\n\n```\ndocker container start [OPTIONS] CONTAINER\
+  \ [CONTAINER...]\n```\n\n示例：\n\n```\nkinnaryjangla@dev-abc:~/code/test$ docker container\
+  \ create –t -i myApp bash 38001kjhasd7qhs8whs7sh38729wajsh352191j888dhasg20\nkinnaryjangla@dev-abc:~/code/test$\
+  \ docker start –a -i 38001kjhasd\nroot@38001kjhasd:/mnt/myApp #\n```\n\n### `docker\
+  \ container stop`\n\n`docker container stop` 命令允许您停止当前正在运行的容器。\n\n用法：\n\n```\ndocker\
+  \ container stop [OPTIONS] CONTAINER [CONTAINER...]\n```\n\n示例：\n\n```\nkinnaryjangla@dev-abc:~/code/test$\
+  \ docker container stop 38001kjhasd\n```\n\n### `docker image build`\n\n`docker\
+  \ image build` 命令使用 Dockerfile 中的指令构建 Docker 镜像。\n\n用法：\n\n```\ndocker image build\
+  \ [OPTIONS] PATH | URL | -\n```\n\n示例：\n\n```\nkinnaryjangla@dev-abc:~/code/test$\
+  \ docker image build myApp/.\nSending build context to Docker daemon  1.649MB\n\
+  Step 1/6 : FROM openjdk:8\n---> ef09cb43251e\nStep 2/6 : ENV CONFIG_FILE config/myApp.dev.properties\
+  \ HEAP_SIZE 4G LOG4J_CONFIG_FILE config/log4j.dev.properties NEW_SIZE 2G JAVA_COMMAND\
+  \ java\n---> Using cache\n---> 09c7e98f7c49\nStep 3/6 : WORKDIR /opt/myApp\n--->\
+  \ Using cache\n---> 3c29b8fa2f25\nStep 4/6 : ARG ARTIFACT_PATH=target/myApp-0.1-SNAPSHOT-bin.tar.gz\n\
+  ---> Using cache\n---> c563d2e7990c\nStep 5/6 : ADD $ARTIFACT_PATH /opt/myApp/\n\
+  Successfully built bd6110589d1b\n```\n\n### `docker image pull`\n\n`docker image\
+  \ pull` 命令用于从 Docker 注册表中拉取镜像。\n\n用法：\n\n`docker image pull [OPTIONS] NAME[:TAG|@DIGEST]`\n\
+  \n示例：\n\n```\nkinnaryjangla@dev-abc:~/code/test$ docker image pull alpine\nUsing\
+  \ default tag: latest\nlatest: Pulling from library/alpine\n8e3ba11ec2a2: Pull complete\n\
+  Digest: sha256:7043076348bf5040220df6ad703798fd8593a0918d06d3ce30c6c93be117e430\n\
+  Status: Downloaded newer image for alpine:latest\nkinnaryjangla@dev-abc:~/code/test$\n\
+  ```\n\n### `docker search`\n\n您可以使用 `docker search` 命令搜索 Docker 镜像。\n\n用法：\n\n```\n\
+  docker search  [OPTIONS]  TERM\n```\n\n示例：\n\n```\nkinnaryjangla@dev-abc:~/code/test$\
+  \ docker search alpine\nNAME                                   DESCRIPTION     \
+  \                                STARS     OFFICIAL   AUTOMATED\nalpine        \
+  \                         A minimal Docker image based on Alpine Lin...   4203 \
+  \     [OK]\nmhart/alpine-node                      Minimal Node.js built on Alpine\
+  \ Linux           379\nanapsix/alpine-java                    Oracle Java 8 (and\
+  \ 7) with GLIBC 2.28 over...   346                  [OK]\ngliderlabs/alpine    \
+  \                  Image based on Alpine Linux will help you ...   177\nfrolvlad/alpine-glibc\
+  \                  Alpine Docker image with glibc (~12MB)          162         \
+  \         [OK]\nalpine/git                             A  simple git container running\
+  \ in alpine ...   46                   [OK]\nkiasaki/alpine-postgres           \
+  \     PostgreSQL docker image based on Alpine Linux   42                   [OK]\n\
+  zzrot/alpine-caddy                     Caddy Server Docker Container running on\
+  \ A...   32                   [OK]\neasypi/alpine-arm                      AlpineLinux\
+  \ for RaspberryPi                     30\ndavidcaste/alpine-tomcat             \
+  \  Apache Tomcat 7/8 using Oracle Java 7/8 wi...   30                   [OK]\nbyrnedo/alpine-curl\
+  \                    Alpine linux with curl installed and set a...   17        \
+  \           [OK]\netopian/alpine-php-wordpress           Alpine WordPress Nginx\
+  \ PHP-FPM WP-CLI           15                   [OK]\nhermsi/alpine-sshd       \
+  \              Dockerize your OpenSSH-server upon a light...   12              \
+  \     [OK]\ndavidcaste/alpine-java-unlimited-jce   Oracle Java 8 (and 7) with GLIBC\
+  \ 2.21 over...   11                   [OK]\nhermsi/alpine-fpm-php              \
+  \    Dockerize your FPM PHP 7.2 upon a lightwei...   10                   [OK]\n\
+  alpine/socat                           Run socat command in alpine container   \
+  \        10                   [OK]\ngraze/php-alpine                       Smallish\
+  \ php7 alpine image with some commo...   9                    [OK]\nyobasystems/alpine-xen-orchestra\
+  \       Xen Orchestra running on Alpine Linux [doc...   8                    [OK]\n\
+  masterroshi/xmrig-alpine               Cryptonote CPU Miner wrapped in a Alpine\
+  \ D...   8\nspotify/alpine                         Alpine image with `bash` and\
+  \ `curl`.            5                    [OK]\ntenstartups/alpine             \
+  \        Alpine linux base docker image with useful...   5                    [OK]\n\
+  functions/alpine                       Alpine Linux / BusyBox with the OpenFaaS\
+  \ w...   4\ngovuk/gemstash-alpine                  Gemstash server running on Alpine\
+  \               3                    [OK]\ncasept/alpine-amd64                 \
+  \   A basic alpine linux image.                     0\nsmartentry/alpine       \
+  \               alpine with smartentry                          0              \
+  \      [OK]\n```\n\n### `docker image ls`\n\n`docker image ls` 命令用于列出宿主机上的所有 Docker\
+  \ 镜像。\n\n用法：\n\n```\ndocker image ls  [OPTIONS]  [REPOSITORY[:TAG]]\n```\n\n示例：\n\
+  \n```\nkinnaryjangla@dev-abc:~/code/test$ docker image ls\nREPOSITORY    TAG   \
+  \       IMAGE ID      CREATED         SIZE\nubuntu        latest       cd6d8154f1e1\
+  \   3 days ago     84.1MB\nopenjdk       7            bd6110589d1b   4 days ago\
+  \     472MB\nalpine        latest       11cd0b38bc3c   2 months ago   4.41MB\n```\n\
+  \n### `docker container ps`\n\n`docker container ps` 命令用于列出在宿主机上运行的所有容器。\n\n用法：\n\
+  \n```\ndocker container ps  [OPTIONS]\n```\n\n示例：\n\n```\nkinnaryjangla@dev-abc:~/code/test$\
+  \ docker container ps\nCONTAINER ID    IMAGE    COMMAND                 CREATED\n\
+  e55ce4b2e4f5    alpine   \"./bin/docker_run_...\"  6 days ago\n119b4b5eed95    ubuntu\
+  \   \"./bin/docker_run_...\"  6 days ago\n```\n\n\n\n### `docker container rm`\n\
+  \n`docker container rm`命令用于移除一个或多个容器。除非使用`-f`标志强制移除，否则无法移除正在运行的容器，该操作会先停止容器，然后将其移除。要移除正在运行的容器，必须先使用`docker\
+  \ container stop <container-id>`命令将其停止。该命令的执行如下所示：\n\n用法：\n\n`docker container rm\
+  \ [OPTIONS] CONTAINER [CONTAINER...]`\n\n示例：\n\n```\nkinnaryjangla@dev-abc:~/code/test$\
+  \ docker container stop e55ce4b2e4f5\nkinnaryjangla@dev-abc:~/code/test$ docker\
+  \ image rm 119b4b5eed95\n```\n\n### `docker container inspect`\n\n该命令允许你查看容器的详细信息。\n\
+  \n用法：\n\n```\ndocker container inspect [OPTIONS] CONTAINER [CONTAINER...]\n```\n\
+  \n示例：\n\n```\nkinnaryjangla@dev-abc:~/code/test$ docker container inspect f9d4b5c9aa49\n\
+  [\n{\n\"Id\": \"f9d4b5c9aa49fb22b23ae0d377236e1da80ceebc14c67550e36f6c0345eb2062\"\
+  ,\n\"Created\": \"2018-08-03T06:11:54.181815872Z\",\n\"Path\": \"/test/bin/entry_point.sh\"\
+  ,\n\"Args\": [],\n\"State\": {\n\"Status\": \"running\",\n\"Running\": true,\n\"\
+  Paused\": false,\n\"Restarting\": false,\n\"OOMKilled\": false,\n\"Dead\": false,\n\
+  \"Pid\": 30163,\n\"ExitCode\": 0,\n\"Error\": \"\",\n\"StartedAt\": \"2018-08-03T06:11:58.414063235Z\"\
+  ,\n\"FinishedAt\": \"0001-01-01T00:00:00Z\"\n},\n\"Image\": \"sha256:b657c637b59170b7ea275d0af93fed7b89b1c286aeacd5438052955911a89d7a\"\
+  ,\n\"ResolvConfPath\": \"/var/lib/docker/containers/f9d4b5c9aa49fb22b23ae0d377236e1da80ceebc14c67550e36f6c0345eb2062/resolv.conf\"\
+  ,\n\"HostnamePath\": \"/var/lib/docker/containers/f9d4b5c9aa49fb22b23ae0d377236e1da80ceebc14c67550e36f6c0345eb2062/hostname\"\
+  ,\n\"HostsPath\": \"/var/lib/docker/containers/f9d4b5c9aa49fb22b23ae0d377236e1da80ceebc14c67550e36f6c0345eb2062/hosts\"\
+  ,\n\"LogPath\": \"/var/lib/docker/containers/f9d4b5c9aa49fb22b23ae0d377236e1da80ceebc14c67550e36f6c0345eb2062/f9d4b5c9aa49fb22b23ae0d377236e1da80ceebc14c67550e36f6c0345eb2062-json.log\"\
+  ,\n\"Name\": \"/webapp_selenium-chrome_1\",\n\"RestartCount\": 0,\n\"Driver\": \"\
+  overlay\",\n\"MountLabel\": \"\",\n```\n\n这些是一些可供你开始探索的基础命令。让我们通过一个端到端的 Hello World\
+  \ 小示例来深入理解。\n\n在以下示例中，我们将拉取一个现有的 Hello World 镜像，运行它，并查看镜像和容器。\n\n1.  首先，拉取`hello-world`\
+  \ Docker 镜像。这将从 Docker Hub 仓库中拉取该镜像。\n\n    ```\n    kinnaryjangla@dev-abc:~/code/test$\
+  \ docker image pull hello-world\n    Using default tag: latest\n    Latest: Pulling\
+  \ from library/hello-world\n    9bbdshfg673e39ja: Pull complete\n    Digest: sha256:\
+  \ fkjdh7t6dauadubiadadia8dya98777da9fiudfhd9a86fidfbdfid8fydisch\n    Status: Downloaded\
+  \ newer image for hello-world:latest\n    ```\n\n2.  使用`docker images`查看刚刚拉取的镜像，如下所示。\n\
+  \n    ```\n    kinnaryjangla@dev-abc:~/code/test$ docker image ls\n    REPOSITORY\
+  \    TAG      IMAGE ID      CREATED    SIZE\n    Hello-world   latest   ekjad89sjdfd\
+  \ 2 months ago\n    1.85kB\n    ```\n\n3.  现在运行`hello-world`镜像，这将在新容器中运行该镜像，如下所示。\n\
+  \n    ```\n    kinnaryjangla@dev-abc:~/code/test$ docker container run hello-world\n\
+  \    latest: Pulling from library/hello-world\n    d1725b59e92d: Pull complete\n\
+  \    Digest: sha256:0add3ace90ecb4adbf7777e9aacf18357296e799f81cabc9fde470971e499788\n\
+  \    Status: Downloaded newer image for hello-world:latest\n    Hello from Docker!\n\
+  \    This message shows that your installation appears to be working correctly.\n\
+  \    To generate this message, Docker took the following steps:\n    1\\. The Docker\
+  \ client contacted the Docker daemon.\n    2\\. The Docker daemon pulled the \"\
+  hello-world\" image from the Docker Hub.\n    (amd64)\n    3\\. The Docker daemon\
+  \ created a new container from that image which runs the executable that produces\
+  \ the output you are currently reading.\n    4\\. The Docker daemon streamed that\
+  \ output to the Docker client, which sent it to your terminal.\n    To try something\
+  \ more ambitious, you can run an Ubuntu container with:\n    $ docker run -it ubuntu\
+  \ bash\n    Share images, automate workflows, and more with a free Docker ID:\n\
+  \    https://hub.docker.com/\n    For more examples and ideas, visit:\n    https://docs.docker.com/get-started/\n\
+  \    ```\n\n前面的示例让你经历了一个端到端的场景：拉取一个现有的 Docker 镜像、查看镜像并运行镜像。\n\n在下一章中，我们将更详细地介绍如何使用\
+  \ Dockerfile 创建 Docker 镜像，并在 Docker 容器中运行这些镜像。\n\n## 总结\n\n在本章中，我们详细介绍了 Docker 术语，这些术语在本书前面的章节中已常用，并将在后续章节中继续使用。\n\
+  \n我们还研究了 Docker 架构的不同组件，包括 Docker 引擎、Docker Hub、Docker 客户端、Docker 主机和 Docker 仓库。我们还了解了\
+  \ Docker 守护进程如何创建不同的 Docker 对象。我们看到了如何使用 Docker Hub 来拉取现有的 Docker 镜像，并免费购买、出售或分发镜像。\n\
+  \n此外，你还详细了解了如何在 Mac OS 平台上安装 Docker。\n\n我们研究了一些基本的 Docker 命令，包括每个命令的示例用法和实例，以便你可以进一步探索。然后，我们完成了一个简单的端到端示例：拉取现有的\
+  \ Hello World 镜像并运行它。\n\n在下一章中，我将更详细地讲解如何从 Dockerfile 构建镜像并在容器中运行它。\n\n"
+- '# 5. Docker 镜像
+
+
+  > *Docker 镜像是一个不可变的只读文件系统，它是应用程序整个包（包括依赖项、配置和设置）的快照。*
+
+
+  在本章中，你将学习 Dockerfile 及其基础知识。我们将使用 Dockerfile 构建镜像，然后查看正在运行的镜像。然后，我们将在 Docker 容器中运行这些镜像，你将了解如何将容器附加到本地终端的输入/输出。
+
+
+  ## Docker 镜像
+
+
+  如前所述，Docker 镜像是只读且不可变的，使用`docker image build`命令创建。它们存储在 Docker 仓库中，并在容器内运行。镜像可能会变得非常庞大。因此，它们被设计为由其他镜像的层组成，从而在通过网络传输镜像时只需发送最少的数据。因此，你可以在现有镜像之上构建自己的自定义镜像。修改该镜像时，会添加包含你更改内容的新层。
+
+
+  至于 Docker 容器，你将在本章后面更详细地了解它们，但可以用编程术语来总结：如果镜像是一个类，那么容器就是类的一个实例，即一个运行时对象。镜像是环境的一种轻量级、可移植的封装，而容器则是镜像的运行实例。
+
+
+  此外，Docker 镜像是使用 Dockerfile 创建的。让我们看看什么是 Dockerfile。稍后，你将学习如何从 Dockerfile 构建 Docker
+  镜像。
+
+
+  ## Dockerfile
+
+
+  Docker 的一切都始于 Dockerfile。Dockerfile 是关于如何构建镜像的指令集。它是整个 Docker 容器构建的基础。它指定了所有配置设置、环境变量、要挂载的卷、要构建的基础镜像、依赖项列表等。所有这些都被捆绑到一个镜像中，然后在容器内运行。
+
+
+  必须构建 Dockerfile 才能创建应用程序的 Docker 镜像。镜像只是 Dockerfile 中源代码的“编译版本”。Dockerfile 是一个文本文件，包含一组指令或命令，这些指令随后被组装成一个镜像。
+
+
+
+
+  ## 创建示例 Dockerfile
+
+
+  接下来，我们来创建一个示例 Dockerfile。首先，在名为 `docker` 的目录中创建一个名为 `Dockerfile` 的文件。
+
+
+  ```
+
+  kinnaryjangla@dev-abc:~/code/docker$ vim Dockerfile
+
+  ```
+
+
+  使用以下命令构建你的 Dockerfile。请将 `LABEL maintainer email` 替换为你的电子邮件地址。
+
+
+  ```
+
+  #这是一个示例镜像
+
+  FROM ubuntu
+
+  LABEL maintainer="email@example.com"
+
+  RUN apt-get update
+
+  RUN apt-get install –y nginx
+
+  CMD ["echo", "Hello World!"]
+
+  ```
+
+
+  让我们看看上述 Dockerfile 中的指令。
+
+
+  1. 第一行 `#This is a sample image` 是一个注释。你可以使用 `#` 命令在 Dockerfile 中添加其他注释以提高可读性。
+
+  2. `FROM` 关键字用于告知 Docker 你希望在哪个基础镜像之上构建自定义镜像。这条指令是强制性的。
+
+  3. `LABEL` 是一条非执行指令，用于指明 Dockerfile 的作者。
+
+  4. `RUN` 指令用于在现有镜像之上执行命令。这会在镜像之上创建一个新的层，其中包含命令执行的结果。例如，如果运行应用程序前需要先安装 PHP，你可以在基础镜像（比如
+  Ubuntu）上运行相应命令来安装 PHP，如下所示。
+
+
+  ```
+
+  FROM ubuntu
+
+  RUN apt-get update && update apt-get install –y php
+
+  ```
+
+
+  5. `CMD` 命令在构建期间不执行任何操作。它仅指定镜像的预期命令。`CMD` 与 `RUN` 命令的区别在于，`RUN` 在构建期间实际执行命令。如果 Dockerfile
+  中包含多条 `CMD` 指令，只有最后一条会生效。
+
+
+  以下是创建 Dockerfile 时可能用到的一些其他命令：
+
+
+  - `ENV`：此指令可用于在容器中设置环境变量，如下所示。
+
+
+  ```
+
+  #运行服务所需的默认环境变量，可通过 docker run 覆盖
+
+  ENV CONFIG_FILE=config/config.service.test.properties \
+
+  HEAP_SIZE=6G \
+
+  LOG4J_CONFIG_FILE=config/log4j_local.xml \
+
+  NEW_SIZE=4G
+
+  ```
+
+
+  - `COPY`：此指令用于将文件或目录从指定源复制到指定目标（容器的文件系统中），如下所示。
+
+
+  ```
+
+  COPY conditions.txt /usr/tmp
+
+  ```
+
+
+  - `ADD`：`ADD` 指令与 `COPY` 指令类似。它提供了一些额外的功能，例如支持远程 URL。`COPY` 指令可读性更高，因此如果你不需要 `ADD`
+  提供的额外支持功能，建议使用 `COPY` 指令。请参考如下用法。当你将 tar 或 zip 文件添加到源目标时，此类文件会自动解压。
+
+
+  ```
+
+  ADD http://www.xyz.com/sample.tar.xz /usr/src
+
+  ```
+
+
+  - `WORKDIR`：此指令用于为其他指令（如 `RUN`、`CMD`、`ENTRYPOINT`、`COPY` 和 `ADD`）设置当前工作目录。以下段落给出了用法示例。
+
+
+  如果你为 `WORKDIR` 提供相对路径，则该路径会相对于上一条 `WORKDIR` 指令的路径。
+
+
+  ```
+
+  WORKDIR /user
+
+  WORKDIR home
+
+  ```
+
+
+  - `USER`：此指令用于设置运行镜像或后续任何命令时使用的 UID（或用户名）。请参考如下用法。
+
+
+  ```
+
+  USER daemon
+
+  ```
+
+
+  - `VOLUME`：此指令指定一个路径，该路径中的数据应比容器的生命周期更持久地保存。请参考如下用法。
+
+
+  ```
+
+  VOLUME /data
+
+  ```
+
+
+  - `ENTRYPOINT`：此命令是你的 Docker 镜像的主要命令。
+
+
+  此命令的设置方式使得每次运行该镜像时，`ENTRYPOINT` 命令都会被执行。
+
+
+  你也可以在此处传递参数，但这是可选的。你可以在运行镜像时通过类似 `docker run <image-name>` 的方式传递它们。
+
+
+  此外，除了参数之外，所有通过 `CMD` 指定的元素都会被覆盖。这些参数会被传递给 `ENTRYPOINT` 中指定的命令。以下是一个用法示例。
+
+
+  ```
+
+  CMD "Hello World!"
+
+  ENTRYPOINT echo
+
+  ```
+
+
+  保存此文件，在下一节中，你将看到如何通过这个 Dockerfile 构建一个镜像。
+
+
+
+
+  ## 使用 Dockerfile 构建镜像
+
+
+  截至目前，你已经了解到 Docker 镜像是不可变的、只读的文件系统。镜像可以基于其他现有镜像构建，这些镜像可以从 Dockerfile 中拉取。这大大简化了修改过程，因为唯一变化的是被修改的层。同时，这也避免了镜像变得过于庞大。
+
+
+  在上一节中，我们创建了一个名为 `Dockerfile` 的文件，其中包含一些基本指令，并将其保存在名为 `docker` 的目录中。
+
+
+  现在，让我们继续从上一节创建的 Dockerfile 构建一个镜像。在 `docker` 目录中，运行命令 `docker image build`。这里的 `.`
+  表示构建当前目录中的 Dockerfile。
+
+
+  当你首次运行此命令时，会看到一长串拉取的软件包列表，因为我们的镜像是基于 Ubuntu 镜像构建的。
+
+
+  我将输出分成多个部分，以便于阅读。如果镜像成功构建，你应该能够看到完整的输出。
+
+
+  根据 Dockerfile 的指示，每条指令都是按顺序执行的。在接下来的序列中，你首先会看到（`Step 1/5`）一些镜像成功地从基础 Ubuntu 镜像中拉取。`Step
+  2/5` 为镜像指定了作者。在 `Step 3/5` 中，`apt-get update` 命令在基础 Ubuntu 镜像之上运行。
+
+
+  ```
+
+  kinnaryjangla@dev-abc:~/code/docker$ docker image build .
+
+  Sending build context to Docker daemon  2.048kB
+
+  Step 1/5 : FROM ubuntu
+
+  latest: Pulling from library/ubuntu
+
+  124c757242f8: Pull complete
+
+  9d866f8bde2a: Pull complete
+
+  fa3f2f277e67: Pull complete
+
+  398d32b153e8: Pull complete
+
+  afde35469481: Pull complete
+
+  Digest: sha256:de774a3145f7ca4f0bd144c7d4ffb2931e06634f11529653b23eba85aef8e378
+
+  Status: Downloaded newer image for ubuntu:latest
+
+  ---> cd6d8154f1e1
+
+  Step 2/5 : LABEL maintainer "kijangla@example.com"
+
+  ---> Running in 2d6e3abeff60
+
+  ---> b7df3b688aca
+
+  Removing intermediate container 2d6e3abeff60
+
+  Step 3/5 : RUN apt-get update
+
+  ---> Running in 8bd46979c5fa
+
+  ```
+
+
+  继续推进，作为 `Step 3/5` 的一部分，当 `apt-get update` 执行时，会安装一系列其他软件包。
+
+
+  ```
+
+  Step 3/5 : RUN apt-get update
+
+  ---> Running in 8bd46979c5fa
+
+  Get:1 http://security.ubuntu.com/ubuntu bionic-security InRelease [83.2 kB]
+
+  Get:2 http://archive.ubuntu.com/ubuntu bionic InRelease [242 kB]
+
+  Get:3 http://security.ubuntu.com/ubuntu bionic-security/universe Sources [17.4 kB]
+
+  Get:4 http://archive.ubuntu.com/ubuntu bionic-updates InRelease [88.7 kB]
+
+  Get:5 http://security.ubuntu.com/ubuntu bionic-security/multiverse amd64 Packages
+  [1363 B]
+
+  Get:6 http://security.ubuntu.com/ubuntu bionic-security/main amd64 Packages [203
+  kB]
+
+  Get:7 http://archive.ubuntu.com/ubuntu bionic-backports InRelease [74.6 kB]
+
+  Get:8 http://archive.ubuntu.com/ubuntu bionic/universe Sources [11.5 MB]
+
+  Get:9 http://security.ubuntu.com/ubuntu bionic-security/universe amd64 Packages
+  [69.0 kB]
+
+  Get:10 http://archive.ubuntu.com/ubuntu bionic/main amd64 Packages [1344 kB]
+
+  Get:11 http://archive.ubuntu.com/ubuntu bionic/universe amd64 Packages [11.3 MB]
+
+  Get:12 http://archive.ubuntu.com/ubuntu bionic/multiverse amd64 Packages [186 kB]
+
+  Get:13 http://archive.ubuntu.com/ubuntu bionic/restricted amd64 Packages [13.5 kB]
+
+  Get:14 http://archive.ubuntu.com/ubuntu bionic-updates/universe Sources [70.4 kB]
+
+  Get:15 http://archive.ubuntu.com/ubuntu bionic-updates/universe amd64 Packages [226
+  kB]
+
+  Get:16 http://archive.ubuntu.com/ubuntu bionic-updates/main amd64 Packages [401
+  kB]
+
+  Get:17 http://archive.ubuntu.com/ubuntu bionic-updates/multiverse amd64 Packages
+  [3925 B]
+
+  Get:18 http://archive.ubuntu.com/ubuntu bionic-backports/universe amd64 Packages
+  [2807 B]
+
+  Fetched 25.9 MB in 3s (8072 kB/s)
+
+  Reading package lists...
+
+  ---> e8081b840106
+
+  Removing intermediate container 8bd46979c5fa
+
+  ```
+
+
+  接下来，执行 `Step 4/5`，其中运行了 `apt-get install -y nginx` 命令。作为此运行命令的一部分，它会构建依赖树并安装更多软件包。
+
+
+  ```
+
+  Step 4/5 : RUN apt-get install –y nginx
+
+  ---> Running in 4e8613ee2337
+
+  Reading package lists...
+
+  Building dependency tree...
+
+  Reading state information...
+
+  The following additional packages will be installed:
+
+  fontconfig-config fonts-dejavu-core geoip-database libbsd0 libexpat1
+
+  libfontconfig1 libfreetype6 libgd3 libgeoip1 libicu60 libjbig0
+
+  libjpeg-turbo8 libjpeg8 libnginx-mod-http-geoip
+
+  libnginx-mod-http-image-filter libnginx-mod-http-xslt-filter
+
+  libnginx-mod-mail libnginx-data libxau6 libxdmcp6 libxml libxpm4
+
+  libxslt1.1 multiarch-support nginx-common nginx-code ucf
+
+  Suggested packages:
+
+  Libgd-tools geoip-bin fcgiwrap nginx-doc ssl-cert
+
+  The following NEW packages will be installed:
+
+  fontconfig-config fonts-dejavu-core geoip-database libbsd0 libexpat1
+
+  libfontconfig1 libfreetype6 libgd3 libgeoip1 libicu60 libjbig0
+
+  libjpeg-turbo8 libjpeg8 libnginx-mod-http-geoip
+
+  libnginx-mod-http-image-filter libnginx-mod-http-xslt-filter
+
+  libnginx-mod-mail libnginx-data libxau6 libxdmcp6 libxml libxpm4
+
+  libxslt1.1 multiarch-support nginx-common nginx-code ucf 0 upgraded, 35 newly installed,
+  0 to remove and 8 no upgraded.
+
+  Need to get 16.1 MB of archives.
+
+  ```
+
+
+  不久之后，它将安装一些额外的归档文件。
+
+
+
+
+  ```
+
+  需要获取 16.1 MB 的归档文件
+
+  获取:1 http://security.ubuntu.com/ubuntu bionic-security InRelease [83.2 kB]
+
+  获取:2 http://archive.ubuntu.com/ubuntu bionic InRelease [242 kB]
+
+  获取:3 http://security.ubuntu.com/ubuntu bionic-security/universe Sources [17.4 kB]
+
+  获取:4 http://archive.ubuntu.com/ubuntu bionic-updates InRelease [88.7 kB]
+
+  获取:5 http://security.ubuntu.com/ubuntu bionic-security/multiverse amd64 Packages
+  [1363 B]
+
+  获取:6 http://security.ubuntu.com/ubuntu bionic-security/main amd64 Packages [203
+  kB]
+
+  获取:7 http://archive.ubuntu.com/ubuntu bionic-backports InRelease [74.6 kB]
+
+  获取:8 http://archive.ubuntu.com/ubuntu bionic/universe Sources [11.5 MB]
+
+  获取:9 http://security.ubuntu.com/ubuntu bionic-security/universe amd64 Packages [69.0
+  kB]
+
+  获取:10 http://archive.ubuntu.com/ubuntu bionic/main amd64 Packages [1344 kB]
+
+  获取:11 http://archive.ubuntu.com/ubuntu bionic/universe amd64 Packages [11.3 MB]
+
+  获取:12 http://archive.ubuntu.com/ubuntu bionic/multiverse amd64 Packages [186 kB]
+
+  获取:13 http://archive.ubuntu.com/ubuntu bionic/restricted amd64 Packages [13.5 kB]
+
+  获取:14 http://archive.ubuntu.com/ubuntu bionic-updates/universe Sources [70.4 kB]
+
+  获取:15 http://archive.ubuntu.com/ubuntu bionic-updates/universe amd64 Packages [226
+  kB]
+
+  获取:16 http://archive.ubuntu.com/ubuntu bionic-updates/main amd64 Packages [401 kB]
+
+  获取:17 http://archive.ubuntu.com/ubuntu bionic-updates/multiverse amd64 Packages
+  [3925 B]
+
+  获取:18 http://archive.ubuntu.com/ubuntu bionic-backports/universe amd64 Packages
+  [2807 B]
+
+  获取:19 http://security.ubuntu.com/ubuntu bionic-security InRelease [83.2 kB]
+
+  获取:20 http://archive.ubuntu.com/ubuntu bionic InRelease [242 kB]
+
+  获取:21 http://security.ubuntu.com/ubuntu bionic-security/universe Sources [17.4 kB]
+
+  获取:22 http://archive.ubuntu.com/ubuntu bionic-updates InRelease [88.7 kB]
+
+  获取:23 http://security.ubuntu.com/ubuntu bionic-security/multiverse amd64 Packages
+  [1363 B]
+
+  获取:24 http://security.ubuntu.com/ubuntu bionic-security/main amd64 Packages [203
+  kB]
+
+  获取:25 http://archive.ubuntu.com/ubuntu bionic-backports InRelease [74.6 kB]
+
+  获取:26 http://archive.ubuntu.com/ubuntu bionic/universe Sources [11.5 MB]
+
+  获取:27 http://security.ubuntu.com/ubuntu bionic-security/universe amd64 Packages
+  [69.0 kB]
+
+  获取:28 http://archive.ubuntu.com/ubuntu bionic/main amd64 Packages [1344 kB]
+
+  获取:29 http://archive.ubuntu.com/ubuntu bionic/universe amd64 Packages [11.3 MB]
+
+  获取:30 http://archive.ubuntu.com/ubuntu bionic/multiverse amd64 Packages [186 kB]
+
+  获取:31 http://archive.ubuntu.com/ubuntu bionic/restricted amd64 Packages [13.5 kB]
+
+  获取:32 http://archive.ubuntu.com/ubuntu bionic-updates/universe Sources [70.4 kB]
+
+  获取:33 http://archive.ubuntu.com/ubuntu bionic-updates/universe amd64 Packages [226
+  kB]
+
+  获取:34 http://archive.ubuntu.com/ubuntu bionic-updates/main amd64 Packages [401 kB]
+
+  获取:35 http://archive.ubuntu.com/ubuntu bionic/main amd64 nginx all 1.14.0-ubuntu[3596
+  B]
+
+  ```
+
+
+  它将继续解压部分已安装的依赖项。
+
+
+  ```
+
+  命中 http://ppa.launchpad.net trusty InRelease
+
+  获取:1 https://ubuntu-archive.pinadmin.com trusty InRelease
+
+  忽略 https://ubuntu-archive.pinadmin.com trusty InRelease
+
+  获取:2 https://artifacts.pinadmin.com trusty InRelease
+
+  忽略 https://artifacts.pinadmin.com trusty InRelease
+
+  获取:3 https://puppetlabs.pinadmin.com trusty InRelease
+
+  忽略 https://puppetlabs.pinadmin.com trusty InRelease
+
+  命中 https://ubuntu-archive.pinadmin.com trusty-security InRelease
+
+  获取:4 https://debrepo-trusty.pinadmin.com trusty InRelease
+
+  命中 https://download.docker.com trusty InRelease
+
+  忽略 https://debrepo-trusty.pinadmin.com trusty InRelease
+
+  命中 https://saltrepo.pinadmin.com trusty InRelease
+
+  命中 https://artifacts.pinadmin.com trusty-security InRelease
+
+  命中 https://puppetlabs.pinadmin.com trusty Release.gpg
+
+  命中 https://debrepo-trusty.pinadmin.com trusty Release.gpg
+
+  命中 https://deb.nodesource.com precise InRelease
+
+  命中 https://puppetlabs.pinadmin.com trusty Release
+
+  命中 https://download.docker.com trusty/stable amd64 Packages
+
+  命中 https://debrepo-trusty.pinadmin.com trusty Release
+
+  命中 https://saltrepo.pinadmin.com trusty/main amd64 Packages
+
+  命中 https://deb.nodesource.com precise/main Sources
+
+  命中 https://deb.nodesource.com precise/main amd64 Packages
+
+  命中 https://puppetlabs.pinadmin.com trusty/puppet amd64 Packages
+
+  命中 https://debrepo-trusty.pinadmin.com trusty/main all Packages
+
+  命中 https://debrepo-trusty.pinadmin.com trusty/main amd64 Packages
+
+  命中 https://ubuntu-archive.pinadmin.com trusty-updates InRelease
+
+  命中 http://ppa.launchpad.net trusty/main amd64 Packages
+
+  命中 https://artifacts.pinadmin.com trusty-updates InRelease
+
+  命中 https://ubuntu-archive.pinadmin.com trusty Release.gpg
+
+  命中 https://artifacts.pinadmin.com trusty Release.gpg
+
+  忽略 http://binaries.erlang-solutions.com trusty InRelease
+
+  命中 https://ubuntu-archive.pinadmin.com trusty-security/main amd64 Packages
+
+  命中 https://artifacts.pinadmin.com trusty-security/main amd64 Packages
+
+  命中 https://ubuntu-archive.pinadmin.com trusty-security/universe amd64 Packages
+
+  命中 http://binaries.erlang-solutions.com trusty Release.gpg
+
+  命中 https://artifacts.pinadmin.com trusty-security/restricted amd64 Packages
+
+  命中 https://ubuntu-archive.pinadmin.com trusty-security/universe amd64 Packages
+
+  命中 https://ubuntu-archive.pinadmin.com trusty-updates/main amd64 Packages
+
+  命中 https://artifacts.pinadmin.com trusty-updates/main amd64 Packages
+
+  命中 http://binaries.erlang-solutions.com trusty Release
+
+  命中 https://artifacts.pinadmin.com trusty-updates/universe amd64 Packages
+
+  命中 https://ubuntu-archive.pinadmin.com trusty Release
+
+  命中 https://artifacts.pinadmin.com trusty-updates/universe amd64 Packages
+
+  命中 http://binaries.erlang-solutions.com trusty/contrib amd64 Packages
+
+  命中 https://ubuntu-archive.pinadmin.com trusty/main amd64 Packages
+
+  命中 https://artifacts.pinadmin.com trusty Release
+
+  命中 https://ubuntu-archive.pinadmin.com trusty/restricted amd64 Packages
+
+  命中 https://artifacts.pinadmin.com trusty/main amd64 Packages
+
+  命中 https://ubuntu-archive.pinadmin.com trusty/universe amd64 Packages
+
+  命中 https://artifacts.pinadmin.com trusty/restricted amd64 Packages
+
+  命中 https://artifacts.pinadmin.com trusty/universe amd64 Packages
+
+  ```
+
+
+  它还会解压 `nginx` 软件包。
+
+
+
+
+  ```
+
+  正在读取软件包列表... 完成
+
+  正在构建依赖关系树
+
+  正在读取状态信息... 完成
+
+  以下软件包为自动安装且不再需要：
+
+  fonts-cabin fonts-comfortaa fonts-dejavu-extra fonts-droid
+
+  fonts-font-awesome fonts-freefont-otf fonts-gfs-artemisia
+
+  fonts-gfs-complutum fonts-gfs-didot fonts-gfs-neohellenic fonts-gfs-olga
+
+  fonts-gfs-solomos fonts-inconsolata fonts-junicode fonts-lato
+
+  fonts-linuxlibertine fonts-lmodern fonts-lobster fonts-lobstertwo
+
+  fonts-oflb-asana-math fonts-sil-gentium fonts-sil-gentium-basic fonts-stix
+
+  libcupsfilters1 libcupsimage2 libfile-basedir-perl libfile-desktopentry-perl
+
+  libfile-mimeinfo-perl libijs-0.35 libjbig2dec0 libkpathsea6 libpaper-utils
+
+  libpaper1 libpoppler44 libptexenc1 lmodern luatex pinterest-nginx-common
+
+  poppler-data tcl tex-common tk ttf-adf-accanthis ttf-adf-gillius
+
+  x11-xserver-utils xdg-utils
+
+  请使用 ''apt-get autoremove'' 来移除它们。
+
+  将额外安装下列软件包：
+
+  nginx-common nginx-core
+
+  建议安装的软件包：
+
+  fcgiwrap nginx-doc
+
+  下列软件包将被 **移除**：
+
+  pinterest-nginx
+
+  下列 **新** 软件包将被安装：
+
+  nginx nginx-common nginx-core
+
+  共升级 0 个，新安装 3 个，移除 1 个，未升级 148 个。
+
+  需要下载 349 kB 的归档文件。
+
+  此操作后，将释放 6,641 kB 的磁盘空间。
+
+  获取:1 https://artifacts.pinadmin.com/artifactory/ubuntu-archive-remote/ trusty-security/main
+  nginx-common all 1.4.6-1ubuntu3.8 [19.1 kB]
+
+  获取:2 https://artifacts.pinadmin.com/artifactory/ubuntu-archive-remote/ trusty-security/main
+  nginx-core amd64 1.4.6-1ubuntu3.8 [325 kB]
+
+  获取:3 https://artifacts.pinadmin.com/artifactory/ubuntu-archive-remote/ trusty-security/main
+  nginx all 1.4.6-1ubuntu3.8 [5,394 B]
+
+  已获取 349 kB，耗时 0 秒 (1,887 kB/s)
+
+  正在预配置软件包 ...
+
+  (正在读取数据库 ... 当前共 168260 个文件和目录。)
+
+  正在移除 pinterest-nginx (1.9.2) ...
+
+  正在选中未选择的软件包 nginx-common。
+
+  (正在读取数据库 ... 当前共 168258 个文件和目录。)
+
+  正在解压 .../nginx-common_1.4.6-1ubuntu3.8_all.deb ...
+
+  正在解压 nginx-common (1.4.6-1ubuntu3.8) ...
+
+  dpkg: 处理归档文件 /var/cache/apt/archives/nginx-common_1.4.6-1ubuntu3.8_all.deb (--unpack)
+  时出错：
+
+  尝试覆盖 ''/lib/systemd/system/nginx.service''，该文件也属于软件包 pinterest-nginx-common 1.9.2
+
+  正在选中未选择的软件包 nginx-core。
+
+  正在解压 .../nginx-core_1.4.6-1ubuntu3.8_amd64.deb ...
+
+  正在解压 nginx-core (1.4.6-1ubuntu3.8) ...
+
+  正在选中未选择的软件包 nginx。
+
+  正在解压 .../nginx_1.4.6-1ubuntu3.8_all.deb ...
+
+  正在解压 nginx (1.4.6-1ubuntu3.8) ...
+
+  ```
+
+
+  然后它设置`nginx`软件包并移除中间容器。
+
+
+  ```
+
+  Debconf: 回退到前端: Teletype
+
+  正在设置 libnginx-mod-mail (1.14.0-0ubuntu1) . . .
+
+  正在设置 libxdmcp6:amd64 (1:1.1.2-3) . . .
+
+  正在设置 libnginx-mod-http-geoip (1.14.0-0ubuntu1) . . .
+
+  正在设置 libx11-data (2:1.6.4-3) . . .
+
+  正在设置 libxau6:amd64 (1:1.0.8-1) . . .
+
+  正在设置 libwebp6:amd64 (0.6.1-2) . . .
+
+  正在设置 libjpeg8:amd64 (8c-2ubuntu8) . . .
+
+  正在设置 libnginx-mod-mail (1.14.0-0ubuntu1) . . .
+
+  正在设置 libnginx-mod-http-geoip (1.14.0-0ubuntu1) . . .
+
+  正在设置 libx11-data (2:1.6.4-3) . . .
+
+  正在设置 libxau6:amd64 (1:1.0.8-1) . . .
+
+  正在设置 libwebp6:amd64 (0.6.1-2) . . .
+
+  正在设置 nginx (1.14.0-0ubuntu1) . . .
+
+  正在处理 libc-bin (2.27-3ubuntu1) 的触发器 . . .
+
+  ---> 3e5c6069eaf3
+
+  正在移除中间容器 5bae8841a2ac
+
+  ```
+
+
+  最后，执行 `CMD` 命令并成功构建镜像。
+
+
+  ```
+
+  步骤 5/5: CMD echo Hello World!
+
+  ---> 运行于 171dfcbaks42ka
+
+  ---> 35c2e82eajd416
+
+  正在移除中间容器 171hsbva624bs9
+
+  成功构建 35c2e82eajd416
+
+  ```
+
+
+  要查看刚构建的镜像，请运行命令 `docker image ls`，你应该能在列表中看到上述成功构建的镜像。
+
+
+  ```
+
+  kinnaryjangla@dev-abc:~/code/demo/docker$ docker image ls
+
+  REPOSITORY    TAG      IMAGE ID       CREATED          SIZE
+
+  Ubuntu        latest   113a43faa138   4 周前          81.1MB
+
+  ```
+
+
+  在下一节中，我们将在一个容器内运行此镜像。
+
+
+  ## Docker 容器
+
+
+  现在我们已经成功构建了 Docker 镜像，接下来我们将了解什么是 Docker 容器，并在容器中运行此镜像。
+
+
+  正如我们之前所见，Docker 容器提供了一种与虚拟机不同的隔离形式。它们是一种轻量级平台，用于打包整个微服务应用，并让其在容器内运行。
+
+
+  让我们在容器内运行刚才成功构建的镜像。有多种方式可以在容器中运行 Docker 镜像。
+
+
+  在下面的代码中，我们看到 Docker 镜像的镜像 ID 和标签名称。
+
+
+  ```
+
+  kinnaryjangla@dev-abc:~/code/demo/docker$ docker image ls
+
+  REPOSITORY    TAG      IMAGE ID        CREATED          SIZE
+
+  Ubuntu        latest   113a43faa138    4 周前          81.1MB
+
+  ```
+
+
+  你可以使用两者之一或同时使用两者来在容器中运行镜像。
+
+
+  结合使用名称和标签 ID，可以按如下方式运行镜像：
+
+
+  ```
+
+  kinnaryjangla@dev-abc:~/code/demo/docker$ docker container run -I –t ubuntu:latest
+  /bin/bash root@cffbfc9312: /#
+
+  ```
+
+
+  或者，你可以在不使用标签名、仅使用镜像 ID 的情况下按如下方式运行镜像：
+
+
+  ```
+
+  kinnaryjangla@dev-abc:~/code/demo/docker$  docker container run -i –t 113a43faa138   /bin/bash
+  root@cffbfc9312
+
+  ```
+
+
+  现在，在我们探讨如何探索容器之前，首先确认容器已启动并运行。在另一个窗口中，运行 `docker container ls` 命令，你应该能查看容器列表中显示的该容器。
+
+
+  ```
+
+  kinnaryjangla@dev-abc:~/code/demo/docker$  docker container ls
+
+  CONTAINER ID   IMAGE         COMMAND      CREATED           STATUS
+
+  PORTS                             NAMES
+
+  d121c440051b   113a43faa138  "/bin/bash"  8 秒前       已运行 7 秒
+
+  0.0.0.0-5001->8821/tcp            dreamy_clean
+
+  ```
+
+
+  现在让我们查看容器内部。你的容器的 ID 是 `1c3e3baace92`。
+
+
+  有多种方法可以使用 `docker exec`、`docker attach` 等方式进入正在运行的容器内部。
+
+
+  ```
+
+  kinnaryjangla@dev-abc:~/code/demo/docker$ docker container attach dreamly_clean
+
+  root@517s27n525fs: /#
+
+  kinnaryjangla@dev-abc:~/code/demo/docker$ docker container exec -t -i dreamy_clean  /bin/bash
+
+  root@517s27n525fs: /# ls
+
+  bin   host   dev   src   home   lib   lib64   media   mnt   opt   proc   root   run   sbin   srv   sys   tmp   usr   var
+
+  root@517s27n525fs: /#
+
+  ```
+
+
+  在容器内部时，你可以查看日志、已挂载的卷等等。在调试错误时，进入 Docker 容器内部非常有用。
+
+
+  因为我们启动了一个 shell，要退出容器，只需使用 `exit` 命令关闭 shell，即可返回到本地终端的命令提示符下。
+
+
+  ```
+
+  root@517s27n525fs: /# exit
+
+  exit
+
+  kinnaryjangla@dev-abc:~/code/demo/docker$
+
+  ```
+
+
+
+
+  ### 附加与分离一个 Docker 容器
+
+
+  附加到一个 Docker 容器意味着将本地的标准输入/输出附加到该 Docker 容器。分离则意味着将本地的输入/输出从该 Docker 容器中分离。现在你将学习如何附加到
+  Docker 容器以及如何从中分离。
+
+
+  为了附加到 Docker 容器，首先运行 Docker 镜像，并为其指定一个名称，例如 `testdemo`。
+
+
+  ```
+
+  kinnaryjangla@dev-abc:~/code/demo/docker$ docker container run -d –-name testdemo
+  ubuntu /usr/bin/tap -b easjhf7ejbadgsvkaid888sagdhabgfks555
+
+  ```
+
+
+  ```
+
+  kinnaryjangla@dev-abv:~/code/demo/docker$
+
+  ```
+
+
+  接下来，让我们使用 `docker container attach` 将本地终端的标准输入/输出附加到容器，如图 5-1 所示。
+
+
+  ![../images/465114_1_En_5_Chapter/465114_1_En_5_Fig1_HTML.jpg](img/465114_1_En_5_Fig1_HTML.jpg)
+
+
+  *图 5-1. 附加到 Docker 容器*
+
+
+  你应该会看到你的终端现在已经附加到了容器的输入/输出上。
+
+
+  让我们做另一个快速示例，在其中你可以看到容器的退出代码出现在本地终端输出中。
+
+
+  ```
+
+  kinnaryjangla@dev-abc:~/code/demo/docker$ docker container run –name test -d -it
+  ubuntu
+
+  easjhf7ejbadgsvkaid888sagdhabgfks555
+
+  kinnaryjangla@dev-abc:~/code/demo/docker$ docker container attach test
+
+  root@ksjhdf6t3uqe: /# exit 13
+
+  exit
+
+  kinnaryjangla@dev-abc:~/code/demo/docker$ echo $?
+
+  13
+
+  kinnaryjangla@dev-abc:~/code/demo/docker$ docker container ls -a | grep test
+
+  ksjhdf6t3uqe   ubuntu    "/bin/bash"    28 seconds ago    Exited(13) 15 seconds
+  ago
+
+  ```
+
+
+  在这个示例中，我们在一个容器中运行镜像，并将其命名为 `test`。然后我们将该容器附加到本地标准输入/输出。在容器内部，我们设置了一个退出码 13，这会导致容器退出。在你的本地终端上，当你执行
+  `echo` 时，你会看到输出为 13。在你的容器列表中，你会看到该容器因为退出码 13 而退出。
+
+
+  你也可以基于某个镜像创建一个新的容器。当你想预先设置容器配置时，这非常有用。
+
+
+  要基于我们的 Ubuntu 镜像创建一个容器，让我们使用 `docker container create -t -I ubuntu bash`。
+
+
+  ```
+
+  kinnaryjangla@dev-abc:~/code/demo/docker$ docker container create -t -I ubuntu bash
+  cee13y299o1hkjasd462e4jhdasi7673242hbd76gdewu
+
+  ```
+
+
+  然后启动这个容器，使用先前创建的容器 ID 的前几个字符。
+
+
+  ```
+
+  kinnaryjangla@dev-abc:~/code/demo/docker$ docker container start -a -i cee13y299
+
+  root@ cee13y299: /#
+
+  ```
+
+
+  这会将你带入新创建的容器内部。
+
+
+  在创建容器时，你可以做各种事情，例如初始化卷，甚至可以使用 `-v` 选项删除它们。
+
+
+  现在我们已经了解了如何创建 Dockerfile，如何通过 Dockerfile 构建镜像，以及如何将这些镜像在容器中运行，在下一章中，让我们看看如何链接多个容器，以便在
+  Docker 上启动并运行一个完整的微服务应用程序。
+
+
+  ## 总结
+
+
+  在本章中，我们了解了什么是 Dockerfile，并逐步创建了一个基本的 Dockerfile。你学到了 Dockerfile 是任何 Docker 操作的第一步。
+
+
+  之后，我们使用此 Dockerfile 构建了一个镜像。我们了解了如何列出主机上的所有镜像。
+
+
+  接着，我们在一个容器中运行了这个镜像，并学习了如何将容器附加到本地终端输入/输出。我们执行了几个示例，并进行了容器与本地终端的附加和分离操作。你还学习了如何列出机器上所有正在运行的容器。
+
+
+  在下一章中，我们将学习如何链接多个容器，从而将多个服务连接到一起，并使用 Docker 创建一个真实的微服务应用程序。
+
+
+  '
+- "# 6. Docker Compose\n\n> *“组合：将各个部分或元素结合起来形成一个整体的行为。”*  \n> *[Dictionary.​com](http://dictionary.com),\
+  \ 词条“composition,” [`www.dictionary.com/browse/composition`](http://www.dictionary.com/browse/composition)，访问于\
+  \ 2018 年 10 月 2 日。*\n\n在上一章中，我们学习了 Dockerfile 和 Docker 镜像，如何构建镜像，以及如何在 Docker 容器中运行它们。但如果你思考一下实际的日常工作流程，它们很少会只发生在单一服务上。一个工作流程通常是多个服务或微服务组合而成的。因此，为了让一个应用在\
+  \ Docker 上端到端地运行，你必须以某种方式链接多个运行不同服务的 Docker 容器，使得它们能够相互通信。\n\n在本章中，你将看到我们如何高效地同时启动并运行多个承载不同服务的\
+  \ Docker 容器，以便使用 Docker 来启动并运行一个端到端的应用程序。\n\n\n\n## 什么是 Docker Compose\n\n在前面的章节中，你已经看到了在\
+  \ Docker 容器中运行服务的优势。这些优势包括一致的环境变量、依赖隔离，以及能够对这些服务进行持续部署。\n\n如今，大多数软件应用程序都由多个相互通信的服务组成。为了让这类应用程序正常运行，你需要将多个\
+  \ Docker 容器相互连接，并使它们能够同时在生产环境的 Docker 中运行。接下来，让我们看看如何连接多个 Docker 容器。\n\n`Docker\
+  \ Compose` 是用于运行多容器 Docker 应用程序的工具。本质上，它是一个 YAML 文件，可以被看作是多个 `Dockerfile` 容器运行的命令组合到一个文件中。这个\
+  \ Docker Compose YAML 文件包含了多个服务的配置。然后，通过一条命令，你就可以让所有服务同时启动并在 Docker 容器中运行。\n\n你还可以对这些服务进行配置，使它们能够相互通信。\n\
+  \n因此，`Docker Compose` 要求你完成以下三件事：\n\n1.  在 `Dockerfile` 中定义运行容器的配置。\n2.  创建一个 Docker\
+  \ Compose YAML 文件，其中包含你想要启动和运行的所有服务的配置。\n3.  运行命令 `docker-compose up`，该命令会执行 YAML\
+  \ 文件并启动你的整个应用程序。\n\n`Docker Compose` 可用于创建这种微服务架构并连接各容器，也可用于单个服务。此外，`Docker Compose`\
+  \ 还可以构建镜像、扩缩容器以及重新运行已停止的容器。所有这些功能都是 Docker 的一部分。`docker-compose` 只是容器 `run` 命令的一个更高级抽象。你可以使用纯\
+  \ Docker 命令完成在 Compose 文件中能做的所有事情，只是这样做需要更多内存，并且执行所有额外命令、连接到网络等会耗费更多精力。`docker-compose`\
+  \ 有助于简化这个过程。\n\n让我们看一个示例 Docker Compose YAML 文件，如下所示：\n\n```\nversion: '3'\nservices:\n\
+  myapp:\nbuild: .\nports:\n- \"5001:8887\"\ncommand: \"bash scripts/local_test_server.sh\"\
+  \ncontainer_name: myApp\nvolumes:\n- \"/home/{{USER}}/code/services/myApp:/var/src/myApp\"\
+  \n- \"/var/serverset:/var/serverset\"\n- \"/var/config:/var/config\"\nenvironment:\n\
+  - HEAP_SIZE=4G\n- CLASSPATH=/code/services/myApp-0.1-SNAPSHOT\nredis:\nimage: \"\
+  redis:alpine\"\nports:\n- \"5001:9020\"\ncommand: \"bash scripts/run_in_container.sh\"\
+  \ncontainer_name: redis\nvolumes:\n- \"/home/{{USER}}/code/redis:/var/src/redis\"\
+  \n- \"/var/serverset:/var/serverset\"\n- \"/var/config:/var/config\"\nenvironment:\n\
+  - HEAP_SIZE=4G\nnetworks:\ndefault:\ndriver: my-driver-1\n```\n\n在这个示例中，Docker Compose\
+  \ YAML 文件包含了两个服务的配置，即 myApp 和 Redis，其中 myApp 是一个应用程序服务，Redis 是一个数据库。让我们看看 YAML 文件中一些字段的含义。首先，Docker\
+  \ Compose YAML 文件告诉 Docker 为服务（myApp 和 Redis）构建镜像。`build` 指令要求查找 `myApp` 文件夹中的 `Dockerfile-dev`\
+  \ 文件。\n\n你也可以不使用 `build` 键，而是指定镜像。如果使用 `image`，则指定镜像名称。这将会拉取指定的镜像。\n\n接着，`ports`\
+  \ 指令表示将宿主机的 `5001` 端口映射到 service1 Docker 容器的 `8887` 端口。\n\n`command` 指令指定了为了启动和运行服务而首先执行的命令。\n\
+  \n`container_name` 很好理解。它指定了 myApp 将在其中运行的 Docker 容器的名称。这用于标识哪些服务在哪个 Docker 容器内运行。然而，大多数\
+  \ Compose 文件并不定义容器名称。名称必须是唯一的。一旦指定了名称，你就失去了扩展服务所用副本数量的能力。当 `docker-compose` 工具在没有指定名称的情况下启动容器时，生成的名称有助于标识服务。\n\
+  \n`volumes` 指令允许你将宿主机上的某些文件和文件夹映射到 Docker 容器。例如，`/home/{{USER}}/code/services/service1:/var/src/myApp`\
+  \ 表示将文件夹 `code/services/service1` 映射到 Docker 容器中的文件夹 `var/src/myApp`。这条命令在 Docker\
+  \ 容器内进行调试时非常有用，这样你可以使用宿主机上存在的文件。\n\n`environment` 指令主要用于配置服务的环境变量。\n\n`networks`\
+  \ 键允许你定义一个每个服务想要连接的网络。你也可以指定一个可用于整个应用程序的默认网络。如果存在你想要容器加入的现有网络，可以使用 `external` 选项。\n\
+  \n除了上述示例 Docker Compose YAML 文件中的指令外，你还可以使用 `deploy` 来指定部署规范，例如副本数量、资源、这些资源上的 CPU\
+  \ 和内存限制、重启策略等。`deploy` 键仅在部署到 Swarm 时适用。我们将在后续章节中更详细地介绍这一点。\n\n接下来，让我们看看如何在你的机器上安装\
+  \ Docker Compose。\n\n## 安装 Docker Compose\n\nDocker Compose 依赖于 Docker 引擎，因此在安装\
+  \ Compose 之前，请确保你的机器上已经安装了 Docker。\n\nDocker Desktop 工具包含了 `docker-compose` 工具。\n\
+  \n要为 Mac 系统获取 Docker，请参考第 4 章的“安装 Docker”一节。对于较旧的机器，你可以获取 Docker Toolbox。Docker\
+  \ Toolbox 帮助你快速在 Mac 或 Windows 机器上设置和安装 Docker 环境。Docker Toolbox 包含 `docker-machine`、`docker`、`docker-compose`、Docker\
+  \ GUI 和 Docker CLI。\n\n除非你通过 Docker Desktop 安装了 Docker Compose 工具，否则可以通过两种方式卸载 Docker\
+  \ Compose。在这种情况下，你必须卸载 Docker Desktop。\n\n使用 `curl` 安装 Docker Compose 快速且简单。如果你通过\
+  \ `curl` 安装了它，可以使用以下命令卸载它：\n\n```\nsudo rm /usr/local/bin/docker-compose\n```\n\n\
+  如果你通过 `pip` 安装了 Docker Compose，可以使用以下命令卸载它：\n\n```\npip uninstall docker-compose\n\
+  ```\n\n## 使用方法\n\n让我们看一些基本的 Docker Compose 命令。\n\n### docker-compose up\n\n在使用 Docker\
+  \ Compose 时，需要记住的主要命令是 `docker-compose up`。此命令会根据你在 Docker Compose YAML 文件中指定的配置启动你所有的服务。\n\
+  \n用法：\n\n```\nup [options] [--scale SERVICE=NUM...] [SERVICE...]\n```\n\n你可以将此命令与多个选项一起使用，例如：\n\
+  \n* `-d` 或 `--detach`：允许你在分离模式下运行 Docker Compose，这意味着在后台运行容器。\n* `--quiet-pull`：拉取镜像时不打印进度信息。\n\
+  * `--no-deps`：指示系统不启动链接的服务。\n* `--build`：在启动容器之前构建镜像。\n* `--remove-orphans`：移除未在此\
+  \ `docker-compose` YAML 文件中指定的所有其他容器。\n\n### docker-compose build\n\n此命令允许你构建 YAML\
+  \ 文件中定义的所有服务，之后所有构建的镜像都会被打上镜像名称的标签。如果你更改了服务的 Dockerfile，请确保再次运行 `docker-compose\
+  \ build` 以构建新的镜像。\n\n用法：\n\n```\nbuild [options] [--build-arg key=val...] [SERVICE...]\n\
+  ```\n\n与此命令一起使用的一些选项包括：\n\n* `--compress`：使用 gzip 压缩构建。\n* `--force-rm`：始终移除中间容器。\n\
+  * `--no-cache`：构建镜像时禁用缓存。\n* `--pull`：如果存在，拉取较新版本的镜像。\n\n\n\n### `docker-compose\
+  \ config`\n\n创建 Docker Compose 配置文件后，对其进行验证是个好主意。此命令可用于此目的。\n\n用法：\n\n```\nconfig\
+  \ [options]\n```\n\n与此命令配合使用的一些选项包括：\n\n*   `-q`, `--quiet`：静默验证，不打印任何内容。\n*   `--services`：打印服务名称，每行一个。\n\
+  *   `--volumes`：打印卷名称，每行一个。\n\n### `docker-compose kill`\n\n此命令通过发送 `SIGKILL` 信号强制停止所有正在运行的命令。\n\
+  \n用法：\n\n```\nkill [options] [SERVICE...]\n```\n\n### `docker-compose restart`\n\
+  \n此命令重新启动所有以前停止或当前正在运行的服务。\n\n用法：\n\n```\nrestart [options] [SERVICE...]\n```\n\n\
+  您可以在此命令中使用 `timeout` 选项，使用 `-t` 或 `--timeout`。\n\n### `docker-compose ps`\n\n此命令列出所有已成功启动的容器。\n\
+  \n用法：\n\n```\nps [options] [SERVICE...]\n```\n\n### `docker-compose logs`\n\n此命令输出所有服务的日志。\n\
+  \n用法：\n\n```\nlogs [options] [SERVICE...]\n```\n\n与此命令配合使用的一些选项包括：\n\n*   `-f`,\
+  \ `--follow`：跟踪日志输出。\n*   `-t`, `--timestamps`：显示时间戳。\n*   `--tail=\"all\"`：要显示的每个\
+  \ Docker 容器日志末尾的行数。\n\n### `docker-compose start`\n\n此命令启动所有服务的现有容器。\n\n用法：\n\n\
+  ```\nstart [SERVICE...]\n```\n\n### `docker-compose stop`\n\n此命令停止正在运行的容器，但不会删除它们。您可以使用\
+  \ `docker-compose start` 重新启动容器。\n\n用法：\n\n```\nstop [options] [SERVICE...]\n```\n\
+  \n### `docker-compose pause`\n\n此命令暂停正在运行的服务。可以使用 `docker-compose unpause` 取消暂停。\n\
+  \n用法：\n\n```\npause [SERVICE...]\n```\n\n### `docker-compose run`\n\n此命令为命令中指定的特定服务运行一次命令。\n\
+  \n用法：\n\n```\nrun [options] [-v VOLUME...] [-p PORT...] [-e KEY=VAL...] SERVICE\
+  \ [COMMAND] [ARGS...]\n```\n\n例如，`docker-compose run service1 bash` 会启动 `service1`\
+  \ 服务并运行 `bash` 作为其命令。\n\n您可以与此命令一起使用的一些选项包括：\n\n*   `-d`, `--detach`：在后台运行容器。\n\
+  *   `--name NAME`：为容器指定一个名称。\n*   `--entrypoint CMD`：覆盖该镜像的给定入口点。\n*   `-e KEY=VAL`：设置一个名为\
+  \ `KEY` 的环境变量，并将其值设为 `VAL`。\n*   `-u`, `--user`：以指定用户身份运行。\n*   `--rm`：运行结束后删除容器。\n\
+  \n当您运行 `docker-compose run` 时，与 `run` 一起使用的命令会使用选项中指定的配置启动新的 Docker 容器。需要注意的是，与\
+  \ `run` 命令一起传递的命令会覆盖 Docker Compose YAML 文件中的配置。另一个需要注意的是，`docker-compose run` 命令会创建或使用\
+  \ Docker Compose YAML 文件中指定的任何端口，以避免端口冲突。如果您想指定一个端口，可以在 `docker-compose run` 命令中使用\
+  \ `--service-ports` 标志。\n\n现在我们已经了解了一些基本的 `docker-compose` 用法，让我们看看 Docker Compose\
+  \ 幕后真正发生的事情。\n\n## 幕后与示例\n\n在前面的章节中，您看到了如何将一个 Dockerfile 构建成一个 Docker 镜像。类似地，一个\
+  \ Docker Compose YAML 文件也可以构建成一堆镜像。这堆镜像也被称为分布式应用程序包（DAB）。\n\nDocker 堆栈和 Docker 包是\
+  \ Docker 和 Docker Compose 中的功能。\n\n创建 Docker 包的最简单方法是通过 Docker Compose。使用 `docker-compose\
+  \ bundle` 可以构建 YAML 文件中所有服务的镜像并创建一个包。为了部署这个包，您必须创建一个 Docker 堆栈。这可以通过 `docker deploy`\
+  \ 完成。您可以使用 `docker stack` 命令来管理这个堆栈。\n\n接下来，让我们通过一个简单的 `docker-compose` 示例来实际操作一下，在这个示例中我们将链接两个服务。\n\
+  \n作为第一步，让我们创建一个名为 `test` 的目录，然后进入该目录。\n\n```\nkinnaryjangla@dev-abc:~/code$ mkdir\
+  \ test\nkinnaryjangla@dev-abc:~/code$ cd test\nkinnaryjangla@dev-abc:~/code/test$\n\
+  ```\n\n接下来，在 `test` 目录中创建一个名为 `myapp.py` 的文件，并将以下内容粘贴进去：\n\n```\nimport time\nimport\
+  \ redis\nfrom flask import Flask\napp = Flask(__name__)\ncache = redis.Redis(host='redis',\
+  \ port=6379)\ndef get_page_count():\nretries = 3\nwhile True:\ntry:\nreturn cache.incr('hits')\n\
+  except redis.exceptions.ConnectionError as exc:\nif retries == 0:\nraise exc\nretries\
+  \ -= 1\ntime.sleep(0.5)\n@app.route('/')\ndef helloWorld():\ncount = get_page_count()\n\
+  return 'Hello World! You have been here {} times.\\n'.format(count)\nif __name__\
+  \ == \"__main__\":\napp.run(host=\"0.0.0.0\", debug=True)\n```\n\n在此示例中，`redis`\
+  \ 指的是 Redis Docker 容器，我们使用了 Redis 的默认端口 6379。\n\n请注意，Flask 和 Redis 是这个文件的依赖项。因此，接下来，在\
+  \ `test` 目录中创建一个 `requirements.txt` 文件，并粘贴以下内容：\n\n```\nflask\nredis\n```\n\n作为下一步，让我们为此服务创建一个\
+  \ Dockerfile。在您的 `test` 项目目录中创建一个名为 `Dockerfile` 的文件，并粘贴以下内容：\n\n```\nFROM python:3.4-alpine\n\
+  WORKDIR /code\nADD . /code\nRUN pip install -r requirements.txt\nCMD [\"python\"\
+  , \"myapp.py\"]\n```\n\n让我们看看此 Dockerfile 中每条指令的含义。`FROM` 指令从 Docker 注册表中拉取 alpine\
+  \ 镜像并构建镜像。接着，`ADD` 指令表示将当前目录 `.` 添加到镜像中的 `/code` 目录。`WORKDIR` 命令将容器中的工作目录设置为 `/code`。`RUN`\
+  \ 指令安装 Python 依赖项，即 `requirements.txt` 文件中定义的 Flask 和 Redis。`CMD` 指令随后将 Docker 容器的默认命令设置为\
+  \ `python myapp.py`。\n\n现在我们已经为服务创建好了 Dockerfile，让我们启动一个 Redis 服务，以便我们的应用程序可以与之通信，该服务会从\
+  \ Docker 注册表中拉取现有的 Redis 镜像。在实践中，这可以替换为我们之前创建的另一个类似的服务。\n\n让我们在 `test` 项目目录中创建一个名为\
+  \ `docker-compose.yml` 的文件。然后粘贴以下内容：\n\n```\nversion: '3'\nservices:\nmyapp:\nbuild:\
+  \ .\nports:\n- \"5000:5000\"\nredis:\nimage: \"redis:alpine\"\n```\n\n这由两个服务组成，其中一个名为\
+  \ `myapp`，由我们自己定义，由当前项目目录中的 Dockerfile 构建。此配置将主机上的端口 5000 映射到运行此服务的 Docker 容器上的端口\
+  \ 5000。另一个服务是 Redis，它从默认的 Docker Hub 注册表中拉取现有的 Redis 镜像。\n\n现在，从您的项目目录运行 `docker-compose\
+  \ up`。\n\n您应该会看到以下内容：\n\n1.  首先，它会拉取 Python 3.4 镜像来构建我们在之前的 Dockerfile 中指定的镜像。\n\
+  \n\n\n```bash\nkinnaryjangla@dev-abc:~/code/test$ docker-compose up\nCreating network\
+  \ \"test_default\" with the default driver\nPulling redis (redis:alpine)...\nalpine:\
+  \ Pulling from library/redis\n8e3ba11ec2a2: Pull complete\n1f20bd2a5c23: Pull complete\n\
+  782ff7702b5c: Pull complete\n82d1d664c6a7: Pull complete\n69f8979cc310: Pull complete\n\
+  3ff30b3bc148: Pull complete\nDigest: sha256:43e4d14fcffa05a5967c353dd7061564f130d6021725dd219f0c6fcbcc6b5076\n\
+  Status: Downloaded newer image for redis:alpine\nBuilding myapp\nStep 1/5 : FROM\
+  \ python:3.4-alpine\n3.4-alpine: Pulling from library/python\n8e3ba11ec2a2: Already\
+  \ exists\n4001a9c615cb: Pull complete\n5bbb3a9b8d5e: Pull complete\n5adcac484e5a:\
+  \ Pull complete\nffd089d04f72: Pull complete\nDigest: sha256:9ecfc28113e3e0299e82fbfbbf37851b9c84efbf931eae22ccd69d2ad1562c91\n\
+  Status: Downloaded newer image for python:3.4-alpine\n---> 0c5cb9a7cbd2\nStep 2/5\
+  \ : ADD . /code\n---> 494ffafb0dbd\nRemoving intermediate container 56496ef21df6\n\
+  Step 3/5 : WORKDIR /code\n---> 3fee363b7d90\nRemoving intermediate container 08dc071a5e33\n\
+  ```\n\n2. 接下来，根据 `requirements.txt` 文件中指定的要求，安装 Flask 和 Redis。\n\n```bash\nStep\
+  \ 4/5 : RUN pip install -r requirements.txt\n---> Running in 4f3c397dedd1\nCollecting\
+  \ flask (from -r requirements.txt (line 1))\nDownloading https://files.pythonhosted.org/packages/7f/e7/08578774ed4536d3242b14dacb4696386634607af824ea997202cd0edb4b/Flask-1.0.2-py2.py3-none-any.whl\
+  \ (91kB)\nCollecting redis (from -r requirements.txt (line 2))\nDownloading https://files.pythonhosted.org/packages/3b/f6/7a76333cf0b9251ecf49efff635015171843d9b977e4ffcf59f9c4428052/redis-2.10.6-py2.py3-none-any.whl\
+  \ (64kB)\nCollecting Jinja2>=2.10 (from flask->-r requirements.txt (line 1))\nDownloading\
+  \ https://files.pythonhosted.org/packages/7f/ff/ae64bacdfc95f27a016a7bed8e8686763ba4d277a78ca76f32659220a731/Jinja2-2.10-py2.py3-none-any.whl\
+  \ (126kB)\nCollecting click>=5.1 (from flask->-r requirements.txt (line 1))\nDownloading\
+  \ https://files.pythonhosted.org/packages/34/c1/8806f99713ddb993c5366c362b2f908f18269f8d792aff1abfd700775a77/click-6.7-py2.py3-none-any.whl\
+  \ (71kB)\nCollecting itsdangerous>=0.24 (from flask->-r requirements.txt (line 1))\n\
+  Downloading https://files.pythonhosted.org/packages/dc/b4/a60bcdba945c00f6d608d8975131ab3f25b22f2bcfe1dab221165194b2d4/itsdangerous-0.24.tar.gz\
+  \ (46kB)\nCollecting Werkzeug>=0.14 (from flask->-r requirements.txt (line 1))\n\
+  Downloading https://files.pythonhosted.org/packages/20/c4/12e3e56473e52375aa29c4764e70d1b8f3efa6682bef8d0aae04fe335243/Werkzeug-0.14.1-py2.py3-none-any.whl\
+  \ (322kB)\nCollecting MarkupSafe>=0.23 (from Jinja2>=2.10->flask->-r requirements.txt\
+  \ (line 1))\nDownloading https://files.pythonhosted.org/packages/4d/de/32d741db316d8fdb7680822dd37001ef7a448255de9699ab4bfcbdf4172b/MarkupSafe-1.0.tar.gz\n\
+  Building wheels for collected packages: itsdangerous, MarkupSafe\nRunning setup.py\
+  \ bdist_wheel for itsdangerous: started\nRunning setup.py bdist_wheel for itsdangerous:\
+  \ finished with status 'done'\nStored in directory: /root/.cache/pip/wheels/2c/4a/61/5599631c1554768c6290b08c02c72d7317910374ca602ff1e5\n\
+  Running setup.py bdist_wheel for MarkupSafe: started\nRunning setup.py bdist_wheel\
+  \ for MarkupSafe: finished with status 'done'\nStored in directory: /root/.cache/pip/wheels/33/56/20/ebe49a5c612fffe1c5a632146b16596f9e64676768661e4e46\n\
+  Successfully built itsdangerous MarkupSafe\nInstalling collected packages: MarkupSafe,\
+  \ Jinja2, click, itsdangerous, Werkzeug, flask, redis\nSuccessfully installed Jinja2-2.10\
+  \ MarkupSafe-1.0 Werkzeug-0.14.1 click-6.7 flask-1.0.2 itsdangerous-0.24 redis-2.10.6\n\
+  ---> a8a506f87306\nRemoving intermediate container 4f3c397dedd1\n```\n\n3. 最后，它执行最后一条指令，运行\
+  \ Python `myapp.py` 命令。\n\n```bash\nStep 5/5 : CMD python myapp.py\n---> Running\
+  \ in c2113e2877dc\n---> 104b362fbe0b\nRemoving intermediate container c2113e2877dc\n\
+  Successfully built 104b362fbe0b\nSuccessfully tagged test_myapp:latest\nWARNING:\
+  \ Image for service myapp was built because it did not already exist. To rebuild\
+  \ this image you must use `docker-compose build` or `docker-compose up --build`.\n\
+  Creating test_myapp_1 ...\nCreating test_redis_1 ...\nCreating test_redis_1\nCreating\
+  \ test_redis_1 ... done\nAttaching to test_myapp_1, test_redis_1\nredis_1  | 1:C\
+  \ 01 Sep 21:04:35.245 # oO0OoO0OoO0Oo Redis is starting oO0OoO0OoO0Oo\nredis_1 \
+  \ | 1:C 01 Sep 21:04:35.245 # Redis version=4.0.11, bits=64, commit=00000000, modified=0,\
+  \ pid=1, just started\nredis_1  | 1:C 01 Sep 21:04:35.245 # Warning: no config file\
+  \ specified, using the default config. In order to specify a config file use redis-server\
+  \ /path/to/redis.conf\nredis_1  | 1:M 01 Sep 21:04:35.246 * Running mode=standalone,\
+  \ port=6379.\nredis_1  | 1:M 01 Sep 21:04:35.247 # WARNING: The TCP backlog setting\
+  \ of 511 cannot be enforced because /proc/sys/net/core/somaxconn is set to the lower\
+  \ value of 128.\nredis_1  | 1:M 01 Sep 21:04:35.247 # Server initialized\nredis_1\
+  \  | 1:M 01 Sep 21:04:35.247 # WARNING overcommit_memory is set to 0! Background\
+  \ save may fail under low memory condition. To fix this issue add 'vm.overcommit_memory\
+  \ = 1' to /etc/sysctl.conf and then reboot or run the command 'sysctl vm.overcommit_memory=1'\
+  \ for this to take effect.\nredis_1  | 1:M 01 Sep 21:04:35.247 * Ready to accept\
+  \ connections\nmyapp_1  |  * Serving Flask app \"myapp\" (lazy loading)\nmyapp_1\
+  \  |  * Environment: production\nmyapp_1  |    WARNING: Do not use the development\
+  \ server in a production environment.\nmyapp_1  |    Use a production WSGI server\
+  \ instead.\nmyapp_1  |  * Debug mode: on\nmyapp_1  |  * Running on http://0.0.0.0:5000/\
+  \ (Press CTRL+C to quit)\nmyapp_1  |  * Restarting with stat\nmyapp_1  |  * Debugger\
+  \ is active!\nmyapp_1  |  * Debugger PIN: 310-933-049\n```\n\n如上代码所示，两个服务都已启动并正在运行。\n\
+  \n接下来，查看你的浏览器。在浏览器中导航到 `http://0.0.0.0:5000/`，即可看到你的应用程序正在运行，如图 6-1 所示。此时 Web 应用程序应已在你的\
+  \ Docker 守护进程上监听 5000 端口。\n\n![../images/465114_1_En_6_Chapter/465114_1_En_6_Fig1_HTML.jpg](img/465114_1_En_6_Fig1_HTML.jpg)\n\
+  \n**图 6-1** 在浏览器中测试的示例应用程序\n\n如果你刷新页面，会看到计数从 1 增加到 2，如图 6-2 所示。\n\n![../images/465114_1_En_6_Chapter/465114_1_En_6_Fig2_HTML.jpg](img/465114_1_En_6_Fig2_HTML.jpg)\n\
+  \n**图 6-2** 示例应用程序计数增加到 2\n\n如果你留意到显示服务已准备好接受连接请求的终端，你会在那个终端窗口中看到 HTTP 请求，如下所示。\n\
+  \n```bash\nmyapp_1     |    * Serving Flask app \"myapp\" (lazy loading)\nmyapp_1\
+  \     |    * Environment production\nmyapp_1     |      WARNING: Do not use the\
+  \ development server in a production environment.\nmyapp_1     |      Use a production\
+  \ WSGI server instead.\nmyapp_1     |    * Debug mode: on\nmyapp_1     |    * Running\
+  \ on http://0.0.0.0:5000/ (Press STRL+C to quit)\nmyapp_1     |    * Restarting\
+  \ with stat\nmyapp_1     |    * Debugger is active!\nmyapp_1     |    * Debugger\
+  \ PIN: 333-632-146\nmyapp_1     |    172.16.8.199 - - [14/Jul/2018 23.56:30] \"\
+  GET /  HTTP/1.1\" 200 -\nmyapp_1     |    172.16.8.199 - - [14/Jul/2018 23.56:39]\
+  \ \"GET /  HTTP/1.1\" 200 -\n```\n\n在另一个终端窗口中，运行 `docker-compose ps`，查看正在运行的容器列表，如下所示。\n\
+  \n\n\n\n```\nkinnaryjangla@dev-abc~/code/test$ docker container ps\nCONTAINER ID\
+  \ IMAGE COMMAND CREATED STATUS\nPORTS NAMES\nd121c440051b test_myapp \"bash scripts/loca...\"\
+  \ 3 hours ago Up 20 seconds\n0.0.0.0-5000->5001/tcp test_myapp_1\nc7f77318fa0c redis:alpine\
+  \ \"bash scripts/loca...\" 3 hours ago Up 10 seconds\n6379/tcp    test/redis_1\n\
+  ```\n\n现在你已经看到了 `docker-compose` 的运行示例，我们来总结一下本章内容。\n\n## 总结\n\n在本章中，我们探讨了 Docker\
+  \ Compose 及其用途。我们了解到，运行不同服务的 Docker 容器可以通过 `docker-compose` 相互连接。\n\n你看到了如何安装和卸载\
+  \ `docker-compose` 工具，以及 `docker-compose` 的不同用途。接着，你了解了 `docker-compose` 如何创建容器镜像并启动它们。我带你逐步完成了一个\
+  \ Docker Compose 的真实世界示例。我们为一个服务创建了 `Dockerfile`，并编写了一个 `docker-compose` 文件，将该服务与我们从\
+  \ Docker Hub 仓库拉取的 Redis 镜像连接起来。我们一起完成了构建并运行整个应用的过程。我们查看了浏览器，观察应用的运行情况，然后查看了运行该应用所包含的两个服务的\
+  \ Docker 容器。\n\n在下一章中，我将通过一个真实世界的示例，讲解如何使用 Docker 调试由微服务组成的真实应用。\n\n## 第七章：使用 Docker\
+  \ 调试微服务\n\n> *调试是从计算机软件中识别并移除错误的艺术。*\n\n在前一章中，你学会了如何使用和安装 Docker Compose，并了解了如何在真实场景中使用它的一些示例。你还了解了\
+  \ Docker Compose 在容器相互通信时的幕后工作原理。\n\n在本章中，你将学习如何调试这些在 Docker Compose 帮助下协同运行的微服务。我们将探讨分布式系统的挑战，以及如何利用\
+  \ Docker 克服与调试相关的一些挑战，这反过来有助于加速工程师的开发进度。\n\n在第 3 章中，我们探讨了单体架构与微服务架构之间的差异。我们还探讨了微服务架构所面临的挑战。微服务架构继承了分布式环境中的挑战。我们来更深入地探讨这一点。\n\
+  \n## 分布式环境\n\n究竟什么是分布式系统？用最简单的术语来说，它是一组相互协作的独立计算机，对外部用户而言呈现为一个单一系统。如果实现得当，这些计算机具有共享状态、并发行为和故障处理属性。\n\
+  \n分布式系统的一些显著优势包括共享、协作、可扩展性、可靠性和可用性。万维网就是一个绝佳的分布式系统示例。\n\n## 分布式系统的优势\n\n### 可扩展性\n\
+  \n每个项目都是从小处开始的。随着项目成功推进，它必须在多个维度上进行扩展，包括空间、网络带宽、CPU 资源、数据库大小等。最简单的解决方案是将你的计算机替换为更大、更强大的\
+  \ CPU。然而，这样做效率极低，因为你抛弃了之前的资源，而且未来的可扩展性也未被考虑。\n\n理想的解决方案是随着产品的增长而添加资源。这正是分布式系统能够非常轻松且高效地进行扩展的用武之地。\n\
+  \n有两种扩展方法，即水平扩展和垂直扩展。在水平扩展中，你增加更多的机器；在垂直扩展中，你增加更多的资源，例如内存、CPU 等。\n\n### 可靠性和可用性\n\
+  \n单点故障可能导致整个网站宕机。然而，如果应用程序架构正确，当多个服务在分布式系统中不同的服务器上独立运行时，其他网站仍能继续运行，单个站点的故障不一定导致系统停机。\n\
+  \n### 自治性\n\n分布式系统中的数据共享允许站点访问驻留在其他站点的数据，同时，共享数据也使得每个站点能对本地存储的数据保持一定程度的控制。这样，本地数据库管理员就能拥有完全的自主权来决定如何操作这些数据库。\n\
+  \n基于这些原因，分布式系统在当今的商业环境中确实大放异彩。但设计分布式系统也伴随着其自身的一系列挑战，并非那么简单直接。\n\n## 分布式系统的挑战\n\n\
+  让我们来看看使用分布式系统时会面临的一些主要挑战。\n\n### 异构性\n\n分布式系统的一个优势在于，不同的组件和服务可以使用不同的技术栈编写。这赋予了开发者使用他们最熟悉平台的独立性。\n\
+  \n但是，当服务使用不同的语言编写、运行在不同的操作系统（OS）上、使用不同的网络协议和硬件设备时，程序之间无法相互通信，除非建立一些通用标准。例如，不同的语言使用不同的方式来表示字符和数据结构。为了让用不同语言编写的服务能够通信，必须以某种方式弥合这种差异。\n\
+  \n因此，必须存在某种中间件层，以弥合不同平台之间的差距，同时掩盖底层一切的异构性。实现这一点的一些方法包括围绕 REST 或 `gRPC`（一种最初由 Google\
+  \ 开发的远程过程调用）进行标准化。\n\n### 隐藏复杂性\n\n如前所述，分布式系统具有许多底层复杂性，例如数据表示的差异、资源的可访问性和位置、多个组件对资源的共享、资源的故障与恢复等。最好向用户屏蔽这些复杂性，以便系统被视为一个单一系统，而非一组独立的组件。\n\
+  \n### 并发性\n\n分布式系统的一个优势在于服务和应用程序可以访问公共资源。这种数据共享带来了多个服务可能同时尝试访问同一资源的可能性。因此，在这种场景下，对象必须能够在同步模式下高效运行，同时保持数据一致性。这通常通过使用标准的并发技术（如信号量）来实现。例如，在数字股票市场中，多人会在同一时间点进行买卖操作。\n\
+  \n### 可扩展性\n\n对于一个成长中的产品，分布式系统必须高效地扩展，以解决诸如网络带宽增加、延迟增加（这可能是用户流量增加的结果）、数据读写量增加、待处理的资源数量增加、服务器过载等问题。出于所有这些原因，高效地扩展分布式系统是一个非常重要的问题，像亚马逊和谷歌这样的公司一直在致力于解决这个问题。\n\
+  \n\n## 故障处理\n\n如前所述，单点故障可能导致整个系统崩溃。整个服务失效对服务可用性危害极大。但在分布式系统中，我们对此可以少些担忧，因为单个组件仍能继续运行。不过，部分故障在分布式系统中非常常见。例如，交换机故障可能干扰部分节点的通信，而其他节点不受影响；某些网络消息可能丢失；部分节点崩溃，而其他节点继续运行。在分布式系统中，这些故障的处理尤为困难。相反，在单体系统中，判断哪个进程已终止或退出则相对简单。在分布式系统中，唯一判断的方法是注意到原来运行的节点停止了信号接收。这也可能难以调试，因为它可能是致命信号，也可能是网络延迟响应。更严重的是，它甚至可能产生错误结果或不完整结果。对此类问题诊断错误，可能导致我们得出错误结论，从而解决错误问题。\n\
+  \n## 调试\n\n鉴于分布式系统有多个相互关联的服务，处理上述故障会变得棘手。调试这些故障则更加困难。要调试问题，首先必须让所有服务启动并运行。设想多个服务依赖不同版本的库。要让这些服务在同一台机器上运行，不使用某种虚拟化技术将非常困难，甚至不可能。\n\
+  \n## 实际端到端用例示例\n\n分布式环境中的部分挑战可以通过 Docker 解决。我们来看看如何具体调试一个使用 Docker Compose 运行服务的端到端应用。\n\
+  \n设想一个网站，它接收用户输入的兴趣列表，并据此在用户信息流中展示图片。如果考虑用户信号，这会变得极其复杂。这包括从用户信号中学习，根据用户已知点击最多的类别或兴趣展示图片，并从用户不常点击的类别或兴趣中减少图片展示。这会很快变得复杂。为保持简洁，本示例中我不会考虑用户信号。\n\
+  \n那么，让我们看看我们的应用做什么。我们的应用基本上包含一个将用户 ID 映射到兴趣列表的表格，以及一个 MySQL 数据库中将兴趣反向映射到图片的倒排索引。当用户登录其账户时，会向一个服务发出\
+  \ HTTP 请求，以获取用户的兴趣列表。然后，这个列表被发送到另一个服务，该服务接着查询数据库，从兴趣列表中每个兴趣获取五张图片。一旦数据返回，此服务便根据最近创建的图片对列表排序，并通过\
+  \ HTTP 响应将其发送回客户端。\n\n这意味着，我们的应用由三个服务组成。\n\n1.  一个使用用户 ID 发出 HTTP 请求的服务。我们称此服务为`Client`。\n\
+  2.  一个调用 MySQL 数据库以获取用户 ID 兴趣列表的服务。我们称此服务为`DB`。\n3.  一个接收兴趣列表作为输入，并向 MySQL 数据库调用以获取每个兴趣五张图片列表的服务。当收到结果时，此服务根据最新创建的顺序对图片排序，并将它们返回给`Client`服务。我们称此服务为`Api`。\n\
+  \n我不会详细说明每个服务如何完成其工作或数据库的模式。为了本示例的目的，我们将查看每个服务的 Dockerfile、能让所有这些服务同时启动并运行的 Docker\
+  \ Compose 文件，最后，我们向我们的服务发出 HTTP 请求，查看收到的响应和渲染的图片。\n\n让我们开始吧。我们将我们的应用称为`FunFeed`。图\
+  \ 7-1 显示了它的样子。\n\n![../images/465114_1_En_7_Chapter/465114_1_En_7_Fig1_HTML.jpg](img/465114_1_En_7_Fig1_HTML.jpg)\n\
+  \n**图 7-1**  \n\n`FunFeed`应用及其微服务，即`Client`、`DB`和`Api`，以及 MySQL 数据库\n\n现在让我们阐明所有三个服务的角色。\n\
+  \n1.  `Client`：当用户登录`FunFeed`应用时，此服务向`DB`服务发出 HTTP 请求，请求中包含用户 ID，并等待`DB`服务的响应。\n\
+  \    - HTTP 请求输入：用户 ID  \n    - 收到的 HTTP 响应：要在浏览器上渲染的图片列表\n\n2.  `DB`：此服务接收来自`Client`服务的\
+  \ HTTP 请求，将用户 ID 作为输入，并发出数据库请求以获取该用户 ID 的兴趣列表。然后它将此兴趣列表发送给`Api`服务并等待响应。\n    - 数据库输入：用户\
+  \ ID  \n    - 从数据库收到的响应：兴趣列表  \n    - 向兴趣服务发出的 HTTP 请求输入：用户兴趣列表  \n    - 收到的 HTTP\
+  \ 响应：图片列表\n\n3.  `Api`：此服务接收来自`DB`服务的兴趣列表作为输入，将此列表发送给数据库，并从数据库获取图片列表作为响应。然后它对此列表进行排序，并将其发送回`DB`服务，`DB`服务再将该响应发送回`Client`服务。\n\
+  \    - 收到的 HTTP 请求输入：兴趣列表  \n    - 向数据库发出的请求：兴趣列表  \n    - 从数据库收到的响应：图片列表\n\n\n\n\
+  ### 4. 对数据库服务的响应：镜像列表\n\n现在，让我们更仔细地看看`Client`服务。\n\n如前所述，该服务负责用户登录并将用户 ID 发送给 `DB`\
+  \ 服务（图 7-2）。\n\n![../images/465114_1_En_7_Chapter/465114_1_En_7_Fig2_HTML.jpg](img/465114_1_En_7_Fig2_HTML.jpg)\n\
+  \n**图 7-2** Client 服务输入/输出\n\n让我们来看一下`Client`服务的`Dockerfile`。\n\n```\n# Refer https://docs.docker.com/engine/userguide/eng-image/dockerfile_best-practices/\n\
+  # for best practices maintaining this file\n# Base image from https://phabricator.pinadmin.com/diffusion/BDI\n\
+  FROM openjdk:7\n# Default environment variables required to run service, can be\
+  \ overridden by docker run\nENV CONFIG_FILE=config/client.dev.properties \\\nHEAP_SIZE=4G\
+  \ \\\nLOG4J_CONFIG_FILE=config/log4j.dev.properties \\\nNEW_SIZE=2G \\\nJAVA_COMMAND=java\n\
+  # Create and set current directory\nWORKDIR /opt/client\n# Add the build artifact\
+  \ under /opt, can be overridden by docker build\nARG ARTIFACT_PATH=target/client-server-0.1-SNAPSHOT-bin.tar.gz\n\
+  ADD $ARTIFACT_PATH /opt/client/\n# Default command to run service, do not override\
+  \ it in docker run unless have a good reason\n# Use \"docker logs ID\" to view stdout\
+  \ and stderr\nCMD [\"scripts/run_in_container.sh\"]\n```\n\n让我们看看这个`Dockerfile`的指令。\n\
+  \n1. `FROM` 指令为后续所有指令设置基础镜像。在此例中，我们将基础镜像设置为 `openjdk:7`。\n2. `ENV` 指令为容器设置环境变量。在此例中，我们将配置文件设置为\
+  \ `config/client.dev.properties`，堆大小设置为 `4G`，日志配置文件设置为 `config/log4j.dev.properties`，Java\
+  \ 命令设置为 `java`。\n3. 接着，使用 `WORKDIR` 指令将容器内的工作目录设置为 `/opt/client`。这意味着当你登录到容器时，你将位于\
+  \ `/opt/client` 文件夹中。\n4. 使用 `ADD` 指令将文件夹复制到容器中。首先，使用 `ARG` 指令将参数 `ARTIFACT_PATH`\
+  \ 设置为 `target/client-server-0.1-SNAPSHOT-bin.tar.gz`，然后将此 `client-server-0.1-SNAPSHOT-bin.tar.gz`\
+  \ 文件复制到容器内的 `/opt/client` 文件夹中。\n5. 最后，使用 `CMD` 指令为镜像指定命令，该命令在构建时不会执行。在此例中，镜像的命令是\
+  \ `scripts/run_in_container.sh`。这意味着此脚本 `run_in_container.sh` 用于启动并运行 `Client` 服务。\n\
+  \n简而言之，`Client`服务的`Dockerfile`设置了后续指令所需的基础镜像，为客户端容器设置了一些环境变量，设置了工作目录并复制了一些文件，最后为镜像运行设置了命令。\n\
+  \n接下来，让我们看看`DB`的`Dockerfile`。\n\n```\n# Refer https://docs.docker.com/engine/userguide/eng-image/dockerfile_best-practices/\n\
+  # for best practices maintaining this file\n# Base image from https://phabricator.pinadmin.com/diffusion/BDI\n\
+  FROM openjdk:7\n# Default environment variables required to run service, can be\
+  \ overridden by docker run\nENV CONFIG_FILE=config/db.dev.properties \\\nHEAP_SIZE=4G\
+  \ \\\nLOG4J_CONFIG_FILE=config/log4j.dev.properties \\\nNEW_SIZE=2G \\\nJAVA_COMMAND=java\n\
+  # Create and set current directory\nWORKDIR /opt/db\n# Add the build artifact under\
+  \ /opt, can be overridden by docker build\nARG ARTIFACT_PATH=target/db-server-0.1-SNAPSHOT-bin.tar.gz\n\
+  ADD $ARTIFACT_PATH /opt/db/\nADD target target\nADD scripts scripts\nADD config\
+  \ config\n# Default command to run service, do not override it in docker run unless\
+  \ have a good reason\n# Use \"docker logs ID\" to view stdout and stderr\nCMD [\"\
+  scripts/run_in_container.sh\"]\n```\n\n让我们来看一下`DB`的`Dockerfile`的指令。\n\n1. `FROM`\
+  \ 指令为后续所有指令设置基础镜像。在此例中，我们将基础镜像设置为 `openjdk:7`。\n2. `ENV` 指令为容器设置环境变量。在此例中，我们将配置文件设置为\
+  \ `config/db.yaml`，堆大小设置为 `4G`，日志配置文件设置为 `config/log4j.dev.properties`。\n3. 接着，使用\
+  \ `WORKDIR` 指令将容器内的工作目录设置为 `/opt/db`。这意味着当你登录到容器时，你将位于 `/opt/db` 文件夹中。\n4. 使用 `ADD`\
+  \ 指令将文件夹复制到容器中。首先，使用 `ARG` 指令将参数 `ARTIFACT_PATH` 设置为 `target/db-0.1-SNAPSHOT-bin.tar.gz`，然后将此\
+  \ `db-0.1-SNAPSHOT-bin.tar.gz` 文件复制到容器内的 `/opt/db` 文件夹中。我们还将主机上的 `target`、`scripts`\
+  \ 和 `config` 文件夹复制到容器内的 `target`、`scripts` 和 `config` 文件夹中。\n5. 最后，使用 `CMD` 指令为镜像指定命令，该命令在构建时不会执行。在此例中，镜像的命令是\
+  \ `scripts/run_in_container.sh`。这意味着此脚本 `run_in_container.sh` 用于启动并运行 `DB` 服务。\n\
+  \n接下来，让我们看一下`Api`服务的`Dockerfile`。\n\n```\n# Refer https://docs.docker.com/engine/userguide/eng-image/dockerfile_best-practices/\n\
+  # for best practices maintaining this file\n# Base image from https://phabricator.pinadmin.com/diffusion/BDI\n\
+  FROM openjdk:7\n# Default environment variables required to run service, can be\
+  \ overridden by docker run\nENV CONFIG_FILE=config/api.dev.properties \\\nHEAP_SIZE=4G\
+  \ \\\nLOG4J_CONFIG_FILE=config/log4j.dev.properties \\\nNEW_SIZE=2G \\\nJAVA_COMMAND=java\n\
+  # Create and set current directory\nWORKDIR /opt/api\n# Add the build artifact under\
+  \ /opt, can be overridden by docker build\nARG ARTIFACT_PATH=target/api-server-0.1-SNAPSHOT-bin.tar.gz\n\
+  ADD $ARTIFACT_PATH /opt/api/\n# Default command to run service, do not override\
+  \ it in docker run unless have a good reason\n# Use \"docker logs ID\" to view stdout\
+  \ and stderr\nCMD [\"scripts/run_in_container.sh\"]\n```\n\n让我们来看一下`Api`服务的`Dockerfile`的指令。\n\
+  \n1. `FROM` 指令为后续所有指令设置基础镜像。在此例中，我们将基础镜像设置为 `openjdk:7`。\n2. `ENV` 指令为容器设置环境变量。在此例中，我们将配置文件设置为\
+  \ `config/api.test.properties`，堆大小设置为 `4G`，日志配置文件设置为 `config/log4j_local.xml`。\n\
+  3. 接着，使用 `WORKDIR` 指令将容器内的工作目录设置为 `/opt/api`。这意味着当你登录到容器时，你将位于 `/opt/api` 文件夹中。\n\
+  4. 使用 `ADD` 指令将文件夹复制到容器中。首先，使用 `ARG` 指令将参数 `ARTIFACT_PATH` 设置为 `target/api-0.1-SNAPSHOT-bin.tar.gz`，然后将此\
+  \ `api-0.1-SNAPSHOT-bin.tar.gz` 文件复制到容器内的 `/opt/api` 文件夹中。我们还将主机上的 `target`、`scripts`\
+  \ 和 `config` 文件夹复制到容器内的 `target`、`scripts` 和 `config` 文件夹中。\n5. 最后，使用 `CMD` 指令为镜像指定命令，该命令在构建时不会执行。在此例中，镜像的命令是\
+  \ `scripts/run_in_container.sh`。这意味着此脚本 `run_in_container.sh` 用于启动并运行 `Api` 服务。\n\
+  \n现在我们已经查看了所有三个服务各自的 `Dockerfile`，让我们来看看这些服务的一些依赖项。\n\n首先，让我们更仔细地查看`Client`服务及其依赖项。\n\
+  \n```\n4.0.0\nfunFeed\nclient\njar\n0.1-SNAPSHOT\n\n1.8\n1.8\n\nclient\nclient\n\
+  0.1-SNAPSHOT\n\ncom.twitter.common\nargs\n0.2.41\n\njunit\njunit\n4.11\ntest\n```\n\
+  \n如果你仔细查看前面的代码片段，你会看到`Client`服务依赖于 `JUnit` 版本 `4.11` 和 Twitter 的 `com.twitter.common`\
+  \ 版本 `0.2.41`，如下所示。\n\n```\ncom.twitter.common\nargs\n0.2.41\n\njunit\njunit\n4.11\n\
+  test\n```\n\n\n好的，作为高级文档工程师和翻译员，我将遵循您的注意事项和示例，精准地翻译这篇技术文档。\n\n\n此外，`Client` 服务也依赖于一些特定插件，例如\
+  \ `Puppycrawl`。\n\n```\norg.apache.maven.plugins\nmaven-checkstyle-plugin\n2.12.1\n\
+  \nverify-style\nprocess-classes\n\ncheck\n\ncom.puppycrawl.tools\ncheckstyle\n7.5.1\n\
+  \n```\n\n正如你在上述代码片段中所见，除了 `JUnit` 和 `Twitter` 依赖之外，`Client` 服务还依赖于 `Puppycrawl`\
+  \ 工具的 `7.5.1` 版本。\n\n现在，让我们来看看 `DB` 服务的需求。\n\n```\n\n4.0.0\nfunFeed\ndb\njar\n0.1-SNAPSHOT\n\
+  \n1.8\n1.8\n\ndb\ndb\n0.1-SNAPSHOT\n\n```\n\n正如你在上述代码中所见，`DB` 服务同样依赖于 `JUnit` 和\
+  \ `com.twitter.common` 库，但使用的是这些库的不同版本。\n\n```\ncom.twitter.common\nargs\n0.2.39\n\
+  \njunit\njunit\n4.12\ntest\n\n```\n\n我们已经遇到了 `JUnit` 和 `com.twitter.common` 库的版本冲突问题，因为这两个库都被\
+  \ `Client` 和 `DB` 服务所使用，但这两个服务分别使用了它们的不同版本。如果你要在同一台机器的同一个应用服务器上运行这些服务，你就必须让它们兼容相同版本的\
+  \ `JUnit` 和 `Twitter`。试想一下，对于大型服务来说，可能需要处理 `50` 个这样的依赖项冲突。再想象一下，当你新添加一个依赖于最新版 `JUnit`\
+  \ 的服务时，你就必须让所有旧服务都升级到最新版本的 `JUnit`。此外，`JUnit` 是一个测试范围内的依赖，它甚至不会包含在最终产物中。如果某个旧服务使用了一个在最新版\
+  \ `JUnit` 中可能不再支持的特性，那么你的服务就会崩溃，你还得重写部分代码来适配最新版的 `JUnit`。这简直是一场噩梦！不是吗？\n\n接下来，让我们看看\
+  \ `Api` 服务及其依赖项。\n\n```\norg.apache.maven.plugins\nmaven-checkstyle-plugin\n2.10.1\n\
+  \nverify-style\nprocess-classes\n\ncheck\n\ncom.puppycrawl.tools\ncheckstyle\n6.0.1\n\
+  \n```\n\n尽管 `Api` 服务运行不需要 `JUnit` 或 `Twitter`，但它依赖于 `Apache Maven` 插件和 `Puppycrawl`\
+  \ 工具插件，如代码片段所示，这两个插件的版本与 `Client` 服务所用的版本均不相同。\n\n尽管这三个服务的依赖关系都存在冲突，但 `Docker` 可以利用其应用隔离的特性优雅地处理这一问题。这意味着在这些\
+  \ `Docker` 容器中单独运行这些服务，不会导致它们相互冲突。相反，它们可以在各自独立的环境中运行，并且可以同时运行。\n\n好了，既然我们已经明确了为什么要在\
+  \ `Docker` 容器中运行这些服务（为了让它们在隔离环境中运行，避免依赖冲突），那么接下来我们看看如何将它们全部整合起来运行，以便一次性端到端地运行整个应用。\n\
+  \n在上一章中，我们了解了 `Docker Compose` 工具及其使用方式和时机。为了端到端地运行我们的应用，我们需要同时启动并运行所有三个服务：`Client`、`DB`\
+  \ 和 `Api`。为此，我们将使用 `Docker Compose`。\n\n```\nversion: '3.8'\nservices:\nclient:\n\
+  build:\ncontext: ./client\ndockerfile: Dockerfile-dev\nports:\n- \"5001:8887\"\n\
+  command: \"bash scripts/local_test_server.sh\"\ncontainer_name: client\nvolumes:\n\
+  - \"/home/{{USER}}/code/funFeed/client:/var/src/client\"\n- \"/var/serverset:/var/serverset\"\
+  \n- \"/var/config:/var/config\"\nenvironment:\n- LOG4J_CONFIG_FILE=config/log4j.dev.properties\n\
+  - CONFIG_FILE=config/config_test.yaml\n- HEAP_SIZE=4G\n- NEW_SIZE=2G\n- CLASSPATH=/opt/client/cilent-0.1-SNAPSHOT\n\
+  db:\nbuild:\ncontext: ./db\ndockerfile: Dockerfile-dev\nports:\n- \"5004:9020\"\n\
+  command: \"bash scripts/run_in_container.sh\"\ncontainer_name: db\nvolumes:\n- \"\
+  /home/{{USER}}/code/funFeed/db:/var/src/db\"\n- \"/var/serverset:/var/serverset\"\
+  \n- \"/var/config:/var/config\"\nenvironment:\n- LOG4J_CONFIG_FILE=config/log4j_local.xml\n\
+  - CONFIG_FILE=config/db.test.properties\n- HEAP_SIZE=4G\n- NEW_SIZE=2G\napi:\nbuild:\n\
+  context: ./api/server\ndockerfile: Dockerfile-dev\nports:\n- \"5005:8821\"\ncommand:\
+  \ \"bash scripts/run_dev_server.sh\"\ncontainer_name: api\nvolumes:\n- \"/home/{{USER}}/code/funFeed/api:/var/src/api\"\
+  \n- \"/var/serverset:/var/serverset\"\n- \"/var/config:/var/config\"\nenvironment:\n\
+  - LOG4J_CONFIG_FILE=server/config/log4j.dev.properties\n- CONFIG_FILE=server/config/api.dev.properties\n\
+  - HEAP_SIZE=4G\n- NEW_SIZE=2G\n- CLASSPATH=/opt/api/api-server-0.1-SNAPSHOT\n```\n\
+  \n正如你在上述代码片段中所见，`FunFeed` 应用的 `docker-compose` 文件包含了所有三个服务 `Client`、`DB` 和 `Api`\
+  \ 的配置。\n\n让我们逐一解读该文件中的每个指令。\n\n1. `services`：`services` 键告诉 Docker 引擎构成该应用的所有服务。在本例中，`docker-compose.yaml`\
+  \ 文件位于 `FunFeed` 文件夹内，如前述代码片段所示，它包含了三个服务：`Client`、`DB` 和 `Api`。\n\n2. `build`：`build`\
+  \ 键指定了每个服务的上下文路径和 `Dockerfile` 的路径。\n\n3. `ports`：`ports` 键指定了容器上的哪个端口映射到主机上的哪个端口。在上述代码片段中，`Client`\
+  \ 服务下，可以看到 `Docker` 容器上的端口 `8887` 映射到了主机上的端口 `5001`。\n\n4. `command`：此键指定了镜像运行时的命令。在\
+  \ `Api` 服务下，可以看到 `Api` 服务镜像运行的命令是 `bash scripts/run_dev_server.sh`。\n\n5. `container_name`：此键是运行该服务的容器的名称。例如，`Client`\
+  \ 的容器名称是 `client`，`DB` 的是 `db`，`Api` 的是 `api`。\n\n6. `volumes`：此键指定了你希望从主机映射到每个服务的\
+  \ `Docker` 容器的数据卷。\n\n7. `environment`：此键为你的 `Docker` 容器指定了环境变量。\n\n现在我们已经查看完 `docker-compose`\
+  \ 文件，让我们继续运行它，看看效果如何。\n\n上述 `docker-compose.yaml` 文件存储在 `FunFeed` 目录下，该目录也包含了构成此应用的所有三个服务。为了运行你的\
+  \ `docker-compose` 文件，你需要进入 `FunFeed` 目录并执行 `docker-compose up` 命令。\n\n\n\n```shell\n\
+  kinnaryjangla@dev-abc:~/code/FunFeed$ docker-compose up\nkinnaryjangla@dev-abc:~/code/FunFeed$\
+  \ docker-compose up\n启动 client . . .\n启动 client . . . 完成\n启动 db . . .\n启动 db . .\
+  \ . 完成\n启动 api . . .\n启动 api . . . 完成\n正在连接到 client, db 和 api\napi          | 信息:\
+  \ 管理 HTTP 接口已在端口 8821 上启动。\ndb           |  SLF4J: 类路径包含多个 SLF4J 绑定。\ndb       \
+  \    |  SLF4J: 在 [jar:file:/opt/db/db-0.1-SNAPSHOT/lib/logback-classic-1.jar!/org/slf4j/impl/StaticLoggerBinder.class]\
+  \ 中找到绑定\ndb           |  SLF4J: 在 [jar:file:/opt/db/db-0.1-SNAPSHOT/lib/slf4j-log4j12-1.6r!/org/slf4j/impl/StaticLoggerBinder.class]\
+  \ 中找到绑定\ndb           |  SLF4J: 详情请参见 http://www.slf4j.org/codes.html#multiple_bindings\n\
+  db           |  SLF4J: 实际绑定类型为 [ch.qos.logback.classic.util.ContextSelectorStaticBinder]\n\
+  db           |  用法: java db config log4j_config\ndb           |  信息: 管理 HTTP 接口已在端口\
+  \ 9020 上启动。\nclient       |  2018 年 6 月 13 日 上午 12:08:59 com.twitter.ostrich.admin.BackgroundProcess\
+  \ start\nclient       |  信息:  正在启动 PeriodicStatsLogger_delta_stats\nclient     \
+  \  |  2018 年 6 月 13 日 上午 12:08:59 com.twitter.ostrich.admin.BackgroundProcess start\n\
+  client       |  信息:  正在启动 PeriodicStatsLogger_delta_stats\nclient       |  2018\
+  \ 年 6 月 13 日 上午 12:09:00 com.twitter.finagle.Init$$anonfun$1\nclient       |  信息:\
+  \  Finagle 版本 6.25.0-p2 (修订版: 4963a777kag872691bdfsh92563vd72f4262)19\nclient  \
+  \     |  2018 年 6 月 13 日 上午 12:09:10 com.twitter.ostrich.admin.BackgroundProcess\
+  \ start\nclient       |  信息:  正在启动 PeriodicConfigLoader\nclient       |  2018 年\
+  \ 6 月 13 日 上午 12:09:10 com.twitter.common.zookeeper.Group$ActiveMembership join\n\
+  client       | 信息:  将组成员 ID 设置为 00062c65282gdnkadhff82-87\nclient       |  2018\
+  \ 年 6 月 13 日 上午 12:09:10 com.twitter.ostrich.admin.BackgroundProcess start\nclient\
+  \       | 信息: 正在启动 LatchedStatsListener\nclient       |  2018 年 6 月 13 日 上午 12:09:10\
+  \ com.twitter.ostrich.admin.start\nclient       | 信息: 管理 HTTP 接口已在端口 9996 上启动。\n\
+  ```\n\n如您所见，到目前为止，`Api` 和 `Client` 服务已成功运行。接下来，让我们验证 `Api`、`DB` 和 `Client` Docker\
+  \ 容器是否正在运行。\n\n让我们运行 `docker container ps` 命令，查看主机上由 `docker-compose` 启动的正在运行的容器。\n\
+  \n```shell\nkinnaryjangla@dev-abc~/code/FunFeed$ docker container ps\n容器 ID    \
+  \        镜像      命令                  创建时间 状态                 端口                \
+  \       名称\nd121c440051b          api       \"bash scripts/loca...\"   3 小时前  已启动\
+  \ 20 秒       0.0.0.0-5001->8821/tcp        api\nc7f77318fa0c          client   \
+  \ \"bash scripts/loca...\"   3 小时前    已启动 10 秒       0.0.0.0-5001->8887/tcp    \
+  \    Client\nddfd9c2a35c4          db        \"bash scripts/loca...\"   3 小时前.已启动\
+  \ 10 秒       0.0.0.0-5001->9020/tcp           db\n```\n\n现在，我们应用程序所有服务的 Docker 容器都已启动并运行，正如您在之前的代码片段中看到的那样。接下来，让我们看看如何查看日志以及如何进入这些\
+  \ Docker 容器内部。\n\n`docker container logs` 命令用于显示运行中容器的日志。\n\n```shell\ndocker logs\
+  \ [OPTIONS] CONTAINER\n```\n\n此外，您可以通过容器 ID 或其名称登录到 Docker 容器。\n\n```shell\n$ docker\
+  \ exec -I –t fa3cf9ad344c /bin/bash #通过 ID\n$ docker exec -I –t api /bin/bash #通过名称\n\
+  $ root @fa3cf9ad344c:/opt/api:\n```\n\n请注意，如您所见，`Api` 服务的 Dockerfile 将工作目录设置为 `/opt/api`，这就是容器启动时位于该目录的原因。\n\
+  \n现在，我们了解了如何进入 Docker 容器内部，接下来让我们查询整个 `FunFeed` 应用程序。\n\n`FunFeed` 应用程序的服务通过在 `docker-compose`\
+  \ 文件中定义的共用网络相互通信。`Client` 服务与 `DB` 服务通信，`DB` 服务与 `Api` 服务通信。这意味着，从 `Client` 服务发往\
+  \ `DB` 服务的任何传入请求将不再到达生产环境的 `DB` 服务。相反，该请求将由在名为 `db` 的 Docker 容器内运行的 `DB` 服务处理。同样，从\
+  \ `DB` 服务发往 `Api` 服务的任何传入请求将到达在名为 `api` 的 Docker 容器内运行的 `Api` 服务。\n\n现在我们已经清楚了请求的处理方式，是时候迎来终章了！让我们查询\
+  \ `FunFeed` 应用程序，看看会得到什么结果。\n\n为了查询我们的应用程序，请确保您位于 `FunFeed ➤ client` 目录下。请记住：`client`\
+  \ 是我们的 `Client` 服务，它将接收此请求，对用户进行身份验证，将用户 ID 发送给 `DB` 服务以获取该用户的兴趣列表，然后将该列表发送给 `Api`\
+  \ 服务以获取响应中的图像列表。\n\n现在，让我们将此请求发送到 `Client` 服务。\n\n```shell\nkinnaryjangla@dev-abc:~/code/FunFeed/client$\
+  \ bash server/scripts/client.sh -user_id=3456 -num_results=30\n```\n\n让我们看一下上述请求的含义。\n\
+  \n`server/local_test_serversh` 是启动 `Client` 服务服务器的脚本，以便服务器准备好接收传入请求。`user_id` 是作为输入传递给此脚本的参数。`user_id`\
+  \ 前面的 `\"--\"` 是脚本识别输入参数的方式。`num_results` 是一个参数，用于指定返回的结果数量。\n\n现在，让我们回顾一下前面的代码片段。观察发现，所有三个服务都已准备好接收传入请求。\n\
+  \n既然我们已经发出了请求，让我们回到 Web 浏览器查看结果，因为我们的所有服务都已连接到正确的端口（图 7-3）。\n\n![../images/465114_1_En_7_Chapter/465114_1_En_7_Fig3_HTML.jpg](img/465114_1_En_7_Fig3_HTML.jpg)\n\
+  \n图 7-3\n\n浏览器上显示的 `FunFeed` 应用程序结果\n\n现在，让我们梳理一下向 `Client` 服务发送请求后所发生的事情。\n\n1.\
+  \  `Client` 服务接收请求，解析用户输入（`user_id` 和 `num_results`），并将此请求发送给 `DB` 服务。\n2.  `DB`\
+  \ 服务随后对用户 ID 进行身份验证。\n3.  `DB` 服务接着查询 MySQL 数据库，并在 `userIdToInterests` SQL 表中查找该用户\
+  \ ID，该表包含了用户 ID 到 `Interests` 表的映射。\n4.  查询结果返回一个兴趣列表，其形式为字符串，例如 `animals`、`architecture`、`nature`。\n\
+  5.  一旦 `DB` 服务收到此列表，它便向 `Api` 服务发起一个新请求，并将此兴趣列表作为输入参数。\n6.  `Api` 服务查询 MySQL 数据库中的\
+  \ `DbToImages` 表，并返回一个图像列表。\n7.  `Api` 服务对从查询中获取的图像列表进行排序。\n8.  `Api` 服务随后将此图像列表发送回\
+  \ `DB` 服务。\n9.  `DB` 服务将这些图像发送回 `Client` 服务。\n10. `Client` 服务随后在浏览器上渲染这些图像。\n\n\
+  ### 注意\n\n此应用程序架构中还可以进行许多优化，例如，将图像存储在基于云的存储或 CDN 中，使用 HTTP 加速器或简单缓存来降低延迟，将 `DB`\
+  \ 服务拆分为一个身份验证服务和一个负责获取兴趣列表的服务等。但所有这些优化已超出本文范围。此应用程序仅用于演示如何高效地使用 Docker 来渲染存在依赖冲突的应用程序。\n\
+  \n\n\n\n此外，如果你在运行`client` Docker 容器的终端中执行`docker container logs`命令，应该能看到每个容器内部发生的一切。你应该能看到所有的`post`和`get`请求以及接收到的所有数据。请记住：你在日志中看到的内容，源于你的服务和脚本在输出终端上记录的信息。因此，如果你希望日志更详细，请确保你的服务脚本记录了你想在日志中看到的请求或数据。如果这些服务中的任何一个出现故障，这也会使调试变得更加容易。\n\
+  \n## 调试\n\n现在我们已经了解了端到端应用程序如何在 Docker 上成功运行，接下来我们看看如果出现故障该如何调试，以及在开发过程中可能遇到的潜在障碍。\n\
+  \n正如你目前所看到的，要让完整的应用程序端到端运行，有多个环节必须正确无误。因此，问题可能在多个地方出现。让我们看看几个常见问题，以及如果发生该如何调试。\n\
+  \n* 单个服务的 Dockerfile 存在构建错误。\n  * `apt-get` 可能是几乎所有 Dockerfile 都会用到的命令。因此，请确保已安装它。它可能已经过时，你需要进行升级，所以运行`apt-get\
+  \ upgrade`来升级版本。\n* 另一个原因可能是你使用了`ADD`而不是`COPY`。在这种情况下，首先要尝试理解两者之间的区别。`COPY`是一个更简单的命令，因为它只是将文件从宿主机复制到容器中。`ADD`增加了复杂性，因为它包含了更多功能，比如能够从远程\
+  \ URL 添加文件以及自动解压`zip`、`tar`等压缩文件。如果你不需要这些功能，请使用`COPY`。\n* 如果你在`FROM`命令中使用了`:latest`，最新的镜像可能已经更新。为避免这种情况，你可以使用特定的版本标签来更精确地指定基础镜像的来源构建版本。\n\
+  * 你可能有多个`FROM`语句。Docker 将始终使用最后一个。\n* `docker-compose.yaml`文件存在构建错误。\n  * 确保你的 Docker\
+  \ 引擎已更新，并且你有正确的权限来运行脚本和访问文件。\n* 确保`docker-compose.yaml`文件位于项目目录的根目录下。\n* 确保你的资源名称中没有使用点、破折号或其他非法字符。\n\
+  * 确保你有从根目录访问资源的权限。\n* 你可能会看到来自 Docker 守护进程的错误，如下所示。你的解决方法将是运行`chmod +x scripts/run_in_container.sh`，将该脚本设置为可执行文件。然后重新构建模块。\n\
+  * 其中一个服务可能以特定的错误代码退出\n  * 当你运行`docker-compose up`时，一个或多个服务可能无法成功启动。\n* 它可能以如下所示的退出代码报错。\n\
+  * 错误代码 0 实际上可能表示任何问题。你可以首先尝试直接从你的`service`目录使用`bash`命令单独运行你的脚本，确保脚本能运行并且服务能成功启动。如果你无法让脚本单独成功运行，那么要么是服务启动的方式有问题，要么是脚本本身有错误。缩小范围，判断是否是脚本的问题，可能会很有帮助。\n\
+  \n```\nkinnaryjangla@dev-abc:~/code/FunFeed$ Error response from doemon: oci runtime\
+  \ error: container_linux.go:247: starting container process caused \"exec: \\\"\
+  script/run_in_container.sh\\\": permission denied\".\n```\n\n* `service`可能在 Docker\
+  \ 容器内部崩溃。\n  * 如果其他一切看起来都正常，但你的服务仍然以错误代码退出，那么你的服务有可能在它所运行的 Docker 容器内部崩溃了。\n* 你可以使用`docker\
+  \ logs <container-name>`命令查看容器的日志，或者登录到 Docker 容器内部，然后检查卷是否已正确挂载，配置是否符合规范等。\n* 进入\
+  \ Docker 容器后，你也可以运行脚本来启动服务，并确保它没有权限问题。\n* 未使用的 Docker 容器\n  * 由于你可以非常快速地启动 Docker\
+  \ 容器，需要注意的一点是，许多未使用的 Docker 容器只会不断地消耗你机器上的大量空间。\n* 如果你不需要这些容器和镜像，请随意删除它们，这样它们就不会占用所有空间。\n\
+  * `docker system prune`，无论是否带选项，都可以帮助删除未使用的 Docker 容器、网络或可能是悬空的镜像，甚至可以选择性地删除卷。可以使用的一些选项包括`--all`，它会删除所有容器，以及`--volumes`，它会清理卷。\n\
+  \n![../images/465114_1_En_7_Chapter/465114_1_En_7_Figa_HTML.jpg](img/465114_1_En_7_Figa_HTML.jpg)\n\
+  \n* 执行上述操作会提示你确认，如下所示。\n\n```\ndb           |  SLF4J: Class path container multiple\
+  \ SLF4J bindings.\ndb           |  SLF4J: Found binding in [jar:file:/opt/db/db-0.1-SNAPSHOT/lib/logback-classic-1.jar!/org/slf4j/impl/StaticLoggerBinder.class]\n\
+  db           |  SLF4J: Found binding in [jar:file:/opt/db/db-0.1-SNAPSHOT/lib/slf4j-log4j12-1.6r!/org/slf4j/impl/StaticLoggerBinder.class]\n\
+  db           |  SLF4J: See http://www.slf4j.org/codes.html#multiple_bindings for\
+  \ an explanation.\ndb           |  SLF4J: Actual binding is of type [ch.qos.logback.classic.util.ContextSelectorStaticBinder]\n\
+  db           |  Usage: java db config log4j_config\ndb exited with code 0\n```\n\
+  \n* 服务发现增加了开销\n  * 多租户领域带来了发现所有这些服务的额外开销。在我们的 FunFeed 示例中，我略过了这一点，因为它超出了我们的范围。\n\
+  * 为了成功启动运行在微服务架构上的应用程序，你必须实现某种服务发现。\n* 在当今这个 Docker 被迅速采用的时代，有多种解决方案可以做到这一点，例如 ZooKeeper、Consul\
+  \ 等。\n* 这种开销也可能在运行`docker-compose`时导致问题。\n\n```\nkinnaryjangla@dev-abc:~/code/FunFeed$\
+  \ docker system prune\nWARNING! This will remove:\n- all stopped containers\n- all\
+  \ volumes not used by at least one container\n- all networks not used by at least\
+  \ one container\n- all dangling images\nAre you sure you want to continue? [y/N]\n\
+  ```\n\n最后，`docker-compose`在理论上是一个功能非常强大且极其直观的工具，用于运行多容器应用程序。对于由多个微服务组成的应用程序，无论是在开发环境还是在生产环境中，用它来启动和运行都非常方便。\n\
+  \n如今，许多公司，如 Pinterest、Lyft、Yelp 等，都在 Docker 容器上运行它们的服务。为了让 Docker 容器大规模运行（以计算运行容器所需的资源），像\
+  \ Amazon Web Services (AWS) 或任何其他公有云这样的选项就非常实用了。AWS 让你能够非常快速地部署容器。\n\n此外，为了在这些大公司中大规模地运行服务，这些服务的自动化部署（也称为编排）需要不同的解决方案。我们将在下一章也是最后一章中更详细地探讨这个问题。\n\
+  \n\n\n## 总结\n\n呼，内容真不少！本章我们探讨了分布式环境及其优势与挑战。你深入了解到，异构性、并发性、可扩展性、透明性和故障处理仅仅是分布式环境相关问题的冰山一角。\n\
+  \n随后，我们通过 Docker Compose 工具，了解了由微服务组成的端到端应用程序的运行方式。我们逐一分析了每个服务、其职责、各自的 Dockerfile、用于运行整个应用程序的\
+  \ `docker-compose` 文件，最后，在所有 Docker 容器启动并运行后，我们向整个端到端应用程序发出了请求。我们在浏览器中看到了该请求的响应结果。最后，我们探讨了在\
+  \ Docker 上运行完整应用程序时可能遇到的一些障碍。\n\n下一章，我们将探讨 Docker 在生产环境中的工作方式、如何扩展 Docker 容器，以及这一切最终如何帮助我们加速软件开发工程师的开发效率。\n\
+  \n"
+- '# 进阶 Docker 使用场景
+
+
+  在上一章中，你了解了分布式环境的优势与挑战，例如异构性、并发性、可扩展性、透明性和故障处理等。
+
+
+  随后，我引导你了解了一个名为 FunFeed 的示例端到端应用程序。该应用主要根据用户给定的兴趣，在用户信息流中呈现与这些兴趣相关的图片列表。我们了解了该应用背后的各个服务，让它们在各自的
+  Docker 容器中运行，然后通过使用 Docker Compose 工具，使所有这些服务启动并运行起来。最后，我们向该应用程序发起请求，并在浏览器中查看了返回的结果。
+
+
+  在本章末尾，我介绍了一些在 Docker 中设置服务并借助 Docker Compose 端到端运行应用程序时可能遇到的障碍。
+
+
+  既然你已经了解了 Docker 的大部分基本使用场景、需要熟悉的基本命令、如何让一个端到端应用程序运行起来并进行调试，现在是时候来探讨一些进阶的 Docker
+  使用场景了。
+
+
+  在本章中，我们将探讨 Docker 在生产环境中的运作方式、使用 Docker 进行编排、一些进阶使用场景，以及最后，一些 Docker 的使用技巧与窍门。
+
+
+  在上一章中，你获得了在 Docker 上运行基于微服务架构的应用程序的实战经验。这本身就是 Docker 的基本使用场景之一。
+
+
+  让我们来看看，如果该应用程序在生产环境中运行，哪些方面本可以做得不同。
+
+
+  ## Docker 在生产环境中的应用
+
+
+  既然我们已经构建了应用程序，甚至可以在本地机器上的 Docker 中运行它，那么可能是时候将其发布了。让我们将其部署到生产环境中，这样世界上的其他人就可以开始使用它了。
+
+
+  但是，等等，我们的应用程序真的准备好发布了吗？答案是，先别急！
+
+
+  在决定发布应用程序之前，有许多关键决策需要做出。让我们看看其中一些。
+
+
+  ### 管理 Docker 镜像
+
+
+  我们在前面的章节中已经了解到，Docker Hub 是一个公共注册中心，你可以从中拉取 Docker 镜像，也可以向其发布镜像，这样全世界都可以使用这些镜像。然而，当你希望将这些镜像提供给一个较小的群体（例如某个公司的员工）时，将其发布到全世界就不太可行了。
+
+
+  你可能需要设定一些编写这些镜像的标准，以保证一致性，并避免随意的本地环境配置，尽管这个过程在我们的开发环境中看起来相当直接。为镜像创建一致的标准也有助于避免对开发环境的依赖。
+
+
+  鉴于我们更倾向于将镜像发布给一个较小的子集，而非整个世界，你必须设置一个私有的 Docker 镜像仓库。最后，你还需要确保这个私有仓库的安全，并使其可供你的持续部署系统使用。
+
+
+  ### Docker 中的云服务
+
+
+  现在你已经将 Docker 镜像发布到了正确的位置，接下来需要将其部署到 Docker 主机上。如今，大多数云服务提供商，如亚马逊云服务（AWS）、谷歌云等，都支持
+  Docker 容器的部署。这些云服务商会根据资源使用量收费，因此费用可能会迅速上升，让你大吃一惊。
+
+
+  策略性地规划在云中托管 Docker 可能是你的最佳选择。此外，不同云服务商部署 Docker 容器的流程可能各不相同，这使得学习曲线变得困难且耗时。
+
+
+  ### 安全与网络
+
+
+  在单台开发机器上工作时，你实际上无需担心安全或网络访问问题。因为没有网络入侵之类的问题，因为你只与一台主机打交道。除此之外，故障排除也相当简单，同样因为只涉及一台机器。
+
+
+  现在将这个场景应用到生产环境中跨网络的多个主机上，出于可扩展性的考虑。你的网络设置将需要更多的思考。首先，只有经过授权的人员才能访问你的 Docker 容器。公共流量不应能够触及某些特定的容器。网络监听、暴力登录尝试、黑客攻击等都必须受到监控。
+
+
+  当安全补丁可用时，必须将其应用到所有 Docker 主机上。使用容器会使这个任务变得容易得多。
+
+
+  ### 负载均衡
+
+
+  既然我们知道出于可扩展性的考虑，需要多个主机，那么跨主机均衡负载就非常重要。然而，如今有多种可用的负载均衡器，例如 ngapi。
+
+
+  即使你可以使用这些现成的负载均衡器之一，但在 Docker 环境中，创建和销毁容器可能是常见操作。这意味着每次创建或销毁 Docker 容器时，都需要更新配置设置。
+
+
+  每次部署新版本的应用程序时，你的负载均衡器都必须确保不丢弃流量，或者不将流量路由到旧版本的应用程序。
+
+
+  ### 部署
+
+
+  在开发环境中，部署并让服务启动运行就像运行 `docker-compose up` 一样简单。然而，在生产环境中，这可能就没那么简单了。你必须提前做好规划。
+
+
+  在生产环境中，Docker Compose 的配置将与开发环境中的配置有显著不同。此外，随着应用程序流量的增加以及应用程序的成熟，你将面临多次持续升级、热修复和必须保持一致的各种设置，从而持续产生大量相关问题需要处理。
+
+
+  ### 服务发现
+
+
+  拥有一个微服务数量不断增长的应用程序，需要你注册这些服务。你必须找到有效管理服务注册中心的方法。有多种工具可以做到这一点，例如 ZooKeeper。
+
+
+  无论你选择哪种工具来管理服务注册中心，有一件事必须非常确定：保持你的服务注册与 Docker 容器实例同步。这样做可以确保任何新注册的服务也能被其 Docker
+  容器实例识别。
+
+
+  ### 日志管理
+
+
+  在单台开发机器上，我们使用 `docker logs <容器 id>` 来查看容器实例的日志。当有多个 Docker 主机且服务分布在这些主机上时，故障排除就变得繁琐了。必须建立分布式日志系统，以便能够查看跨容器的日志，从而排查问题。
+
+
+  不用说，日志将会又长又多。你必须找到一种方法来查看和搜索这些日志。
+
+
+
+
+  ### 监控 Docker 容器
+
+
+  你需要监控主机和容器，以确保它们运行健康且不会耗尽空间。你还需要了解整个系统以及每个单独服务的运行状况。
+
+
+  为此，你需要制定特定的监控策略。像 `Grafana` 这样的工具可以帮助你实现这一点。
+
+
+  ### 管理数据库
+
+
+  在开发环境中，数据库可以托管在单个容器中，无需担心输入/输出（I/O）性能。但在生产环境中，情况就不同了。I/O 性能变得至关重要，尤其是当你希望提供良好的消费者体验时。为保持
+  I/O 性能，你的数据库必须能够扩展并具备高可用性。
+
+
+  当你决定将应用程序投入生产时，这些只是可能遇到的挑战中的一部分。Docker 提供了一些强大的功能，但尽管如此，仍需要某些其他工具来让可扩展性更高效，因为 Docker
+  并非一个成熟的架构服务，它只是一个工具而已。
+
+
+  ## 使用 Docker 进行编排
+
+
+  容器编排究竟是什么？简单来说，容器编排是在多台机器上部署多容器应用程序的过程。或者更本质地说，是将单个主机上的独立容器转变为多台机器上的多容器应用程序的过程。
+
+
+  毋庸置疑，为了实现这一点，需要一个能够在整个应用程序生命周期内保持在线，并能承受硬件、软件故障和升级的分布式平台。
+
+
+  为了实现编排，Docker 提出了一个名为“Docker 集群模式”的解决方案。
+
+
+  基本上，它由一组 Docker 引擎组成，可以通过 Docker API 在这些引擎上部署应用程序。诸如 `Service` 和 `Node` 等 API 对象可用于此目的。
+
+
+  有多种工具可用于编排，例如 Kubernetes。编排 Docker 的一种方法就是使用 Docker！Docker 编排内置于 Docker 核心引擎中，它依赖于一些基本原则，例如：简单性、可靠性、安全性和向后兼容性。
+
+
+  服务于高流量的现代分布式应用程序大多将在多个主机和多台机器上运行，因此，编排将作为关键要素。通常情况下，市场上会出现新工具，开发人员必须快速上手。然而不久，其他工具就会将其取代，又到了学习新工具的时候。
+
+
+  工具的简单性使开发人员更容易快速上手。同时，让这些工具更强大能使开发人员更长久地使用它们，从而提供更大的灵活性。Docker 集群模式充分运用了这一基本原则。它的设计以简单性为出发点，但它却又是最强大的工具之一。除了简单性，它还专注于弹性。计算机故障时有发生，系统应该预料到这一点，并能轻松适应潜在的故障。
+
+
+  无需多言，构建在分布式系统上的应用程序必须高度安全。安全应是一个预设的原则。证书的持续升级、隐私更新、网络窃听等问题，在集群模式中都能轻松得到处理。
+
+
+  Docker 有多个版本，且拥有数百万使用这些不同版本的用户。因此，保持向后兼容性对 Docker 至关重要，而这正是 Docker 集群模式所提供的。
+
+
+  ## 高级用例
+
+
+  让我们看看 Docker 容器还在哪些地方留下了印记，以及它们目前被用于哪些高级用途。
+
+
+  *   *土地信息系统（LIS）*：LIS 归 NASA 所有，由于其复杂性以及对其他复杂库的依赖，安装起来极其困难。使用 Docker 后，扩展 LIS 变得相对简单，因此使更多用户能够使用它。Docker
+  还简化了 LIS 的安装过程。所以，在这个案例中，NASA 使用 Docker 来简化其安装流程并提高其可扩展性，而不是为了实现持续交付。
+
+
+  *   *局域网（LAN）缓存*：一个有趣的罕见用例是使用 Docker 搭建局域网缓存。这让你免去了搭建局域网聚会时那些繁琐的准备工作。尽管这并非典型的 Docker
+  用例，但它无疑非常有趣。
+
+
+  *   *政府软件*：Docker 一直受到联邦政府软件的默默支持，这本身就是一个独特的世界。实践已证明，Docker 有助于在复杂的政府软件中实现所需的安全性和隐私保护。
+
+
+  *   *生物信息学*：许多生物信息学程序一直使用 Docker 为生物信息学工具和软件构建自己的 Docker 仓库。BioShaDock 是一个专门的生物信息学程序仓库，这使其与公共
+  Docker 仓库区分开来。
+
+
+  *   *物联网（IoT）*：毫不意外，Docker 也已进入物联网领域。Resin.io 利用 Docker 部署其物联网设备。
+
+
+  ## 技巧和窍门
+
+
+  在了解了一些不常见但有趣的 Docker 用例之后，让我们快速浏览一些在调试 Docker 应用程序时可能会派上用场的技巧和窍门。
+
+
+  *   *HTTP 代理*：一个典型的 Dockerfile 以 `FROM` 开头，用于从 Docker 仓库拉取一个公共镜像。这意味着必须从互联网拉取它。请注意以下代码片段：
+
+
+  ```
+
+  FROM tifayuki/java:8
+
+  MAINTAINER . . .
+
+  RUN apt-get update \
+
+  wget download.java.net/glassfish/4.0/release/glassfish-4.0.zip \
+
+  . . .
+
+  ```
+
+
+  如果你在代理后面，可能会遇到问题。在这种情况下，你可以在 Dockerfile 中使用 `ENV` 命令设置代理。因此，你的 Dockerfile 将如下所示：
+
+
+  *   *列出所有现有容器*：你可以使用 `docker container ps -a` 命令列出所有容器。这也会列出已停止运行的容器。
+
+
+  *   *停止所有正在运行的容器*：使用 `docker container stop $(docker container ps -a -q)` 命令将停止所有正在运行的容器。
+
+
+  *   *删除所有现有容器*：`docker container rm $(docker container ps -a -q)` 命令将删除你所有的现有容器。要移除仍在运行的容器，你可以使用
+  `-f` 标志。因此，你的命令将是 `docker container rm -f`。
+
+
+  *   *删除所有现有镜像*：`docker image rm $(docker image ls -aq)` 命令允许你删除所有现有镜像。
+
+
+  *   *在 Dockerfile 中使用 `CMD` 命令*：`CMD` 和 `RUN` 是两个容易混淆的命令，尤其是在确定何时该运行哪个时。`RUN` 命令在构建时运行并提交结果。`CMD`
+  命令主要为运行中的容器提供默认值。它应仅在 Dockerfile 内部使用一次，并在运行时运行镜像中的软件。
+
+
+  ```
+
+  FROM tifayuki/java:8
+
+  MAINTAINER . . .
+
+  ENV http_proxy http://server:port
+
+  ENV https_proxy http://server:port
+
+  #. . . some other online commands
+
+  ```
+
+
+
+
+
+  ## 总结
+
+
+  在本章中，我们回顾了将 Docker 应用投入生产环境所需做出的决策。您了解了网络访问与安全、多容器 Docker 部署以及多主机 Docker 部署等方面的挑战性。
+
+
+  接着，您了解了 Docker 如何通过 Swarm 模式来协助编排，从而在多台机器上管理复杂的多容器应用。此外，您还学到了一些在使用 Docker 构建应用时非常实用的技巧与诀窍。
+
+
+  本书至此结束。您所学的所有知识，如果付诸实践，将能极大地提升您的软件工程效率。
+
+
+  '
+- "# 索引\n\n## A\n\n亚马逊云服务 (AWS)\n\n## B\n\n生物信息学\n\n## C\n\n命令行界面 (CLI)  \n基于容器的虚拟化\
+  \  \n容器编排  \n分布式系统  \n`Docker API`  \n容器  \n- 优势  \n- 益处  \n- 定义  \n- 劣势  \n- 宿主机\
+  \  \n- 运行应用  \n- 虚拟机 *对比* 虚拟机  \n经济高效的解决方案\n\n## D\n\n数据库模式  \n调试  \n`docker-compose.yaml`\
+  \ 文件  \n`Docker` 容器错误码  \n`FunFeed`（*参见* FunFeed 应用）  \n- 独立服务  \n- 服务发现  \n分布式应用包\
+  \ (DAB)  \n分布式系统  \n- 优势  \n- 数据共享  \n- 扩展方法  \n- 挑战  \n  - 复杂性  \n  - 并发性  \n \
+  \ - 调试  \n  - 故障处理  \n  - 异构性  \n  - 可扩展性  \n`Docker`  \n- 优势  \n- 架构  \n  - 客户端\
+  \  \n  - 守护进程  \n  - 注册中心  \n- 描述  \n`Dockerfile`  \n- 历史  \n- 安装  \n- `docker`\
+  \ 图标  \n- 拖动 `Moby`  \n- 状态栏  \n- 对象  \n  - 容器  \n  - 镜像  \n  - 服务  \n- 术语  \n`Docker\
+  \ API`  \n`Docker Cloud`  \n`Docker` 命令  \n- `docker container inspect`  \n- `docker\
+  \ container ps`  \n- `docker container rm`  \n- `docker container run`  \n- `docker\
+  \ container start`  \n- `docker container stop`  \n- `docker image build`  \n- `docker\
+  \ image ls`  \n- `docker image pull`  \n- `docker search`  \n`Docker Community Edition\
+  \ (CE)`  \n`Docker Compose`  \n- 分布式应用包  \n- `docker-compose up`  \n- `docker-compose.yml`\
+  \  \n- `myapp.py`  \n- `Redis` 镜像  \n- `docker-compose build`  \n- `docker-compose\
+  \ config` 文件  \n- `docker-compose kill`  \n- `docker-compose logs`  \n- `docker-compose\
+  \ pause`  \n- `docker-compose ps`  \n- `docker-compose restart`  \n- `docker-compose\
+  \ run`  \n- `docker-compose start`  \n- `docker-compose stop`  \n- `docker-compose\
+  \ up`  \n`Docker Compose` YAML 文件  \n- 安装  \n- 微服务架构  \n- 持续部署  \n`Docker` 容器  \n\
+  - 附着  \n- 分离  \n- 微服务  \n`Docker` 引擎架构  \n`Docker Enterprise Edition (EE)`  \n`Dockerfile`\
+  \  \n- 文件创建  \n- 镜像创建  \n`Docker Hub`  \n`Docker Hub` 注册中心  \n`Docker` 镜像  \n- 构建,\
+  \ `Dockerfile`  \n- `docker image build` 命令  \n- 封装  \n`Docker` 平台  \n`Docker` 应用场景\
+  \  \n- 应用隔离  \n- `CMD` 命令  \n- 代码管理  \n- 配置  \n- 一致性环境  \n- 删除容器  \n- 部署  \n- `Docker`\
+  \ 容器  \n- 镜像版本管理  \n- `LIS`  \n- 列出容器  \n- 生产环境  \n- 停止容器\n\n## E\n\n端到端应用\n\n##\
+  \ F\n\n文件描述符 (FD)  \n`FunFeed` 应用  \n- `Api` 服务依赖项  \n- 客户端服务依赖项  \n- 插件  \n- `DB`\
+  \  \n- `docker-compose` 文件  \n- 服务\n\n## G\n\n政府软件\n\n## H\n\n异构性  \n`HTTP` 代理 \
+  \ \n`HTTP` 请求  \n虚拟机监控器  \n基于虚拟机监控器的虚拟化\n\n## I, J, K\n\n物联网 (IoT)\n\n## L\n\n土地信息系统\
+  \ (LIS)  \n局域网 (LAN)\n\n## M, N\n\n微服务架构  \n- 优势  \n- 应用隔离  \n- 挑战  \n- 依赖项  \n\
+  - 独立服务 *对比* 单体  \n- 面向服务架构  \n单体应用  \n单体系统  \n`MySQL` 数据库\n\n## O\n\n开源软件\n\n##\
+  \ P, Q, R\n\n生产环境，`Docker` 云部署  \n- `Docker` 容器  \n- `Docker` 镜像  \n- 负载均衡  \n-\
+  \ 日志管理  \n- 数据库管理  \n- 安全/网络访问  \n- 服务发现  \n`Puppycrawl` 工具  \n`Python`  \n- `myapp.py`\
+  \ 命令\n\n## S\n\n可扩展的云应用\n\n## T, U\n\n测试与缺陷追踪，容器  \n传输控制协议 (TCP)\n\n## V, W, X,\
+  \ Y, Z\n\n虚拟化  \n虚拟机 (VM)\n"

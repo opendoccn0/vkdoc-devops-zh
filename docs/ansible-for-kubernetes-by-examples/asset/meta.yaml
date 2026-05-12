@@ -1,0 +1,1596 @@
+name: ANSIBLE FOR KUBERNETES BY EXAMPLES
+name_cn: Kubernetes的Ansible示例
+slug: ansible-for-kubernetes-by-examples
+toc:
+- - '#'
+  - 引言
+- - '##'
+  - 本书内容
+- - '##'
+  - 开发环境
+- - '##'
+  - 本书使用的约定
+- - '#'
+  - YAML 文件示例
+- - '#'
+  - 章节概览
+- - '##'
+  - 源代码
+- - '##'
+  - 免责声明
+- - '##'
+  - 致谢
+- - '##'
+  - 关于作者 / 关于技术审校者
+- - '#'
+  - 第1章 现代 IT 基础设施与 Hello App
+- - '##'
+  - 现代 IT 基础设施（DevOps 与 IaC）
+- - '##'
+  - 转向容器
+- - '##'
+  - Red Hat Ansible
+- - '##'
+  - 云原生计算基金会
+- - '###'
+  - Kubernetes 支持
+- - '###'
+  - Kubernetes 发行版：OpenShift、Rancher、EKS、AKS 和 GCP
+- - '####'
+  - Red Hat 的 OpenShift
+- - '####'
+  - 公有云中的 Kubernetes
+- - '####'
+  - Amazon EKS
+- - '##'
+  - 容器与 Pod
+- - '##'
+  - 创建 Hello 应用
+- - '###'
+  - Linux 基础镜像
+- - '####'
+  - Fedora Linux
+- - '####'
+  - Ubuntu Linux
+- - '####'
+  - Alpine Linux
+- - '###'
+  - 企业级 Linux 镜像
+- - '###'
+  - 容器安全
+- - '###'
+  - Hello Dockerfile
+- - '###'
+  - Hello 应用
+- - '##'
+  - 构建 Hello App
+- - '##'
+  - 在 Docker 中运行 Hello
+- - '##'
+  - 在 Kubernetes 中部署 Hello
+- - '###'
+  - hello.yml
+- - '##'
+  - 在 Operator 中部署 Hello
+- - '##'
+  - 关键要点
+- - '#'
+  - 第2章 Ansible 语言与代码
+- - '##'
+  - 什么是 Ansible？
+- - '##'
+  - 资源调配
+- - '##'
+  - 配置管理
+- - '##'
+  - 应用部署
+- - '##'
+  - Ansible 开源版与商业版选择
+- - '##'
+  - Ansible 架构
+- - '###'
+  - UNIX 目标节点
+- - '####'
+  - Windows 目标节点
+- - '###'
+  - Ansible 安装
+- - '###'
+  - Ansible 入门
+- - '####'
+  - 运行你的第一条 Ansible 临时命令
+- - '####'
+  - 创建基础清单
+- - '##'
+  - Ansible 代码语言
+- - '###'
+  - Ansible 清单
+- - '####'
+  - INI 清单
+- - '####'
+  - YAML 清单
+- - '###'
+  - Ansible Playbook
+- - '####'
+  - Ansible 变量
+- - '####'
+  - Ansible 过滤器
+- - '###'
+  - 条件语句
+- - '###'
+  - 处理器
+- - '###'
+  - 循环
+- - '###'
+  - Ansible 事实
+- - '###'
+  - Ansible 魔术变量
+- - '###'
+  - Ansible Vault
+- - '###'
+  - Ansible 模板
+- - '####'
+  - Ansible 插件
+- - '###'
+  - Ansible 角色
+- - '###'
+  - Ansible 集合
+- - '###'
+  - Ansible 执行环境
+- - '##'
+  - 关键要点
+- - '#'
+  - 第3章 Ansible for Containers
+- - '##'
+  - Ansible for Containers
+- - '##'
+  - 在 Linux 和 Windows 上安装 Docker
+- - '###'
+  - 在 Debian Linux 中安装 Docker
+- - '###'
+  - 在 Red Hat Linux 中安装 Docker
+- - '###'
+  - 在 Windows 上安装 Docker
+- - '##'
+  - Linux 上的 Flatpak
+- - '##'
+  - Linux 中的 Snap
+- - '##'
+  - 在容器中部署 Web 服务器
+- - '###'
+  - 在类 Debian 系统上使用 Docker 运行 Apache
+- - '###'
+  - 适用于 Red Hat 系列系统的 Apache 与 Podman
+- - '##'
+  - 使用 Vagrant 和 Packer
+- - '###'
+  - Vagrant
+- - '####'
+  - '`-*- mode: ruby -*-`'
+- - '####'
+  - '`vi: set ft=ruby :`'
+- - '###'
+  - Packer
+- - '##'
+  - 关键要点
+- - '#'
+  - 第4章 用于 K8s 任务的 Ansible
+- - '##'
+  - Kubernetes 对象
+- - '##'
+  - 控制平面 vs 数据平面
+- - '##'
+  - kubectl
+- - '###'
+  - GitOps 持续部署
+- - '##'
+  - Jenkins
+- - '##'
+  - VMWare Tanzu Application Platform
+- - '##'
+  - 搭建你的实验室
+- - '###'
+  - 虚拟机
+- - '###'
+  - 树莓派
+- - '###'
+  - Kubespray
+- - '###'
+  - OpenShift Local
+- - '###'
+  - hetzner-ocp4
+- - '##'
+  - 使用 Minikube 创建集群
+- - '###'
+  - Kubeadm
+- - '###'
+  - K3s 轻量级 Kubernetes
+- - '####'
+  - Kubernetes 升级
+- - '##'
+  - 使用 kOps 创建集群
+- - '##'
+  - 为 Kubernetes 配置 Ansible
+- - '###'
+  - Ansible 故障排除
+- - '####'
+  - 401 未授权
+- - '###'
+  - Kubernetes
+- - '###'
+  - OpenShift
+- - '####'
+  - x509 错误
+- - '####'
+  - kubeconfig
+- - '##'
+  - 配置 Python 虚拟环境
+- - '##'
+  - 配置 Ansible 执行环境
+- - '##'
+  - 创建命名空间
+- - '##'
+  - 报告命名空间
+- - '###'
+  - 报告命名空间中的部署
+- - '###'
+  - 使用 `ansible-playbook` 命令成功执行的输出包括以下内容：
+- - '##'
+  - 创建一个 Pod
+- - '##'
+  - 创建 Secret
+- - '##'
+  - 使用 Service 暴露你的应用
+- - '###'
+  - Kubernetes 网络
+- - '##'
+  - 扩展你的应用
+- - '###'
+  - 自动扩缩容
+- - '##'
+  - 更新你的应用
+- - '##'
+  - 为 Kubernetes K8s Pod 分配资源
+- - '###'
+  - 指标
+- - '###'
+  - CPU 资源
+- - '###'
+  - 内存资源
+- - '###'
+  - 命名空间资源
+- - '####'
+  - GPU 资源
+- - '####'
+  - 配置 Pod 使用存储卷
+- - '####'
+  - 在 Kubernetes 上一次性应用多个 YAML 文件
+- - '###'
+  - 关键要点
+- - '#'
+  - 第5章 适用于 K8s 数据面的 Ansible
+- - '##'
+  - 配置 Java 微服务
+- - '###'
+  - 演示 Java Web 应用程序
+- - '##'
+  - 无状态：使用 Redis 部署 PHP 留言簿应用
+- - '##'
+  - Kustomize：少即是多
+- - '##'
+  - Stateful：使用持久卷部署 WordPress 和 MySQL
+- - '##'
+  - 安全命名空间（Pod 安全准入）
+- - '###'
+  - 安全 Pod 资源 (AppArmor)
+- - '###'
+  - 安全 Pod 系统调用 (seccomp)
+- - '##'
+  - Ansible 动态清单
+- - '##'
+  - 关键要点
+- - '#'
+  - 第6章 用于 K8s 管理的 Ansible
+- - '##'
+  - Helm 包管理器
+- - '###'
+  - Helm 仓库
+- - '####'
+  - 添加 Helm 仓库
+- - '####'
+  - 移除 Helm 仓库
+- - '###'
+  - Helm 包
+- - '####'
+  - 安装 Helm 包
+- - '####'
+  - 移除 Helm 包
+- - '####'
+  - 报告 Helm 包
+- - '###'
+  - Helm 插件
+- - '####'
+  - 安装 Helm 插件
+- - '####'
+  - 移除 Helm 插件
+- - '####'
+  - 报告 Helm 插件
+- - '##'
+  - 部署监控工具
+- - '###'
+  - kube-prometheus
+- - '####'
+  - Ansible 集合
+- - '####'
+  - Helm Chart
+- - '##'
+  - 从资源中获取日志
+- - '##'
+  - 应用 JSON 补丁操作
+- - '##'
+  - 向 Pod 复制文件和目录
+- - '##'
+  - 管理 Kubernetes 上的服务
+- - '##'
+  - 污点节点
+- - '##'
+  - 节点腾空、封锁或解除封锁
+- - '###'
+  - Kubernetes 动态清单
+- - '###'
+  - 回滚部署和 DaemonSet
+- - '###'
+  - 为 Deployment、ReplicaSet、Replication Controller 或 Job 设置新规模
+- - '##'
+  - 安全性
+- - '###'
+  - AAA
+- - '###'
+  - OpenID 身份提供商
+- - '###'
+  - Calico
+- - '##'
+  - 关键要点
+- - '#'
+  - 第7章 适用于 Kubernetes 云提供商的 Ansible
+- - '##'
+  - 云架构
+- - '##'
+  - 云服务与基础设施管理
+- - '###'
+  - Amazon Web Services (AWS)
+- - '###'
+  - Google Cloud Platform (GCP)
+- - '###'
+  - Microsoft Azure 云服务
+- - '##'
+  - 其他供应商
+- - '##'
+  - 关键要点
+- - '#'
+  - 第8章 Ansible for Enterprise
+- - '##'
+  - Ansible 自动化平台
+- - '##'
+  - Event-Driven Ansible
+- - '##'
+  - IT 趋势
+- - '##'
+  - Ansible 可信代码
+- - '##'
+  - 接下来是什么？
+- - '##'
+  - 感谢
+- - '#'
+  - 索引 A
+- - '##'
+  - AppArmor 配置文件
+- - '##'
+  - AAP 操作器
+- - '###'
+  - AAP 操作器参数
+- - '##'
+  - Alpine Linux 发行版
+- - '##'
+  - Amazon 可用区 (AZ)
+- - '##'
+  - Amazon 命令行工具 (AWS CLI)
+- - '##'
+  - Amazon EKS API
+- - '##'
+  - Amazon Elastic Container Registry (Amazon ECR)
+- - '##'
+  - Amazon Elastic Container Service (Amazon ECS)
+- - '##'
+  - Amazon Elastic Kubernetes Service (Amazon EKS)
+- - '##'
+  - Amazon Machine Image (AMI)
+- - '##'
+  - Amazon Web Services (AWS)
+- - '##'
+  - Ansible 优势
+- - '##'
+  - 构建器进程
+- - '##'
+  - 代码语言
+- - '##'
+  - 集合
+- - '##'
+  - 配置文件
+- - '##'
+  - 配置管理
+- - '##'
+  - 控制节点
+- - '##'
+  - DevOps
+- - '##'
+  - 执行环境
+- - '##'
+  - Galaxy
+- - '##'
+  - INI 格式
+- - '##'
+  - 安装
+- - '##'
+  - 清单
+- - '##'
+  - 本地主机
+- - '##'
+  - 开源 vs 商业选项
+- - '##'
+  - Playbook
+- - '###'
+  - 条件语句
+- - '###'
+  - 事实
+- - '###'
+  - 过滤器
+- - '###'
+  - 处理程序
+- - '###'
+  - 循环
+- - '###'
+  - 魔法变量
+- - '###'
+  - 插件
+- - '###'
+  - 模板
+- - '###'
+  - 变量
+- - '###'
+  - Vault
+- - '##'
+  - Playbook/清单插件
+- - '##'
+  - 资源调配
+- - '##'
+  - 角色
+- - '##'
+  - 运行器进程
+- - '##'
+  - Ubuntu Linux 系统
+- - '##'
+  - UNIX 目标节点
+- - '##'
+  - Windows 目标节点
+- - '##'
+  - YAML 格式
+- - '##'
+  - Ansible Automation Controller
+- - '##'
+  - Ansible Automation Hub
+- - '##'
+  - Ansible Automation Platform (AAP)
+- - '##'
+  - '`ansible-builder` 命令'
+- - '##'
+  - '`ansible-builder` 命令行工具'
+- - '##'
+  - '`ansible-builder` 工具'
+- - '##'
+  - '`ansible.cfg` 文件'
+- - '##'
+  - Ansible 社区包
+- - '##'
+  - Ansible 配置错误
+- - '##'
+  - 安装
+- - '##'
+  - '`kubectl`'
+- - '##'
+  - '`kubernetes.core` 集合'
+- - '##'
+  - '`kubernetes.core.k8s` 模块'
+- - '##'
+  - OpenShift 集群
+- - '##'
+  - '`PyYAML`'
+- - '##'
+  - '`jsonpatch`'
+- - '##'
+  - '`kubernetes`'
+- - '##'
+  - '`requirements.yml` 文件'
+- - '##'
+  - 资源
+- - '##'
+  - '`setup.py install` 方法'
+- - '##'
+  - Ansible Controller
+- - '##'
+  - Ansible 动态清单
+- - '##'
+  - Ansible 执行环境
+- - '##'
+  - '`ansible-builder`'
+- - '##'
+  - Ansible Playbook
+- - '##'
+  - Ansible Runner
+- - '##'
+  - '`bindep.txt` 文件'
+- - '##'
+  - '`context/Containerfile` 文件'
+- - '##'
+  - '`execution-environment.yml` 文件'
+- - '##'
+  - '`localhost` 连接'
+- - '##'
+  - '`my_kube`'
+- - '##'
+  - '`pip` 包管理器'
+- - '##'
+  - Red Hat
+- - '##'
+  - '`requirements.txt` 文件'
+- - '##'
+  - '`requirements.yml` 文件'
+- - '##'
+  - '`ansible-galaxy` 命令'
+- - '##'
+  - '`ansible-inventory` 命令'
+- - '##'
+  - Ansible 模块
+- - '##'
+  - Ansible Playbook
+- - '##'
+  - '`ansible-playbook` 命令'
+- - '##'
+  - '`ansible-rulebook` 命令'
+- - '##'
+  - '`ansible-runner` 工具'
+- - '##'
+  - '`ansible-sign` 命令'
+- - '##'
+  - Ansible 故障排查
+- - '###'
+  - '`kubeconfig` 文件'
+- - '####'
+  - '`401 unauthorized` 致命错误消息'
+- - '####'
+  - Kubernetes
+- - '####'
+  - Kubernetes 身份验证
+- - '####'
+  - OpenShift 令牌
+- - '####'
+  - '`x509` 错误'
+- - '##'
+  - Ansible 受信任的 Ansible 集合
+- - '##'
+  - '`AnsibleTurboModule` 类'
+- - '##'
+  - Apache Web 服务器容器
+- - '##'
+  - AppArmor Linux 安全工具 vs SELinux
+- - '##'
+  - 应用程序部署
+- - '##'
+  - '`Application.java`'
+- - '##'
+  - 应用程序
+- - '##'
+  - 容器化
+- - '##'
+  - Kubernetes 网络
+- - '###'
+  - '`ClusterIP` 服务'
+- - '###'
+  - '`ExternalName` 服务'
+- - '###'
+  - '`ingress` 对象（入口对象）'
+- - '###'
+  - '`LoadBalancer` 服务（负载均衡器服务）'
+- - '###'
+  - '`nodeport` 属性'
+- - '###'
+  - '`NodePort` 服务'
+- - '###'
+  - 服务 Pod 状态
+- - '###'
+  - YAML 文件
+- - '##'
+  - Kubernetes 服务
+- - '##'
+  - Ansible Playbook
+- - '##'
+  - 清单文件
+- - '##'
+  - '`kubectl` 命令'
+- - '##'
+  - '`nginx-example` 服务'
+- - '##'
+  - OpenShift 集群
+- - '##'
+  - Pod 状态
+- - '##'
+  - '`service.yaml` 文档'
+- - '##'
+  - 利益相关方
+- - '##'
+  - 弹性
+- - '##'
+  - 扩展
+- - '##'
+  - Ansible
+- - '##'
+  - Ansible Playbook
+- - '##'
+  - 自动缩放
+- - '##'
+  - '`changed` 状态'
+- - '##'
+  - '`get` 参数'
+- - '##'
+  - 清单文件
+- - '##'
+  - '`k8s.gcr.io` 注册表'
+- - '##'
+  - '`kubectl` 命令'
+- - '##'
+  - '`nginx` 部署'
+- - '##'
+  - Pod 数量
+- - '##'
+  - '`READY` 列'
+- - '##'
+  - '`scale` 参数'
+- - '##'
+  - '`updation`'
+- - '##'
+  - '`ansible-playbook` 命令'
+- - '##'
+  - 自动化
+- - '##'
+  - Kubernetes
+- - '##'
+  - '`latest` 标签'
+- - '##'
+  - 日志
+- - '##'
+  - '`nginx` 部署'
+- - '##'
+  - Pod 实例
+- - '##'
+  - '`rollback` 选项（回滚选项）'
+- - '##'
+  - 滚动更新
+- - '##'
+  - 扩展
+- - '##'
+  - 数组变量
+- - '##'
+  - 人工智能 (AI)
+- - '##'
+  - 基于属性的访问控制 (ABAC)
+- - '##'
+  - 认证、授权和计费 (AAA)
+- - '##'
+  - 自动化控制器 (AC)
+- - '##'
+  - 自动化控制器备份 (ACB)
+- - '##'
+  - 自动化控制器作业 (AJ)
+- - '##'
+  - 自动化控制器恢复 (ACR)
+- - '##'
+  - 自动化中心 (AH)
+- - '##'
+  - 自动化中心备份 (AHB)
+- - '##'
+  - 自动化中心恢复 (AHR)
+- - '##'
+  - AWS 完全托管节点
+- - '##'
+  - AWS Identity and Access Management (Amazon IAM)
+- - '##'
+  - AWS Key Management Service (AWS KMS)
+- - '##'
+  - AWS X-Ray
+- - '##'
+  - Azure Active Directory (Azure AD)
+- - '##'
+  - Azure 计算
+- - '##'
+  - Azure Container Instances (ACI)
+- - '##'
+  - Azure Container Registry (ACR)
+- - '##'
+  - Azure Kubernetes Service (AKS)
+- - '##'
+  - Azure Resource Manager (ARM)
+- - '##'
+  - 优势
+- - '##'
+  - '`azure_rm` Ansible 清单插件'
+- - '##'
+  - B
+- - '##'
+  - 基础容器镜像 (BCI)
+- - '##'
+  - Bitnami
+- - '##'
+  - Borg
+- - '##'
+  - 关键业务服务
+- - '##'
+  - C
+- - '##'
+  - Calico
+- - '##'
+  - 加州消费者隐私法案 (CCPA)
+- - '##'
+  - 认证 Kubernetes 一致性计划
+- - '##'
+  - Charts
+- - '##'
+  - 云计算
+- - '##'
+  - 云密钥管理服务 (Cloud KMS)
+- - '##'
+  - 云原生应用
+- - '##'
+  - 云原生计算基金会 (CNCF)
+- - '###'
+  - Kubernetes
+- - '###'
+  - Kubernetes 发行版
+- - '####'
+  - Amazon EKS
+- - '####'
+  - OCP
+- - '####'
+  - 公有云
+- - '##'
+  - 云原生环境
+- - '##'
+  - 云提供商架构
+- - '##'
+  - 云存储服务
+- - '##'
+  - CloudWatch
+- - '##'
+  - 集群自动缩放器 (CA)
+- - '##'
+  - '`CMD` 指令'
+- - '##'
+  - CodePipeline
+- - '##'
+  - 常见漏洞与暴露数据库 (CVE)
+- - '##'
+  - 条件语句
+- - '##'
+  - 配置即代码 (CaC)
+- - '##'
+  - 配置类
+- - '##'
+  - 配置文件
+- - '##'
+  - 配置管理 (CM)
+- - '##'
+  - Containerfile
+- - '##'
+  - 容器注册表
+- - '##'
+  - 容器
+- - '###'
+  - 分析工具
+- - '###'
+  - 优势
+- - '###'
+  - 业务应用
+- - '###'
+  - 定义
+- - '###'
+  - 部署生命周期
+- - '##'
+  - 容器存储接口 (CSI)
+- - '##'
+  - 内容验证
+- - '##'
+  - 持续交付 (CD)
+- - '##'
+  - 持续集成与持续交付 (CI/CD)
+- - '##'
+  - 持续集成 (CI)
+- - '##'
+  - 封锁 (Cordon)
+- - '##'
+  - '`credentials.json` 文件'
+- - '##'
+  - 客户管理密钥 (CMK)
+- - '##'
+  - D
+- - '##'
+  - DaemonSets
+- - '##'
+  - Debian 安全公告 (DSA)
+- - '##'
+  - 深度学习 (DL)
+- - '##'
+  - 部署
+- - '###'
+  - 容器
+- - '###'
+  - 传统虚拟化
+- - '##'
+  - 开发者
+- - '##'
+  - 开发模式 (Devmode)
+- - '##'
+  - 数字信封
+- - '##'
+  - 灾难恢复 (DR)
+- - '##'
+  - 分发规范
+- - '##'
+  - Docker
+- - '###'
+  - Debian Linux
+- - '###'
+  - Fedora/Red Hat Linux 平台
+- - '###'
+  - Windows
+- - '##'
+  - DockerCon
+- - '##'
+  - 排空 (Drain)
+- - '##'
+  - E
+- - '##'
+  - '`echo` 命令'
+- - '##'
+  - '`eksctl` 命令'
+- - '##'
+  - Elastic Block Storage (EBS)
+- - '##'
+  - Elastic Compute Cloud (EC2)
+- - '##'
+  - Elastic Container Registry (ECR)
+- - '##'
+  - Elastic Kubernetes Service (EKS)
+- - '##'
+  - 企业客户
+- - '##'
+  - 企业 Linux 发行版
+- - '##'
+  - 信封加密技术
+- - '##'
+  - 事件驱动型 Ansible (EDA)
+- - '##'
+  - 额外变量
+- - '##'
+  - F
+- - '##'
+  - 容错 (FT)
+- - '##'
+  - Fedora 系列 Linux 操作系统
+- - '##'
+  - Fedora Linux
+- - '##'
+  - 获取日志、资源
+- - '##'
+  - Flatpak
+- - '##'
+  - Fluentbit
+- - '##'
+  - '`FROM` 指令'
+- - '##'
+  - 完整命令
+- - '##'
+  - G
+- - '##'
+  - '`gather_facts` 变量'
+- - '##'
+  - 通用数据保护条例 (GDPR)
+- - '##'
+  - 通用个人数据保护法
+- - '##'
+  - 生成式预训练 Transformer (GPT-3)
+- - '##'
+  - GitOps
+- - '###'
+  - 持续部署
+- - '##'
+  - Google
+- - '##'
+  - Google Cloud Platform (GCP)
+- - '##'
+  - Google Compute Engine (GCE)
+- - '##'
+  - Google Container Engine (GKE)
+- - '##'
+  - Google Containers Registry (GCR)
+- - '##'
+  - Google Kubernetes Engine (GKE)
+- - '##'
+  - Gradle 构建工具
+- - '##'
+  - 图形处理单元 (GPU)
+- - '##'
+  - Guestbook 应用
+- - '##'
+  - H
+- - '##'
+  - 硬件
+- - '##'
+  - 硬件安全模块 (HSM)
+- - '##'
+  - HashiCorp
+- - '##'
+  - Hello 应用
+- - '###'
+  - Alpine Linux
+- - '###'
+  - 应用
+- - '###'
+  - 浏览器
+- - '###'
+  - 构建
+- - '###'
+  - 部署到 Kubernetes
+- - '###'
+  - 部署到 操作器
+- - '###'
+  - Docker
+- - '###'
+  - Dockerfile
+- - '####'
+  - '`ADD` 指令'
+- - '####'
+  - '`CMD` 指令'
+- - '####'
+  - '`EXPOSE` 指令'
+- - '####'
+  - '`FROM` 指令'
+- - '####'
+  - '`LABEL` 指令'
+- - '####'
+  - '`pip` 命令'
+- - '####'
+  - '`RUN` 指令'
+- - '###'
+  - 企业 Linux 发行版
+- - '###'
+  - Fedora Linux
+- - '###'
+  - Linux 基础镜像
+- - '###'
+  - RHEL
+- - '###'
+  - 源文件
+- - '###'
+  - SUSE
+- - '###'
+  - Ubuntu Linux
+- - '##'
+  - Hello 应用
+- - '##'
+  - Hello 容器
+- - '##'
+  - '`HelloController` 类'
+- - '##'
+  - '`HelloController.java` 文件'
+- - '##'
+  - '`Hello-deployment.yaml` 清单'
+- - '##'
+  - '`Hello-service.yaml` 清单'
+- - '##'
+  - Helm
+- - '##'
+  - Helm Chart
+- - '##'
+  - Helm 包管理器
+- - '###'
+  - 优势
+- - '###'
+  - Charts
+- - '###'
+  - 命令
+- - '###'
+  - 目录
+- - '###'
+  - '`glib` Python 库'
+- - '###'
+  - '`helm` 命令行工具'
+- - '###'
+  - '`helm` 实用程序'
+- - '###'
+  - '`kubernetes.core` Ansible 集合'
+- - '###'
+  - Microsoft
+- - '###'
+  - 模块
+- - '###'
+  - 任务
+- - '###'
+  - 用途
+- - '##'
+  - Helm 包
+- - '###'
+  - 安装/卸载过程
+- - '###'
+  - 报告
+- - '##'
+  - Helm 插件
+- - '###'
+  - 命令
+- - '###'
+  - 安装/卸载过程
+- - '###'
+  - 报告
+- - '##'
+  - Helm 仓库
+- - '###'
+  - 添加
+- - '###'
+  - Bitnami
+- - '###'
+  - '`helm repo` 命令'
+- - '###'
+  - 移除过程
+- - '##'
+  - Heroku 平台
+- - '##'
+  - Hetzner-ocp4
+- - '##'
+  - 高可用性 (HA)
+- - '##'
+  - 水平 Pod 自动缩放器 (HPA)
+- - '##'
+  - 混合云
+- - '##'
+  - 虚拟机监视器软件
+- - '##'
+  - I
+- - '##'
+  - 幂等性
+- - '##'
+  - 身份与访问管理 (IAM)
+- - '##'
+  - 镜像规范
+- - '##'
+  - 基础设施与运维 (I&O)
+- - '##'
+  - 基础设施即服务 (IaaS)
+- - '##'
+  - 基础设施即代码 (IaC)
+- - '##'
+  - 集成开发环境 (IDE)
+- - '##'
+  - 物联网 (IoT)
+- - '##'
+  - IT 基础设施
+- - '##'
+  - J
+- - '##'
+  - Java 微服务
+- - '###'
+  - 配置
+- - '###'
+  - 演示
+- - '##'
+  - Java Web 应用
+- - '##'
+  - Jenkins 流水线
+- - '##'
+  - 任务
+- - '##'
+  - 任务执行
+- - '##'
+  - 作业模板 (JT)
+- - '##'
+  - JSON Patch 操作
+- - '##'
+  - JSON Web Token (JWT)
+- - '##'
+  - K
+- - '##'
+  - '`keyed_groups` 选项'
+- - '##'
+  - 密钥管理服务 (KMS)
+- - '##'
+  - Kubeadm
+- - '##'
+  - '`kubectl`'
+- - '##'
+  - '`kubectl` 命令'
+- - '##'
+  - Kubernetes
+- - '###'
+  - 管理服务
+- - '##'
+  - Kubernetes 注解
+- - '##'
+  - '`kubernetes.core.kustomize`'
+- - '##'
+  - Kubernetes 数据平面
+- - '##'
+  - Kubernetes (K8)
+- - '###'
+  - 优势
+- - '###'
+  - Ansible 优势
+- - '###'
+  - 容器镜像
+- - '###'
+  - 控制平面 vs 数据平面
+- - '###'
+  - 定义
+- - '###'
+  - 特性
+- - '###'
+  - Google
+- - '###'
+  - K3s
+- - '###'
+  - 对象
+- - '###'
+  - 自愈能力
+- - '###'
+  - 时间线
+- - '###'
+  - 升级
+- - '###'
+  - 用途
+- - '###'
+  - YAML 文件
+- - '##'
+  - Kubernetes 运维 (kOps)
+- - '##'
+  - Kubespray
+- - '##'
+  - Kustomization 目录
+- - '##'
+  - Kustomization 文件
+- - '##'
+  - '`kustomization.yaml` 文件'
+- - '##'
+  - '`kustomization.yml` 文件'
+- - '##'
+  - Kustomize 工具
+- - '##'
+  - L
+- - '##'
+  - '`LABEL` 指令'
+- - '##'
+  - 实验室创建
+- - '###'
+  - '`hetzner-ocp4`'
+- - '###'
+  - Kubespray
+- - '###'
+  - OpenShift Local
+- - '###'
+  - 树莓派
+- - '###'
+  - 虚拟机
+- - '##'
+  - Lei Geral de Proteção de Dados (LGPD)
+- - '##'
+  - Linux 容器 (LXC)
+- - '##'
+  - '`localhost` 清单'
+- - '##'
+  - M
+- - '##'
+  - 机器学习 (ML)
+- - '##'
+  - 魔法变量
+- - '##'
+  - '`main()` 方法'
+- - '##'
+  - 受管节点
+- - '##'
+  - 手动操作
+- - '##'
+  - Maven 或 Gradle 构建工具
+- - '##'
+  - 平均解决时间 (MTTR)
+- - '##'
+  - Mesos
+- - '##'
+  - 消息总线
+- - '##'
+  - '`method` 参数'
+- - '##'
+  - 微服务
+- - '##'
+  - 微服务软件设计模式
+- - '##'
+  - 微型虚拟机 (microVM)
+- - '##'
+  - Minikube
+- - '###'
+  - '`kubectl` 命令'
+- - '###'
+  - '`memory/CPUs` 设置'
+- - '###'
+  - '`memory` 参数'
+- - '###'
+  - '`minikube` 命令行工具'
+- - '###'
+  - '`minikube dashboard` 命令'
+- - '###'
+  - 节点输出
+- - '###'
+  - 包
+- - '###'
+  - 资源
+- - '###'
+  - Ubuntu 22.04 LTS
+- - '###'
+  - 虚拟机
+- - '##'
+  - 现代操作系统
+- - '##'
+  - 现代处理器芯片
+- - '##'
+  - 监控工具部署
+- - '###'
+  - Ansible 集合
+- - '###'
+  - Helm Chart
+- - '###'
+  - '`kube-prometheus` 项目'
+- - '##'
+  - 多云
+- - '##'
+  - '`mysql.yaml` 文件'
+- - '##'
+  - N
+- - '##'
+  - 命名空间
+- - '###'
+  - 创建
+- - '###'
+  - 报告
+- - '###'
+  - 报告部署
+- - '###'
+  - '`ansible-galaxy`'
+- - '##'
+  - Ansible Playbook
+- - '###'
+  - 应用
+- - '###'
+  - 部署更改状态
+- - '###'
+  - '`deployment_list.yml` 文件'
+- - '###'
+  - '`deployment.yaml` 文件'
+- - '###'
+  - 清单文件
+- - '###'
+  - '`jmespath` 库'
+- - '###'
+  - '`json_query` 过滤器插件'
+- - '###'
+  - '`kubectl` 命名空间'
+- - '###'
+  - Kubernetes 部署
+- - '###'
+  - 消息
+- - '###'
+  - 元数据
+- - '###'
+  - '`nginx` 部署'
+- - '###'
+  - 输出
+- - '###'
+  - Pods 查询
+- - '###'
+  - 查找插件
+- - '##'
+  - 网络存储协议
+- - '##'
+  - '`nginx` 容器'
+- - '##'
+  - Nginx Web 服务器
+- - '##'
+  - O
+- - '##'
+  - Open Container Initiative (OCI)
+- - '##'
+  - OpenID Connect (OIDC)
+- - '##'
+  - OpenID 身份提供商
+- - '##'
+  - OpenShift
+- - '##'
+  - OpenShift Container Platform (OCP)
+- - '##'
+  - 操作器 SDK
+- - '##'
+  - Oracle Container Cloud Service (OCCS)
+- - '##'
+  - 编排技术
+- - '##'
+  - 编排工具
+- - '##'
+  - 组织
+- - '##'
+  - 空中下载技术 (OTA)
+- - '##'
+  - P, Q
+- - '##'
+  - Packer
+- - '##'
+  - PersistentVolume
+- - '##'
+  - PersistentVolumeClaims
+- - '##'
+  - PHP Guestbook 应用
+- - '##'
+  - '`ping.yml` 文件'
+- - '##'
+  - '`pip` 实用程序'
+- - '##'
+  - 平台即服务 (PaaS)
+- - '##'
+  - Playbook
+- - '##'
+  - PodDisruptionBudget (PDB)
+- - '##'
+  - Podman
+- - '##'
+  - Podman 容器引擎
+- - '##'
+  - Pods
+- - '###'
+  - Ansible Playbook
+- - '###'
+  - 配置、卷
+- - '###'
+  - 复制文件/目录
+- - '###'
+  - 定义
+- - '###'
+  - 清单文件
+- - '###'
+  - kubectl
+- - '###'
+  - Kubernetes 文件
+- - '###'
+  - OpenShift 集群
+- - '###'
+  - 输出
+- - '###'
+  - 资源 CPU GPU 内存指标
+- - '###'
+  - 命名空间
+- - '###'
+  - 资源利用率
+- - '###'
+  - 服务场景
+- - '##'
+  - Pod 安全
+- - '##'
+  - Pod 安全准入 (PSA)
+- - '##'
+  - PodSecurityPolicy
+- - '##'
+  - Pod 安全标准策略
+- - '##'
+  - Pokémon Go
+- - '##'
+  - Prometheus
+- - '##'
+  - Prometheus 操作器
+- - '##'
+  - 承诺理论
+- - '##'
+  - 资源调配
+- - '##'
+  - Python
+- - '###'
+  - 守护进程
+- - '###'
+  - 依赖项
+- - '###'
+  - 库
+- - '###'
+  - 包管理器
+- - '###'
+  - 虚拟环境
+- - '##'
+  - R
+- - '##'
+  - 树莓派
+- - '##'
+  - 恢复点目标 (RPO)
+- - '##'
+  - 恢复时间目标 (RTO)
+- - '##'
+  - Red Hat Ansible 自动化平台
+- - '##'
+  - Red Hat Enterprise Linux (RHEL)
+- - '##'
+  - Red Hat OpenShift
+- - '##'
+  - Red Hat OpenShift Local
+- - '##'
+  - Red Hat OpenShift Service on AWS (ROSA)
+- - '##'
+  - Red Hat 安全公告 (RHSB)
+- - '##'
+  - Redis 领导者部署
+- - '##'
+  - Redis 服务 YAML 文件
+- - '##'
+  - 注册变量
+- - '##'
+  - ReplicaSet
+- - '##'
+  - Replication Controller
+- - '##'
+  - 基于角色的访问控制 (RBAC)
+- - '##'
+  - 运行时规范
+- - '##'
+  - S
+- - '##'
+  - Scratch
+- - '##'
+  - Seccomp
+- - '###'
+  - '`seccomp` 配置文件'
+- - '###'
+  - '`audit.json` 文件'
+- - '##'
+  - Secrets
+- - '##'
+  - Secure Token Service (STS)
+- - '##'
+  - 安全
+- - '###'
+  - AAA
+- - '###'
+  - Calico
+- - '###'
+  - 云基础设施
+- - '###'
+  - 集群安全
+- - '###'
+  - 代码
+- - '###'
+  - 容器镜像
+- - '###'
+  - 容器
+- - '###'
+  - 指令
+- - '###'
+  - OpenID 身份提供商
+- - '###'
+  - 安全 Pod 资源
+- - '##'
+  - 自管理节点
+- - '##'
+  - 服务等级协议 (SLA)
+- - '##'
+  - Simple Storage Service (S3)
+- - '##'
+  - 单板计算机 (SBCs)
+- - '##'
+  - 单点登录 (SSO)
+- - '##'
+  - 单一数据源 (SSOT)
+- - '##'
+  - Snap
+- - '##'
+  - Snapcraft
+- - '##'
+  - '`snapd` 守护进程'
+- - '##'
+  - 软件即服务 (SaaS)
+- - '##'
+  - 软件开发生命周期 (SDLC) 方法论
+- - '##'
+  - 源代码管理系统 (SCM)
+- - '##'
+  - Spring Boot
+- - '##'
+  - '`state` 参数'
+- - '##'
+  - 有状态应用
+- - '##'
+  - 存储设备
+- - '##'
+  - SUSE Linux Enterprise Server (SLES)
+- - '##'
+  - 系统调用
+- - '##'
+  - 系统集成测试 (SIT)
+- - '##'
+  - T
+- - '##'
+  - 污点节点
+- - '##'
+  - 技术
+- - '##'
+  - 总拥有成本 (TCO)
+- - '##'
+  - 传统部署
+- - '##'
+  - 传统基础设施
+- - '##'
+  - 十二要素应用
+- - '##'
+  - U
+- - '##'
+  - 标准 `ubi`
+- - '##'
+  - UBI 镜像
+- - '###'
+  - 多服务 `ubi-init`
+- - '###'
+  - UBI 镜像 Micro `ubi-micro`
+- - '###'
+  - UBI 镜像 Minimal `ubi-minimal`
+- - '###'
+  - UBI 镜像
+- - '##'
+  - Ubuntu Linux 发行版
+- - '##'
+  - Ubuntu 安全通知 (USN)
+- - '##'
+  - 取消封锁 (Uncordon)
+- - '##'
+  - 通用基础镜像 (UBI)
+- - '##'
+  - UNIX 工具链
+- - '##'
+  - 正常运行时间
+- - '##'
+  - 用户定义变量
+- - '##'
+  - V
+- - '##'
+  - Vagrant
+- - '##'
+  - Vagrantfile
+- - '##'
+  - 供应商
+- - '##'
+  - 垂直 Pod 自动缩放器 (VPA)
+- - '##'
+  - 活跃社区
+- - '##'
+  - 虚拟桌面基础设施 (VDI)
+- - '##'
+  - 虚拟化部署
+- - '##'
+  - 虚拟机 (VMs)
+- - '##'
+  - 虚拟网络 (VNet)
+- - '##'
+  - 虚拟私有云 (VPC)
+- - '##'
+  - VMWare Tanzu 应用平台
+- - '##'
+  - W, X, Y, Z
+- - '##'
+  - Web 生成的 ZIP 文件存档
+- - '##'
+  - Webhook
+- - '##'
+  - '`wordpress.yaml` 文件'

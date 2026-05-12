@@ -1,0 +1,2570 @@
+- "\n![](img/978-1-4842-8117-8_CoverFigure.jpg)\n\nISBN 978-1-4842-8116-1  \ne-ISBN\
+  \ 978-1-4842-8117-8  \n[`doi.org/10.1007/978-1-4842-8117-8`](https://doi.org/10.1007/978-1-4842-8117-8)\
+  \  \n\n© 2022 Engy Fouda  \n\n本作品受版权保护。所有权利均完全由出版商独家许可，涉及全部或部分材料，特别包括翻译权、重印权、插图复用权、朗诵权、广播权、微缩胶片复制权或其他物理形式的复制权，以及以目前已知或今后开发的类似或不同方法进行的传输或信息存储与检索、电子改编、计算机软件等权利。\n\
+  \n本出版物中使用的通用描述性名称、注册商标名称、商标、服务标志等，即使未作明确声明，也不意味着这些名称可以免除相关保护性法律法规的约束，因而可自由使用。\n\n\
+  出版商、作者和编辑可以合理假定，本书中的建议和信息在出版之日是真实准确的。出版商或作者/编辑均不对本书所含材料或可能存在的任何错误或遗漏提供明示或暗示的担保。出版商对已出版地图中的管辖权主张及机构归属保持中立立场。\n\
+  \n本 Apress 印记由 Springer Nature 旗下注册公司 APress Media, LLC 出版。\n\n注册公司地址为：1 New York\
+  \ Plaza, New York, NY 10004, U.S.A.  \n\n*献给我的激励者和女儿 Areej，她总是自豪地谈论我，让我无比幸福。献给我的丈夫\
+  \ Hesham，他竭尽全力支持我。献给我的英雄和父亲穆罕默德·萨米尔博士，您是我的榜样，每一天我都在努力成为您。献给我的母亲苏珊博士，她懂得如何庆祝我的成就。献给我的兄弟、姑姑、侄女、侄子、堂兄弟姐妹，我希望能与你们一起庆祝这本新书的出版。*\n\
+  \n---\n\n**关于作者**  \n**关于技术审校**\n\n---\n\n"
+- "# 第一部分  \nDocker 基础\n\n---\n\n"
+- '# 1. 引言
+
+
+  本书旨在帮助你通过 Docker 认证助理（DCA）考试。获得该证书证明你具备容器、Mirantis Kubernetes 引擎（MKE，原 Docker 企业引擎）、集群、容器化应用等方面的工作经验。
+
+
+  获得认证能确立你的最低薪资水平，并有助于你在市场中展现自己。此外，许多公司将获得认证作为录用的条件。
+
+
+  这本备考书将涵盖你在考试中可能遇到的所有主题，甚至更多。你将学习如何安装和使用通用控制平面（UCP）和 Docker 可信注册表（DTR）。此外，书中还包含大量来自以往考试的真实试题供你练习。本书将帮助你识别自己的优势和不足，并指导你如何在薄弱主题上提升知识储备。
+
+
+  ## 目标读者
+
+
+  本书的主要目标读者是系统管理员、运维经理、开发人员以及希望获得 DCA 认证的 IT 专业人员。本书假设你对 Docker 和 Kubernetes 有一定经验，并希望获得认证。
+
+
+  然而，本书对于任何希望深入学习这些主题的人也同样有益。它以分步讲解的形式，结合动手示例，提供了对概念的详细解释。
+
+
+  ## 本书组织方式
+
+
+  本书分为两部分，遵循考试大纲的主要结构，但涵盖的内容更为广泛。在第一部分（第 1-12 章），你将看到一些额外的章节，涵盖你在实际工作中需要但不在考试范围内的主题。这些提供额外信息的章节不会附有测验。
+
+
+  在第二部分（第 13-18 章），你将找到仅针对考试涵盖章节的测验。
+
+
+  第 2-5 章、第 10 章和第 11 章覆盖了考试部分。第 6-9 章不在考试明确要求中，但不了解这些信息你将无法开展工作。第 12 章专注于考试步骤和注册方法。第
+  13-18 章提供了真实考试题目的示例。
+
+
+  ## 考试主题
+
+
+  考试涵盖以下主题：
+
+
+  - 编排（占考试的 25%）
+
+  - 镜像创建、管理和注册表（占考试的 20%）
+
+  - 安装与配置（占考试的 15%）
+
+  - 网络（占考试的 15%）
+
+  - 安全（占考试的 15%）
+
+  - 存储与卷（占考试的 10%）
+
+
+  你必须通过考试的每个部分，并且总分超过 50%。如果你有任何部分未通过，则整场考试失败。
+
+
+  ## 你将学到什么
+
+
+  - 了解容器与虚拟机的区别、容器的生命周期以及开发的各个阶段。
+
+  - 知道如何在各种平台上安装 Docker 以及如何管理资源。
+
+  - 创建你的第一个容器和镜像。从注册表中心推送和拉取。学习如何安装你自己的本地注册表。
+
+  - 挂载卷。
+
+  - 全面了解容器网络。
+
+  - 在容器间进行编排，并学习如何调试你的容器。
+
+  - 学习如何创建集群并为生产环境准备容器。
+
+  - 编写`Dockerfile`、Docker Compose YAML 文件和 Kubernetes 清单 YAML 文件。
+
+  - 学习如何安装 Docker 企业版（EE）/ Mirantis Kubernetes 引擎（MKE）并配合客户端 Shell 使用。
+
+  - 学习 Docker 如何在应用生命周期的各个阶段为开发者和 IT 运维团队实现敏捷性、可移植性和控制力。
+
+  - 全面了解考试及其通过方法，并通过大量来自以往考试的真实试题进行练习。
+
+
+  ## 总结
+
+
+  本章概述了获得认证的路线图，列出了本书的组织方式、目标读者、考试部分及其占比。
+
+
+  ---
+
+
+  '
+- '# 2. 安装与配置
+
+
+  Docker 有两个版本：社区版（CE，完全免费）和企业版（EE，非免费）。本章将重点介绍 Docker 社区版（CE）的安装。第 6 章、第 7 章和第 8
+  章将详细展示如何安装、配置和使用 Docker 企业版及其组件。本章列出了两个版本通用的配置命令。许多考试题目会测试你对这些通用命令的掌握程度。
+
+
+  必须指出的是，安装与配置的考试部分由本章及前述章节共同覆盖。此外，本章各小节之间并非相互关联，但均属于安装与配置的考试范畴。
+
+
+  本章将涵盖以下主题：
+
+
+  1. 如何为各种操作系统安装 Docker CE
+
+  2. 容器化与虚拟化的区别
+
+  3. 如何搭建本地注册表
+
+  4. 日志驱动程序的配置
+
+  5. 如何设置集群、配置管理节点、添加工作节点以及扩展系统
+
+  6. 命名空间和`cgroups`的用法
+
+
+
+
+  ## 如何为各种操作系统安装 Docker CE
+
+
+  Docker 提供了可安装于多种操作系统的版本。你可以在 Docker Hub 上找到它们：[`https://hub.docker.com/search?type=edition&offering=community`](https://hub.docker.com/search%253Ftype%253Dedition%2526offering%253Dcommunity)。
+
+
+  对于 Ubuntu，使用以下命令：`wget –qO-` `https://get.docker.com/` `| sh`。
+
+
+  对于 Microsoft Windows，请启用 Hyper-V 并开启虚拟化功能。如果虚拟化未启用，请进入计算机 BIOS 并启用它。对于 Windows 10
+  专业版或企业版 64 位，或安装了 WSL 2 的 Windows 10 家庭版 64 位，请安装 Docker Desktop for Windows。步骤非常直接：下载
+  exe 文件并按照说明操作。
+
+
+  然而，对于 Windows 7、8 和 10 家庭版，请使用 Docker Toolbox 和 Oracle VirtualBox。每次你都需要点击 Kitematic
+  (Alpha) 图标，如图 2-1 所示。
+
+
+  ![](img/519734_1_En_2_Fig1_HTML.jpg)
+
+
+  图 2-1 Kitematic (Alpha) 图标
+
+
+  Kitematic 成功启动后，双击 Docker Quickstart Terminal 图标，如图 2-2 所示。
+
+
+  ![](img/519734_1_En_2_Fig2_HTML.jpg)
+
+
+  图 2-2 Docker Quickstart Terminal
+
+
+  如果宿主操作系统是 Windows，并且在其上方的虚拟机中安装了 Ubuntu，请通过以下链接避免 Ubuntu VirtualBox 客户机上的 "VboxClient
+  Fail To Start" 错误：
+
+
+  [`https://websiteforstudents.com/how-to-fix-vboxclient-fail-to-start-error-on-ubuntu-virtalbox-guest-machines/`](https://websiteforstudents.com/how-to-fix-vboxclient-fail-to-start-error-on-ubuntu-virtalbox-guest-machines/)
+
+
+  DCA 考试中不会涉及这一点，但它可能导致安装问题，使你无法完成本书后续的实践实验。
+
+
+  ## 容器化与虚拟化的区别
+
+
+  虚拟机代表硬件级别的虚拟化，即在宿主操作系统之上再下载一个操作系统。因此，它们体积庞大且完全隔离。无法使用 SSH 或 TTY，并且是完全安全的。
+
+
+  另一方面，容器代表操作系统级别的虚拟化。你可以根据应用需求，在容器中下载任意数量的不同操作系统。容器轻量且快速；然而，它们并非完全隔离，而是安全的，详见第 11
+  章。
+
+
+  ## 如何搭建一个本地仓库
+
+
+  Docker 仓库（registry）是一个可以推送、拉取和存储 Docker 镜像的位置。注册用户在仓库中拥有自己的空间。这个以用户名命名的空间称为仓库（repository）。仓库是用于存储镜像的命名空间。例如，假设一个用户有一个名为
+  `firstapp` 的公共镜像，并已推送到 Docker Hub。要访问此镜像，必须使用镜像仓库名，即 `<username>/<image name>`。在这个例子中，假设我是镜像所有者，那么镜像仓库就是
+  `engyfouda/firstapp`。
+
+
+  仓库可以由第三方托管，作为公共或私有仓库。Docker Hub 就是一个例子。在本书后面，我们将学习 Docker Trusted Registry 以及如何安装它并将其与
+  Docker EE 一起使用。此外，还有 Google Container Registry 和 AWS Container Registry。
+
+
+  让我们看看如何搭建和使用一个本地仓库。搭建过程简单快速。正如我们将看到的，它只需要一条命令。为了测试它，我们将从 Docker Hub 拉取任意镜像，然后将其推送到我们的本地仓库，删除所有本地镜像，再从本地仓库拉取它。
+
+
+  要搭建一个没有图形用户界面（GUI）的本地仓库，我们将使用 Docker Hub 上一个名为 Registry 且标签为 2（`registry:2`）的仓库镜像。安装命令是
+  `docker run -d -p 5000:5000 --restart=always --name registry registry:2`。基本上，我们基于
+  `registry:2` 镜像创建一个容器。`-d` 选项用于以后台守护进程模式运行。`-p` 用于设置 <host port="">：<container port="">；我们将在第
+  4 章详细讨论端口。我们将 `restart` 策略设置为 `always`，并将容器名称设置为 `registry`。
+
+
+  为了测试这个仓库，我们从 Docker Hub 拉取任意镜像，例如 `docker pull busybox`。然后使用 `docker tag busybox
+  localhost:5000/firstapp` 将其重命名，添加本地仓库名。现在，使用 `docker push localhost:5000/firstapp`
+  将其推送到本地仓库。使用 `docker image remove busybox` 和 `docker image remove localhost:5000/firstapp`
+  删除所有本地镜像。为了确保没有这些镜像的痕迹，使用 `docker image ls` 列出镜像，我们将发现列表中不再有这些镜像。从我们的本地仓库拉取镜像：`docker
+  pull localhost:5000/firstapp`。
+
+
+  要移除本地仓库，请使用 `docker container stop registry && docker container rm -v registry`
+  停止并移除它。
+
+
+  要添加 GUI，请按照此网站上的步骤操作：[`http://joxit.github.io/docker-registry-ui/`](http://joxit.github.io/docker-registry-ui/)。
+
+
+  ## 日志驱动程序的配置
+
+
+  默认情况下，Docker 使用 json-file 日志驱动程序，它在内部将容器日志缓存为 JSON 格式。要获取日志，请使用 `docker logs <Container
+  ID or name>` 子命令。
+
+
+  Docker 还可以使用其他驱动程序，例如 `splunk`、`journald`，以及用于禁用日志记录的 `none`。要配置日志驱动程序，请执行 `docker
+  run -it --log-driver <log driver> <image>` 子命令。
+
+
+  要获取驱动程序类型，请执行 `docker inspect -f ''{{.HostConfig.LogConfig.Type}}'' <CONTAINER>`。
+
+
+  ## 命名空间和 Cgroups 的用途
+
+
+  每个容器与其他容器隔离，并拥有自己的资源。这些资源称为命名空间（namespaces），例如 PID（进程 ID）、PPID（父进程 ID）、网络、挂载点等。容器之间的完全隔离确保了安全性，并阻止一个容器进入另一个容器并将其搞乱。
+
+
+  Docker 中另一个基本的安全特性是 cgroups，它代表容器之间共享的资源，例如 CPU、内存和磁盘 I/O。Docker 有合理的默认设置，不允许一个容器占用所有共享资源，也不允许其他容器无法使用它们。
+
+
+  ## 如何搭建 Swarm、配置管理器、添加节点并扩展系统
+
+
+  本节将初步介绍如何使用 Docker swarm 进行生产部署。我们将在本书后面详细学习。首先，我们将学习如何构建包含一个管理节点和一个工作节点的最简单的 swarm。然后在后面的实践实验中，我们将学习如何扩展节点数量，如何配置它，以及如何指定哪些节点是管理节点，哪些是工作节点。
+
+
+
+
+  ### 首先，构建一个包含一个管理节点和一个工作节点的简单 Swarm
+
+
+  1.  访问 [`https://labs.play-with-docker.com`](https://labs.play-with-docker.com)。在第
+  6、7 和 8 章中，我们将学习如何使用 `docker-machine` 在同一台机器上创建多个节点。在现实世界中，每个节点可以是一台服务器、一个树莓派、一台个人电脑或一台手持设备。
+
+
+  2.  新增两个实例：节点 1 为管理节点，节点 2 为工作节点。
+
+
+  3.  注意：常用的复制粘贴快捷键将不起作用。复制请使用 `Ctrl+Insert`，粘贴请使用 `Shift+Insert`。
+
+
+  4.  要初始化一个 swarm，请运行 `docker swarm init --advertise-addr <IP>`。IP 地址位于 Docker Playground
+  页面的顶部。系统会生成一个用于添加更多节点的 token 指令，请复制该指令。
+
+
+  5.  在节点 2 上粘贴并运行该指令，将其作为工作节点添加到集群中。
+
+
+  6.  返回第一个节点。要列出集群中的所有节点，请运行 `docker node ls`。
+
+
+  7.  使用 `docker network create -d overlay mynet` 创建一个新的 overlay 网络。在第 4 章中，我们将了解更多关于网络类型的内容。
+
+
+  8.  要运行一个服务，请运行 `docker service create --name myservice --network mynet --publish
+  published=80,target=80,mode=host --replicas 2 engyfouda/kgpoundconverter:linux`。
+
+
+  9.  要列出所有服务，请运行 `docker service ls`。
+
+
+  10. 运行 `docker service ps myservice`。
+
+
+  ### 其次，让我们扩展到五个副本
+
+
+  1.  假设业务正在蓬勃发展，我们需要更多节点来满足客户需求。在本示例中，我们将仅扩展到五个节点，因为 Docker Playground 只允许五个实例。
+
+
+  2.  最好始终使用奇数个管理节点。我们将在第 4 章中讨论最佳实践。
+
+
+  3.  因此，我们的新集群将包含三个管理节点和两个工作节点。
+
+
+  4.  通过点击 `Create new instance` 按钮，再创建三个实例——节点 3、4、5。
+
+
+  5.  在节点 1 上，运行 `docker swarm join-token manager` 以获取添加管理节点的 token。在节点 3 和节点 4 上运行此指令。
+
+
+  6.  同样，要获取添加工作节点的 token，请运行 `docker swarm join-token worker`。
+
+
+  7.  在节点 5 上运行 token 指令。
+
+
+  8.  要列出所有节点，请运行 `docker node ls`。
+
+
+  9.  它将显示五个节点，其中节点 1 是主节点，节点 3 和节点 4 是管理节点。
+
+
+  10. 在节点 1 上，运行 `docker service scale myservice=5` 以将服务扩展到五个副本。
+
+
+  11. 要查看每个副本运行在哪个节点上，请运行 `docker service ps myservice`。
+
+
+  12. 在节点 1 上，运行 `docker service rm myservice` 以移除该服务。
+
+
+  13. 要移除网络，请运行 `docker network rm mynet`。
+
+
+  ## 总结
+
+
+  本书的多个章节涵盖了安装与配置的考试部分。本章是第一章，仅涉及 Docker CE 的安装。此外，本章还涵盖了容器化与虚拟化之间的区别、如何设置本地仓库以及日志驱动程序的配置。此外，还介绍了如何设置
+  swarm、配置管理节点、添加节点、扩展系统以及命名空间和 cgroups 的使用。
+
+
+  '
+- '# 3. 镜像创建、管理与仓库
+
+
+  在本章中，您将学习如何通过一个简单的流程来创建镜像和容器。考试中的难题通常集中在多阶段构建、Dockerfile 命令、Dockerfile 中的健康检查、`inspect`
+  命令选项以及用于管理镜像的客户端命令上。
+
+
+  因此，本章将涵盖以下主题：
+
+
+  *   包含用于管理镜像和容器的 CLI 命令的流程
+
+  *   流程中的 Dockerfile 命令
+
+  *   `inspect` 命令
+
+  *   多阶段构建以及如何优化您的镜像
+
+
+  ## Docker 流程
+
+
+  Docker 流程始于客户端（CLI）使用 `docker pull` 子命令拉取镜像，如图 3-1 所示。Docker 引擎会检查镜像是否存在于本地主机上。如果没有，引擎将从仓库中拉取它。然后运行该镜像，并使用
+  `docker run` 子命令从该镜像创建一个容器。您可以将镜像视为一系列层的堆叠。容器是最顶层的那个层，您可以在基础镜像之上对其进行操作并添加任何命令和软件包。您可以使用
+  `docker commit` 子命令或 Dockerfile 来保存这个包含旧父镜像和所有新增内容的新镜像。流程的最后一步是使用 `docker push`
+  子命令将镜像推送到仓库。
+
+
+  ![](img/519734_1_En_3_Fig1_HTML.png)
+
+
+  图 3-1
+
+
+  Docker 流程
+
+
+  Docker 中有两套命令：旧命令和新命令。旧（或旧版）命令集只有两个层级。第一个层级是 `docker`，第二个层级是子命令，例如 `docker pull
+  <image name>`。新的标准命令集有三个层级。第一个层级是 `docker`，第二个层级是对象，第三个层级是子命令。镜像、容器、网络、节点和数据卷都是
+  Docker 对象的例子。在这种情况下，拉取镜像的命令是 `docker image pull <image name>`。考试中使用的是新的三级命令。因此，在本书中，我们将使用新的标准命令集。
+
+
+  ### 拉取镜像
+
+
+  现在让我们按照图 3-2 所示的流程逐步进行操作。我们将从拉取镜像开始。
+
+
+  ![](img/519734_1_En_3_Fig2_HTML.png)
+
+
+  图 3-2
+
+
+  拉取镜像
+
+
+  在 shell 提示符下，如清单 3-1 所示，输入 `docker image pull alpine`。Docker 引擎将为您拉取 alpine 镜像。要验证其是否已正确拉取，请使用
+  `docker image ls` 列出存储在 Docker 主机上的镜像。恭喜！您刚刚下载了您的第一个镜像！
+
+
+  ```
+
+  $ docker image pull alpine
+
+  Using default tag: latest
+
+  latest: Pulling from library/alpine
+
+  5843afab3874: Pulling fs layer
+
+  5843afab3874: Verifying Checksum
+
+  5843afab3874: Pull complete
+
+  Digest: sha256:234cb88d3020898631af0ccbbcca9a66ae7306ecd30c9720690858c1b007d2a0
+
+  Status: Downloaded newer image for alpine:latest
+
+  docker.io/library/alpine:latest
+
+  $ docker image ls
+
+  REPOSITORY    TAG          IMAGE ID          CREATED            SIZE
+
+  alpine        latest       d4ff818577bc      3 weeks ago        5.6MB
+
+  ```
+
+
+  清单 3-1：拉取镜像并列出主机上的所有镜像
+
+
+  `docker image ls` 的输出显示以下内容：
+
+
+  *   `REPOSITORY`：这是镜像的名称。在此示例中，仓库名称为 `alpine`。
+
+  *   `TAG`：这是镜像标签或版本。任何镜像都可以有多个标签对应同一个镜像 ID。Docker 引擎将 `latest` 指定为默认标签。
+
+  *   `IMAGE ID`：每个镜像可以有多个标签，但只有一个唯一的 64 位十六进制 ID。由 Docker 引擎自动生成。在默认显示中，Docker 仅显示前
+  12 位。要显示全部 64 位，请在 shell 中输入：`docker image ls --no-trunc`。
+
+  *   `CREATED`：显示镜像的创建时间。
+
+  *   `SIZE`：显示镜像的大小。
+
+
+  **注意**：如果您使用的是 Ubuntu 并收到以下错误：
+
+
+  `Error response from daemon: Get` `https://registry-1.docker.io/v2/:` `dial tcp:
+  lookup registry-1.docker.io on 192.168.65.1:53: serv`
+
+
+  请输入 `sudo nano /etc/resolv.conf`。
+
+
+  将 nameserver 更改为 `8.8.8.8`。
+
+
+  保存，然后重试下载镜像。
+
+
+
+
+  ### 构建容器
+
+
+  现在，你将基于之前下载的 `alpine` 镜像创建你的第一个容器，如图 3-3 所示。在终端中输入以下命令：`docker container run alpine
+  echo "hello my first container"`。
+
+
+  ![](img/519734_1_En_3_Fig3_HTML.png)
+
+
+  图 3-3
+
+
+  运行你的第一个容器
+
+
+  Docker 引擎将为你输出这条语句，如清单 3-2 所示。要列出你拥有的所有容器，请运行 `docker container ls -a`。在此命令中，`ls`
+  用于列出所有正在运行的容器。`-a` 选项用于列出所有容器，无论其状态如何。恭喜！你已经成功运行了第一个容器！
+
+
+  ```
+
+  $ docker container run alpine echo "hello my first container"
+
+  $ docker container ls -a
+
+  CONTAINER ID  IMAGE   COMMAND                   CREATED         STATUS     PORTS           NAMES
+
+  d99b153cf127  alpine  "echo ''hello my firs..."  22 minutes ago  Exited (0) 22 minutes
+  ago  xenodochial_stonebraker
+
+  ```
+
+  清单 3-2
+
+  运行容器
+
+
+  输出结果说明如下：
+
+
+  -   **CONTAINER ID**：引擎自动生成的唯一 ID。与镜像 ID 类似，它也是 64 位十六进制数。为便于阅读，默认仅显示前 12 位。Docker
+  中的所有对象都将遵循类似的规则。
+
+
+  -   **IMAGE**：显示构建此容器所基于的基础镜像。
+
+
+  -   **COMMAND**：运行容器时发送的初始命令。
+
+
+  -   **CREATED**：容器的创建时间戳。
+
+
+  -   **STATUS**：显示容器的当前状态。可以是“正在运行”或“已退出”（如此示例所示）、“已创建”、“正在运行（已暂停）”。你可以通过使用命令 `docker
+  container stop`、`docker container pause`、`docker container unpause`、`docker container
+  start`、`docker container attach` 和 `docker container start -a` 来更改容器状态，以遍历容器的生命周期。
+
+
+  -   **PORTS**：显示该容器使用的端口。我们将在本书后面的第 4 章中讨论。
+
+
+  -   **NAMES**：显示容器的昵称。Docker 引擎会自动为容器生成一个文本名称，你可以将其与容器 ID 互换使用。此昵称的格式为 `形容词 _ 名词`。你可以在
+  `run` 子命令中使用 `--name` 选项设置你想要的名称，例如 `docker container run alpine --name myfirstcontainer`。
+
+
+  -   要清理本次实验，可使用 `docker image rm alpine` 删除镜像。类似地，要删除容器，请运行 `docker container rm
+  d99b153cf127` 或 `docker container rm xenodochial_stonebraker`。你可以将多个 Docker 命令串联起来。例如，要删除你拥有的所有镜像，请使用
+  `docker image rm -f $(docker image ls -q)`。`-f` 选项用于强制删除镜像，因为如果存在基于某个镜像的容器，Docker
+  引擎默认会拒绝删除该镜像。`-q` 选项用于静默模式。Docker 引擎会先执行括号内的命令；因此，`docker image ls -q` 的输出将作为 `docker
+  image rm -f` 的输入。类似地，要删除主机上的所有容器，请使用 `docker container rm -f $(docker container
+  ls -aq)`。
+
+
+  ### 容器生命周期
+
+
+  现在，我们尝试控制容器并更改其状态，如图 3-4 所示。在一个终端中，尝试以下操作：
+
+
+  ![](img/519734_1_En_3_Fig4_HTML.png)
+
+
+  图 3-4
+
+
+  管理你的容器
+
+
+  ```
+
+  docker container run -it --name test ubuntu /bin/bash
+
+  root@812ac3501f30:/# while true; do date;sleep 5;done
+
+  ```
+
+
+  `-it` 代表交互式终端，用于与容器交互并在其中运行命令。它们属于 `run` 命令的选项，你可以根据需要组合多个选项。`-it` 与 `-i -t`、`-t
+  -i` 或 `-ti` 等效。
+
+
+  在另一个终端中，尝试暂停这个每 5 秒打印一次日期的无限循环：
+
+
+  ```
+
+  docker container pause test
+
+  ```
+
+
+  第一个终端将暂停运行。输入 `docker container ls`。
+
+
+  要取消暂停，可输入 `docker container unpause test`。
+
+
+  要停止，请使用 `docker container stop test`。
+
+
+  停止容器后，容器将退出且不再运行。要验证这一点，请运行 `docker container ls`。你将不会在列表中找到 `test` 容器。同样，如果你想列出主机上的所有容器（包括已退出的），请运行
+  `docker container ls -a`。现在 `test` 会列出。但是，该容器仍然在主机上，并未被删除。要将其从主机上完全移除，请运行 `docker
+  container rm test`。再次运行 `docker container ls -a`，`test` 已被移除，不在输出列表中。
+
+
+  管理容器的最后两个最重要命令是分离和附加容器。要以守护进程或分离模式运行容器，你可以在 `run` 子命令中使用 `-d` 选项。输入 `docker container
+  run -d -it --name test1 ubuntu /bin/bash`，如清单 3-3 所示。此时会显示一个容器 ID，并且 Shell 会返回到你的控制台，但如果你运行
+  `docker container ls`，你会发现容器 `test1` 正在后台运行。如果你想与之交互，你需要通过运行 `docker container attach
+  test1` 将交互式终端附加到它。例如，让我们在容器内安装 `curl` 作为新的一层。输入 `#apt-get update`，`#apt-get -y install
+  curl`。现在，我们已安装了 `curl` 包。`ubuntu` 基础镜像始终保持不变。但是，要保存你的更改，你需要将此容器提交为一个新镜像，我们将在下一节中看到。
+
+
+  要退出交互模式，请输入 `exit`。容器已停止且不再运行。如果你想以后台分离模式重新运行，请输入 `docker container start test1`。如果你想以交互模式启动它，请输入
+  `docker container start -a test1`。这里的 `-a` 选项代表附加（attach），因此你可以一步完成启动容器并附加到它。最后这个命令等同于两个命令：先执行
+  `docker container start test1`，再执行 `docker container attach test1`。如果你想退出交互模式但保持容器在后台以分离模式运行而不退出，请使用转义序列：先按
+  `Ctrl+P`，然后按 `Ctrl+Q`。
+
+
+  要了解容器中执行的所有操作，你可以使用 `docker logs test1`。
+
+
+  图 3-5 总结了本小节中的所有命令并展示了容器的生命周期。
+
+
+  ![](img/519734_1_En_3_Fig5_HTML.png)
+
+
+  图 3-5
+
+
+  容器生命周期
+
+
+  ### 创建你的第一个镜像
+
+
+  要将此容器提交为新镜像，你可以使用 `docker commit` 子命令或通过 Dockerfile 来完成，如图 3-6 所示。在现实世界中，Dockerfile
+  是更实用的方法。不过，我们将会介绍这两种方式。
+
+
+  ![](img/519734_1_En_3_Fig6_HTML.png)
+
+
+  图 3-6
+
+
+  创建你的第一个镜像
+
+
+
+
+  ### 使用 Commit
+
+
+  在 Shell 中，输入 `docker container commit test1 testimage`。这将创建一个新镜像。
+
+
+  要检查镜像是否已创建，请运行 `docker image ls`。
+
+
+  ```
+
+  $ docker container run -d -it --name test1 ubuntu /bin/bash
+
+  Unable to find image ''ubuntu:latest'' locally
+
+  latest: Pulling from library/ubuntu
+
+  a31c7b29f4ad: Pull complete
+
+  Digest: sha256:b3e2e47d016c08b3396b5ebe06ab0b711c34e7f37b98c9d37abe794b71cea0a2
+
+  Status: Downloaded newer image for ubuntu:latest
+
+  50450d0d3643768ae6d7b4753a96c923866ddaca28f3fd204c249416c15e73fe
+
+  [node3] (local) root@192.168.0.16 ~
+
+  $ docker container ls
+
+  CONTAINER ID   IMAGE     COMMAND       CREATED          STATUS          PORTS     NAMES
+
+  50450d0d3643   ubuntu    "/bin/bash"   15 seconds ago   Up 13 seconds               test1
+
+  [node3] (local) root@192.168.0.16 ~
+
+  $ docker container attach test1
+
+  root@50450d0d3643:/# apt-get update
+
+  Get:1 http://security.ubuntu.com/ubuntu focal-security InRelease [114 kB]
+
+  [truncated]
+
+  Get:18 http://archive.ubuntu.com/ubuntu focal-backports/universe amd64 Packages
+  [6303 B]
+
+  Fetched 18.4 MB in 2s (7886 kB/s)
+
+  Reading package lists... Done
+
+  root@50450d0d3643:/# apt-get install curl
+
+  Reading package lists... Done
+
+  Building dependency tree
+
+  Reading state information... Done
+
+  The following additional packages will be installed:
+
+  ca-certificates krb5-locales libasn1-8-heimdal libbrotli1 [truncated]
+
+  libsqlite3-0 libssh-4 libssl1.1 libwind0-heimdal openssl publicsuffix
+
+  0 upgraded, 32 newly installed, 0 to remove and 0 not upgraded.
+
+  Need to get 5445 kB of archives.
+
+  After this operation, 16.7 MB of additional disk space will be used.
+
+  Do you want to continue? [Y/n] y
+
+  Get:1 http://archive.ubuntu.com/ubuntu focal-updates/main amd64 libssl1.1 amd64
+  1.1.1f-1ubuntu2.4 [1319 kB]
+
+  [truncated]
+
+  Setting up curl (7.68.0-1ubuntu2.5) ...
+
+  Processing triggers for libc-bin (2.31-0ubuntu9.2) ...
+
+  Processing triggers for ca-certificates (20210119~20.04.1) ...
+
+  Updating certificates in /etc/ssl/certs...
+
+  0 added, 0 removed; done.
+
+  Running hooks in /etc/ca-certificates/update.d...
+
+  done .
+
+  root@50450d0d3643:/# exit
+
+  exit
+
+  [node3] (local) root@192.168.0.16 ~
+
+  $ docker container commit test1 testimage
+
+  sha256:46e21a42b3cc374a43047527c6050832d25f6addbc2698d359355ed9687da2ae
+
+  [node3] (local) root@192.168.0.16 ~
+
+  $ docker image ls
+
+  REPOSITORY   TAG       IMAGE ID       CREATED          SIZE
+
+  testimage    latest    46e21a42b3cc   40 seconds ago   118MB
+
+  ubuntu       latest    c29284518f49   27 hours ago     72.8MB
+
+  代码清单 3-3
+
+  在容器内安装软件包并将其提交为新镜像
+
+  ```
+
+
+  ### 使用 Dockerfile
+
+
+  通过 Dockerfile 从容器创建镜像只需两步：
+
+
+  *   编写 Dockerfile。
+
+  *   构建 Dockerfile。
+
+
+  要验证镜像是否已构建并创建，可以列出镜像。要确认更改已刻录到镜像中，请将新镜像运行到一个新容器中。让我们通过一个逐步示例来了解。
+
+
+  *   打开您的文本编辑器（例如，Ubuntu 上的 vi 或 nano，或 Windows 上的记事本），并编写代码清单 3-4 中的代码。
+
+  *   保存为 `Dockerfile`，使用大写字母 `D` 且不带扩展名，例如，`vi Dockerfile`，如代码清单 3-5 所示。
+
+
+  ```
+
+  FROM ubuntu:latest
+
+  RUN apt-get update && apt-get install curl -y
+
+  代码清单 3-4
+
+  创建您的第一个 Dockerfile
+
+  ```
+
+
+  我们将使用以下命令构建镜像：`docker image build -t testimagedockerfile .`，如代码清单 3-5 所示，使用 `build`
+  子命令。`-t` 用于为镜像添加标签，末尾的 `.` 表示当前路径，而不是子目录。
+
+
+  ```
+
+  [node4] (local) root@192.168.0.15 ~
+
+  $ vi Dockerfile
+
+  [node4] (local) root@192.168.0.15 ~
+
+  $ docker image build -t testimagedockerfile .
+
+  Sending build context to Docker daemon     47MB
+
+  Step 1/2 : FROM ubuntu:latest
+
+  ---> c29284518f49
+
+  Step 2/2 : RUN apt-get update && apt-get install curl -y
+
+  ---> Running in e5f44b8a41c9
+
+  Get:1 http://security.ubuntu.com/ubuntu focal-security InRelease [114 kB]
+
+  [truncated]
+
+  Running hooks in /etc/ca-certificates/update.d...
+
+  done.
+
+  Removing intermediate container e5f44b8a41c9
+
+  ---> 849ccbc12892
+
+  Successfully built 849ccbc12892
+
+  Successfully tagged testimagedockerfile:latest
+
+  [node4] (local) root@192.168.0.15 ~
+
+  $ docker image ls
+
+  REPOSITORY            TAG       IMAGE ID       CREATED              SIZE
+
+  testimagedockerfile   latest    849ccbc12892   About a minute ago   118MB
+
+  ubuntu                latest    c29284518f49   27 hours ago         72.8MB
+
+  [node4] (local) root@192.168.0.15 ~
+
+  $ docker container run -it testimagedockerfile
+
+  root@ba9d24780c10:/# which curl
+
+  /usr/bin/curl
+
+  root@ba9d24780c10:/# exit
+
+  exit
+
+  代码清单 3-5
+
+  构建 Dockerfile
+
+  ```
+
+
+  应显示一个路径，表明 `curl` 已安装在 `ubuntu` 中。要了解您下载的任何镜像层，请使用 `docker history testimagedockerfile`。
+
+
+  **注意**
+
+
+  如果您使用 `docker image build .` 构建镜像而不指定标签，镜像将成为未命名镜像，称为悬空镜像。您可以稍后使用 `docker image
+  tag <镜像 ID> <镜像名称>` 为其命名。要删除所有悬空镜像，请使用 `docker image prune`。
+
+
+  ### 推送您的镜像
+
+
+  这一步是 Docker 流程中的最后一步，如图 3-7 所示。现在，创建镜像后，您应将它们推送到仓库。在本例中，我们将使用 Docker Hub 作为我们的仓库。还有很多其他仓库，您也可以创建自己的本地仓库。如果您使用
+  Docker EE，则 DTR 就是您的本地仓库。您可以在 Docker Hub (`http://hub.docker.com`) 上创建一个免费帐户，并将您的镜像推送到那里。这些镜像也将可供公众使用。
+
+
+  ![图 3-7](img/519734_1_En_3_Fig7_HTML.png)
+
+
+  图 3-7
+
+
+  推送您的镜像
+
+
+  要成功推送镜像，它们必须包含您在 Docker Hub 上的用户名。因此，我们需要使用 `docker image tag testimagedockerfile
+  <您的用户名>/testimagedockerfile` 子命令来重命名镜像，如代码清单 3-6 所示。然后输入 `docker login` 并输入您的 Docker
+  用户名和密码。成功登录后，运行 `docker image push <您的用户名>/testimagedockerfile`。在浏览器中打开 Docker Hub
+  网站，刷新页面，找到已正确推送的镜像，如图 3-8 所示。对 `testimage` 镜像也执行相同操作。
+
+
+  ![图 3-8](img/519734_1_En_3_Fig8_HTML.png)
+
+
+  图 3-8
+
+
+  在 Docker Hub 上检查您的镜像
+
+
+  ```
+
+  $ docker image tag testimagedockerfile engyfouda/testimagedockerfile
+
+  [node4] (local) root@192.168.0.15 ~
+
+  $ docker image ls
+
+  REPOSITORY                     TAG      IMAGE ID     CREATED         SIZE
+
+  engyfouda/testimagedockerfile   latest   849ccbc12892  11 minutes ago   118MB
+
+  testimagedockerfile            latest   849ccbc12892  11 minutes ago   118MB
+
+  ubuntu                        latest   c29284518f49  27 hours ago    72.8MB
+
+  [node4] (local) root@192.168.0.15 ~
+
+  $ docker login
+
+  Login with your Docker ID to push and pull images from Docker Hub. If you don''t
+  have a Docker ID, head over to https://hub.docker.com to create one.
+
+  Username: engyfouda
+
+  Password:
+
+  Login Succeeded
+
+  [node4] (local) root@192.168.0.15 ~
+
+  $ docker image push engyfouda/testimagedockerfile
+
+  Using default tag: latest
+
+  The push refers to repository [docker.io/engyfouda/testimagedockerfile]
+
+  7e0a236b04b9: Pushed
+
+  a70daca533d0: Mounted from library/ubuntu
+
+  latest: digest: sha256:b2f94dcb21a700c9a87b3721abd4ffd4b14869782307d6723d7529488dd80e15
+  size: 741
+
+  代码清单 3-6
+
+  将您的镜像推送到 Docker Hub
+
+  ```
+
+
+
+
+  ## Dockerfile 指令详解
+
+
+  Dockerfile 是一个文本文件，**不区分大小写**。但按照惯例，指令通常使用大写字母书写。部分指令会创建新的镜像层，而其他指令则为镜像添加元数据。
+
+
+  - 创建新层的指令示例：`FROM`、`RUN`、`COPY`
+
+  - 添加元数据的指令示例：`EXPOSE`、`WORKDIR`、`ENV`、`ENTRYPOINT`
+
+
+  本节将重点介绍 DCA 考试中涉及的指令，而非 Dockerfile 中可用的全部指令。如需更多细节，可查阅 Docker 官方文档。
+
+
+  ### FROM 指令
+
+
+  - 你必须在 Dockerfile 中以 `FROM` 指令开头，以指定基础镜像。如果要创建一个没有父镜像的全新镜像，请使用 `FROM scratch`。
+
+  - `FROM` 指令可以使用任意次数，我们将在后面的多阶段构建中看到这一点。
+
+  - 示例：`FROM ubuntu`
+
+
+  ### MAINTAINER 指令
+
+
+  - 这是一个元数据指令，用于注明 Dockerfile 作者的联系方式。
+
+  - 示例：`MAINTAINER Engy <efoda@ieee.org>`
+
+
+  ### COPY 指令
+
+
+  - 该指令用于将本地主机上的文件和目录复制到容器中。
+
+  - 示例：`COPY test /newdir/test`
+
+
+  ### ADD 指令
+
+
+  `COPY` 和 `ADD` 指令的区别是 DCA 考试中几乎必考的陷阱题。具体区别如下：
+
+
+  - `ADD` 支持 URL 处理，而 `COPY` 不支持。
+
+  - `ADD` 支持额外的功能，例如本地 tar 包自动解压。
+
+  - `ADD` 支持正则表达式处理，而 `COPY` 不支持。
+
+  - 示例：`ADD http://www.mysite.com/file.tar.gz/code/source`
+
+
+  ### ENV 指令
+
+
+  - 该指令用于设置容器中的环境变量，例如，设置一个不同于 Docker 引擎默认长路径的日志路径。
+
+  - 示例：`ENV log_dir /var/log`
+
+
+  ### USER 指令
+
+
+  - 默认情况下，Docker 引擎会将容器用户设置为 root，这可能会带来安全风险。实际上，不应轻易授予 root 权限。因此，你应该为容器设置用户 ID 和用户名。
+
+  - 示例：`USER 75 engy`
+
+
+  ### WORKDIR 指令
+
+
+  - 使用 `WORKDIR` 来设置你的工作目录。
+
+  - 这里常出现的陷阱题是：`WORKDIR` 指令中提供的路径会拼接在一起。我们通过一个例子来说明这一点。
+
+  - 示例：如下配置中，`RUN` 指令将在 `/var/source` 路径下执行。
+
+
+  ```
+
+  WORKDIR /var
+
+  WORKDIR source
+
+  RUN apt-get update
+
+  ```
+
+
+  ### VOLUME 指令
+
+
+  - `VOLUME` 指令会在镜像文件系统中创建一个目录，该目录之后可用于挂载来自 Docker 主机或其他容器的卷。我们将在第 5 章详细讨论。
+
+  - 示例：`VOLUME vol`
+
+
+  ### EXPOSE 指令
+
+
+  - 该指令用于使容器端口可从浏览器访问（即容器外部），以便外界可以向容器服务发送请求。我们将在第 4 章详细讨论。
+
+  - 你可以在单行中指定多个端口。
+
+  - 默认情况下，Docker 引擎会将 TCP 分配为协议。
+
+  - 示例：`EXPOSE 8081 80/udp`
+
+  - 此示例将暴露 8081 端口作为 TCP 端口，80 端口作为 UDP 端口。
+
+
+  ### RUN 指令
+
+
+  - `RUN` 是 Dockerfile 中最常用的指令之一。你可以在构建镜像时使用它在镜像内安装任何软件包，并创建一个新的镜像层。例如，你的应用程序需要更新
+  `ubuntu` 并安装 `curl`。
+
+  - 在这种情况下，你的 Dockerfile 将如下所示：
+
+
+  ```
+
+  FROM ubuntu
+
+  RUN apt-get update && apt-get install curl
+
+  ```
+
+
+  ### CMD 指令
+
+
+  同样，你可能会遇到关于 `RUN` 和 `CMD` 指令区别的问题。区别如下：
+
+
+  - 正如我们在前面的例子中看到的，`CMD` 是在你从镜像运行容器时执行的；而 `RUN` 指令，如我们之前所述，是在镜像构建过程中执行的。
+
+  - 一个 Dockerfile 中只能有一条 `CMD` 指令。如果你添加了多条，只有最后一条会生效。而同一个 Dockerfile 中你可以根据需要添加任意多条
+  `RUN` 指令。
+
+  - 你可以为 `CMD` 指令添加健康检查，例如 `HEALTHCHECK CMD curl --fail http://localhost/health ||
+  exit 1`，这告诉 Docker 引擎，如果容器健康检查失败，则退出容器并返回状态码 1。
+
+  - 当 `CMD` 与 `ENTRYPOINT` 指令结合使用时，其语法应使用此形式：`["param", "param", "param"]`。如果单独使用，则应为
+  `CMD ["executable", "param1", "param2"...]` 的形式。
+
+  - 示例：`CMD "echo" "Hello World!"`
+
+
+  ### ENTRYPOINT 指令
+
+
+  - 要在一个镜像创建容器后立即运行一个可执行命令，请使用 `ENTRYPOINT` 指令。
+
+  - 同样，你可能会遇到关于 `ENTRYPOINT` 和 `CMD` 的陷阱题；请记住，`ENTRYPOINT` 会覆盖 `CMD` 指令，并且 `CMD` 的参数会被用作
+  `ENTRYPOINT` 的参数。
+
+  - 例如，你的 Dockerfile 包含以下两条指令：
+
+  - 当你基于此镜像运行一个容器时，Docker 引擎会将其执行为 `ENTRYPOINT echo "This is my container"`，并输出 `This
+  is my container`。
+
+
+  ```
+
+  CMD "This is my container"
+
+  ENTRYPOINT echo
+
+  ```
+
+
+  ### inspect 命令
+
+
+  你可以使用 `inspect` 子命令来获取 Docker 中任何对象的所有详细信息。考试重点关注 `--filter` 和 `--format` 选项。这些选项同样是
+  `docker image ls` 命令中的选项。
+
+
+  让我们尝试检查你的 `testimage`；运行 `docker image inspect testimage`。输出内容会非常长，由多个部分和子部分组成。如果你想要特定的值，可以在
+  `--format` 选项后按顺序添加它们。例如，要获取镜像兼容的架构和操作系统，可以运行 `docker image inspect –format=''{{.Architecture}}
+  {{.Os}}'' <image-id>`。其中 `Architecture` 是主要部分，`OS` 是其内部的子部分。
+
+
+  `--filter` 选项的一个例子是仅过滤出悬空镜像。你可以通过运行 `docker image ls --filter dangling=true` 来实现。
+
+
+  ### 多阶段构建
+
+
+  多阶段镜像构建的主要目的是通过选择性地从先前阶段复制构建产物来优化镜像，保持镜像较小。在这种情况下，Dockerfile 将包含多条 `FROM` 指令。你也可以为各个阶段命名。
+
+
+  以下是一个多阶段 Dockerfile 的示例，其中第一阶段被命名为 `builder`：
+
+
+  ```
+
+  FROM golang:1.16 AS builder
+
+  WORKDIR /go/src/github.com/alexellis/href-counter/
+
+  RUN go get -d -v golang.org/x/net/html
+
+  COPY app.go    .
+
+  RUN CGO_ENABLED=0 GOOS=linux go build -a -installsuffix cgo -o app .
+
+  FROM alpine:latest
+
+  RUN apk --no-cache add ca-certificates
+
+  WORKDIR /root/
+
+  COPY --from=builder /go/src/github.com/alexellis/href-counter/app .
+
+  CMD ["./app"]
+
+  ```
+
+
+  以上示例来自以下链接的 Docker 官方文档：[`docs.docker.com/develop/develop-images/multistage-build/`](https://docs.docker.com/develop/develop-images/multistage-build/)。
+
+
+  ## 总结
+
+
+  本章详细讨论了 Docker 工作流和容器生命周期。这些概念是理解和运用 Docker 的基石。此外，还讨论了如何使用多阶段构建来优化镜像并减小其大小这一关键概念。
+
+
+
+
+  '
+- "# 4. 网络\n\n在本章中，你将了解网络相关的内容，以及容器在默认情况下相互隔离后如何实现通信。这种隔离可以保护容器，防止其中一个容器登录到另一个容器内部并造成破坏。此外，容器默认情况下也与互联网隔离。你将学习容器如何相互通信、如何与主机通信，以及如何将其服务发布到互联网上。\n\
+  \n因此，本章将涵盖以下主题：\n\n- 使用桥接网络的 Docker 社区版 (CE) 网络\n- 使用覆盖网络的 Swarm 网络\n- Kubernetes\
+  \ 网络基础\n\n## 容器的隔离网络\n\nDocker 强大的安全特性之一是对各种命名空间进行隔离。在本章中，我们将仅关注网络命名空间。该模型依赖于每个容器都拥有自己的网络栈和资源，这些资源被隔离在一个沙箱中。*沙箱*\
+  \ 意味着默认情况下将容器与互联网、网络以及其他容器隔离开。沙箱包括以太网接口、端口、路由表和 DNS 配置。\n\n每次创建容器时，它都会被分配一个唯一的 IP。你可以通过使用\
+  \ `docker container inspect <容器名称或 ID>` 并滚动到 `网络设置` 来检查容器，或者通过添加格式选项 `docker inspect\
+  \ --format='{{.NetworkSettings.IPAddress}}' <容器名称/ID>` 来获取该 IP。\n\n默认情况下，除非指定连接到用户定义的网络，否则容器会连接到桥接网络。要列出网络，请运行\
+  \ `docker network ls`，如图 4-1 所示。\n\n![](img/519734_1_En_4_Fig1_HTML.jpg)\n\n图 4-1\
+  \ 列出网络\n\n如果你在 Docker 社区版 (CE) 上运行上述命令，Docker 引擎会默认为你创建上述三个网络：bridge、host 和 none。\n\
+  \n- `none`：用于容器内部本地通信的回环 (lo) 接口。\n- `host`：容器会挂载到主机的网络栈上，并共享主机的 IP 地址和端口。\n- `bridge`：如果未使用\
+  \ `docker run` 子命令的 `--net` 选项配置网络，则为默认网络。\n\n由于容器默认是隔离的，它们通过端点/虚拟以太网接口进行通信，数据包通过\
+  \ `docker0` 网络传输。`docker0` 充当一个交换机，允许帧在容器和外部网络之间传输，如图 4-2 所示。\n\n![](img/519734_1_En_4_Fig2_HTML.png)\n\
+  \n图 4-2 桥接网络\n\n## 用户定义的桥接网络\n\n你可以将容器分组到用户定义的私有网络中。你可以明确选择哪些容器可以连接到哪个网络。例如，你有四个容器。其中两个连接到名为\
+  \ `mynet` 的用户定义网络，一个连接到默认的桥接网络，还有一个同时连接到了这两个网络：`mynet` 和 `docker0`，如图 4-3 所示。\n\n\
+  ![](img/519734_1_En_4_Fig3_HTML.jpg)\n\n图 4-3 用户定义的网络\n\n要定义这四个容器，请运行清单 4-1。在清单\
+  \ 4-1 中，要创建一个新的用户定义的桥接网络，你需要使用 `docker network create` 子命令，并将 `driver` 指定为 `bridge`。要将容器连接到网络，请使用\
+  \ `docker network connect`。使用 `-itd` 选项创建容器，以启用交互式终端守护进程模式。使用 `--net` 或 `--network`\
+  \ 指定网络，并使用 `--name` 为容器命名。这里使用的镜像是 `ubuntu`，命令是 `bash`。现在，这四个容器正在后台以守护进程模式运行。\n\n\
+  接下来，检查两个网络 `mynet` 和 `bridge`，以获取容器的 IP。如前所述，你也可以通过检查每个容器来获取它们的 IP。\n\n连接到 `c3`，并在该容器内安装\
+  \ `ping` 工具，因为这个最新镜像（截至本书编写时）并未预装该工具。你可以通过运行 `apt-get update && apt-get install\
+  \ -y iputils-ping` 来更新内核并安装 `ping`。\n\n现在，通过使用 `-c 2` 选项（后跟容器名称或 IP）向其他每个容器发送两个数据包来执行\
+  \ `ping` 操作。对于 `c1`、`c2` 和 `c3`，使用名称或 IP 都可以，因为它们都连接到了一个用户定义的网络。\n\n但是，对 `c4` 使用名称进行\
+  \ ping 操作将无法生效，因为它连接到了桥接网络。请使用其 IP 进行 ping 操作。这会正常工作。这就是默认桥接网络和用户定义桥接网络之间的一个区别。尝试在其他容器上重复此操作。点击退出序列：`Ctrl+P`\
+  \ 后跟 `Ctrl+Q`。当容器仍在守护进程模式下运行时，shell 提示符会显示出来。如果你使用 `exit` 命令退出了容器，则需要先启动容器才能继续。要启动容器，请运行\
+  \ `docker start <容器名称/ID>`。\n\n例如，如果你连接到 `c2`，它将能够使用名称或 IP ping 通 `c1` 和 `c3`，但根本无法\
+  \ ping 通 `c4`，因为它们不在同一个网络上。同样地，`c1` 也无法连接到 `c4`，无论是通过名称还是 IP。\n\n总之，连接到两个网络的 `c3`\
+  \ 可以连接到用户定义网络上的所有其他容器，也可以连接到 `c4`，因为它们都连接在默认的桥接网络上。\n\n\n\n```bash\n$ docker network\
+  \ create --driver bridge mynet\n$ docker run -itd --net mynet --name c1 ubuntu bash\n\
+  $ docker run -itd --net mynet --name c2 ubuntu bash\n$ docker run -itd --net mynet\
+  \ --name c3 ubuntu bash\n$ docker run -itd --name c4 ubuntu bash\n$ docker network\
+  \ connect bridge c3\n$ docker container ls\nCONTAINER ID   IMAGE    COMMAND  CREATED\
+  \       STATUS       PORTS NAMES\n90eba8eced2b   ubuntu   \"bash\"   2 hours ago\
+  \   Up 2 hours         c4\n7a78595543fd   ubuntu   \"bash\"   2 hours ago   Up 2\
+  \ hours         c3\nd2a4afbe0a72   ubuntu   \"bash\"   2 hours ago   Up 2 hours\
+  \         c2\n2a7204098f1c   ubuntu   \"bash\"   2 hours ago   Up 2 hours      \
+  \   c1\n$ docker network inspect mynet\n--truncated—\n\"Containers\": {\n\"2a7204098f1c3d7691b7266197f0b490322eec1e6d94034d22eea924be9e7f45\"\
+  : {\n\"Name\": \"c1\",\n\"EndpointID\": \"fddc539c7509129c635092e2efce7f39163b8bea0de8a5652d2d993e49d8230e\"\
+  ,\n\"MacAddress\": \"02:42:ac:13:00:02\",\n\"IPv4Address\": \"172.19.0.2/16\",\n\
+  \"IPv6Address\": \"\"\n},\n\"7a78595543fd104ac684b96ebe3b6f8be3a342ca738ae45b8ca019ea1698b0f6\"\
+  : {\n\"Name\": \"c3\",\n\"EndpointID\": \"e6076bf274887966a41b8e4a445d73c048ddc671be2199d73a1c61d7981a4b00\"\
+  ,\n\"MacAddress\": \"02:42:ac:13:00:04\",\n\"IPv4Address\": \"172.19.0.4/16\",\n\
+  \"IPv6Address\": \"\"\n},\n\"d2a4afbe0a72c0cacdebb262cf0f62058f9a9ad161705013533a179579d803eb\"\
+  : {\n\"Name\": \"c2\",\n\"EndpointID\": \"a67ef9cce48bed6d6126745298e1ce23a9e1f8ab5d2d2de2034095ea353ab88f\"\
+  ,\n\"MacAddress\": \"02:42:ac:13:00:03\",\n\"IPv4Address\": \"172.19.0.3/16\",\n\
+  \"IPv6Address\": \"\"\n}\n$ docker network inspect bridge\n--truncated--\n\"Containers\"\
+  : {\n\"7a78595543fd104ac684b96ebe3b6f8be3a342ca738ae45b8ca019ea1698b0f6\": {\n\"\
+  Name\": \"c3\",\n\"EndpointID\": \"c4112d7b0eaca58d2874b7fa2e4e3bc9551ebb2f4bc316ff9d44b506cbdb03c2\"\
+  ,\n\"MacAddress\": \"02:42:ac:11:00:03\",\n\"IPv4Address\": \"172.17.0.3/16\",\n\
+  \"IPv6Address\": \"\"\n},\n\"90eba8eced2be1396c8817a1a686cd3481950c320fb232617e40cf8275dccc04\"\
+  : {\n\"Name\": \"c4\",\n\"EndpointID\": \"d308c8a316569c3f123c51c4f5725cadbaafc6956ea25cc658039a05a88ead6a\"\
+  ,\n\"MacAddress\": \"02:42:ac:11:00:02\",\n\"IPv4Address\": \"172.17.0.2/16\",\n\
+  \"IPv6Address\": \"\"\n}\n$ docker attach c3\n# apt-get update && apt-get install\
+  \ -y iputils-ping\n# ping -c 2 c1\nPING c1 (172.19.0.2) 56(84) bytes of data.\n\
+  64 bytes from c1.mynet (172.19.0.2): icmp_seq=1 ttl=64 time=0.177 ms\n64 bytes from\
+  \ c1.mynet (172.19.0.2): icmp_seq=2 ttl=64 time=0.124 ms\n--- c1 ping statistics\
+  \ ---\n2 packets transmitted, 2 received, 0% packet loss, time 999ms\nrtt min/avg/max/mdev\
+  \ = 0.124/0.150/0.177/0.026 ms\n# ping -c 2 c2\nPING c2 (172.19.0.3) 56(84) bytes\
+  \ of data.\n64 bytes from d2a4afbe0a72 (172.19.0.3): icmp_seq=1 ttl=64 time=0.061\
+  \ ms\n64 bytes from d2a4afbe0a72 (172.19.0.3): icmp_seq=2 ttl=64 time=0.061 ms\n\
+  --- c2 ping statistics ---\n2 packets transmitted, 2 received, 0% packet loss, time\
+  \ 999ms\nrtt min/avg/max/mdev = 0.061/0.061/0.061/0.000 ms\n# ping -c 2 c4\nping:\
+  \ c4: No address associated with hostname\n# ping -c 2 \nroot@7a78595543fd:/# ping\
+  \ -c 2 172.17.0.2\nPING 172.17.0.2 (172.17.0.2) 56(84) bytes of data.\n64 bytes\
+  \ from 172.17.0.2: icmp_seq=1 ttl=64 time=0.196 ms\n64 bytes from 172.17.0.2: icmp_seq=2\
+  \ ttl=64 time=0.117 ms\n--- 172.17.0.2 ping statistics ---\n2 packets transmitted,\
+  \ 2 received, 0% packet loss, time 1000ms\nrtt min/avg/max/mdev = 0.117/0.156/0.196/0.039\
+  \ ms\n```\n*清单 4-1：用户自定义网络示例*\n\n## 暴露容器端口\n\n在前一节中，你了解了容器之间如何进行通信。在本节中，你将学习如何从外部主机访问容器内部的服务。这通过暴露容器端口来实现。暴露容器服务并进行端口映射有两种方式：\n\
+  \n1.  在命令行中使用 `run` 命令的 `-p` 或 `--publish` 选项进行绑定。\n2.  在 Dockerfile 中暴露端口，然后使用\
+  \ `-P` 选项。\n\n`-p` 选项的一个示例是 `docker run -d -p 80 nginx`。在这种情况下，Docker 引擎会将容器内的端口\
+  \ 80 绑定到主机上的一个随机有效端口。因此，容器内的服务将被暴露并可以被访问。要查找端口绑定信息，可以使用 `docker container ls -a`。在\
+  \ `PORTS` 列下，你将会找到系统生成的主机端口和你指定的容器端口。此外，你还可以使用 `docker port <容器名称/ID>` 或 `docker\
+  \ inspect --format='{{.NetworkSettings.Ports}}' <容器名称/ID>`，如清单 4-2 所示。\n\n在这个例子中，Docker\
+  \ 引擎生成了端口 49153。这个主机端口被绑定到了 `nginx` 容器内部的端口 80。你也可以像 `nginx1` 容器那样指定主机端口为 81，而不让引擎自动分配，使用命令\
+  \ `-p 81:81`。然而，如果你这样做了，必须自行跟踪所分配的主机端口。如果你将一个已被使用的主机端口分配给另一个容器，新容器将会失败，因为该端口已经被绑定。你可以通过在浏览器中输入\
+  \ `http://localhost:81` 来访问运行在容器内的 `nginx` 服务。\n\n对于 `-p` 选项，完整的语法是 `<IP>:<主机端口>:<容器端口>`。不过，只有容器端口是必填参数；IP\
+  \ 地址和主机端口是可选的。因此，我们可以找到以下各种变体示例：\n\n*   `docker run -p 195.23.0.15:80:80`（在此示例中指定了\
+  \ IP 地址、主机端口和容器端口）\n*   `docker run -p 80:80`（在此示例中指定了主机端口和容器端口；IP 地址将为 `0.0.0.0`，表示该服务可公开访问）\n\
+  *   `docker run -p 80`（在此示例中只指定了容器端口，让引擎为你生成一个空闲的主机端口；IP 地址将为 `0.0.0.0`）\n*   `docker\
+  \ run -p 195.23.0.15::80`（在此示例中指定了 IP 地址和容器端口；守护进程将为你生成主机端口）\n\n```bash\n$ docker\
+  \ run -d --name nginx -p 80 nginx\nf9ed674b9790a6eef02416de3f8cede65b62a60179ef054919addafd9b7f472c\n\
+  $ docker container ls -a\nCONTAINER ID   IMAGE     COMMAND                   CREATED\
+  \          STATUS                   PORTS                    NAMES\nf9ed674b9790\
+  \   nginx     \"/docker-entrypoint....\"  2 seconds ago    Up Less than a second\
+  \    0.0.0.0:49153->80/tcp    nginx\n$ docker port nginx\n80/tcp -> 0.0.0.0:49153\n\
+  $ docker inspect --format='{{.NetworkSettings.Ports}}' nginx\nmap[80/tcp:[{0.0.0.0\
+  \ 49153}]]\n$ docker run -d --name nginx1 -p 81:81 nginx\n6f54b50dd1ac21f4df8d3969f33641ff3198ece3cbd8ed6802258864024f308e\n\
+  $ docker container ls\nCONTAINER ID  IMAGE  COMMAND                    CREATED \
+  \       STATUS                  PORTS                        NAMES\n6f54b50dd1ac\
+  \  nginx   \"/docker-entrypoint....\"  1 second ago   Up Less than a second   80/tcp,\
+  \ 0.0.0.0:81->81/tcp   nginx1\nf9ed674b9790  nginx   \"/docker-entrypoint....\"\
+  \  4 seconds ago  Up 2 seconds            0.0.0.0:49153->80/tcp        nginx\n```\n\
+  *清单 4-2：容器端口绑定*\n\n接下来让我们尝试第二种方式：使用 Dockerfile 和 `-P` 选项。我们首先创建 Dockerfile。第二步是将此\
+  \ Dockerfile 构建成一个镜像。最后一步是使用 `-P` 选项基于此镜像运行一个容器。\n\n\n```markdown\n现在，执行`vi Dockerfile`来编写你的`Dockerfile`。正如第\
+  \ 3 章所述，`Dockerfile`必须没有任何扩展名，并且必须使用大写字母 D。你可以使用`vi`、`nano`、记事本或任何文字处理软件来编写`Dockerfile`，如代码清单\
+  \ 4-3 所示。\n\n```\nFROM nginx\nEXPOSE 80\n代码清单 4-3\n暴露容器端口的 Dockerfile\n```\n\n现在，按照代码清单\
+  \ 4-4 所示，构建镜像并将其命名为`nginx2`，并且不要忘记在`build`子命令末尾添加`.`，以指示`Dockerfile`位于当前路径，而不是在子目录中。我们将使用`-P`选项从这个镜像创建一个名为`nginx2`的容器。你可以在`Dockerfile`中的同一条`EXPOSE`指令中暴露多个端口。`-P`选项告诉\
+  \ Docker 将每个已暴露的容器端口绑定到主机接口上的一个随机端口。然后，列出你当前拥有的所有正在运行的容器，并检查它们的主机和容器端口。\n\n```\n\
+  $ docker build -t nginx2 .\nSending build context to Docker daemon     47MB\nStep\
+  \ 1/2 : from nginx\n---> dd34e67e3371\nStep 2/2 : expose 80\n---> Running in d78648314b32\n\
+  Removing intermediate container d78648314b32\n---> 230c445ba6e9\nSuccessfully built\
+  \ 230c445ba6e9\nSuccessfully tagged nginx2:latest\n$ docker run -d --name nginx2\
+  \ -P nginx2\na5ee663cb23c47b73f12b796f02f4bafa9575e03217878cdbbfb23b6619fa6a9\n\
+  $ docker container ls\nCONTAINER ID   IMAGE     COMMAND                    CREATED\
+  \          STATUS          PORTS                        NAMES\na5ee663cb23c   nginx2\
+  \    \"/docker-entrypoint....\"   17 seconds ago   Up 16 seconds   0.0.0.0:49154->80/tcp\
+  \        nginx2\n6f54b50dd1ac   nginx     \"/docker-entrypoint....\"   25 minutes\
+  \ ago   Up 25 minutes   80/tcp, 0.0.0.0:81->81/tcp   nginx1\nf9ed674b9790   nginx\
+  \     \"/docker-entrypoint....\"   25 minutes ago   Up 25 minutes   0.0.0.0:49153->80/tcp\
+  \        nginx\n代码清单 4-4\n在 Dockerfile 中暴露容器端口\n```\n\n## Windows 与 Linux 之间网络方面的一些差异\n\
+  \n如果你是在 Windows 而非 Linux 上运行前面的代码清单，你会发现一些差异：\n\n![](img/519734_1_En_4_Fig4_HTML.jpg)\n\
+  图 4-4\nWindows 主机上的网络\n\n*   没有桥接网络，如图 4-4 所示。\n*   `localhost`必须被显式发布。由于 Windows\
+  \ 无法解析`localhost`，你不能像上一节那样使用`http://localhost:81`。有关更多信息，请访问[`https://docs.docker.com/v17.09/docker-for-windows/#explore-the-application-and-run-examples`](https://docs.docker.com/v17.09/docker-for-windows/)。\n\
+  \n![](img/519734_1_En_4_Fig5_HTML.jpg)\n图 4-5\n使用`ipconfig`获取容器的 IP 地址\n\n*   要访问\
+  \ Windows Docker 主机上的站点，你需要使用`ipconfig`命令通过容器的 IP 地址发起请求，如图 4-5 所示。有关更多信息，请访问[`https://blog.sixeyed.com/published-ports-on-windows-containers-dont-do-loopback/`](https://blog.sixeyed.com/published-ports-on-windows-containers-dont-do-loopback/)。\n\
+  \n在图 4-5 输出的第二部分，在交换机以太网适配器信息中，检查 IPv4 地址。你会找到 IP 地址，例如`172.19.118.11`。假设我们正在运行一个统计网站点击次数的\
+  \ Web 应用程序。该应用程序使用 Python、Redis 和 Flask。现在，在浏览器中使用该 IP 地址代替`localhost`以及主机端口，如图\
+  \ 4-6 所示。\n\n![](img/519734_1_En_4_Fig6_HTML.png)\n图 4-6\n使用 IP 地址代替`localhost`\n\
+  \n## Swarm 网络\n\n在前面的章节中，我们提到了 Docker CE 默认创建的三个网络，分别是`none`、`host`和`bridge`。它们分别使用`null`、`host`和`bridge`驱动。这些并不是\
+  \ Docker 中唯一可用的驱动。还有`overlay`和`macvlan`驱动。\n\n使用`macvlan`驱动的网络会为容器添加一个 MAC 地址。因此，它在网络上表现为一个物理设备，并且\
+  \ Docker 根据 MAC 地址路由数据包。\n\n在本节中，我们将重点介绍使用`overlay`驱动的网络。当你初始化一个 swarm 时，Docker\
+  \ 会默认为你创建一个使用`overlay`驱动的`ingress`网络。你也可以创建自己的用户定义的`overlay`网络。当你需要在多个 Docker 守护进程主机之间建立分布式网络，并且需要在不同主机上的多个容器之间通信时，你应该使用`overlay`网络。同样，当你有需要相互交互的\
+  \ swarm 服务时，也需要使用它。\n\n让我们来看一个例子。首先，我们将构建一个包含一个管理节点和一个工作节点的简单 swarm。我们可以使用 Docker\
+  \ playground（[`https://labs.play-with-docker.com`](https://labs.play-with-docker.com)）来进行这个动手实验。在左侧面板上，点击`CREATE\
+  \ NEW INSTANCE`两次，创建`node1`和`node2`。我们将通过运行`$docker swarm init --advertise-addr\
+  \ <Node IP>`将`node1`设置为管理节点。你可以从页面顶部获取节点 IP。如果你想向 swarm 添加一个工作节点，会生成一个长令牌，如代码清单\
+  \ 4-5 所示。这个生成的长令牌也是 Docker 的安全特性之一。\n\n```\n$ docker swarm init --advertise-addr\
+  \ 192.168.0.8\nSwarm initialized: current node (ovkaxux7f04vt74sc3hduj8vk) is now\
+  \ a manager.\nTo add a worker to this swarm, run the following command:\ndocker\
+  \ swarm join --token SWMTKN-1-47hqnq5eivhk6g1jk9owyt4tuy7y9v8p8p4co0loaie7z6mys2-5wkplsmi7hlrwbfig67ly43yx\
+  \ 192.168.0.8:2377\nTo add a manager to this swarm, run 'docker swarm join-token\
+  \ manager' and follow the instructions.\n代码清单 4-5\n初始化一个 Swarm\n```\n\n要添加一个工作节点，请复制这个命令`$docker\
+  \ swarm join`以及长令牌。要在 Docker playground 中进行复制和粘贴，你可以使用`Ctrl+Insert`进行复制，使用`Shift+Insert`进行粘贴。将此命令粘贴到`node2`上，使其作为工作节点加入\
+  \ swarm，如下所示：\n\n```\n$ docker swarm join --token SWMTKN-1-47hqnq5eivhk6g1jk9owyt4tuy7y9v8p8p4co0loaie7z6mys2-5wkplsmi7hlrwbfig67ly43yx\
+  \ 192.168.0.8:2377\nThis node joined a swarm as a worker.\n```\n\n现在，返回`node1`并列出节点，如代码清单\
+  \ 4-6 所示。列出节点并观察`MANAGER STATUS`。你会看到一个是`Leader`，另一个是空的，这表明我们有一个管理节点（也是领导者）和一个工作节点。然后，我们将创建一个名为`mynet`的新网络，该网络使用`overlay`驱动。接下来，我们将创建一个在\
+  \ swarm 上运行的服务，该服务暴露端口`80:80`，并在 swarm 的两个节点上创建两个服务副本。\n\n因此，正如你所看到的，管理节点除了像对待 swarm\
+  \ 中其余节点一样为自己分配任务外，还承担了调度和负载均衡的额外任务。\n```\n\n```bash\n$ docker node ls\nID      \
+  \                      HOSTNAME   STATUS    AVAILABILITY   MANAGER STATUS   ENGINE\
+  \ VERSION\novkaxux7f04vt74sc3hduj8vk *   node1      Ready     Active         Leader\
+  \           20.10.0\n7gjlk7nbtc324n95d5rr5o5ze     node2      Ready     Active \
+  \                         20.10.0\n[node1] (local) root@192.168.0.8 ~\n$ docker\
+  \ network create -d overlay mynet\n7ga090ot7f092ptmz55axn1z9\n[node1] (local) root@192.168.0.8\
+  \ ~\n$ docker service create --name nginx --network mynet --publish published=80,target=80,mode=host\
+  \ --replicas 2 nginx\n7a05l9x2stuz50e7haz0ahwax\noverall progress: 2 out of 2 tasks\n\
+  1/2: running   [==================================================>]\n2/2: running\
+  \   [==================================================>]\nverify: Service converged\n\
+  [node1] (local) root@192.168.0.8 ~\n$ docker service ls\nID             NAME   \
+  \   MODE         REPLICAS   IMAGE          PORTS\n7a05l9x2stuz   nginx     replicated\
+  \   2/2        nginx:latest\n[node1] (local) root@192.168.0.8 ~\n$ docker service\
+  \ ps nginx\nID             NAME      IMAGE          NODE      DESIRED STATE   CURRENT\
+  \ STATE           ERROR     PORTS\njekdowhdp01w   nginx.1   nginx:latest   node1\
+  \     Running         Running 5 seconds ago   *:80->80/tcp\nm1fihs281x21   nginx.2\
+  \   nginx:latest   node2     Running         Running 5 seconds ago   *:80->80/tcp\n\
+  清单 4-6\n覆盖网络动手实验\n```\n\n现在，让我们将副本数扩展到五个。Docker 练习场只允许五个实例。最佳实践是始终使用奇数个管理节点。因此，我们新集群将由三个管理节点和两个工作节点组成。通过点击\
+  \ **创建新实例** 创建三个新的实例 – node3、node4 和 node5。再次在 node1 上运行清单 4-7。\n\n```\n$ docker\
+  \ swarm join-token manager\nTo add a manager to this swarm, run the following command:\n\
+  docker swarm join --token SWMTKN-1-47hqnq5eivhk6g1jk9owyt4tuy7y9v8p8p4co0loaie7z6mys2-237avlt7d2vdu351a5mkrv8lm\
+  \ 192.168.0.8:2377\n[node1] (local) root@192.168.0.8 ~\n$ docker swarm join-token\
+  \ worker\nTo add a worker to this swarm, run the following command:\ndocker swarm\
+  \ join --token SWMTKN-1-47hqnq5eivhk6g1jk9owyt4tuy7y9v8p8p4co0loaie7z6mys2-5wkplsmi7hlrwbfig67ly43yx\
+  \ 192.168.0.8:2377\n清单 4-7\nSwarm 加入命令\n```\n\n在 node3 和 node4 上运行生成的管理节点令牌。在 node5\
+  \ 上运行工作节点令牌指令。这样我们将拥有 node1、node3 和 node4 作为管理节点，node2 和 node5 作为工作节点。在 node1 上，再次列出节点，如清单\
+  \ 4-8 所示。列表显示五个节点，其中 node1 是 Leader，node3 和 node4 是 Reachable 管理节点，node2 和 node5\
+  \ 是工作节点。现在通过在 node1 上运行 `docker service scale nginx=5` 将服务扩展到五个副本。你也可以使用 `docker\
+  \ service update --replicas=5 nginx` 来扩展服务数量。\n\n```\n$ docker node ls\nID     \
+  \                       HOSTNAME   STATUS    AVAILABILITY   MANAGER STATUS   ENGINE\
+  \ VERSION\novkaxux7f04vt74sc3hduj8vk *   node1      Ready     Active         Leader\
+  \           20.10.0\n7gjlk7nbtc324n95d5rr5o5ze     node2      Ready     Active \
+  \                         20.10.0\ny31zv4hne3649e7ehu6teuezp     node3      Ready\
+  \     Active         Reachable        20.10.0\nw8h9gs7vr3egfatlvxy96iwfx     node4\
+  \      Ready     Active         Reachable        20.10.0\n36iorue55dunpszh7xc8tkmjp\
+  \     node5      Ready     Active                          20.10.0\n$docker service\
+  \ scale nginx=5\nnginx scaled to 5\noverall progress: 5 out of 5 tasks\n1/5: running\
+  \   [==================================================>]\n2/5: running   [==================================================>]\n\
+  3/5: running   [==================================================>]\n4/5: running\
+  \   [==================================================>]\n5/5: running   [==================================================>]\n\
+  $ docker service ps nginx\nID             NAME      IMAGE          NODE      DESIRED\
+  \ STATE   CURRENT STATE                ERROR          PORTS\njekdowhdp01w   nginx.1\
+  \   nginx:latest   node1     Running         Running 43 minutes ago       *:80->80/tcp\n\
+  m1fihs281x21   nginx.2   nginx:latest   node2     Running         Running 43 minutes\
+  \ ago       *:80->80/tcp\nqunzv1l30dbe   nginx.3   nginx:latest   node3     Running\
+  \         Running about a minute ago   *:80->80/tcp\nthitxktooge8   nginx.4   nginx:latest\
+  \   node4     Running         Running about a minute ago   *:80->80/tcp\ntisjgp4p4lcy\
+  \   nginx.5   nginx:latest   node5     Running         Running about a minute ago\
+  \   *:80->80/tcp\n[node1] (local) root@192.168.0.8 ~\n$ docker service rm nginx\n\
+  nginx\n[node1] (local) root@192.168.0.8 ~\n$ docker network rm mynet\nmynet\n清单\
+  \ 4-8\n将服务副本扩展到五个\n```\n\n## 管理节点的最佳数量是多少？\n\n- 三个、五个或七个管理节点。为什么？\n\n可以将其视为一个投票过程。如果我们有偶数个（例如四个），其中两个投赞成票，另外两个投反对票，就会发生脑裂情况，无法做出决定。换句话说，任何一方都不拥有法定人数/多数。\n\
+  \n- 不建议超过七个，因为达成共识所需的时间会更长。\n\n- Swarm 管理节点原生支持高可用性（HA）。\n\n- 这意味着一个或多个管理节点可以发生故障，而其他管理节点将保持\
+  \ Swarm 集群运行。\n\n- 管理节点要么是领导者，要么是追随者。这是 Raft 术语。\n\n- 一个 N 管理节点集群最多能容忍丢失 (N – 1)/2\
+  \ 个管理节点。\n\n## 数据中心拓扑\n\n为了达到最佳容错能力，也需要注意数据中心拓扑。将管理节点分布到至少三个可用区以支持高可用性。更多信息，请查看\
+  \ Swarm 管理指南：[`docs.docker.com/engine/swarm/admin_guide/`](https://docs.docker.com/engine/swarm/admin_guide/)。\n\
+  \n管理节点总数     重新分区（三个可用区）\n\n3                    1-1-1\n\n5                    2-2-1\n\
+  \n7                    3-2-2\n\n9                    3-3-3\n\n考试题：这几乎是 DCA 考试中必考的问题。\n\
+  \n当一个 Swarm 集群中有七个管理节点时，它们应该如何分布在三个数据中心或可用区？\n\n选择 3-2-2。\n\n## 复制服务与全局服务\n\n- \
+  \  **复制服务**：默认的副本模式，会部署所需数量的副本，并在集群中尽可能均匀地分布。\n\n-   **全局服务**：在 Swarm 中的每个节点上运行一个单独的副本。要部署全局服务，你需要在\
+  \ `docker service create` 命令中传递 `--mode global` 标志。\n\n## 端口发布模式\n\n-   **Ingress**：默认模式，将端口发布到\
+  \ Swarm 中的每个节点，即使是未运行服务副本的节点。\n\n-   **Host**：仅在运行副本的 Swarm 节点上发布服务。\n\n一个流行的 DCA\
+  \ 问题：什么命令可以确保服务任务之间的覆盖网络流量被加密？\n\n答案：`$ docker network create -d overlay -o encrypted=true\
+  \ <network-name>`\n\n\n## Kubernetes 网络\n\nKubernetes 的网络与常规网络略有不同。Kubernetes 使用`Service`为运行`Pod`的`Deployment`提供一个静态接口。`Service`提供了三个主要特性：\n\
+  \n1.  稳定的 IP 地址\n2.  DNS 名称\n3.  端口\n\n有三种类型的`Service`。可以将它们看作层层叠加的结构，如图 4-7 所示。`ClusterIP`用于在集群内部提供服务。`NodePort`用于使服务可以从集群外部访问。`LoadBalancer`用于集成云提供商。\n\
+  \n![](img/519734_1_En_4_Fig7_HTML.jpg)\n\n**图 4-7**\nKubernetes 服务\n\n*   `ClusterIP`\
+  \ 类型的`Service`具有稳定的 IP 地址和端口，仅能从集群内部访问。它会在集群 DNS 中注册一个 DNS 名称、一个虚拟 IP 和一个端口。\n*\
+  \   `NodePort` 类型的`Service`构建在`ClusterIP`之上，允许从集群外部访问。它增加了一个名为`NodePort`的新端口，用于从集群外部访问该服务。\n\
+  *   `LoadBalancer` 类型的`Service`构建在`NodePort`之上，并与云提供商的负载均衡器（例如 Azure）集成。\n\n这些`Service`使用\
+  \ YAML 文件定义，如 4-9 所示。此`Service`将发送到端口`8080`的请求流量路由到具有标签`app: nginx`的`Pod`中的端口`80`。\n\
+  \n```\napiVersion: v1\nkind: Service\nmetadata:\n  name: app\nspec:\n  type: ClusterIP\n\
+  \  selector:\n    app: nginx\n  ports:\n    - port: 8080\n      targetPort: 80\n\
+  \    - port: 4515\n      targetPort: 443\n```\n**代码清单 4-9**\nClusterIP YAML 示例\n\
+  \n## 总结\n\n网络是 Docker 和 Kubernetes 中的一个关键概念。本章讨论了在独立网络和覆盖网络中，容器如何进行通信。由于 DCA 考试侧重于`Swarm`和`Kubernetes`编排器，本章也涵盖了这两部分内容。\n\
+  \n"
+- "# 5. 存储与卷\n\n在本章中，你将学习为有状态的 Docker 容器和 Kubernetes`Pod`创建存储以及挂载卷的相关知识。对于 Docker\
+  \ 容器，有两种类型的卷：持久卷和临时卷。此外，还有一种数据卷。而且，在将容器提交为镜像时，将数据保存在卷上和使用文件系统之间存在着关键区别。\n\n因此，本章将涵盖以下主题：\n\
+  \n*   如何为有状态容器创建持久卷，以及如何删除包含该卷的容器\n*   容器之间共享的临时卷\n*   数据卷\n*   文件系统 vs. 卷\n*  \
+  \ Kubernetes 卷\n\n## 持久卷\n\n你可以通过将选项`-v`或`--volume`添加到`docker run`命令中，轻松地为任何容器创建一个卷，如\
+  \ 5-1 所示。此外，你也可以通过在`Dockerfile`和`docker-compose` YAML 文件中添加`VOLUME`指令来挂载任何需要的卷。另一种方式是使用`services`定义卷。在本节中，我们将演示前两种方法：在`docker\
+  \ run`子命令中使用`-v`选项，以及使用`Dockerfile`。\n\n在 5-1 中，我们尝试了第一种方法，使用`-v`选项。当从`ubuntu`镜像创建容器时，Docker\
+  \ 守护进程会自动为我们创建卷。在此示例中，我们将容器命名为`test`，以便于我们跟踪，而不是使用容器 ID。不过，你也可以互换使用容器名称和 ID。\n\n\
+  为了验证卷是否已创建，我们使用`docker inspect --format='{{.Config.Volumes}}' <container name or\
+  \ ID>`命令，将会显示卷名称。要获取卷 ID，我们使用`docker inspect --format='{{.Mounts}}' <container name\
+  \ or ID>`命令。将显示容器卷的所有信息，包括主机和容器内部的路径，以及其读/写标志是否等于`true`。\n\n从主机上，我们可以使用`docker volume\
+  \ ls`命令获取已创建的卷，卷 ID 将显示在列表中。最后一步是使用`docker rm -v <container name or ID>`命令删除包含卷的容器。再次使用`docker\
+  \ volume ls`命令列出卷；如果没有其他容器在运行，列表将为空。\n\n```\n$ docker run -v /vol1 --name test ubuntu\n\
+  $ docker inspect --format='{{.Config.Volumes}}' test\nmap[/vol1:{}]\n$ docker inspect\
+  \ --format='{{.Mounts}}' test\n[{volume 563e1ff87f6acc76911713ac15f5edf163d1d2206ef98a57a1dc2de3be44baed\
+  \ /mnt/sda1/var/lib/docker/volumes/563e1ff87f6acc76911713ac15f5edf163d1d2206ef98a57a1dc2de3be44baed/_data\
+  \ /vol1 local  true }]\n$ docker volume ls\nDRIVER              VOLUME NAME\nlocal\
+  \               563e1ff87f6acc76911713ac15f5edf163d1d2206ef98a57a1dc2de3be44baed\n\
+  $ docker container ls -a\nCONTAINER ID  IMAGE   COMMAND  CREATED        STATUS \
+  \               PORTS  NAMES\ne13ecdbcddf5  ubuntu  \"bash\"   2 minutes ago  Exited\
+  \ (0) About a minute ago         test\n$ docker rm -v test\ntest\n$ docker volume\
+  \ ls\nDRIVER              VOLUME NAME\n```\n**代码清单 5-1**\n在`docker run`子命令中使用`-v`选项\n\
+  \n另一种方法是在`Dockerfile`中定义卷。在 5-2 中，我们编写一个`Dockerfile`来创建一个包含卷的镜像，并构建它。请记住将文件保存为`Dockerfile`，使用大写\
+  \ D 且不带任何扩展名。然后，与之前的示例一样，我们使用`docker build`子命令和`-t`选项为此镜像创建一个容器并为其命名/标记。不要忘记`docker\
+  \ build`子命令末尾的`.`，它表示`Dockerfile`位于当前路径，而不是子目录中。\n\n我们重复与之前示例完全相同的步骤，以验证容器内是否创建了卷。验证将同时使用`docker\
+  \ inspect`子命令和主机上的`docker volume ls`子命令。\n\n同样，为了验证卷是否已创建，我们使用`docker inspect --format='{{.Config.Volumes}}'\
+  \ <container name or ID>`命令，将会显示卷名称。要获取卷 ID，我们使用`docker inspect --format='{{.Mounts}}'\
+  \ <container name or ID>`命令。将显示容器卷的所有信息，包括主机和容器内部的路径，以及其读/写标志是否等于`true`。\n\n\n\n\
+  在宿主机上，我们可以通过 `docker volume ls` 查看已创建的卷，列表中会显示卷的 ID。最后一步是使用 `docker rm -v <容器名称或\
+  \ ID>` 命令将卷随容器一同删除。再次使用 `docker volume ls` 列出卷时，如果没有其他容器在运行，列表将为空。\n\n```\ndocker@dtr:~$\
+  \ vi Dockerfile\ndocker@dtr:~$ cat Dockerfile\nFROM ubuntu\nVOLUME /vol1\ndocker@dtr:~$\
+  \ docker build -t test_image .\nSending build context to Docker daemon  19.46kB\n\
+  Step 1/2 : FROM ubuntu\n---> ba6acccedd29\nStep 2/2 : VOLUME /vol1\n---> Running\
+  \ in db907f905682\nRemoving intermediate container db907f905682\n---> ba87cee1213b\n\
+  Successfully built ba87cee1213b\nSuccessfully tagged test_image:latest\ndocker@dtr:~$\
+  \ docker run -it --name test test_image\nroot@bd277de2e378:/# cd /vol1\nroot@bd277de2e378:/vol1#\
+  \ exit\nexit\ndocker@dtr:~$ docker inspect --format='{{.Config.Volumes}}' test\n\
+  map[/vol1:{}]\ndocker@dtr:~$ docker inspect --format='{{.Mounts}}' test\n[{volume\
+  \ ec59f0aa60d1457c48a9046e1d9986c043e154c92ff20abb6d912de217eb7e74 /mnt/sda1/var/lib/docker/volumes/ec59f0aa60d1457c48a9046e1d9986c043e154c92ff20abb6d912de217eb7e74/_data\
+  \ /vol1 local  true }]\ndocker@dtr:~$ docker volume ls\nDRIVER              VOLUME\
+  \ NAME\nlocal               ec59f0aa60d1457c48a9046e1d9986c043e154c92ff20abb6d912de217eb7e74\n\
+  docker@dtr:~$ docker rm -v test\ntest\ndocker@dtr:~$ docker volume ls\nDRIVER  \
+  \            VOLUME NAME\ndocker@dtr:~$\nListing 5-2\n使用 Dockerfile 在容器内创建卷\n```\n\
+  \n上述所有定义卷的方式都会挂载一个持久卷，因为数据是在容器与 Docker 宿主机之间共享的。因此，在使用 `docker rm` 子命令中的 `-v` 选项删除容器及其卷时，我们必须格外小心，除非我们确信不需要宿主机保留这些数据。然而，如果我们忘记这样做，并发现空间不足，可以使用\
+  \ `docker volume prune` 命令来删除所有在容器被删除时未被移除的匿名卷。\n\n## 临时卷\n\n这种临时性存储类型出现在容器之间共享卷时。只要至少有一个容器在使用该卷，它就会持续存在。当所有使用该卷的容器退出后，该卷及其数据会一同消失。\n\
+  \n要在容器之间共享卷，我们可以在 `docker run` 子命令中使用 `--volumes-from` 选项，如清单 5-3 所示。始终将卷视为共享文件夹，所有参与者都可以在其中更新和编辑内容。在此场景中，我们将创建一个带有卷的\
+  \ `first` 容器，然后创建第二个容器，该容器使用 `--volumes-from` 共享 `first` 容器的卷。第三步是使用 `-v` 选项删除 `first`\
+  \ 容器。该容器将被删除，但由于 `second` 容器仍在使用，其卷会保留。只要还有容器在使用该卷，这个临时卷就会持续存在。第四步是从 `second` 容器内部检查该卷是否存在。第五步是创建共享该卷的\
+  \ `third` 容器。第六步是删除 `second` 容器及其卷。第七步是从 `third` 容器和宿主机再次检查该卷是否存在。最后一步是删除最后一个 `third`\
+  \ 容器及其卷。最后一步是检查卷，我们会发现它已经消失得**无影无踪**！它之所以消失，是因为没有容器再使用它。\n\n```\ndocker@dtr:~$ docker\
+  \ run -it -v /vol1 --name first ubuntu bash\nroot@8edef4d9cb32:/# date > /vol1/file1\n\
+  root@8edef4d9cb32:/# cat /vol1/file1\nSat Mar  5 01:05:53 UTC 2022\nroot@8edef4d9cb32:/#\
+  \ exit\nexit\ndocker@dtr:~$ docker run -it --volumes-from first --name second ubuntu\
+  \ bash\nroot@e455ff1b30bb:/# cat /vol1/file1\nThu Jan  6 20:17:13 UTC 2022\nroot@e455ff1b30bb:/#\
+  \ echo more_data > /vol1/file2\nroot@e455ff1b30bb:/# cd /vol1\nroot@e455ff1b30bb:/vol1#\
+  \ ls\nfile1  file2\nroot@e455ff1b30bb:/vol1# exit\nexit\ndocker@dtr:~$ docker rm\
+  \ -v first\nfirst\ndocker@dtr:~$ docker volume ls\nDRIVER              VOLUME NAME\n\
+  local               7666b9af989a706398f813496b287e9479539b8d663f25fb7340221161d96aa7\n\
+  docker@dtr:~$ docker run -it --volumes-from second --name third ubuntu bash\nroot@0da0a4d76c41:/#\
+  \ cd /vol1\nroot@0da0a4d76c41:/vol1# ls\nfile1  file2\nroot@0da0a4d76c41:/vol1#\
+  \ exit\nexit\ndocker@dtr:~$ docker rm -v second third\nsecond\nthird\ndocker@dtr:~$\
+  \ docker volume ls\nDRIVER              VOLUME NAME\ndocker@dtr:~$\nListing 5-3\n\
+  使用 --volumes-from 创建临时卷\n```\n\n## 纯数据卷\n\n到目前为止，我们展示了在创建容器时定义卷的方法。然而，在实际应用中，卷的生存期是超出容器的。在本节中，我们将创建容器作用域之外的卷，并学习如何将它们挂载到容器中，如清单\
+  \ 5-4 所示。\n\n在清单 5-4 中，我们首先使用 `docker volume create` 子命令将卷创建为独立对象。要像之前示例中那样列出所有卷，我们使用\
+  \ `docker volume ls` 子命令。要获取该卷在宿主机上的路径，我们使用 `docker volume inspect` 子命令来检查卷。\n\n\
+  要将卷挂载到容器，我们在 `docker run` 子命令中使用 `-v <宿主卷名称>:/<容器卷名称>` 选项。在容器内部，我们通过在容器内的文件中添加日期来编辑该卷。然后我们删除容器及其卷。然而，当我们使用\
+  \ `docker volume ls` 检查宿主卷时，我们发现宿主卷及其数据仍然保存着。因此，这个数据卷 `vol` 的生存期超出了容器。要删除这个数据卷，我们使用\
+  \ `docker volume rm` 子命令。为了验证卷已被删除，我们使用 `docker volume ls` 子命令。\n\n```\ndocker@dtr:~$\
+  \ docker volume create vol\nvol\ndocker@dtr:~$ docker volume ls\nDRIVER        \
+  \      VOLUME NAME\nlocal               vol\ndocker@dtr:~$ docker inspect vol\n\
+  [\n{\n\"CreatedAt\": \"2022-01-06T23:09:41Z\",\n\"Driver\": \"local\",\n\"Labels\"\
+  : {},\n\"Mountpoint\": \"/mnt/sda1/var/lib/docker/volumes/vol/_data\",\n\"Name\"\
+  : \"vol\",\n\"Options\": {},\n\"Scope\": \"local\"\n}\n]\ndocker@dtr:~$ docker run\
+  \ -it -v vol:/inside_container --name test ubuntu bash\nroot@1aa9c9357f50:/# date\
+  \ > /inside_container/file1\nroot@1aa9c9357f50:/# cat /inside_container/file1\n\
+  Thu Jan  6 23:16:24 UTC 2022\nroot@1aa9c9357f50:/# exit\nexit\ndocker@dtr:~$ docker\
+  \ rm -v test\ntest\ndocker@dtr:~$ sudo cat /mnt/sda1/var/lib/docker/volumes/vol/_data/file1\n\
+  Thu Jan  6 23:16:24 UTC 2022\ndocker@dtr:~$ docker volume rm vol\nvol\ndocker@dtr:~$\
+  \ docker volume ls\nDRIVER              VOLUME NAME\ndocker@dtr:~$\nListing 5-4\n\
+  创建一个数据卷\n```\n\n\n\n## 文件系统 vs. 卷\n\n将数据持久化混淆为卷中的数据而非镜像中刻录的文件是常见问题。让我们通过代码清单 5-5\
+  \ 和 5-6 中的示例来演示。\n\n代码清单 5-5 将日期数据保存到了容器卷 `/vol1` 下的 `file1` 文件中。然而，在将容器提交为镜像后，`file1`\
+  \ 及其内容就消失了。假设我们想要在将镜像推送到仓库之前，将某些关键信息（而非日期数据）刻录进镜像。为此，需要将这些数据作为容器内的文件系统进行刻录，再提交为镜像，如代码清单\
+  \ 5-6 所示。\n\n```\ndocker@dtr:~$ docker run -it -v /vol1 --name vol_container ubuntu\
+  \ bash\nroot@6c372a638dd9:/# date >/vol1/file1\nroot@6c372a638dd9:/# cd /vol1\n\
+  root@6c372a638dd9:/vol1# ls\nfile1\nroot@6c372a638dd9:/vol1# cat file1\nThu Jan\
+  \  6 15:57:23 UTC 2022\nroot@6c372a638dd9:/vol1# exit\nexit\ndocker@dtr:~$ docker\
+  \ commit vol_container vol_image\nsha256:a8b3116a15eaba61544f1ae335838497183016edb37b3f206c2e7ae4134c4d02\n\
+  docker@dtr:~$ docker run -it vol_image\nroot@e98393f665d0:/# cd /vol1\nroot@e98393f665d0:/vol1#\
+  \ ls\nroot@e98393f665d0:/vol1# exit\nexit\n代码清单 5-5\n编辑容器卷后提交镜像\n```\n\n再次强调，从容器提交镜像后，卷中的数据不会被保存。因此，我们必须使用文件系统来保存任何关键数据。如代码清单\
+  \ 5-6 所示，我们不再使用卷，而是创建一个名为 `new` 的新目录，然后将日期数据保存在 `new` 目录下的 `file1` 文件中。提交镜像后，当我们从这个\
+  \ `file_image` 镜像运行一个容器时，会发现该文件及其内容存在，而不再是一个目录。\n\n```\ndocker@dtr:~$ docker run\
+  \ -it --name file_container ubuntu bash\nroot@6cd663a24b33:/# mkdir new\nroot@6cd663a24b33:/#\
+  \ cd new\nroot@6cd663a24b33:/new# date > file1\nroot@6cd663a24b33:/new# ls\nfile1\n\
+  root@6cd663a24b33:/new# cat file1\nThu Jan  6 16:00:07 UTC 2022\nroot@6cd663a24b33:/new#\
+  \ exit\nexit\ndocker@dtr:~$ docker commit file_container file_image\nsha256:c27561595c45d2a6b74c2ca8af5780504b543097f2aa539fda530bb38a10912e\n\
+  docker@dtr:~$ docker run -it file_image\nroot@9acf66163a9f:/# cd new\nroot@9acf66163a9f:/new#\
+  \ ls\nfile1\nroot@9acf66163a9f:/new# cat file1\nThu Jan  6 16:00:07 UTC 2022\nroot@9acf66163a9f:/new#\
+  \ exit\nexit\n代码清单 5-6\n编辑容器文件系统后提交镜像\n```\n\n经验法则：在构建期间切勿使用卷来存储任何数据，应使用文件系统以便将其刻录到镜像中。\n\
+  \n## Kubernetes 中的存储\n\nKubernetes 中的存储定义分为几个阶段，如图 5-1 所示。第一阶段是将物理存储连接到集群并定义其驱动/插件。该插件称为供应器/容器存储接口\
+  \ (CSI)，由存储磁盘的提供商提供。第二阶段是让 Kubernetes 集群感知这些存储磁盘。为此，你需要定义一个持久卷 (PV) YML 文件。第三阶段是使用这些卷。Pod\
+  \ 或 Deployment 通过发出一个工单来注册卷；我们通过创建一个名为持久卷申领 (PVC) 的新对象来实现这一点。我们同样通过编写一个 PVC YML\
+  \ 文件来创建它。\n\n![](img/519734_1_En_5_Fig1_HTML.jpg)\n\n图 5-1\n\nKubernetes 存储\n\n\
+  我们可以将 YML 文件写成两个文件，一个用于 PV，另一个用于 PVC，或者将它们写成一个 YML 文件，中间用三个破折号分隔，如代码清单 5-7 所示。\n\
+  \n```\napiVersion: v1\nkind: PersistentVolume\nmetadata:\nname: \nspec:\naccessModes:\n\
+  - ReadWriteOnce\nstorageClassName: \ncapacity:\nstorage: \npersistentVolumeReclaimPolicy:\
+  \ Retain\n\n---\napiVersion: v1\nkind: PersistentVolumeClaim\nmetadata:\nname: \n\
+  spec:\naccessModes:\n- ReadWriteOnce\nstorageClassName: \nresources:\nrequests:\n\
+  storage: \n代码清单 5-7\nPV 和 PVC YML 文件模板示例\n```\n\n为了使用存储进行扩展并采用更稳健的方法，Kubernetes\
+  \ 还有另一个对象称为存储类 (SC)。代码清单 5-8 是 SC 模板的一个示例。存储类动态地创建 PV。因此，我们不需要单独定义 PV。这类似于 Kubernetes\
+  \ 中创建 Pod 的 Deployment；这是一种类似的范式。\n\n```\nkind: StorageClass\napiVersion: storage.k8s.io/v1\n\
+  metadata:\nname: \n\n代码清单 5-8\n存储类 YML 文件模板示例\n```\n\n## 总结\n\n存储是 Docker 和 Kubernetes\
+  \ 中的另一个关键概念。存储、网络和编排构成了理解容器以及 Docker 化应用如何工作的基石。卷是保存所有数据的地方。本章讨论了容器内部的持久性卷和临时卷。此外，还讨论了作为独立对象而非在容器内工作的数据卷。同时，展示了一个常见错误：人们将数据保存在容器内的持久卷上，然后将这些容器提交为镜像，认为数据会被刻录到新镜像中。然而，卷中的数据永远不会被上传到镜像中。在这种情况下，这类数据必须保存在容器文件系统而非卷中，才能被刻录到镜像中。最后，本章讨论了\
+  \ Kubernetes 存储对象以及如何编写它们的清单文件。\n\n"
+- "# Docker 企业版/Mirantis Kubernetes 引擎安装\n\n在本章中，你将学习如何安装 Docker 企业版 (Docker EE)。由于\
+  \ Mirantis 收购了 Docker，它正在将其重新命名为 Mirantis Kubernetes Engine (MKE)。安装过程非常复杂且步骤众多。通常在某一步你会收到一个错误。不要惊慌。在本章中，你将学习如何解决它并正确安装。\n\
+  \nDocker EE 包含三个组件：\n\n* Docker EE\n* UCP（统一控制平面）\n* DTR（Docker 可信仓库）\n\n在本章中，你将学习如何安装所有这三个组件。因此，本章将涵盖以下主题：\n\
+  \n* 安装 Docker EE 引擎。这是一个简单的步骤，仅需两条命令。\n* 安装带 Kubernetes 的 UCP。这是比较棘手的部分。\n* 安装 DTR。同样，这是一个简单的步骤。\n\
+  \n## 在 Windows Server 2016 上安装 Docker EE\n\n我选择在 Windows Server 2016 或更高版本上安装 Docker\
+  \ EE，因为 Docker EE 是免费安装的。对于其他操作系统，你必须购买计划才能安装引擎。你可以查看 Docker 文档以获得相关信息，网址是 [`https://docker-docs.netlify.app/install/windows/docker-ee/`](https://docker-docs.netlify.app/install/windows/docker-ee/)。\n\
+  \n要安装 Docker EE，你可以在 Windows PowerShell 窗口或（如果你安装了）GIT 窗口中运行以下两条命令，如代码清单 6-1 所示。\n\
+  \n```\nInstall-Module DockerProvider -Force\nInstall-Package Docker -ProviderName\
+  \ DockerProvider -Force\n代码清单 6-1\n在 Windows Server 2016 或更高版本上安装 Docker EE 的命令\n\
+  ```\n\n如果 Docker 守护进程没有自动启动，请在 PowerShell 中运行以下命令：\n\n`& 'C:\\Program Files\\Docker\\\
+  dockerd.exe'`\n\n### 测试安装\n\n让我们测试安装，以确保 Docker 引擎已正确安装。你可以通过运行一个容器来做到这一点，如代码清单\
+  \ 6-2 所示。图 6-1 显示了输出结果。\n\n![](img/519734_1_En_6_Fig1_HTML.jpg)\n\n图 6-1\n\n测试安装\n\
+  \n```\n$ docker container run hello-world:nanoserver\n代码清单 6-2\n运行 hello-world 容器以验证引擎安装正确\n\
+  ```\n\n注意\n\n你不会直接与 Docker EE 交互。相反，你将使用 UCP。\n\n\n\n## 安装 UCP\n\n在安装 UCP 之前，你需要先在\
+  \ swarm 中创建几个节点。因此，我们需要下载 Docker Machine，以便在同一台计算机上创建节点。请从此处下载 Docker Machine：[`https://github.com/docker/machine/releases/`](https://github.com/docker/machine/releases/)。将下载的文件添加到你的文件夹中，并将其重命名为\
+  \ `docker-machine`。接下来，在 Hyper-V 上创建一个集群。在 Hyper-V 管理器中创建一个外部虚拟交换机。你可以按照以下教程在 Hyper-V\
+  \ 上创建外部交换机：[`https://docs.microsoft.com/en-us/windows-server/virtualization/hyper-v/get-started/create-a-virtual-switch-for-hyper-v-virtual-machines`](https://docs.microsoft.com/en-us/windows-server/virtualization/hyper-v/get-started/create-a-virtual-switch-for-hyper-v-virtual-machines)。\n\
+  \n在接下来的章节中，你将学习如何使用 Docker Machine 逐步创建虚拟机（VM），并附有截图。\n\n现在，我们将继续在 UCP 中安装 Kubernetes\
+  \ 的步骤。我们首先安装一台虚拟机，并在其上创建 UCP 节点，如步骤 1 所示，之后会再添加更多虚拟机来安装 DTR。\n\n### 步骤 1：创建第一台虚拟机\n\
+  \n我们必须将 Hyper-V 的内存增加到 4GB 以上；否则 UCP 将无法安装。如果我们没有指定内存大小而使用默认值，Docker 会报错，提示内存不足，无法安装\
+  \ UCP。要创建虚拟机，请运行以下命令。\n\n```\n$ docker-machine create -d hyperv --hyperv-virtual-switch\
+  \ \"\" --hyperv-memory 15000 \n$ docker-machine ls\n清单 6-3\n创建一个内存大于默认值的虚拟机，然后列出这些虚拟机\n\
+  ```\n\n在清单 6-3 中，我们使用 `docker-machine create` 命令创建虚拟机。为了指定虚拟机驱动，我们使用了 `-d hyperv`\
+  \ 选项。然后，使用 `--hyperv-virtual-switch \"<外部交换机名称>\"` 指定我们之前创建的外部交换机名称。最关键的一步是通过添加\
+  \ `--hyperv-memory 15000` 来增加内存。最后，给这台机器命名，例如 `kuber1`、`myvm1` 或 `trial1`。当你运行清单\
+  \ 6-3 时，输出结果将如图 6-2 所示。\n\n![](img/519734_1_En_6_Fig2_HTML.png)\n\n图 6-2\n\n创建你的第一台虚拟机\n\
+  \nDocker 引擎将为你创建这台机器并为其生成一个 IP。为了验证机器创建成功并获取其 IP，请运行 `docker-machine ls` 列出集群中的所有虚拟机。\n\
+  \n如需更多信息，请查阅 Docker 文档，地址是 [`https://docs.docker.com/machine/drivers/hyper-v/`](https://docs.docker.com/machine/drivers/hyper-v/)。\n\
+  \n如果你想为虚拟机指定一个特定的 IP 而不是使用自动生成的 IP，你可以使用 `sudo ifconfig` 命令，如清单 6-4 所示。然后使用 `regenerate-certs`\
+  \ 重新生成机器证书。最后，再次使用 `docker-machine ls` 列出虚拟机，以验证你分配的 IP。\n\n```\n$ docker-machine\
+  \ ssh  \"sudo ifconfig eth0 \"\n$ docker-machine regenerate-certs \n$ docker-machine\
+  \ ls\n清单 6-4\n为你的虚拟机设置特定 IP\n```\n\n如果执行 `ifconfig` 后耗时过长，请点击 `Ctrl+C` 或 `Ctrl+X`\
+  \ 或 `Ctrl+Z` 退出并继续后续步骤。如需更多信息，可以查阅以下网站：\n\n[`https://stackoverflow.com/questions/34336218/is-there-a-way-to-force-docker-machine-to-create-vm-with-a-specific-ip`](https://stackoverflow.com/questions/34336218/is-there-a-way-to-force-docker-machine-to-create-vm-with-a-specific-ip)\n\
+  \n适用于 VirtualBox（而非 Hyper-V）：[`https://stackoverflow.com/questions/32639765/how-do-i-create-a-docker-machine-with-a-specific-url-using-docker-machine-and-vi/32649678`](https://stackoverflow.com/questions/32639765/how-do-i-create-a-docker-machine-with-a-specific-url-using-docker-machine-and-vi/32649678)\n\
+  \n### 步骤 2：初始化 Swarm 并添加节点\n\n创建好虚拟机后，让我们开始创建我们的集群。我们将 `ssh` 登录到虚拟机，并使用 `docker\
+  \ swarm init` 初始化 swarm，如清单 6-5 所示。\n\n```\n$ docker-machine ssh  \"docker swarm\
+  \ init --advertise-addr \"\n$ docker-machine ssh  \"docker node ls\"\n清单 6-5\n初始化一个\
+  \ swarm\n```\n\n要指定虚拟机，我们必须使用其 IP 地址作为 `--advertise-addr` 选项的输入。Docker 引擎会标明此节点当前为管理节点，如图\
+  \ 6-3 所示。同时，它还会生成一个长令牌，用于将工作节点添加到你的 swarm。我们稍后将使用此命令在另一台虚拟机上创建另一个节点，并在其上安装 DTR。请记住，我们不能在同一节点上同时安装\
+  \ UCP 和 DTR。\n\n![](img/519734_1_En_6_Fig3_HTML.jpg)\n\n图 6-3\n\n初始化一个 swarm\n\n\
+  为了验证此步骤是否执行成功，请使用 `docker node ls` 命令列出集群中的节点。\n\n要添加另一个节点（我们稍后将用来安装 Docker 可信仓库），请运行\
+  \ `docker-machine create -d hyperv --hyperv-virtual-switch \"<外部交换机名称>\" <机器名称>`\
+  \ 来创建一台新的虚拟机。请注意，这次你不需要增加内存大小，因此请移除 `--hyperv-memory 15000 <机器名称>` 选项。\n\n要将第二个节点添加到集群，请复制图\
+  \ 6-3 中生成的令牌，然后使用 `docker-machine ssh <机器名称> \"docker swarm join –token <令牌> <机器\
+  \ IP>\"` 粘贴它。Docker 守护进程将显示一条消息，表明此节点已作为工作节点添加到 swarm 中。\n\n### 步骤 3：安装 UCP 3.0.0\
+  \ 版本\n\n现在，我们已在第一台虚拟机上有了第一个节点。因此我们已准备好安装 UCP。UCP 只是一个容器，我们将从 [`http://hub.docker.com`](http://hub.docker.com)\
+  \ 的镜像中运行它。拉取 UCP 镜像并运行它，如清单 6-6 所示。如果你没有先拉取镜像，也没问题；引擎会在从中创建容器之前自动为你拉取。\n\n```\n\
+  $ docker-machine ssh \n$ docker container run --rm -it --name ucp  -v /var/run/docker.sock:/var/run/docker.sock\
+  \ docker/ucp:3.0.0 install  --swarm-port 2400 –interactive\n清单 6-6\n从 docker/ucp:3.0.0\
+  \ 运行 UCP 容器\n```\n\n我们将使用 `docker-machine ssh <机器名称>` 来 `ssh` 登录虚拟机。拉取 UCP 镜像 `docker/ucp:3.0.0`\
+  \ 并运行它。`--rm` 选项用于在容器停止运行时自动移除它。`-it` 选项用于交互式终端。`--name` 选项用于为容器命名，而不是使用 Docker\
+  \ 默认自动生成的 `形容词 _ 名词` 格式名称。`-v` 选项用于指定主机和容器内的卷路径。然后使用 `docker/ucp:3.0.0` 镜像中的 `install`\
+  \ 命令。你可以使用 3.0.0 或更高版本。在此之前，UCP 只有一个编排器——swarm。从 3.0.0 版本开始，Kubernetes 被添加为 UCP\
+  \ 中的另一个编排器。然后在 `--swarm-port` 选项中指定 swarm 端口为 2400。`-interactive` 选项用于能够输入登录名、密码以及集群中其他节点的\
+  \ IP 等值。\n\n然而，会生成一个挂载错误，如图 6-4 所示。不要惊慌；在步骤 4 中，我们将解决这个挂载错误。解决起来很容易。\n\n![](img/519734_1_En_6_Fig4_HTML.jpg)\n\
+  \n图 6-4\n\n运行 UCP，将生成一个挂载错误。\n\n\n\n### 步骤 4：挂载问题\n\n要解决此挂载错误，您需要共享一些将安装 Kubernetes\
+  \ 的文件夹。您可以通过运行列表 6-7 中的命令来实现。您可以在 [`https://github.com/kubernetes/kubernetes-anywhere/issues/88`](https://github.com/kubernetes/kubernetes-anywhere/issues/88)\
+  \ 阅读更多关于此挂载问题的信息。\n\n```\n$ sudo mount -o bind /var/lib/kubelet /var/lib/kubelet\n\
+  $ sudo mount --make-shared /var/lib/kubelet\n$ sudo mount --make-shared /\n列表 6-7\n\
+  共享文件夹\n```\n\n列表 6-7 的输出如图 6-5 所示。\n\n![](img/519734_1_En_6_Fig5_HTML.jpg)\n\n**图\
+  \ 6-5** 解决挂载问题。\n\n### 步骤 5：重新安装 UCP 版本 3.0.0\n\n通过共享文件夹解决挂载问题后，从 `docker/ucp:3.0.0`\
+  \ 镜像重新创建 UCP 容器，如列表 6-8 所示。这与我们在步骤 3 中使用的命令相同。在安装过程中，当系统提示时，请输入您的用户名和密码。\n\n```\n\
+  $ docker container run --rm -it --name ucp  -v /var/run/docker.sock:/var/run/docker.sock\
+  \   docker/ucp:3.0.0 install  --swarm-port 2400 –interactive\n列表 6-8\n重新创建 UCP 容器\n\
+  ```\n\n列表 6-8 的输出如图 6-6 所示。\n\n![](img/519734_1_En_6_Fig6_HTML.png)\n\n**图 6-6**\
+  \ 安装 UCP\n\n恭喜！您已正确安装 UCP。您可以通过在浏览器中输入 `http://<UCP node IP>/443` 访问它。您可以通过 UCP\
+  \ 容器的 443 端口访问 UCP 界面/服务。输入您的用户名和密码。系统会要求您上传许可证或跳过。您可以跳过，但登录后，您会发现并非所有功能都已启用。因此，请继续执行步骤\
+  \ 6。\n\n### 步骤 6：上传许可证\n\n在 Mirantis 收购 Docker 之前，您可以下载一个 30 天的免费试用许可证来体验 Docker\
+  \ EE。现在，直到编写本书时，此选项已不再可用。也许很快，Mirantis 会改变其营销计划并恢复此选项。目前，您可以从 [`http://engyfoda.com/docker_subscription.lic`](http://engyfoda.com/docker_subscription.lic)\
+  \ 下载我的许可证并使用它。\n\n### 步骤 7：安装 Kubernetes CLI\n\n现在，您可以开始使用图形用户界面（GUI）了。然而，最佳实践是安装\
+  \ Kubernetes 客户端（CLI），以便能够在 shell 中编写 Kubernetes 命令。要安装 Kubernetes CLI，请在左侧菜单中，单击\
+  \ **admin** ➤ **My Profile** ➤ **New Client Bundle**，如图 6-7 所示。一个 ZIP 文件将被下载到您的\
+  \ Windows `Downloads` 文件夹中。\n\n![](img/519734_1_En_6_Fig7_HTML.png)\n\n**图 6-7**\
+  \ 生成新的客户端捆绑包\n\n要将此 ZIP 文件从您的本地 Windows 机器传输到虚拟机，您需要使用 `SCP` 命令，如列表 6-9 所示。系统会要求您输入密码。始终输入\
+  \ `tcuser`。\n\n一条消息将表明文件已传输。要验证这一点，请使用 `SSH` 登录到您的虚拟机，并使用 `ls` 命令列出虚拟机上的所有文件。ZIP\
+  \ 文件会列出来。现在，使用 `unzip` 命令解压它，并运行保存在 ZIP 文件中的 shell 文件 `env.sh`。\n\n```\ncd Downloads/\n\
+  docker-machine scp ucp-bundle-admin.zip :~\ndocker-machine ssh \nls\nunzip ucp-bundle-admin.zip\n\
+  eval \"$(<env.sh)\"\n列表 6-9\n使用 SCP 将 ZIP 文件从 Windows 传输到虚拟机\n```\n\n如果没有错误，您可以继续执行步骤\
+  \ 8。但是，如果 `SCP` 产生错误，如图 6-8 所示，您需要使用 `ssh-keygen -R <VM IP>` 为虚拟机重新生成密钥，如列表 6-10\
+  \ 所示。从 `SCP` 命令开始重新运行上一步，并输入密码 `tcuser`。最后，解压文件。\n\n![](img/519734_1_En_6_Fig8_HTML.png)\n\
+  \n**图 6-8** SCP 错误\n\n您可以通过运行 `docker-machine ls` 命令来获取管理节点的 IP 地址。它将列出节点及其 IP 地址。\n\
+  \n```\n$ ssh-keygen -R \ndocker-machine scp ucp-bundle-admin.zip :~\ndocker-machine\
+  \ ssh \nls\nunzip ucp-bundle-admin.zip\neval \"$(<env.sh)\"\n列表 6-10\n解决 SCP 错误\n\
+  ```\n\n### 步骤 8：通过 curl 安装 kubectl 二进制文件\n\n安装 Kubernetes CLI 后，使用 `curl` 命令安装 `kubectl`\
+  \ 二进制文件，如列表 6-11 所示。有关更多信息，您可以查看 [`https://v1-11.docs.kubernetes.io/docs/tasks/tools/install-kubectl/`](https://v1-11.docs.kubernetes.io/docs/tasks/tools/install-kubectl/)\
+  \ 上的文档。在列表 6-11 中，有两个指向不同站点的 `curl` 命令。您可以使用其中一个来安装 `kubectl`。\n\n```\n$ curl -LO\
+  \ https://storage.googleapis.com/kubernetes-release/release/$(curl -s https://storage.googleapis.com/kubernetes-release/release/stable.txt)/bin/linux/amd64/kubectl\n\
+  $ curl -LO https://storage.googleapis.com/kubernetes-release/release/v1.8.3/bin/linux/amd64/kubectl\n\
+  $ chmod +x ./kubectl\n$ sudo mv ./kubectl /usr/local/bin/kubectl\n$ kubectl cluster-info\n\
+  列表 6-11\n通过 curl 安装 kubectl 二进制文件\n```\n\n运行 `curl` 命令后，运行 `chmod` 命令，如列表 6-11 所示。然后将二进制文件移动到文件夹\
+  \ `/usr/local/bin/kubectl`。最后，通过获取集群信息来验证 `kubectl` 是否已正确安装，如图 6-9 所示。如果您同时收到了 `Kubernetes\
+  \ master` 和 `KubeDNS` 的地址，则安装正确。\n\n![](img/519734_1_En_6_Fig9_HTML.jpg)\n\n**图\
+  \ 6-9** 通过 curl 安装 kubectl 二进制文件\n\n如果不是，并且您只收到了 `Kubernetes master` 的地址而未显示 `KubeDNS`，请从尝试另一个\
+  \ `curl` 路径开始，重新运行列表 6-11 中的步骤。\n\n通过运行两个 `kubectl` 命令来获取其版本并获取帮助，以验证您是否正确安装了 `kubectl`，如列表\
+  \ 6-12 所示。\n\n```\n$ kubectl version\n$ kubectl --help\n列表 6-12\n验证 kubectl 安装\n\
+  ```\n\n列表 6-12 的输出如图 6-10 所示。\n\n![](img/519734_1_En_6_Fig10_HTML.png)\n\n**图 6-10**\
+  \ 验证您是否正确安装了 kubectl\n\n\n\n## 安装 DTR\n\n如前所述，我们无法在 UCP 所在节点上安装 DTR。因此，你的 Swarm\
+  \ 必须拥有多个节点才能安装 UCP 和 DTR。要在 Swarm 中创建另一个工作节点，需要运行初始化 Swarm 时生成的命令，如图 6-3 所示。请在 Shell\
+  \ 中运行。\n\n拥有另一个节点后，请前往 UCP Web 界面 ➤ admin（管理） ➤ Admin Settings（管理设置） ➤ DTR。在 DTR\
+  \ external URL（DTR 外部 URL）中填写第二个节点的 IP。在 UCP node（UCP 节点）中选择第二个节点。勾选 PEM-CA。然后复制生成的代码。它应如下所示：\n\
+  \n```\ndocker run -it --rm docker/dtr install  --dtr-external-url 172.19.96.242\
+  \  --ucp-username admin  --ucp-url https://172.19.96.245  --ucp-ca \"-----BEGIN\
+  \ CERTIFICATE-----\nMIIBgDCCASegAwIBAgIUUl8U5EBlbgYqM21rJtiMBQlL2IswCgYIKoZIzj0EAwIw\n\
+  HTEbMBkGA1UEAxMSVUNQIENsaWVudCBSb290IENBMB4XDTE4MTIyMDAyMDMwMFoX\nDTIzMTIxOTAyMDMwMFowHTEbMBkGA1UEAxMSVUNQIENsaWVudCBSb290IENBMFkw\n\
+  EwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEmWoEwB0NKbFOkaHTJCkmP/D15uJBnCYN\n2ArYZGfvhOKwP9kWUsGXkjNPuc1Wik4M+/GVLYeqYPepQUO8Roe0xqNFMEMwDgYD\n\
+  VR0PAQH/BAQDAgEGMBIGA1UdEwEB/wQIMAYBAf8CAQIwHQYDVR0OBBYEFJaNEWv6\ngqTsvIWHsansdoxeZZJtMAoGCCqGSM49BAMCA0cAMEQCIGdkztU1MNNDVl3hxELw\n\
+  vlK5zo4WBpcGAnFDW0jz9toTAiAIFLTOLsfef0v/Cj5ha787FLG9ifefJH4IP7iM\nYQepkg==\n-----END\
+  \ CERTIFICATE-----\n\"\n```\n\n前往 Shell，使用 `docker-machine ssh <用于 DTR 的第二个节点>`\
+  \ SSH 登录到第二个节点，并粘贴上一步生成的包含证书编码的代码。此命令会从 DTR 镜像 `docker/dtr` 运行一个容器。该命令的其余部分包含了我们在\
+  \ UCP Web 界面中所做的选择。DTR 应使用 TLS 针对 `<second node url=\"\"` 进行安装，如图 6-11 所示。\n\n![](img/519734_1_En_6_Fig11_HTML.jpg)\n\
+  \n图 6-11\n\n安装 DTR\n\n### 从两个节点的 CLI 验证登录\n\n成功安装 DTR 后，我们需要确保能够使用步骤 5 中创建的用户名和密码登录到\
+  \ UCP 和 DTR 这两个节点。使用 Docker login `$docker login <DTR IP>`。输入用户名和密码。应显示登录成功，如图 6-12\
+  \ 所示。\n\n![](img/519734_1_En_6_Fig12_HTML.png)\n\n图 6-12\n\n从两个节点的 CLI 验证登录\n\n\
+  然后，通过打开一个新的 Shell 窗口并使用 `docker login <UCP IP>` 来验证您可以登录到 UCP 节点。输入用户名和密码。应显示登录成功，如图\
+  \ 6-12 所示。\n\n### 从 UCP Web 界面验证 DTR 安装\n\n我们还需要从 UCP Web 界面验证 DTR 是否正确安装。为此，请前往之前打开\
+  \ UCP 的浏览器。点击左侧菜单 Admin Settings（管理设置） ➤ DTR。您应该会看到 DTR IP，而不是菜单项（如图 6-13 所示），这表明\
+  \ DTR 已在该 URL 下安装。复制此 URL。然后在浏览器中打开一个新标签页并粘贴。\n\n![](img/519734_1_En_6_Fig13_HTML.png)\n\
+  \n图 6-13\n\n从 UCP Web 界面验证 DTR 安装\n\n在该新标签页中，DTR 应能打开并显示如图 6-14 所示。\n\n![](img/519734_1_En_6_Fig14_HTML.png)\n\
+  \n图 6-14\n\nDTR\n\n## 本章小结\n\n本章介绍了在 Windows Server 和 Hyper-V 上安装 Docker EE、UCP\
+  \ 和 DTR 的步骤。DCA 考试不包含这些步骤的问题。但是，如果这三个组件没有成功运行，就无法继续后续章节的学习。到目前为止，我还没有找到一本涵盖安装步骤以及如何解决生成的错误（Docker\
+  \ 文档中也未提及）的书籍。我是在实践中艰难地学到本章内容和这些步骤的。因此，我决定在本章中记录下来，以省去读者可能遇到的麻烦。\n\n"
+- '# 7. 统一控制平面 (UCP)
+
+
+  在上一章中，我们学习了如何安装 Docker 企业版 (Docker EE) 和统一控制平面 (UCP) 用户界面 (UI)。因此，在本章中，我们将学习 UCP，即企业版的界面。安装
+  Docker 企业版后，您要么像在 Docker 社区版中一样使用命令行，要么使用鼠标点击来完成操作。考试中没有专门针对界面的部分。然而，根据 UCP 版本的不同，理解不同的界面至关重要。
+
+
+  因此，本章将涵盖以下主题：
+
+
+  *   界面
+
+  *   不同的 UCP 版本
+
+  *   在不同编排器之间切换
+
+  *   Docker 内容信任
+
+
+  ![](img/519734_1_En_7_Fig1_HTML.png)
+
+
+  图 7-1
+
+
+  UCP 用户界面 (UI)
+
+
+  ## 界面
+
+
+  UCP 界面如图 7-1 所示，分为七个部分。➀ 在 UCP UI 的顶部，显示有关服务的任何通知、更新和警告。
+
+
+  根据 UCP 版本的不同，界面分为两个或更多面板。在所有界面中，中间窗格都是标准的。因此，我们将首先从它开始。
+
+
+  ➁ 在该部分中，Docker 守护进程会显示节点状态的快速摘要 – 集群中有多少管理节点和工作节点，以及它们是处于就绪、错误还是挂起状态。此外，还会显示任何节点警告。
+
+
+  ➂ 在此面板的中间部分，Docker 守护进程会实时显示节点的 CPU、内存和磁盘空间使用情况。
+
+
+  ➃ 该部分充当添加节点和安装 Docker 客户端 (CLI) 以使用命令提示符（而非仅依赖 UI）的快捷方式。此外，这些快捷方式还包括管理用户和团队、集成 LDAP
+  以导入公司用户和团队，以及导出环境变量 `DOCKER_CONTENT_TRUST=1` 以对镜像进行签名，我们将在后面的第 11 章中讨论。最后一个选项是基于角色的访问控制
+  (RBAC) 的快捷方式，我们将在第 11 章中讨论。
+
+
+  ➄ ➅ 我们将在下一节中更详细地了解面板 5 和 6，因为它们会根据 UCP 版本而变化。
+
+
+  ➆ 最后一个面板包含 Docker、Kubernetes 和 API 文档的快捷方式。
+
+
+
+
+  ### 不同的 UCP 版本
+
+
+  UCP 拥有众多版本。您可以通过此链接查看所有版本的发行说明：[`https://docker-docs.netlify.app/ee/ucp/release-notes/`](https://docker-docs.netlify.app/ee/ucp/release-notes/)。3.0
+  版本之前的 UCP 界面如图 7-2 所示。
+
+
+  ![](img/519734_1_En_7_Fig2_HTML.png)
+
+
+  图 7-2
+
+
+  UCP 版本 2.2.9
+
+
+  该版本与 3.x.x 版本的主要区别在于显示编排器和资源的左侧面板。图 7-2 未显示任何编排器。直到 2.2.9 版本，只有 Swarm 作为编排器开箱即用。从
+  UCP 3.3.0 版本开始，Kubernetes 被添加到默认编排器中，如图 7-3 所示。
+
+
+  ![](img/519734_1_En_7_Fig3_HTML.png)
+
+
+  图 7-3
+
+
+  UCP 版本 3.0.0
+
+
+  此外，图 7-3 显示始终添加了一个右侧面板，用于提供 Swarm 服务以及 Kubernetes Pod 和控制器的状态。
+
+
+  两个编排器之间的共享资源包括集合、堆栈、容器、镜像和节点。对于 Kubernetes 对象，则包含命名空间、服务账户、控制器、负载均衡器、Pod、配置和存储。此外，Swarm
+  对象包括服务、卷、网络和密钥。这种结构更具组织性，而非完全隔离，因为 Docker EE 提供了在编排器之间自动切换的选项，我们将在本章后面看到。
+
+
+  此外，如果你在 Swarm 中创建了一个密钥，你仍然可以使用 Kubernetes 访问它。
+
+
+  ### 在编排器之间切换
+
+
+  在 Swarm 和 Kubernetes 之间切换可以通过 UI 自动完成，这是一个优秀的功能。为此，请在左侧面板中展开“admin”菜单，然后单击“Admin
+  Settings”（管理员设置），如图 7-4 所示。
+
+
+  ![](img/519734_1_En_7_Fig4_HTML.png)
+
+
+  图 7-4
+
+
+  管理员设置
+
+
+  在“Admin Settings”（管理员设置）中，有大量选项，我们已经使用了许可证。在下一节中，我们将展示如何设置 Docker 内容信任（Docker Content
+  Trust）。此外，我们将在下一章详细讨论 Docker Trusted Registry。在本节中，我们将重点介绍如何在 Swarm 和 Kubernetes
+  之间切换新节点的编排器。如图 7-5 所示，单击“Admin Settings”（管理员设置）菜单中的“Scheduler”（调度器）。
+
+
+  ![](img/519734_1_En_7_Fig5_HTML.jpg)
+
+
+  图 7-5
+
+
+  调度器
+
+
+  图 7-6 展示了为新节点设置编排器类型并在它们之间切换是多么简单。不要忘记点击底部的“Save”（保存）。
+
+
+  ![](img/519734_1_En_7_Fig6_HTML.png)
+
+
+  图 7-6
+
+
+  选择你的编排器
+
+
+  ### Docker 内容信任
+
+
+  安全性至关重要，Docker 内容信任（DCT）是 Docker 和 Kubernetes 的安全特性之一。我们将在第 11 章讨论其功能以及如何使用命令提示符进行操作。因此，我们简要介绍如何使用
+  UCP UI 导出此环境变量。你需要勾选“Run only signed images”（仅运行已签名镜像）复选框，如图 7-7 所示。保存后，Docker 守护进程将仅运行已签名的镜像。此外，你可以为特定团队或组织指定此功能，如图
+  7-7 中的选项所示。
+
+
+  ![](img/519734_1_En_7_Fig7_HTML.png)
+
+
+  图 7-7
+
+
+  Docker 内容信任（DCT）
+
+
+  ## 总结
+
+
+  总而言之，Docker UCP UI 具有许多功能，我们将在本书中进行探讨。在本书中，我们将只讨论与 DCA 考试相关的功能。然而，还有更多内容超出了本书的范围。因此，请自行探索并尝试各种菜单和选项。UCP
+  在每个选项、菜单和页面上都提供了描述和文档，这非常有帮助，能为你节省大量查阅文档的时间。该界面友好且比记忆所有 Docker 命令更容易使用。但是，对于 DCA
+  考试，你必须学习命令并熟悉界面。
+
+
+  '
+- "# 8. Docker Trusted Registry (DTR)\n\n在上一章中，我们学习了如何使用 UCP UI。因此，在本章中，我们将学习 Docker\
+  \ Trusted Registry (DTR)。当你安装 UCP 时，你可以通过 UCP 的“Admin Settings”（管理员设置）来安装 DTR。关于本章的问题通常包含在考试的安全部分中。\n\
+  \n因此，本章将涵盖以下主题：\n\n*   从 UCP 安装 DTR\n*   启用/禁用镜像扫描\n*   将镜像推送到 DTR 仓库\n*   不可变镜像\n\
+  *   镜像修剪\n\n## 从 UCP 安装 DTR\n\n要安装 DTR，你的集群中必须至少有两个节点。我们已在一个节点上安装了 UCP，并将在另一个节点上安装\
+  \ DTR。如果你将两者安装在同一节点上，Docker 守护进程不会报错或生成错误。但是，你将永远无法访问 DTR，因为它使用了与 UCP 相同的 443 端口。因此，当你尝试访问时，将显示\
+  \ UCP。\n\n图 8-1 显示了如何安装 DTR：\n\n![](img/519734_1_En_8_Fig1_HTML.png)\n\n图 8-1\n\n\
+  使用 UCP UI 安装 DTR\n\n1.  在左侧菜单中，依次单击 admin ➤ Admin Settings ➤ Docker Trusted Registry。\n\
+  2.  在 DTR 外部 URL 中写入第二个节点的 IP。\n3.  在 UCP 节点中选择第二个节点。\n4.  选择 PEM-CA。\n5.  复制生成的代码。它应如图\
+  \ 8-2 所示。\n\n    ![](img/519734_1_En_8_Fig2_HTML.png)\n\n    图 8-2\n\n    将生成的代码复制到剪贴板\n\
+  \n6.  运行 `docker-machine ssh <用于 DTR 的第二个节点>`。\n7.  然后粘贴生成的代码。\n\n![](img/519734_1_En_8_Fig3_HTML.jpg)\n\
+  \n图 8-3\n\nTLS 证书\n\n8.  DTR 应使用 `<第二个节点 URL>` 的 TLS 进行安装。它应如图 8-3 所示。\n\n当 DTR\
+  \ 成功安装后，再次转到 admin ➤ Admin Settings ➤ Docker Trusted Registry。它将显示第二个节点的 IP 地址，如图\
+  \ 8-4 所示。复制并在浏览器中粘贴。将显示 DTR IP。你将不再看到 DTR 安装选项。\n\n![](img/519734_1_En_8_Fig4_HTML.png)\n\
+  \n图 8-4\n\nDTR IP 地址\n\n你可以通过从两个节点登录 CLI 来验证 DTR 的安装：\n\n![](img/519734_1_En_8_Fig5_HTML.jpg)\n\
+  \n图 8-5\n\n从 CLI 验证登录 UCP 和 DTR\n\n1.  输入 `docker login <DTR IP>`。\n2.  输入用户名、密码。\n\
+  3.  它应显示登录成功。图 8-5 就是一个示例。在此示例中，两个节点分别称为 `trial1` 和 `trial2`，其中 UCP 安装在 `trial1`\
+  \ 上，DTR 安装在 `trial2` 上。\n\n## 启用/禁用镜像扫描\n\n在 DTR 中，启用和禁用镜像扫描很容易，只需单击左侧菜单 System\
+  \ ➤ Security 标签页 ➤ Enable Scanning，如图 8-6 所示。\n\n![](img/519734_1_En_8_Fig6_HTML.png)\n\
+  \n图 8-6\n\n镜像扫描\n\n\n\n## 将镜像推送至 DTR 仓库\n\n您在 UCP 中所做的组织和团队更改将同步至 DTR，反之亦然，因为它们共享同一个用户数据库。在本示例中，我们将使用\
+  \ admin 用户，并且不会在本章中创建新用户。后续将在第 11 章中学习如何创建组织、团队和用户。\n\n若要尝试将镜像推送到 DTR，如代码清单 8-1\
+  \ 所示，您可以首先使用 `docker pull <image name>` 拉取一个镜像，然后通过 `docker tag <image name> <IP/user/image\
+  \ name>` 为其重新打上包含 DTR URL 或 IP 地址的标签。接着，使用命令行工具通过 `docker login <DTR IP address>`\
+  \ 登录 DTR。最后一步是使用 `docker push <IP/user/image name>` 推送镜像。\n\n```\ndocker pull busybox\n\
+  docker tag busybox 172.19.126.247/admin/firstimage\ndocker login 172.19.126.247\n\
+  docker push 172.19.126.247/admin/firstimage\n代码清单 8-1\n向 DTR 推送一个镜像\n```\n\n通过点击左侧菜单中的\
+  \ **仓库** ➤ **标签** 或 **镜像** 来验证镜像是否已成功提交。\n\n这些选项卡会根据 DTR 版本的不同而有所差异。某些版本中它位于“标签”下，而较旧的版本则在“镜像”选项卡下显示此数据。\n\
+  \n## 不可变镜像\n\n将镜像设置为不可变可以防止其被覆盖或删除。此选项通常在镜像被扫描和升级后选中。如果有任何用户尝试删除此镜像，系统会生成一个错误。要启用不可变性，请从左侧菜单中选择\
+  \ **仓库** ➤ **设置** ➤ **不可变性** 选项卡，如图 8-7 所示。\n\n![](img/519734_1_En_8_Fig7_HTML.png)\n\
+  \n图 8-7\n\n不可变镜像\n\n## 镜像清理\n\n清理功能通过设置清理策略来自动移除未使用的镜像。为此，请从左侧菜单中选择 **仓库** ➤ **清理**\
+  \ 选项卡，如图 8-8 所示。\n\n![](img/519734_1_En_8_Fig8_HTML.png)\n\n图 8-8\n\n清理策略\n\n##\
+  \ 总结\n\nDocker 可信仓库（DTR）是 Docker EE 自带的镜像仓库。市面上还有许多其他镜像仓库。不过，DCA 认证会考察 DTR 的界面和选项。它用户友好且易于使用。本章讨论了其中一些选项，例如如何启用镜像扫描、如何在扫描后推送镜像、不可变镜像以及镜像清理。此外，还有更多可用的选项。请随意探索它们，并从\
+  \ Docker 文档中了解更多信息。\n\n"
+- '# 9. 微服务
+
+
+  在本章中，我们将了解 Docker 是如何推动微服务架构超越单体架构的。我们将讨论容器化应用的路线图，以及如何从单体架构切换到微服务架构。该路线图是通用的，与所使用的编程语言无关。为了说明这一点，我们将提供三种不同编程语言的示例。
+
+
+  因此，本章将涵盖以下主题：
+
+
+  - 微服务与单体架构对比
+
+  - 应用容器化的过程
+
+  - Python 示例
+
+  - Java 示例
+
+  - Visual Studio 链接
+
+
+  ## 微服务与单体架构
+
+
+  单体应用通常由三个组件组成：客户端代码、服务端代码和数据库，如图 9-1 所示。某些系统使用数据访问对象（DAO）作为数据库的抽象接口。因此，当需要进行任何修改，哪怕是像更改某个应用页面上的字体颜色这样简单的操作，开发人员也必须停止服务进行维护，编辑代码，重新编译整个应用，然后重新启动。
+
+
+  ![](img/519734_1_En_9_Fig1_HTML.png)
+
+
+  图 9-1. 单体架构与微服务架构对比
+
+
+  另一方面，微服务应用更加健壮和敏捷。顾名思义，它依赖于将应用拆分为多个小型服务。编辑这些服务无需停止应用，可以在运行时动态完成，从而实现零停机。此外，同一个服务可以同时被多个应用使用。数据库不再是中心化的，而是根据应用的数据库表进行划分。
+
+
+  让我们通过一个例子来说明这两种架构的区别。假设我们想设计一个人力资源系统。在单体架构中，所有代码相互关联，如图 9-2 所示，编辑起来非常复杂。而在微服务架构中，每个模块都是独立且轻量的，并且每个服务可以独立于应用的其他部分进行编辑。
+
+
+  ![](img/519734_1_En_9_Fig2_HTML.png)
+
+
+  图 9-2. 单体架构与微服务架构下的人力资源系统
+
+
+  ## 应用容器化的过程
+
+
+  从单体架构切换到微服务架构充满挑战；然而，为了更新过时的系统并能够使用 Docker 进行部署，这又是非常必要的。使用 Docker 的优势在于，你可以将服务与其依赖项一起封装，将其作为镜像推送到仓库，然后进行部署。第一步是分析你的应用代码以找到各个模块及其依赖项和需求。第二步是独立地拆分模块代码，并为每个服务编写一个
+  `Dockerfile`，以确保其正确运行。第三步是使用 `docker image build` 命令构建 `Dockerfile`。第四步是，如果你的应用包含多个服务，则为你的编排器编写一个
+  YAML 文件。第五步是将你的镜像推送到仓库。最后一步是将应用作为容器部署；如果容器有多个副本，则将其作为服务运行；如果有多个服务，则将其作为堆栈部署。
+
+
+  总结一下，将遗留应用容器化的步骤：
+
+
+  1. 从应用代码开始，对其进行分析。
+
+  2. 创建一个 `Dockerfile` 来描述应用、其依赖项以及如何运行它。
+
+  3. 使用 `docker image build` 命令构建 `Dockerfile`。
+
+  4. 如果只有一个容器，则无需编写 YAML 文件。但是，如果有多个服务，每个服务都有一个文件夹和一个 `Dockerfile`，那么我们应该编写一个 YAML
+  文件来编排它们。
+
+  5. 将一个或多个镜像推送到镜像仓库。
+
+  6. 将应用作为容器/服务/堆栈进行部署。
+
+
+  在接下来的章节中，我们将使用不同的语言逐步实践之前的步骤，以证明语言在容器化过程中并不重要。
+
+
+
+
+  ## Python 示例
+
+
+  在本示例中，假设我们有一个简单的 Python 程序，用于将千克转换为磅，如代码清单 9-1 所示。我们计划将此应用转换为 Web 应用并进行容器化。
+
+
+  ```python
+
+  kg=int(input())
+
+  print(pound_converter(kg))
+
+  def pound_converter(kg):
+
+  pounds = float(kg) * 2.2
+
+  pounds = round(pounds, 3)
+
+  return str(pounds)
+
+  ```
+
+
+  第一步是分析代码正确运行所需的条件和依赖项。在此例中，我们需要使用 `Flask` 将其转换为 Web 应用。因此，这将是我们需要安装的依赖项。编写 `requirements.txt`
+  文件，如代码清单 9-2 所示。
+
+
+  ```
+
+  FLASK
+
+  ```
+
+
+  第二步是编写 `Dockerfile` 文件，如代码清单 9-3 所示。基础镜像将使用 `python`，设置并添加工作目录，并将主机地址设置为 `0.0.0.0`，以便能够从互联网访问，而不受本地主机的限制。然后安装我们在
+  `requirements` 文件中编写的库和依赖项。暴露容器端口，最后通过 `CMD` 命令传递运行应用的参数。此应用将只有一个 Web 界面，后端不含数据库。
+
+
+  ```dockerfile
+
+  ### 使用官方 Python 运行时作为父镜像
+
+  FROM python
+
+  ### 将工作目录设置为 /app
+
+  WORKDIR /app
+
+  Add . /app
+
+  ENV FLASK_APP=app.py
+
+  ENV FLASK_RUN_HOST=0.0.0.0
+
+  COPY requirements.txt requirements.txt
+
+  RUN pip install -r requirements.txt
+
+  EXPOSE 5000
+
+  COPY . .
+
+  CMD ["flask", "run"]
+
+  ```
+
+
+  此 `Dockerfile` 是为在 Windows Server 2016 上运行而编写的。如果要在 Linux 上运行，则会存在一些差异。在 Linux 中，我们可以使用
+  `python:slim` 版本，因为它是基于 Linux 的镜像，体积更小。但如果我们尝试在 Windows 上快速运行此 Python 镜像，Docker
+  守护进程将给出清单错误，如图 9-3 所示。
+
+
+  现在，我们需要将 Python 应用代码改为 Web 应用，并导入 `Flask`，如代码清单 9-4 所示，并将其保存为 `app.py`。
+
+
+  ```python
+
+  from flask import Flask
+
+  from flask import request
+
+  app = Flask(__name__)
+
+  @app.route("/")
+
+  def index():
+
+  kg= request.args.get("kg", "")
+
+  if kg:
+
+  pounds= pounds_from(kg)
+
+  else:
+
+  pounds= ""
+
+  return (
+
+  """
+
+
+  """
+
+  + "pounds= "+ pounds
+
+  )
+
+  def pounds_from(kg):
+
+  pounds= float(kg) * 2.2
+
+  pounds= round(pounds, 3)
+
+  return str(pounds)
+
+  if __name__ == "__main__":
+
+  app.run(host="0.0.0.0", port=5000, debug=True)
+
+  ```
+
+
+  现在，我们有了三个文件：`requirements.txt`、`Dockerfile` 和 `app.py`。下一步是构建 `Dockerfile` 并使用 `docker
+  build -t kgpoundconverter .` 命令运行它，如图 9-4 所示。
+
+
+  使用 `docker run --rm -p 4000:5000 --name test kgpoundconverter` 命令运行应用，如图 9-5 所示。
+
+
+  在图 9-5 中，Docker 守护进程为运行中的容器生成了 IP 地址。复制该地址并粘贴到浏览器中以测试应用。如果您使用的是 MacOS 和 Linux，请打开
+  `localhost:4000` 进行测试。输入任意千克重量并点击提交。应用会将其转换为磅，如图 9-6 所示。
+
+
+  请记住，如果您尝试将主机设置为 `localhost` 或 `127.0.0.1` 而不是 `0.0.0.0`，并且在 Windows 机器（而非 Linux）上进行测试，那么
+  `localhost` 将无法解析，如图 9-7 所示，尽管容器在后台正常运行。请尝试使用 `docker container ls` 或 `docker ps`
+  命令检查。
+
+
+  再次强调，Windows 和 Linux 在网络方面存在一些差异：
+
+
+  *   没有桥接网络。
+
+  *   `localhost` 必须被显式发布。
+
+
+  如果您尝试运行 `docker network ls` 命令，输出内容如图 9-8 所示。
+
+
+  如果您以后台守护进程的方式运行容器，将不会像图 9-5 那样显示 IP 地址。您可以通过 `docker inspect test` 命令检查容器的 IP 地址。在
+  Networks 部分，会显示 IP 地址，如图 9-9 所示。
+
+
+  ## Java 示例
+
+
+  如前所述，编程语言不是问题。然而，根据我自 2017 年以来教授 *面向开发者的 Docker 企业版* 课程的经验，开发人员更倾向于使用他们熟悉的语言来查看示例。您可以用
+  Java 编写千克到磅的转换器，替换上一个示例中的 `app.py` 文件，并用 Java 重新运行。请注意，`Java` 基础镜像已弃用。它仍然可以工作，但最好在
+  `Dockerfile` 中使用 `openjdk` 作为基础镜像。
+
+
+  要尝试 Java 中更高级的、包含 `docker-compose` 文件的示例，请尝试以下示例：`dockersamples/javarr-demo`，这是一个公共存档。链接是
+  [`https://github.com/dockersamples/javaee-demo`](https://github.com/dockersamples/javaee-demo)。此示例需要
+  Linux 机器，因此我们将在虚拟机（例如第 6 章创建的虚拟机）上运行它。
+
+
+  首先，我们需要使用 `docker-machine ssh <machine name, e.g. again>` 命令 SSH 连接到虚拟机。要克隆代码，请使用
+  `git clone https://github.com/dockersamples/javaee-demo.git`。列出文件夹内容并打开 `javaee-demo`
+  文件夹，如图 9-10 所示。
+
+
+  使用 `cat docker-stack.yml` 命令查看堆栈 YML 文件，如图 9-11 所示。
+
+
+  图 9-11 显示该应用有两个服务：`movieplex7` 和 `react-client`。第一个服务使用 `movieplex7-tomee` 镜像，第二个服务使用
+  `react-client` 镜像。复制代码，转到 UCP，点击创建堆栈，然后粘贴代码。UCP 将下载镜像并为我们创建服务，如图 9-12 所示。
+
+
+  点击检查服务，复制 IP 地址，并将其粘贴到浏览器中，如图 9-13 所示。您也可以使用 `CURL` 命令进行检查。
+
+
+  要验证 Tomcat 是否安装正确，请在浏览器中输入 `http://<VM IP address>:8080`，如图 9-14 所示。
+
+
+  ## .NET 示例
+
+
+  如果您感兴趣，请遵循以下教程：
+
+
+  [`www.youtube.com/watch?v=a8Z3MncihLg`](http://www.youtube.com/watch%253Fv%253Da8Z3MncihLg)
+
+
+
+
+  ### .NET 工具的其他资源
+
+
+  - [`https://docs.docker.com/engine/examples/dotnetcore/`](https://docs.docker.com/engine/examples/dotnetcore/)
+
+  - [`https://docs.microsoft.com/en-us/dotnet/core/docker/docker-basics-dotnet-core`](https://docs.microsoft.com/en-us/dotnet/core/docker/docker-basics-dotnet-core)
+
+  - [`https://developercommunity.visualstudio.com/content/problem/313297/visual-studio-not-creating-docker-compose-project.html`](https://developercommunity.visualstudio.com/content/problem/313297/visual-studio-not-creating-docker-compose-project.html)
+
+  - [`https://docs.microsoft.com/en-us/dotnet/standard/containerized-lifecycle-architecture/design-develop-containerized-apps/visual-studio-tools-for-docker`](https://docs.microsoft.com/en-us/dotnet/standard/containerized-lifecycle-architecture/design-develop-containerized-apps/visual-studio-tools-for-docker)
+
+  - [`https://github.com/dotnet-architecture/eShopModernizing/wiki/02.-How-to-containerize-the-.NET-Framework-web-apps-with-Windows-Containers-and-Docker`](https://github.com/dotnet-architecture/eShopModernizing/wiki/02.-How-to-containerize-the-.NET-Framework-web-apps-with-Windows-Containers-and-Docker)
+
+  - Docker 参考架构 – 使用 Docker EE 的最佳开发流水线实践： [`https://success.docker.com/article/dev-pipeline`](https://success.docker.com/article/dev-pipeline)
+
+
+  ### 电子书
+
+
+  - [`https://blogs.msdn.microsoft.com/cesardelatorre/2017/05/10/free-ebookguide-on-net-microservices-architecture-for-containerized-net-applications/`](https://blogs.msdn.microsoft.com/cesardelatorre/2017/05/10/free-ebookguide-on-net-microservices-architecture-for-containerized-net-applications/)
+
+
+  ## 其他示例
+
+
+  - [`https://github.com/docker/labs`](https://github.com/docker/labs)
+
+  - [`https://github.com/dockersamples`](https://github.com/dockersamples)
+
+  - [`https://runnable.com/docker/java/dockerize-your-java-application`](https://runnable.com/docker/java/dockerize-your-java-application)
+
+  - [`https://github.com/docker/labs/blob/master/developer-tools/java/chapters/ch03-build-image.adoc`](https://github.com/docker/labs/blob/master/developer-tools/java/chapters/ch03-build-image.adoc)
+
+  - [`https://alexandrnikitin.github.io/blog/running-java-inside-windows-container-on-windows-server/`](https://alexandrnikitin.github.io/blog/running-java-inside-windows-container-on-windows-server/)
+
+  - [`www.atlassian.com/blog/git/deploy-java-apps-with-docker-awesome`](http://www.atlassian.com/blog/git/deploy-java-apps-with-docker-awesome)
+
+  - [`https://docs.docker.com/engine/swarm/secrets/#simple-example-use-secrets-in-a-windows-service`](https://docs.docker.com/engine/swarm/secrets/#simple-example-use-secrets-in-a-windows-service)
+
+
+  ## 本章小结
+
+
+  本章内容不包含在 DCA 考试范围内。然而，理解单体架构与微服务架构是 Docker 的基础，也是大家将应用程序容器化的主要原因。本章演示了如何实现这一过程。根据我的经验，我的学生和客户经常会问到本章中列出的语言相关示例。
+
+
+  '
+- "# 10. 编排\n\n在本章中，你将了解如何将应用投入生产环境。这主要涉及服务定义和 YAML 文件的编写，无论你是使用 Docker Swarm 还是 Kubernetes\
+  \ 作为编排器。\n\n因此，本章将涵盖以下主题：\n\n- 从开发到生产的步骤\n- 如何编写 `docker-compose` YAML 文件\n- 如何编写\
+  \ Kubernetes 清单 YAML 文件\n\n## 从开发到生产\n\n正如我们在前几章中所看到的，我们通过为每个容器独立编写代码及其 `Dockerfile`\
+  \ 来启动应用开发，以确保所需的依赖项和库能够正确安装并运行，如图 10-1 所示。\n\n![](img/519734_1_En_10_Fig1_HTML.jpg)\n\
+  \n图 10-1\n\n从开发到生产的步骤\n\n然后，我们将所有这些封装成一个镜像，并将其推送到镜像仓库。当我们想要将这些组件组合起来完成整个拼图时，会编写一个\
+  \ YAML 文件来编排这些服务。当进入生产环境和进行水平扩展时，我们将层级提升一步到服务层。每个服务将由该镜像构建而成，并指定其他所需的选项以及满足客户需求所需的副本数量。\n\
+  \n简而言之，服务就是生产环境中的容器。堆栈是一组相互关联的服务，它们共享依赖关系，并且可以一起进行水平扩展。这一层是分布式系统层次结构中的最高层。\n\n在接下来的章节中，我们将学习如何为\
+  \ Swarm 和 Kubernetes 编排器编写 YAML 文件。值得一提的是，市场上还有其他编排器，但 DCA 考试只涵盖这两种。\n\nSwarm 服务和\
+  \ Kubernetes 服务的 YAML 文件具有一个共同特点：它们都被划分为多个部分/顶级键。这些顶级键在每个部分前使用一个制表符或两个空格进行缩进（类似\
+  \ Python），而子部分的格式为 `key: value`。该值可以是一个文件名，也可以跨越多行。对于 Swarm，我们通常编写一个文件来设置整个应用。另一方面，在\
+  \ Kubernetes 中，我们会为每个对象编写一个文件。当然，我们也可以将它们合并到一个文件中，并在对象定义之间使用三个短横线进行分隔。\n\n\n\n##\
+  \ 如何编写 Swarm 的 docker-compose YAML 文件？\n\nSwarm 的 YAML 文件主要包含以下五个顶层键：\n\n1. `version`：指定\
+  \ Compose 文件格式的版本。要与 stacks 一起使用，值必须为 3.0 或更高版本。\n2. `services`：所有操作发生的地方。我们在此定义构成\
+  \ stack 的服务。\n3. `networks`：列出所需的网络。\n4. `secrets`：列出应用正常运行所需的密钥。\n5. `volumes`：如果应用是有状态的，则在此键中定义服务所需的卷。\n\
+  \n我们的 YAML 文件中不必包含所有这些键，只需包含应用正常运行所需的键即可。\n\n让我们通过一个示例来演示所有这些信息。该应用名为示例投票应用： [`https://github.com/dockersamples/example-voting-app`](https://github.com/dockersamples/example-voting-app)。此示例已获得公共使用许可。它是一个简单的分布式应用，运行在多个\
+  \ Docker 容器之上，并准备使用 swarm 和 Kubernetes 进行编排。该应用允许用户在猫和狗之间投票，并显示结果。\n\n该应用由五个服务组成，如架构图\
+  \ 10-2 所示。有一个用 Python 编写的前端 Web 应用 `voting-app`，它允许我们在猫和狗之间投票。可通过端口 5000 访问。一个 Redis\
+  \ 服务收集投票。一个 .NET Core worker 服务消费投票并进行存储。一个由 Docker 卷支持的后端 PostgreSQL 数据库对投票进行统计。另一个用\
+  \ Node.js 编写的前端 Web 应用实时显示投票结果，可通过端口 5001 访问。如我们所见，我们可以组合使用不同编程语言编写的服务。\n\n![](img/519734_1_En_10_Fig2_HTML.jpg)\n\
+  \n**图 10-2** 示例投票应用架构\n\n现在，让我们查看 `docker-compose.yml` 文件，如清单 10-1 所示。在此文件中，我们有三个顶层键：`services`、`volumes`\
+  \ 和 `networks`。在 `services` 中，我们有 `vote`、`result`、`worker`、`redis` 和 `db`。在所有这些服务中，我们都指定了\
+  \ `image`。在开发环境中，我们可以像这里所示的那样使用 `build` 关键字。然而，在生产环境中，我们必须构建镜像，将其推送到镜像仓库，并用 `image`\
+  \ 关键字替换 `build`。\n\n我们不会详细解释所有服务的子键。以 `vote` 服务为例；该应用指定了命令、依赖项、卷、主机上的端口 5000 和容器上的端口\
+  \ 80，以及网络。其余服务几乎不言自明。\n\n```\nservices:\n  vote:\n    build: ./vote\n    # 本地开发使用\
+  \ python 而非 gunicorn\n    command: python app.py\n    depends_on:\n      redis:\n\
+  \        condition: service_healthy\n    volumes:\n      - ./vote:/app\n    ports:\n\
+  \      - \"5000:80\"\n    networks:\n      - front-tier\n      - back-tier\n  result:\n\
+  \    build: ./result\n    # 本地开发使用 nodemon 而非 node\n    command: nodemon server.js\n\
+  \    depends_on:\n      db:\n        condition: service_healthy\n    volumes:\n\
+  \      - ./result:/app\n    ports:\n      - \"5001:80\"\n      - \"5858:5858\"\n\
+  \    networks:\n      - front-tier\n      - back-tier\n  worker:\n    build:\n \
+  \     context: ./worker\n    depends_on:\n      redis:\n        condition: service_healthy\n\
+  \      db:\n        condition: service_healthy\n    networks:\n      - back-tier\n\
+  \  redis:\n    image: redis:5.0-alpine3.10\n    volumes:\n      - \"./healthchecks:/healthchecks\"\
+  \n    healthcheck:\n      test: /healthchecks/redis.sh\n      interval: \"5s\"\n\
+  \    ports: [\"6379\"]\n    networks:\n      - back-tier\n  db:\n    image: postgres:9.4\n\
+  \    environment:\n      POSTGRES_USER: \"postgres\"\n      POSTGRES_PASSWORD: \"\
+  postgres\"\n    volumes:\n      - \"db-data:/var/lib/postgresql/data\"\n      -\
+  \ \"./healthchecks:/healthchecks\"\n    healthcheck:\n      test: /healthchecks/postgres.sh\n\
+  \      interval: \"5s\"\n    networks:\n      - back-tier\nvolumes:\n  db-data:\n\
+  networks:\n  front-tier:\n  back-tier:\n```\n\n**清单 10-1** 示例投票应用的 `docker-compose.yml`\
+  \ 文件\n\n## 如何编写 Kubernetes 清单 YAML 文件？\n\n在 Kubernetes 术语中，swarm 中的服务被称为应用。图 10-2\
+  \ 中提到的应用架构中的每个应用都必须有两个清单 YAML 文件来定义其对象。一个对象是 `deployment`，另一个是 `service`，如图 10-3\
+  \ 所示。所有应用都必须具有相同的命名空间。因此，如图 10-2 所示，只有一个命名空间文件。此文件夹的链接为 [`https://github.com/dockersamples/example-voting-app/tree/master/k8s-specifications`](https://github.com/dockersamples/example-voting-app/tree/master/k8s-specifications)。\n\
+  \n![](img/519734_1_En_10_Fig3_HTML.jpg)\n\n**图 10-3** Kubernetes 文件规范\n\nKubernetes\
+  \ 清单 YML 文件中的主要顶层键是以下四个：\n\n1. `apiVersion`：指示清单文件的版本。\n2. `kind`：指定对象类型，例如 `pod`、`deployment`、`service`、`namespace`、`persistent\
+  \ volume`、`persistent volume claim` 或 `storage class`。\n3. `metadata`：此键至关重要，因为它定义了标签。应用的名称是其中一个标签。我们可以为对象定义多个标签。同时，在\
+  \ metadata 中，我们定义命名空间名称。\n4. `spec`：这是操作发生的地方。在此顶层键中，我们定义副本数、选择器和模板。在模板内部，我们可以定义用于创建容器的镜像、端口以及运行应用所需的任何其他规范。\n\
+  \n让我们检查一个应用 `vote` 的代码，并在清单 10-2、10-3 和 10-4 中查看其命名空间、部署和服务清单文件。其他应用 `redis`、`result`、`worker`\
+  \ 和 `db` 的格式与 `vote` 类似。\n\n我们使用命名空间来允许多个项目共享同一个 Kubernetes 集群。因此，Kubernetes 需要命名空间来识别相互通信的互联应用，并将它们与其他项目隔离开来。换句话说，命名空间将集群划分为互联的子集群。\n\
+  \n要定义它，如清单 10-2 所示，我们只需要前面列出的四个顶层键中的三个。我们定义 `apiVersion`，此对象的 `kind` 为 `namespace`，而\
+  \ `metadata` 有一个子键 `name`，其值为 `vote`，该值将用于所有其他文件，稍后我们将看到示例。\n\n```\napiVersion:\
+  \ v1\nkind: Namespace\nmetadata:\n  name: vote\n```\n\n**清单 10-2** `vote` 命名空间 YML\
+  \ 文件\n\n通常，部署负责自我修复和可伸缩性。Kubernetes 会在后台自动创建 Pod 副本和 ReplicaSet，而无需我们显式编写它们的代码。部署管理\
+  \ ReplicaSet，而 ReplicaSet 管理 Pod。\n\n要定义部署 YML 文件，如清单 10-3 所示，我们需要定义上述所有顶层键。这次 `kind`\
+  \ 是 `deployment`。在 `metadata` 键中，我们定义 `labels`，使其 `namespace` 为 `vote`，`app` 名称和\
+  \ `name` 为 `vote`。然而，当我们检查 `redis` 文件时，例如，`app` 名称和 `name` 是 `redis`，而不是 `vote`。`redis`\
+  \ 部署文件的链接是 [`https://github.com/dockersamples/example-voting-app/blob/master/k8s-specifications/redis-deployment.yaml`](https://github.com/dockersamples/example-voting-app/blob/master/k8s-specifications/redis-deployment.yaml)。对于\
+  \ `spec`，`replicas` 仅为 1，`selector` 包含 `matchLabels` `➤` `labels` `➤` `app` 为 `vote`。子部分\
+  \ `spec` 标识了用于创建 `container` 的 `image`、container 的 `name` 和 `port`。\n\n\n好的，作为一名高级文档工程师和翻译员，我将严格遵循您提供的注意事项和示例，对给定的英文文本进行专业翻译。\n\
+  \n\n```yaml\napiVersion: apps/v1\nkind: Deployment\nmetadata:\nlabels:\napp: vote\n\
+  name: vote\nnamespace: vote\nspec:\nreplicas: 1\nselector:\nmatchLabels:\napp: vote\n\
+  template:\nmetadata:\nlabels:\napp: vote\nspec:\ncontainers:\n- image: dockersamples/examplevotingapp_vote:before\n\
+  name: vote\nports:\n- containerPort: 80\nname: vote\n```\n\nKubernetes 服务使用标签作为身份标记来识别\
+  \ Pod，并且可以基于这些标签进行查询，以实现服务发现和负载均衡。在第 4 章中，我们详细讨论了 Kubernetes 服务。\n\n```yaml\napiVersion:\
+  \ v1\nkind: Service\nmetadata:\nlabels:\napp: vote\nname: vote\nnamespace: vote\n\
+  spec:\ntype: NodePort\nports:\n- name: \"vote-service\"\nport: 5000\ntargetPort:\
+  \ 80\nnodePort: 31000\nselector:\napp: vote\n```\n\n现在，在了解了所有这些组件如何协同工作之后，让我们运行代码，实际查看项目效果，在浏览器中进行投票，并查看投票结果。为此，我们需要\
+  \ `git clone` 代码，安装 `docker-compose`，并使用 `docker-compose up` 命令来运行应用程序，如清单 10-5\
+  \ 所示。之后，我们将在浏览器中检查输出结果。\n\n```\ngit clone https://github.com/dockersamples/example-voting-app\n\
+  sudo curl -L \"https://github.com/docker/compose/releases/download/1.29.2/docker-compose-$(uname\
+  \ -s)-$(uname -m)\" -o /usr/local/bin/docker-compose\nsudo chmod +x /usr/local/bin/docker-compose\n\
+  docker-compose up\n```\n\n当我们运行 `docker-compose up` 时，Docker 会为我们构建镜像并运行容器。这一步是在部署到生产环境之前，在开发环境中进行测试，以检查是否可能出现任何故障、任何代码是否生成错误，以及是否缺少库。输出将如图\
+  \ 10-4 所示开始；对于这一步，我们不需要 Swarm，可以使用 Docker CE 来完成。\n\n![图 10-4](img/519734_1_En_10_Fig4_HTML.jpg)\n\
+  \n运行 `docker-compose up`\n\n当所有服务都启动并运行后，如图 10-5 所示，我们会看到几个服务的副本，如 `db_1`、`result_1`、`vote_1`\
+  \ 和 `worker_1`。过了一会儿，还会显示 `redis_1`，这些服务将等待来自浏览器的任何请求以开始执行。\n\n![图 10-5](img/519734_1_En_10_Fig5_HTML.png)\n\
+  \n每个服务一个副本\n\n要访问该项目，请打开浏览器，如图 10-6 所示，在地址栏中输入 `http://<机器 IP>/5000`。如果机器是 Linux\
+  \ 系统，`http://localhost:5000` 这个地址也同样有效。\n\n![图 10-6](img/519734_1_En_10_Fig6_HTML.jpg)\n\
+  \n端口 5000 上的投票 Web 前端\n\n要查看结果，请打开一个新标签页，输入地址 `http://<机器 IP>:5001`，如图 10-7 所示。\n\
+  \n![图 10-7](img/519734_1_En_10_Fig7_HTML.jpg)\n\n端口 5001 上的结果 Web 前端\n\n要关闭整个项目，请运行\
+  \ `docker-compose down`。守护进程将为我们删除网络并移除主机上的所有对象。正如我们在本项目中所见，我们通常会编写多个 YAML 文件，以适应开发、测试以及生产环境中的\
+  \ Swarm/Kubernetes 编排。\n\n## 本章小结\n\n本章讨论了如何在应用程序的容器之间进行编排。市场上有多种编排器。然而，DCA 考试只关注\
+  \ Swarm 和 Kubernetes。因此，本章讨论了从编码到生产的整个过程，以及如何编写 `docker-compose` YAML 文件和 Kubernetes\
+  \ 清单 YAML 文件。\n\n"
+- "# 11. 安全\n\n在本章中，您将了解企业版中的安全特性。Docker 和 Kubernetes 中最重要的安全特性之一是**基于角色的访问控制**。您将通过动手实验进行练习。此外，本章还讨论了**密钥**、**Docker\
+  \ 内容信任**和**传输层安全**。考试中棘手的问题通常集中在 DCT、TLS 和密钥上。因此，本章将涵盖以下主题：\n\n- 基于角色的访问控制 (RBAC)\n\
+  - 密钥 (Secrets)\n- Docker 内容信任 (DCT)\n\n## 基于角色的访问控制\n\nDocker EE 中的**基于角色的访问控制**是细粒度和强大的。它是通过创建**授权**来实现的。如图\
+  \ 11-1 所示，授权由以下部分组成：\n\n![图 11-1](img/519734_1_En_11_Fig1_HTML.jpg)\n\n授权由主体、角色和资源集组成\n\
+  \n1. 主体 (Subject)\n2. 集合 (Collection)\n3. 角色 (Role)\n\n**主体**是指将访问特定集合/资源并拥有细粒度角色/权限的一个或多个用户或团队。在分别创建前述三个对象之后，您创建一个将它们组合在一起的**授权**。您可以使用\
+  \ UCP 或命令行来创建授权及其组件。RBAC 是每个人都必须遵循的最佳实践之一，并且在 Docker 和 Kubernetes 中的创建方式相同。您可以从\
+  \ CNCF 了解更多关于 Kubernetes 安全的信息：[`www.cncf.io/blog/2019/01/14/9-kubernetes-security-best-practices-everyone-must-follow/`](http://www.cncf.io/blog/2019/01/14/9-kubernetes-security-best-practices-everyone-must-follow/)。\n\
+  \n\n\n### 创建主题\n\n本例中，我们将创建一个名为“masters”的团队，该团队需要访问所有 swarm 密钥的操作。首先，我们需要创建一些用户，将他们分组到一个团队中，并命名为\
+  \ masters。在左侧面板中，点击`用户管理` ➤ `用户`。在右侧面板中，点击`创建用户`，如图 11-2 所示。\n\n![Figure 11-2](img/519734_1_En_11_Fig2_HTML.png)\n\
+  \n*创建新用户*\n\n在接下来的界面中，输入用户名、密码和全名。将用户名和全名设为`master1`。然后点击`创建`，如图 11-3 所示。\n\n![Figure\
+  \ 11-3](img/519734_1_En_11_Fig3_HTML.png)\n\n*输入用户凭证*\n\n`UCP` 界面会显示包含新用户的用户列表，并显示一条用户已成功创建的消息。如果出现任何错误，`UCP`\
+  \ 会为您生成一条错误消息。重复这些步骤，创建另一个用户`master2`，如图 11-4 所示。\n\n![Figure 11-4](img/519734_1_En_11_Fig4_HTML.png)\n\
+  \n*创建另一个用户*\n\n现在，让我们创建一个组织和团队。然后将这两个用户添加到该团队。在左侧，点击`用户管理` ➤ `组织与团队` ➤ `创建组织`。将组织名称写为`kuber-masters`，然后点击`创建`按钮，如图\
+  \ 11-5 所示。`UCP` 界面会自动列出组织名称，并显示一条消息，说明组织已成功创建。\n\n![Figure 11-5](img/519734_1_En_11_Fig5_HTML.png)\n\
+  \n*创建新组织*\n\n在组织名称右侧，点击三个竖直点。在菜单中选择`添加团队`，如图 11-6 所示。\n\n![Figure 11-6](img/519734_1_En_11_Fig6_HTML.png)\n\
+  \n*向组织添加团队*\n\n输入团队详细信息：团队名称和描述，如图 11-7 所示。在此练习中，我们将团队命名为`masters`。\n\n![Figure\
+  \ 11-7](img/519734_1_En_11_Fig7_HTML.png)\n\n*创建新团队*\n\n和之前一样，`UCP` 会显示组织的团队列表，并说明团队已成功创建，如图\
+  \ 11-8 所示。\n\n![Figure 11-8](img/519734_1_En_11_Fig8_HTML.png)\n\n*团队列表*\n\n现在我们已经创建了组织和团队，需要将开始时创建的用户添加到此团队。点击团队名称右侧的三个竖直点，然后从菜单中选择`添加用户`，如图\
+  \ 11-9 所示。\n\n![Figure 11-9](img/519734_1_En_11_Fig9_HTML.png)\n\n*向团队添加用户*\n\n\
+  选择要添加到团队的用户，然后点击`添加用户`，如图 11-10 所示。\n\n![Figure 11-10](img/519734_1_En_11_Fig10_HTML.png)\n\
+  \n*从列表中选择要添加到团队的用户*\n\n同样，`UCP` 会显示一条提示，说明用户已添加到团队中。\n\n### 创建集合\n\n现在，我们完成了创建授权\
+  \ (grant) 的第一步。计划是创建用户、集合、角色和授权。最佳实践不是将角色和集合分配给用户，而是分配给团队。因此，我们创建了一个组织和一个团队，并将用户添加到其中。\n\
+  \n第二步是创建集合。在左侧面板中，点击`共享资源` ➤ `集合`。在右侧，点击`创建集合`，如图 11-11 所示。\n\n![Figure 11-11](img/519734_1_En_11_Fig11_HTML.png)\n\
+  \n*创建集合*\n\n将集合的名称输入为`masters`，如图 11-12 所示。集合可以以树状结构创建，父级可以访问其所有子级，反之则不行。此示例中，我们将创建一个父级和一个子级，并将密钥分配给子级。\n\
+  \n![Figure 11-12](img/519734_1_En_11_Fig12_HTML.png)\n\n*创建父集合*\n\n点击`查看子集`，如图 11-13\
+  \ 所示，以创建子集。\n\n![Figure 11-13](img/519734_1_En_11_Fig13_HTML.jpg)\n\n*点击查看子集*\n\n\
+  如图 11-14 所示，`UCP` 显示它没有任何子集。点击`创建集合`来创建一个。\n\n![Figure 11-14](img/519734_1_En_11_Fig14_HTML.png)\n\
+  \n*创建子集合*\n\n创建一个名为`kubeadmins`的子集合。然后点击`创建`，如图 11-15 所示。\n\n![Figure 11-15](img/519734_1_En_11_Fig15_HTML.png)\n\
+  \n*命名子集合*\n\n您可以根据需要创建任意多的孙集合。如图 11-16 所示，您可以点击`查看子集`并创建更多的子集合。但是，此示例将在此步骤停止。RBAC\
+  \ 的粒度非常细。\n\n![Figure 11-16](img/519734_1_En_11_Fig16_HTML.png)\n\n*您可以创建孙集合*\n\n\
+  此示例中，资源是一个密钥，我们将把它添加到`kubeadmins`集合中。通过在左侧面板中点击`Swarm`选项卡来创建密钥。展开后，点击`密钥`。`UCP`\
+  \ 将列出您拥有的所有密钥（如果有的话）。在我们的示例中，如图 11-17 所示，我们没有密钥。点击`创建密钥`。\n\n![Figure 11-17](img/519734_1_En_11_Fig17_HTML.png)\n\
+  \n*创建密钥*\n\n输入密钥名称，例如`masterssecret`，如图 11-18 所示。同时，输入密钥的内容，可以是任何您想要保存的敏感数据。密钥内容在创建后会被加密，并且无法解密。此示例中，输入任意随机字母。请记住，此内容在创建后将无法检索。如果您忘记了这些数据，唯一的解决办法是删除该密钥并创建一个新的。\n\
+  \n![Figure 11-18](img/519734_1_En_11_Fig18_HTML.png)\n\n*输入密钥信息*\n\n在左侧，点击`集合`，然后点击`Swarm`\
+  \ ➤ `查看子集`，直到到达您想要的层级，如图 11-19 所示。在我们的例子中，`kubeadmins` 就是我们的目标层级。\n\n![Figure 11-19](img/519734_1_En_11_Fig19_HTML.png)\n\
+  \n*将资源添加到集合分支层级*\n\n点击`masters`前面的`查看子集`，如图 11-20 所示。\n\n![Figure 11-20](img/519734_1_En_11_Fig20_HTML.png)\n\
+  \n*点击查看子集*\n\n当您到达想要的层级后，点击`选择集合`，如图 11-21 所示。不要忘记点击底部的`创建`来创建密钥。\n\n![Figure 11-21](img/519734_1_En_11_Fig21_HTML.png)\n\
+  \n*选择集合并创建密钥*\n\n`UCP` 会显示一条提示，说明密钥已成功创建，如图 11-22 所示。\n\n![Figure 11-22](img/519734_1_En_11_Fig22_HTML.png)\n\
+  \n*我们的密钥已添加到集合中并创建成功*\n\n\n\n### 创建角色\n\n根据我们的计划，我们已经完成了用户和集合的创建。第三步是创建一个角色，它代表对某项资源的权限。我们将创建一个角色，为\
+  \ `masters` 团队授予所有机密操作的权限。在左侧，依次选择 **用户管理** ➤ **角色** ➤ **创建角色**，如图 11-23 所示。\n\n\
+  ![](img/519734_1_En_11_Fig23_HTML.png)\n\n**图 11-23** 创建角色\n\n输入角色名称为 `masterssecrets`，如图\
+  \ 11-24 所示。\n\n![](img/519734_1_En_11_Fig24_HTML.png)\n\n**图 11-24** 输入角色名称\n\n\
+  在左侧，选择 **操作** 以选择权限。在本例中，我们将授予所有机密操作权限。完成操作后，点击 **创建**，如图 11-25 所示。\n\n![](img/519734_1_En_11_Fig25_HTML.png)\n\
+  \n**图 11-25** 选择所有机密操作\n\n同样，UCP 会显示角色已成功创建，如图 11-26 所示。\n\n![](img/519734_1_En_11_Fig26_HTML.png)\n\
+  \n**图 11-26** 角色已成功创建\n\n### 创建授权\n\n既然我们已经准备好了主体、集合和角色，现在就将它们组合成一个授权。这是我们在 RBAC\
+  \ 中的最后一步。在左侧，依次选择 **用户管理** ➤ **授权**。你可能会发现一些为管理目的而已经创建的授权。在右侧，点击 **创建授权** 以创建一个新的授权，如图\
+  \ 11-27 所示。\n\n![](img/519734_1_En_11_Fig27_HTML.png)\n\n**图 11-27** 创建授权\n\nUCP\
+  \ 会为你显示一段帮助说明：“授权定义了谁（主体）对一组资源（集合）拥有多少访问权限（角色）。每个授权都是主体、角色和集合的 1:1:1 映射。” 在我们的示例中，`masters`\
+  \ 团队将拥有对 `kubeadmins` 集合中所有机密操作的访问权限。\n\n图 11-28 在左侧显示了这三个选项：**资源集**、**角色** 和 **主体**。授权类型是\
+  \ `COLLECTIONS`。点击 **查看子项** 以查看 swarm 子集合，并从中选择我们的集合。\n\n![](img/519734_1_En_11_Fig28_HTML.png)\n\
+  \n**图 11-28** 在资源集中，选择集合\n\n集合列表将被显示。点击 `masters` 的 **查看子项**，如图 11-29 所示。\n\n![](img/519734_1_En_11_Fig29_HTML.png)\n\
+  \n**图 11-29** 查看 masters 子集合\n\n通过点击 **选择集合**，从列表中选择 `kubeadmins`，如图 11-30 所示。\n\
+  \n![](img/519734_1_En_11_Fig30_HTML.png)\n\n**图 11-30** 选择子集合\n\n在左侧，点击 **角色**，并从下拉菜单中选择\
+  \ `masterssecrets`，如图 11-31 所示。\n\n![](img/519734_1_En_11_Fig31_HTML.png)\n\n**图\
+  \ 11-31** 选择 masterssecrets\n\n最后，在左侧点击 **主体**，并从下拉菜单中选择 `kuber-masters` 组织和 `masters`\
+  \ 团队，然后点击 **创建**，如图 11-32 所示。\n\n![](img/519734_1_En_11_Fig32_HTML.png)\n\n**图 11-32**\
+  \ 选择一个组织和团队并点击创建\n\nUCP 会弹出一条消息，提示授权已成功创建，如图 11-33 所示。\n\n![](img/519734_1_En_11_Fig33_HTML.png)\n\
+  \n**图 11-33** 授权已成功创建\n\n正如你在本节所见，你可以为 Docker 和 Kubernetes 的各个对象分配非常精细和精确的权限给各个团队。始终记住，最佳实践是将角色分配给团队，而不是像我们示例中所做的分配给单个用户。\n\
+  \n## Docker 内容信任 (DCT)\n\nDCT 用于在发送方（带有附加 Notary 服务器的 Docker 注册表）和接收方之间对内容进行数字签名和验证。这些签名增加了客户端对镜像的信任和验证。\n\
+  \nDocker 使用三个密钥：\n\n*   根密钥/离线密钥\n*   仓库密钥/标签密钥\n*   时间戳密钥\n\n有两种方式/命令集可以创建这些密钥。让我们通过两个示例来演示它们。\n\
+  \n### 示例 1\n\n1.  打开你的 Git Bash 窗口 (MinGW64)，并通过输入 `$docker-machine ssh <VM name>`\
+  \ SSH 到你的任意一个节点，然后按回车。提示符将变为 `docker@<VM name>:~$`。\n\n2.  在设置 DCT 值之前，拉取任意镜像，例如\
+  \ `alpine` 或 `busybox`，一个小镜像：\n\n    ```\n    $ docker image pull busybox\n    ```\n\
+  \n3.  使用你的 Docker 用户名标记该镜像，以便能将其推送到你的 Docker Hub 仓库：\n\n    ```\n    $ docker image\
+  \ tag alpine:latest /trial:v2\n    ```\n\n4.  将环境变量 `DOCKER_CONTENT_TRUST` 导出为 `1`：\n\
+  \n    ```\n    $ export DOCKER_CONTENT_TRUST=1\n    ```\n\n    此变量区分大小写。\n\n5. \
+  \ 使用以下命令登录你的 Docker 账户：\n\n    ```\n    $ docker login\n    ```\n\n6.  将你的新镜像推送到你的\
+  \ Docker Hub，如图 11-34 所示：\n\n    ```\n    $ docker image push /trial:v2\n    ```\n\
+  \n    ![](img/519734_1_En_11_Fig34_HTML.png)\n\n    **图 11-34** 将 `DOCKER_CONTENT_TRUST`\
+  \ 环境变量导出为 1 后推送镜像\n\n    Docker 主机将要求你创建根密钥和仓库密钥，以附加到镜像上。\n\n由于设置了 `DOCKER_CONTENT_TRUST=1`，所有拉取或推送的镜像都必须进行签名，如上一步所示，除非这些镜像是官方镜像或经过验证的镜像，如图\
+  \ 11-35 所示。\n\n![](img/519734_1_En_11_Fig35_HTML.jpg)\n\n**图 11-35** 拉取一个官方镜像并观察与签名镜像的区别\n\
+  \n如果你尝试拉取一个未经验证的镜像，Docker 主机将拒绝并生成错误，如图 11-36 所示。\n\n![](img/519734_1_En_11_Fig36_HTML.jpg)\n\
+  \n**图 11-36** 拉取未经验证的镜像\n\n现在要禁用 DCT，请将其值设置为除 `1` 之外的任何数字，例如：\n\n```\n$ export DOCKER_CONTENT_TRUST=0\n\
+  ```\n\n根密钥是最关键的密钥。不要丢失它，否则你将需要 Docker 支持人员手动干预才能重置，这将非常麻烦，并会导致你的系统和客户延迟。它属于一个人或一个组织。\n\
+  \n仓库密钥与镜像仓库相关联。最后一个密钥，即时间戳密钥，用于确保镜像的新鲜度。\n\n> **注意** 有些人可能试图通过禁用 DCT 来绕过限制：`$ docker\
+  \ image pull --disable-content-trust`。他们将能够拉取未经验证的镜像。但是，他们将无法运行它们来创建容器。\n\n### 示例\
+  \ 2\n\n在此示例中，我们将使用 `$ docker trust` 子命令来创建密钥：\n\n```\n$ docker trust key generate\n\
+  $ docker trust signer add --key cert.pem  //:\n$ export DOCKER_CONTENT_TRUST=1\n\
+  $ docker push //:\n```\n\n要删除远程信任数据，请使用 `$docker trust revoke` 子命令。\n\n你可以从 Docker\
+  \ 文档中了解更多关于第二种方法的信息：[`https://docs.docker.com/engine/security/trust/#signing-images-with-docker-content-trust`](https://docs.docker.com/engine/security/trust/%2523signing-images-with-docker-content-trust)。\n\
+  \n总之，Docker 内容信任的目的是对从 Docker 注册表拉取和推送的镜像进行签名。\n\n\n\n## 传输层安全协议 (TLS)\n\n本节不会详细解释传输层安全协议\
+  \ (TLS)，仅会聚焦于 DCA 考试中涉及的知识点。TLS 确保注册表端点的真实性，并且保证进出注册表的流量经过加密。\n\n你可以使用 TLS (HTTPS)\
+  \ 来保护 Docker 守护进程套接字。如果需要以安全的方式通过 HTTP 而非 SSH 访问 Docker，可以通过指定 `tlsverify` 标志，并将\
+  \ Docker 的 `tlscacert` 标志指向一个受信任的 CA 证书来启用 TLS (HTTPS)。\n\n要配置 Docker 引擎使用一个未配置受信任\
+  \ CA 颁发的 TLS 证书的注册表，请在运行时向 `dockerd` 守护进程传递 `--insecure-registry` 标志。同时，将证书放置在集群所有节点的\
+  \ `/etc/docker/certs.d/dtr.example.com/ca.crt` 路径下。这两个步骤可以避免你收到 `x509: certificate\
+  \ signed by unknown authority` 的错误。\n\n要了解更多关于 TLS 的信息，请查阅 Docker 官方文档中的以下链接：\n\n\
+  *   [`https://docs.docker.com/engine/security/certificates/`](https://docs.docker.com/engine/security/certificates/)\n\
+  \n*   [`https://docs.docker.com/engine/security/protect-access/#:~:text=Use%20TLS%20(HTTPS)%20to%20protect,to%20a%20trusted%20CA%20certificate`](https://docs.docker.com/engine/security/protect-access/#:~:text=Use%20TLS%20(HTTPS)%20to%20protect,to%20a%20trusted%20CA%20certificate)\n\
+  \n*   [`https://docs.docker.com/registry/insecure/`](https://docs.docker.com/registry/insecure/)\n\
+  \n*   [`https://docs.docker.com/engine/reference/commandline/dockerd/`](https://docs.docker.com/engine/reference/commandline/dockerd/)\n\
+  \n## 总结\n\n本章重点介绍了 DCA 考试中的安全部分。你需要学习更多主题，以确保你的 Docker 和 Kubernetes 环境是安全的。该考试通常会涉及\
+  \ RBAC、TLS、DCA 和 Secrets。通过 UCP 用户界面可以非常轻松地完成 RBAC 配置。然而，你也可以通过 CLI 来执行所有这些步骤。考试时，请始终牢记\
+  \ DCA 和 TLS 之间的区别。考试中会试图让你混淆它们。\n\n"
+- "# 12. DCA 考试要求\n\n本章提供了当前的考试要求，并指导你如何注册、考试形式以及题目类型。然而，这些内容随时可能发生变化。因此，请务必查阅考试官方网站以获取最新更新和变化，确保万无一失。当前的官方网站是\
+  \ [`https://training.mirantis.com/dca-certification-exam/`](https://training.mirantis.com/dca-certification-exam/)。\n\
+  \n## 考试形式\n\n考试\n\n*   包含 55 道题目\n    *   13 道多项选择题\n    *   42 道离散选项多项选择题\n*  \
+  \ 考试时长为 90 分钟\n*   在您的 Windows 或 Mac 电脑上进行远程监考\n*   在线购买费用为 195 美元或 175 欧元\n\n各部分的成绩会立即公布。\n\
+  \n## 通过考试各部分\n\n在第 1 章中，我们列出了考试各部分及其权重。要整体通过 DCA 考试，您必须独立通过每一个部分，并且总分高于 50%。如果您未通过任何一部分，即使总分高于平均水平，整场考试也将视为不及格。因此，您必须学习所有部分，切勿忽视任何一部分。\n\
+  \n## 注册链接与认证\n\n您可以通过以下链接注册考试：\n\n[`https://prod.examity.com/docker/`](https://prod.examity.com/docker/)\n\
+  \n您的认证有效期为 2 年。考试形式包括现场考试和在线考试。\n\n如果您未通过 Docker 认证考试，可以重考，但需满足以下条件：\n\n*   自考试未通过之日起，需等待\
+  \ 14 天才能再次参加考试。\n*   每次尝试参加考试时，均需支付考试费用。\n\n考试结束后，请花几分钟时间写下您记得的所有考题，并尝试寻找答案。我们希望您能一次通过。请复习本书中列出的练习题以及额外的学习资源。给自己足够的时间准备，并亲手完成所有示例，以获取所需的经验和技能。\n\
+  \n## 关于在线远程监考考试\n\n在考试当天，请注意考试环境要求，并在考试前检查您的系统是否就绪：\n\n*   Zoom 桌面客户端\n*   最新版本的\
+  \ Microsoft Windows 或 Mac OS X\n*   Google Chrome 网页浏览器以及安装 Chrome 扩展程序的能力\n*  \
+  \ Google Chrome 可访问的网络摄像头\n\n您的监考员会准时在预约开始时间启动您的考试会话，因此请预留足够的时间在预约前登录 Examity 网站。Examity\
+  \ 会向您发送一封包含链接的电子邮件。在开始考试前，监考员会要求核实以下事项：\n\n*   考试环境要求。\n*   在整个考试过程中，网络摄像头、扬声器和麦克风必须保持开启状态。\n\
+  *   房间内只有您一人。\n*   桌面和周围区域干净整洁。\n*   已连接电源。\n*   不得使用手机或耳机。\n*   不得使用双显示器。\n*  \
+  \ 不得离开座位。\n*   不得交谈。\n*   不得打开除考试窗口之外的任何浏览器标签页。\n\n## 题目类型\n\n共有两种题目类型：多项选择题和离散选项多项选择题。\n\
+  \n### 多项选择题\n\n*   考生会看到一个包含至少四个选项的问题，必须选择一个或多个选项来最佳地回答该问题。\n*   干扰项或错误答案将作为选项呈现。\n\
+  *   这些选项通常是那些知识或技能不全面的考生可能会选择的，因为它们通常是与测试目标定义的内容领域相符的看似合理的答案。\n\n### 离散选项多项选择题\n\
+  \n*   离散选项多项选择题在提供多项选择题方面采用了一种相对简单但有用的变革。\n*   选项会随机地、一次一个地呈现。\n*   针对每个呈现的选项，考生选择“是”或“否”来表明该选项是否正确。\n\
+  *   要熟悉离散选项多项选择题，可以尝试以下模拟考试：\n\n[`https://sei.caveon.com/launchpad/docker-domc-practice-exam-world-geography/domc-practice`](https://sei.caveon.com/launchpad/docker-domc-practice-exam-world-geography/domc-practice)\n\
+  \n*   离散选项多项选择题的答案为最终答案，不得更改。\n*   针对此类题目进行自我训练的最佳实践是，研究下一节和第二部分所列样题中的错误和正确选项。\n\
+  \n\n\n"
+- '# 附加资源
+
+
+  每个考试部分的 Google 表单：
+
+
+  1. 编排： [`https://forms.gle/G4bfPQd91gJrDd39A`](https://forms.gle/G4bfPQd91gJrDd39A)
+
+  2. 网络： [`https://forms.gle/4KBK9d1Du89a1r347`](https://forms.gle/4KBK9d1Du89a1r347)
+
+  3. 存储与卷： [`https://forms.gle/CaMHDX1M63YD7Ypp7`](https://forms.gle/CaMHDX1M63YD7Ypp7)
+
+  4. 安全： [`https://forms.gle/bvFwtu8hXvGvWEck8`](https://forms.gle/bvFwtu8hXvGvWEck8)
+
+  5. 安装与配置： [`https://forms.gle/Bd8HQ5fR9xCdFhuU9`](https://forms.gle/Bd8HQ5fR9xCdFhuU9)
+
+  6. 镜像创建、管理与注册表： [`https://forms.gle/wiE5GWRCTTstUgUS7`](https://forms.gle/wiE5GWRCTTstUgUS7)
+
+
+  官方学习指南： [`https://training.mirantis.com/wp-content/uploads/2020/10/Docker-Study-Guide_v1.5-October.pdf`](https://training.mirantis.com/wp-content/uploads/2020/10/Docker-Study-Guide_v1.5-October.pdf)
+
+
+  主题相关链接： [`https://github.com/DevOps-Academy-Org/dca-prep-guide`](https://github.com/DevOps-Academy-Org/dca-prep-guide)
+
+
+  各部分问题： [`https://djitz.com/certification/docker-certified-associate-dca-certification-test-resources/`](https://djitz.com/certification/docker-certified-associate-dca-certification-test-resources/)
+
+
+  DCA 考试 250 道练习题（Medium 平台）： [`https://medium.com/bb-tutorials-and-thoughts/250-practice-questions-for-the-dca-exam-84f3b9e8f5ce`](https://medium.com/bb-tutorials-and-thoughts/250-practice-questions-for-the-dca-exam-84f3b9e8f5ce)
+
+
+  DCA 闪卡：
+
+  * [`https://quizlet.com/at/416679132/docker-certified-associate-dca-prep-flash-cards/`](https://quizlet.com/at/416679132/docker-certified-associate-dca-prep-flash-cards/)
+
+  * [`https://quizlet.com/de/324617753/dca-orchestration-flash-cards/`](https://quizlet.com/de/324617753/dca-orchestration-flash-cards/)
+
+
+  祝你好运！你能行！😊
+
+
+  '
+- '# 第二部分 考试准备测验
+
+
+  '
+- "# 13. 编排测验\n\n注意：请始终记得查看第 12 章“附加资源”部分列出的问题。\n\n1. 在 swarm 模式集群的上下文中，以下哪项描述了一个节点？\n\
+  \   1. 参与 swarm 的物理机\n   2. 参与 swarm 的 Docker 引擎实例\n   3. 参与 swarm 的虚拟机\n\n2. 两个\
+  \ Pod 具有相同的标签 `app: dev`。一个标签选择器匹配 `app: dev` 会匹配这两个 Pod 吗？\n   1. 会的，如果这些 Pod 中的所有容器都通过了它们的\
+  \ `livenessProbes` 和 `readinessProbes` 检查\n   2. 会的，如果声明标签选择器时这两个 Pod 已经存在\n   3.\
+  \ 会的，如果这些 Pod 与承载标签选择器的对象位于同一个 Kubernetes 命名空间中\n   4. 会的，如果这些 Pod 与承载标签选择器的对象位于同一个\
+  \ Kubernetes 命名空间中，并且声明标签选择器时这两个 Pod 已经存在\n\n3. 以下哪个命令将创建一个仅使用 UDP 监听端口 53 的 swarm\
+  \ 服务？\n   1. `docker service create --name dns-cache -p 53:53/udp dns-cache`\n \
+  \  2. `docker service create --name dns-cache -p 53:53 --service udp dns-cache`\n\
+  \   3. `docker service create --name dns-cache -p 53:53 ..constraint networking.protocol.udp=true\
+  \ dns-cache`\n   4. `docker service create --name dns-cache -p 53:53 --udp dns-cache`\n\
+  \n4. 创建一个名为 `http` 的新服务后，你注意到该服务未注册为健康状态。如何通过命令行查看该服务的历史任务列表？\n   1. `docker inspect\
+  \ http`\n   2. `docker service inspect http`\n   3. `docker service ps http`\n \
+  \  4. `docker ps http`\n\n5. 以下哪些模式可用于 Docker swarm 服务的服务发现？（选择两项）\n   1. 使用 `--endpoint-mode\
+  \ vip` 的虚拟 IP（VIP）\n   2. 使用 `--endpoint-mode overlay` 的覆盖网络\n   3. 使用 `--endpoint-mode\
+  \ dnsrr` 的 DNS 轮询\n   4. 使用 `--endpoint-mode ingress` 的入站模式\n   5. 使用 `--endpoint-mode\
+  \ nat` 的网络地址转换（NAT）\n\n6. 你创建了一个名为 `http` 的新服务，并发现它未注册为健康状态。命令 `docker service ps\
+  \ http` 是否能让你查看该服务的历史任务列表？\n   1. 能\n   2. 不能\n\n7. 当 swarm 集群中有七个管理节点时，它们应如何分布在三个数据中心或可用区中？\n\
+  \   1. 5-1-1\n   2. 3-2-2\n   3. 3-3-1\n   4. 4-2-1\n\n8. Docker 服务 `web` 以扩展因子\
+  \ 1（副本数 = 1）运行。Bob 打算使用命令 `docker service update --replicas=3 web`。Alice 打算使用命令\
+  \ `docker service scale web=3`。这两个命令的结果有何不同？\n   1. Bob 的命令导致错误。Alice 的命令将 `web`\
+  \ 服务的副本数更新为 3。\n   2. Bob 的命令仅更新了服务定义，但未启动任何新副本。Alice 的命令实际增加了 `web` 服务的规模。\n  \
+  \ 3. Bob 的命令将 `web` 服务的副本数更新为 3。Alice 的命令导致错误。\n   4. Bob 和 Alice 的命令结果完全相同，都是 `web`\
+  \ 服务的 3 个实例。\n\n9. 你刚刚在一个节点上执行了 `docker swarm leave`。在同一个节点上运行什么命令可以确认它已离开集群？\n\
+  \   1. `docker node ls`\n   2. `docker system info`\n   3. `docker system status`\n\
+  \   4. `docker system status`\n\n10. 设置 swarm 的 Docker 命令是什么？\n    1. `docker swarm\
+  \ init`\n    2. `docker swarm create`\n    3. `docker init swarm`\n    4. `docker\
+  \ create swarm`\n\n11. 哪种服务模式用于将服务的单个任务部署到每个节点？\n    1. 复制模式（Replicated）\n    2.\
+  \ 全局模式（Global）\n    3. 通用模式（Universal）\n    4. 分布式模式（Distributed）\n\n## 答案\n\n1.\
+  \ B\n2. D\n3. A\n4. B\n5. A 和 C\n6. B\n7. B\n8. D\n9. B\n10. A\n11. B\n\n\n\n"
+- "# 14. 镜像创建、管理与仓库测验\n\n注意\n\n请务必查阅第 12 章“额外资源”部分中列出的问题。\n\n1. Dockerfile 中存在以下健康检查：`HEALTHCHECK\
+  \ CMD curl --fail http://localhost/health || exit 1`。下列哪项描述了其用途？\n   1. 定义容器健康检查失败时采取的操作，本例中将以退出状态\
+  \ 1 终止容器\n   2. 定义 localhost 接口上的健康检查端点，供外部监控工具监控 Docker 引擎的健康状况\n   3. 定义 localhost\
+  \ 接口上的健康检查端点，供容器监控 Docker 引擎的健康状况\n   4. 定义容器化应用程序的健康检查，以便 Docker 引擎可以监控应用程序的健康状况\n\
+  \n2. 哪条命令的输出可用于查找镜像兼容的架构和操作系统？\n   1. `docker image inspect --filter {{.Architecture}}\
+  \ {{.OS}} '<image-id>`\n   2. `docker image ls <image-id>`\n   3. `docker image\
+  \ inspect --format='{{.Architecture}} {{.Os}}' <image-id>`\n   4. `docker image\
+  \ info <image-id>`\n\n3. 多阶段构建的目的是什么？\n   1. 更好地逻辑分离 Dockerfile 指令，提高可读性\n   2.\
+  \ 通过从先前阶段选择性复制构件来优化镜像\n   3. 构建 Docker 镜像时实现更好的缓存\n   4. 通过允许并行执行 Docker 构建来加快镜像构建速度\n\
+  \n4. 从 DevOps 流程角度来看，最佳实践是将对应用程序的更改保留在版本控制中。以下哪项允许将 Docker 镜像的更改存储在版本控制系统中？\n  \
+  \ 1. `docker commit`\n   2. `docker save`\n   3. `docker-compose.yml` 文件\n   4.\
+  \ `Dockerfile`\n\n5. 哪个说法是正确的？\n   1. `CMD` shell 格式有时会使用这种形式 `[\"param\", \"param\"\
+  , \"param\"]`。\n   2. `ENTRYPOINT` 不能与 `CMD` 结合使用。\n   3. `CMD` 在构建时执行。\n   4. `ENTRYPOINT`\
+  \ 无法在 `docker container run` 命令中被覆盖。\n\n6. 以下哪条命令会启动一个 Redis 容器，并将其配置为始终重启，除非显式停止或重启\
+  \ Docker？\n   1. `docker run -d --restart-policy unless-stopped redis`\n   2. `docker\
+  \ run -d --restart omit-stopped redis`\n   3. `docker run -d --restart unless-stopped\
+  \ redis`\n   4. `docker run -d --failure omit-stopped redis`\n\n7. Dockerfile 指令\
+  \ `ADD` 和 `COPY` 有什么区别？（选择两项）\n   1. `ADD` 支持压缩格式处理，而 `COPY` 不支持。\n   2. `COPY`\
+  \ 支持正则表达式处理，而 `ADD` 不支持。\n   3. `COPY` 支持压缩格式处理，而 `ADD` 不支持。\n   4. `ADD` 支持远程 URL\
+  \ 处理，而 `COPY` 不支持。\n   5. `ADD` 支持正则表达式处理，而 `COPY` 不支持。\n\n8. 有些 Docker 镜像在持续集成环境中构建需要花费时间。您希望加快构建速度并利用构建缓存。Docker\
+  \ 镜像中更改最频繁的部分应放在 `Dockerfile` 的什么位置？\n   1. 在 `Dockerfile` 底部\n   2. 在 `FROM` 指令之后\n\
+  \   3. 在 `Dockerfile` 顶部\n   4. 在 `ENTRYPOINT` 指令中\n\n## 答案\n\n1. A\n2. C\n3. B\n\
+  4. A\n5. A\n6. C。请参考 `--restart` 选项： [`https://docs.docker.com/engine/reference/run/#restart-policies---restart`](https://docs.docker.com/engine/reference/run/%2523restart-policies%252D%252D-restart)\n\
+  7. D & E\n8. A。请通过此链接了解更多： [`www.docker.com/blog/speed-up-your-development-flow-with-these-dockerfile-best-practices/`](http://www.docker.com/blog/speed-up-your-development-flow-with-these-dockerfile-best-practices/)\n\
+  \n\n\n"
+- "# 15. 安装与配置测验\n\n**注意**  \n请务必记得查看第 12 章“额外资源”部分列出的问题。\n\n1.  要查找运行中容器当前使用的日志驱动，该使用哪条\
+  \ Docker 命令？\n    1.  `docker stats`\n    2.  `docker info`\n    3.  `docker config`\n\
+  \    4.  `docker inspect`\n\n2.  当由 UCP 管理的应用程序发生故障时，您希望获得故障发生前几小时内所有发往 UCP API\
+  \ 的请求摘要。为此，必须事先正确配置以下哪项？\n    1.  UCP 审计日志必须设置为元数据或请求级别。\n    2.  UCP 日志级别必须设置为信息或调试级别。\n\
+  \    3.  集群中的所有引擎必须将其日志驱动设置为元数据或请求级别。\n    4.  将 `ucp-kube-api-server` 容器配置文件对象中的日志级别设置为警告或更高。\n\
+  \n3.  一台主机有四个可用的 CPU 和两个正在运行的容器。系统管理员希望为每个容器分配两个 CPU。以下哪条命令可以实现此目的？\n    1.  将一个容器的\
+  \ `--cpuset-cpus` 标志设置为 `1.3`，另一个容器的该标志设置为 `2.4`。\n    2.  将两个容器的 `--cpuset-cpus`\
+  \ 标志都设置为 `.5`。\n    3.  将 `dockerd` 进程的 `--cpuset-cpus` 标志设置为值 `even-spread`。\n\
+  \    4.  将一个容器的 `--cpu-quota` 标志设置为 `1.3`，另一个容器的该标志设置为 `2,4`。\n\n4.  某个用户在运行 Docker\
+  \ 时遇到问题。以下哪种方法会以调试模式启动 Docker？\n    1.  在 `daemon.json` 文件中将 `debug` 键设置为 `true`。\n\
+  \    2.  手动启动 `dockerd` 进程，并将 `--logging` 标志设置为 `debug`。\n    3.  在 `daemon.json`\
+  \ 文件中将 `logging` 键设置为 `debug`。\n    4.  手动启动 `dockerd` 进程，并将 `--raw-logs` 标志设置为\
+  \ `debug`。\n\n5.  此操作会将 Docker CE 升级为 Docker EE 吗？\n    1.  手动下载 `docker-ee` 软件包。\n\
+  \    2.  在安装 `docker-ee` 软件包之前，先卸载 `docker-ce` 软件包。\n    3.  运行 `docker upgrade`\
+  \ 子命令。\n\n6.  遵循最小权限原则，以下哪些方法可用于安全地授予特定用户与 Docker 引擎通信的权限？（选择两项。）\n    1.  使用 Docker\
+  \ 守护进程的 `--host 0.0.0.0:2375` 选项，使其在所有接口上通过 TCP 监听 2375 端口。\n    2.  使用 `openssl`\
+  \ 创建 TLS 客户端和服务器证书，并配置 Docker 引擎通过 TCP 使用双向 TLS。\n    3.  使用 Docker 守护进程的 `--host\
+  \ 127.0.0.1:2375` 选项，使其在本地主机上通过 TCP 监听 2375 端口。\n    4.  授予用户服务器的 root 访问权限，使其能够以\
+  \ root 身份运行 Docker 命令。\n    5.  将用户添加到服务器上的 `docker` 组，或使用 `--group` Docker 守护进程选项指定该组。\n\
+  \n7.  在 Universal Control Plane 中，客户端包的用途是什么？\n    1.  使用客户端证书向 Universal Control\
+  \ Plane 验证用户身份。\n    2.  为新用户提供如何登录 Universal Control Plane 的说明。\n    3.  为用户提供与\
+  \ Universal Control Plane 兼容的 Docker 客户端二进制文件。\n    4.  在 Universal Control Plane\
+  \ 中将多个用户分组到一个团队中。\n\n8.  运行 Docker 容器时，内核使用什么来隔离资源？\n    1.  命名空间\n    2.  覆盖网络\n\
+  \    3.  卷\n    4.  控制组（也称为 cgroups）\n\n9.  以下描述是否说明了控制组（cgroups）在与 Docker 容器一起使用时的作用？\
+  \  \n    解答：对集群资源进行基于角色的访问控制\n    1.  是\n    2.  否\n\n10. 将 Docker 镜像直接从一台 Docker\
+  \ 主机传输到另一台主机的其中一种方法是什么？\n    1.  使用 `docker push` 将镜像推送到目标主机的 IP 地址。\n    2.  使用\
+  \ `docker commit` 将镜像保存到 Docker 文件系统之外。然后将文件传输到目标主机，并使用 `docker start` 再次启动容器。\n\
+  \    3.  没有直接在两台主机之间传输 Docker 镜像的方法。必须使用 Docker 注册表作为中介。\n    4.  使用 `docker save`\
+  \ 将镜像保存为 TAR 文件，并将其复制到目标主机。然后使用 `docker load` 将镜像从 TAR 文件解压回 Docker 镜像。\n\n11. 以下哪些是\
+  \ Docker 用于提供隔离的命名空间类型？（选择两项。）\n    1.  主机\n    2.  网络\n    3.  进程 ID\n    4.  认证\n\
+  \    5.  存储\n\n12. 以平台无关的方式配置 Docker 守护进程的守护进程标志和环境变量的推荐方法是什么？\n    1.  使用 `ENV`\
+  \ 变量设置配置选项。\n    2.  在 `/etc/docker/daemon.json` 中设置配置选项。\n    3.  在 `/etc/default/docker`\
+  \ 中设置 `DOCKER_OPTS` 配置项。\n    4.  使用 `docker config` 设置配置选项。\n\n13. 如何在 Linux 中更改\
+  \ Docker 守护进程的默认日志驱动？\n    1.  在 `/etc/docker` 下的 `daemon.json` 中，将 log-driver 的值设置为该日志驱动的名称。\n\
+  \    2.  在运行容器时使用 `--log-driver` 标志。\n    3.  在命令行中输入 `docker log driver set <driver\
+  \ name>`。\n    4.  在 Linux 主机上安装一个日志代理。\n\n## 答案\n\n1.  D\n2.  A\n3.  B\n4.  A\n\
+  5.  B\n6.  B 和 E\n7.  A\n8.  D\n9.  B\n10. D\n11. B 和 C\n12. B\n13. D\n\n\n\n"
+- "# 16. 网络测验\n\n**注意**\n\n请始终记得查阅第 12 章“额外资源”部分所列出的问题。\n\n1.  如何创建一个可从其宿主机网络访问的容器？\n\
+  \    1.  使用 `network attach` 在桥接网络上访问该容器。\n    2.  使用 `--link` 在桥接网络上访问该容器。\n  \
+  \  3.  使用 `EXPOSE` 或 `--publish` 在桥接网络上访问该容器。\n\n2.  哪种网络驱动允许你在容器之间启用多主机网络连接？\n\
+  \    1.  `macvlan`、`ipvlan` 和 `overlay`\n    2.  `bridge`、用户自定义、`host`\n    3. \
+  \ `bridge`、`macvlan`、`ipvlan`、`overlay`\n    4.  `host`、`macvlan`、`overlay`、用户自定义\n\
+  \n3.  如何确保服务任务之间的 overlay 网络流量是加密的？\n    1.  `docker network create -d overlay -o\
+  \ encrypted=true <network-name>`\n    2.  在 `docker-compose` 文件的网络部分，添加 `encrypted:\
+  \ 'yes'`，如下代码所示：\n\n```\nnetworks:\nfrontend:\nbackend:\npayment:\ndriver: overlay\n\
+  encrypted: 'yes'\n```\n\n    3.  `docker network create -d overlay –secure`\n  \
+  \  4.  `docker service create --network <network-name> --encrypted <service-name>`\n\
+  \    5.  答案 A 和 B\n\n4.  如何获取容器的已发布端口？\n    1.  `docker container inspect`\n   \
+  \ 2.  `docker port`\n    3.  `docker container ls`\n    4.  以上所有\n\n5.  判断题\n  \
+  \  1.  对\n    2.  错\n\n6.  以下 Kubernetes YAML 描述了一个 ClusterIP 服务，服务流量从哪个端口路由到带有\
+  \ `app: nginx` 标签的随机 Pod 的哪个端口？\n    1.  从 `8080` 到 `80`\n    2.  从 `8080` 到 `81`\n\
+  \    3.  从 `8080` 到 `5000`\n    4.  从 `80` 到 `8080`\n\n```\napiversion: v1\nkind:\
+  \ Service\nmetadata:\nname: app\nspec:\ntype: clusterIP\nselector:\napp: nginx\n\
+  ports:\n- port: 8080\ntargetport: 80\n- port: 5000\ntargetport: 81\n```\n\n7.  关于在创建新容器时使用\
+  \ `-P` 选项，以下哪项是正确的？\n    1.  Docker 将每个暴露的容器端口绑定到宿主机接口上的一个随机端口。\n    2.  Docker\
+  \ 向容器授予扩展权限。\n    3.  Docker 将每个暴露的容器端口绑定到指定宿主机接口上的一个随机端口。\n    4.  Docker 将每个暴露的容器端口与宿主机上的相同端口绑定。\n\
+  \n8.  关于 overlay 网络，以下哪项是正确的？\n    1.  Overlay 网络仅在您创建 overlay 网络的管理节点上创建。\n   \
+  \ 2.  当您创建 overlay 网络时，会在所有集群节点上创建 overlay 网络。\n    3.  Overlay 网络首先在管理节点上创建。然后，一旦任务被调度到特定的工作节点上，它们就会在该工作节点上创建。\n\
+  \    4.  Overlay 网络仅在管理节点上创建。\n\n9.  判断题：要使连接到桥接网络上的容器在宿主机外部可访问，您可以使用 `EXPOSE` 或\
+  \ `--publish` 来访问桥接网络上的容器。\n    1.  对\n    2.  错\n\n10. 以下 Kubernetes YAML 将阻止哪种流量？\n\
+  \    1.  从缺少 `tier: backend` 标签的 Pod 发往带有 `tier:frontend` 标签的 Pod 的请求\n    2.  从缺少\
+  \ `tier: frontend` 标签的 Pod 发往带有 `tier:backend` 标签的 Pod 的请求\n    3.  从缺少 `tier: backend`\
+  \ 标签的 Pod 发往带有 `tier:backend` 标签的 Pod 的请求\n    4.  从缺少 `tier: frontend` 标签的 Pod\
+  \ 发往带有 `tier:frontend` 标签的 Pod 的请求\n\n```\napiversion: networking.k8s.io/v1\nkind:\
+  \ NetworkPolicy\nmetadata:\nname: app\nnamespace: app\nspec:\npodSelector:\nmatchLabels:\n\
+  tier: frontend\ningress:\n-from:\n-podSelector:\nmatchLabels:\ntier: backend\n```\n\
+  \n11. 判断题：要使连接到桥接网络上的容器在宿主机外部可访问，您可以使用 `network connect` 来访问桥接网络上的容器。\n\n## 答案\n\
+  \n1.  A\n2.  A\n3.  B\n4.  A\n5.  A\n6.  B\n7.  C\n8.  A\n9.  E\n10. D\n\n"
+- "# 17. 安全测验\n\n**注意**\n\n请始终记得查阅第 12 章“额外资源”部分所列出的问题。\n\n1.  DCT 的目的是什么？\n    1.\
+  \  对镜像标签进行签名和验证。\n    2.  它与 TLS 相关。\n    3.  对推送到注册表和从注册表拉取的镜像进行签名。\n    4.  A\
+  \ 和 C\n\n2.  你导出了环境变量 `DOCKER_CONTENT_TRUST=1`。如果你尝试拉取 `example/image:latest`（这是一个未签名的镜像），会发生什么？\n\
+  \    1.  Docker 阻止此命令。\n    2.  `docker service creates example/image:latest`\n\
+  \    3.  Docker 将生成一个错误。\n    4.  A 和 C\n\n3.  要将经过验证的镜像推送到注册表，你需要导出哪个环境变量来对镜像进行签名？\n\
+  \    1.  `DOCKER_IMAGE_SIGN=1`\n    2.  `NOTARY_ENABLE=1`\n    3.  `DOCKER_CONTENT_TRUST=0`\n\
+  \    4.  `DOCKER_CONTENT_TRUST=1`\n\n4.  关于 secrets，以下哪些是错误的？\n    1.  使用标准输入和文件来创建\
+  \ secrets。\n    2.  你可以使用 `docker secret` 子命令创建和管理 secrets。\n    3.  你可以通过向 `docker\
+  \ service create` 命令指定 `--secret` 标志将它们附加到服务。\n    4.  以上所有\n    5.  以上均无\n\n##\
+  \ 答案\n\n1.  D\n2.  A\n3.  D\n4.  E\n\n\n\n"
+- "# 18. 存储与卷测验\n\n**注意**\n\n请始终记得查看第 12 章“额外资源”部分列出的问题。\n\n1. 下列哪个命令会显示特定容器的卷列表？\n\
+  \    1. `docker volume logs nginx --containers`\n    2. `docker volume inspect nginx`\n\
+  \    3. `docker container logs nginx –volumes`\n    4. `docker container inspect\
+  \ nginx`\n\n2. 一个名为“test”的容器，它通过运行以下命令创建，并将结果存储在名为“vol”的卷中：`docker run -d –name\
+  \ test -v vol:/vol vote`。如何通过另一个名为“test2”的容器访问“vol”中的结果？\n    1. `docker run -d\
+  \ --name test2 --volume test vote`\n    2. `docker run -d --name test2 --mount test\
+  \ vote`\n    3. `docker run -d –name test2 --volume vol vote`\n    4. `docker run\
+  \ -d --name test2 --volumes-from test vote`\n\n3. 你想将外部存储挂载到 Kubernetes Pod 中容器的特定文件系统路径。应该使用哪组正确的对象来实现此目的？\n\
+  \    1. Pod 规范中的 `storageClass`，填充了一个卷，该卷绑定到由 `persistentVolume` 定义的供应程序\n    2.\
+  \ Pod 规范中的卷，填充了一个 `storageClass`，该 `storageClass` 绑定到由 `persistentVolume` 定义的供应程序\n\
+  \    3. Pod 规范中的 `persistentVolume`，填充了一个 `persistentVolumeClaim`，该 `persistentVolumeClaim`\
+  \ 绑定到由 `storageClass` 定义的卷\n\n4. 如何挂载一个只读卷？\n    1. `docker run -d --name=nginxtest\
+  \ --mount source=nginx-vol,destination=/usr/share/nginx/html,readonly nginx:latest`\n\
+  \    2. `docker run -d --name=nginxtest -v nginx-vol:/usr/share/nginx/html:ro nginx:latest`\n\
+  \    3. 以上全部\n\n5. 生产环境应配置哪种 `devicemapper` 模式？\n    1. `direct-lvm`\n    2. `loop-lvm`\n\
+  \    3. `overlay-lvm`\n    4. `aufs-lvm`\n\n6. 哪种 `devicemapper` 模式使用回环并在生产前的初步测试中使用？\n\
+  \    1. `direct-lvm`\n    2. `loop-lvm`\n    3. `overlay-lvm`\n    4. `aufs-lvm`\n\
+  \n7. 下列哪个命令会导致容器退出后卷被自动删除？\n    1. `docker container run --del -v /vol ubuntu`\n\
+  \    2. `docker container run --rm -v ubuntu`\n    3. `docker container run --rm\
+  \ -v /vol ubuntu`\n    4. `docker container run --remove -v /vol Ubuntu`\n    5.\
+  \ B 和 C\n\n8. 下列哪项构成了 Docker 引擎的生产就绪型 `devicemapper` 配置？\n    1. 在 `devicemapper`\
+  \ 中创建一个卷组，并利用 `--dm.thinpooldev` Docker 守护进程选项指定该卷组。\n    2. 使用 `xfs` 格式化一个分区，并将其挂载到\
+  \ `/var/lib/docker`。\n    3. 利用 `--storage-opt dm.directlvm_device` Docker 守护进程选项，指定一个块设备。\n\
+  \    4. 无需任何操作。`Devicemapper` 开箱即提供生产使用支持。\n\n9. 一个 `persistentVolumeClaim` (`PVC`)\
+  \ 创建时带有 `storageClass: \"\"` 规范，且其大小要求无法被任何现有的 `persistentVolume` 满足。Kubernetes\
+  \ 将如何操作？\n    1. 该 `PVC` 将保持未绑定状态，直到有一个满足 `PVC` 所有要求的 `persistentVolume` 变为可用。\n\
+  \    2. Kubernetes 将组合多个 PV 来满足 `PVC` 的要求。\n    3. Kubernetes 将重新配置 SC。\n    4.\
+  \ 即使可用 PV 的大小更小，该 `PVC` 也会被绑定到它。\n\n10. 下列哪个命令会显示特定容器的卷列表？\n    1. `docker container\
+  \ logs <container name> --volumes`\n    2. `docker container inspect <container\
+  \ name>`\n    3. `docker volume inspect <container name>`\n    4. `docker volume\
+  \ logs <container name> --containers`\n\n## 参考答案\n\n1. D\n2. D\n3. A\n4. C\n5. A\n\
+  6. B\n7. E\n8. C\n9. A\n10. B\n\n索引 A, B Bob 的命令 C Cgroups ClusterIP 服务 容器化 容器端口绑定\
+  \ `Dockerfile` `-p` 选项 服务/映射 D, E, F 数据访问对象 (`DAO`) 数据中心拓扑 DCA 考试要求 考试形式 考试部分 在线通过\
+  \ 监考考试 问题类型 注册链接/认证 离散选项多项选择 (`DOMC`) Docker 优势 版本 安装 Docker 认证助理 (`DCA`) Docker\
+  \ CE 到 Docker EE Docker 命令 Docker commit Docker 容器 Docker 内容信任 (`DCT`) 定义 示例 密钥\
+  \ Docker 守护进程 Docker 引擎 Docker 企业版 (`Docker EE`) `Dockerfile` 命令 `ADD` 指令 `CMD`\
+  \ 指令 `COPY` 指令 `ENTRYPOINT` 指令 `ENV` 指令 `EXPOSE` 指令 `FROM` 指令 `MAINTAINER` 指令 `RUN`\
+  \ 指令 `USER` 指令 `VOLUME` 指令 `WORKDIR` 指令 层/元数据 多阶段镜像 Docker 流程 命令 容器 创建 生命周期 镜像 commit\
+  \ 创建 `Dockerfile` 拉取 推送 Docker Hub Docker push `docker secret` 子命令 Docker 服务 Docker\
+  \ 可信注册中心 (`DTR`) 代码 镜像 修剪 推送 扫描 不可变镜像 安装 安装, UCP 代码, 复制 Docker 守护进程 IP 地址 TLS 证书\
+  \ 验证 日志 Web UI G 图形用户界面 (`GUI`) H 宿主机 I 镜像 创建/管理/注册中心 测验 DevOps `Dockerfile` 指令\
+  \ 健康检查, `Dockerfile` 操作系统 Redis 容器 `Inspect` 命令 J Java 内容/代码 创建 栈 `docker-compose`\
+  \ 文件 探索, 浏览器 SSH 堆栈 `YML` 文件 Tomcat 服务 K Kubernetes 网络 标准 服务 `YAML` 文件 存储 Kubernetes\
+  \ 清单 `YAML` 文件 应用 守护进程 部署 `docker-compose up` 密钥 链接 命名空间 副本 结果 `web-front` 服务 规范\
+  \ 投票 `web-front` L 日志驱动 M 微服务 *对比* 单体 Mirantis Kubernetes 引擎 (`MKE`) `Mynet` N 命名空间\
+  \ .NET 电子书 资源, 工具 教程 网络地址转换 (`NAT`) 网络 桥接网络 容器 桥接/主机/无 桥接网络 IP 网络 列表 沙箱 容器 Kubernetes\
+  \ `YAML` 多主机网络连接 覆盖网络 覆盖流量 已发布端口 Swarm 参见 Swarm 网络 Windows *对比* Linux O 编排器 管理设置\
+  \ 开发到生产 调度器 选择 P, Q `PersistentVolumeClaim` (`PVC`) Python `app.py` 制作, 容器 `Dockerfile`\
+  \ Docker 网络 镜像, 构建 千克 转为 磅 localhost 清单 错误 网络 部分 `requirements.txt` 测试 Windows *对比*\
+  \ Linux R 注册中心 复制 *对比* 全局服务 基于角色的访问控制 (`RBAC`) 集合, 创建 定义 授予, 创建 授予 角色, 创建 主体, 创建\
+  \ S `--secret` 标志 安全 DCT 秘密 未签名镜像 已验证镜像 服务模式 标准输入 (`STDIN`) 存储/卷 容器 设备映射器 模式 Kubernetes\
+  \ Pod 测试 Swarm 集群 管理/工作节点 副本 Swarm `docker-compose` `YAML` 文件 build 关键字 示例投票应用 密钥\
+  \ Swarm 模式集群 Swarm 网络 数据中心拓扑 Docker 游乐场 初始化 加入命令 `macvlan` 驱动 管理节点 管理器 覆盖驱动 端口发布模式\
+  \ 副本 复制 *对比* 全局服务 运行 工作节点 Swarm 服务 T 传输层安全 (`TLS`) U UCP 审计日志 通用控制平面 (`UCP`) 添加节点\
+  \ 集群, 创建 Hyper-V 管理器 `kubectl` 二进制 curl 命令 安装 输出 验证 Kubernetes CLI 客户端包 SCP 错误 ZIP\
+  \ 文件 许可证 挂载 问题 节点, 创建 共享资源 Swarm 初始化 用户界面 (`UI`) 版本 2.2.9 3.0.0 3.3.0 虚拟机 用户自定义桥接网络\
+  \ 容器 创建 检查 `mynet` Ping V, W, X, Y, Z 虚拟 IP (`VIP`) 虚拟化 虚拟机 (`VM`) 卷 纯数据 临时 *对比*\
+  \ 文件系统 持久 `Dockerfile` `docker volume ls` 验证 `-v` 选项\n"
