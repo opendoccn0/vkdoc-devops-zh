@@ -1,0 +1,2915 @@
+- '
+
+  '
+- "# 1. Kubernetes 快速入门\n\nKubernetes 一词源于希腊语 κυβερνήτης，意为“管理者”、“舵手”或“领航员”。这正是创始人\
+  \ Joe Beda、Brendan Burns 和 Craig McLuckie 的初衷。他们希望“驾驶一艘集装箱货轮”，从而创建了一个容器编排平台，如今该平台已成为在云环境中运行微服务的事实标准。\n\
+  \n2013 年底，针对云基础设施的声明式配置开始逐渐取代 bash 脚本。尽管 Netflix 等公司大力推广不可变基础设施，但这需要付出使用重量级虚拟机镜像的代价。Docker\
+  \ 凭借其轻量级容器成为了救星。与重型虚拟机镜像相比，Docker 提供了一种在单机上打包、分发和部署应用的简单方式。然而，在单机上运行 Docker 容器并非应对应用扩展的解决方案，这需要跨多台机器部署\
+  \ Docker 容器，由此催生了对编排器的需求。\n\nKubernetes 的开发最初聚焦于编排器的关键特性，例如通过负载均衡和服务发现实现应用复制，随后加入基本健康检查与修复功能以确保可用性。Kubernetes\
+  \ 也是 Borg 的开源版本——Borg 是 Google 内部的大规模集群管理器，跨集群运行着数十万个面向不同应用的作业，每个集群拥有数万台机器。2015\
+  \ 年中期，Kubernetes 被提交到 GitHub 并向开发者开放，鼓励贡献代码。很快，Microsoft、Red Hat、IBM、Docker、Mesosphere、CoreOS\
+  \ 和 SaltStack 等巨头纷纷加入社区并开始贡献。随着时间的推移，Kubernetes 内部及其之上开发了多个模块，确保了基础编排器的完整性并持续优化。\n\
+  \n随着 Kubernetes 在开发者社区中日益流行，开发者开始进一步简化部署流程。Helm 作为 Kubernetes 的包管理器于 2016 年初发布，旨在简化用户定义、安装和升级复杂\
+  \ Kubernetes 应用的方式。2016 年中期左右，Minikube 问世；它将 Kubernetes 环境带到了开发者的本地系统中。本章后续将使用 Minikube\
+  \ 来演示我们的 Kubernetes 示例应用。在生产环境中使用 Kubernetes 的知名应用之一是 *PokemonGo*。当时，它是 Google Container\
+  \ Engine 上规模最大的 Kubernetes 部署之一。他们发布了一份案例研究，阐述了当应用流量远超预期时，Kubernetes 如何帮助企业进行扩展。\n\
+  \n随后，在 2017 年至 2018 年初，AWS 和 DigitalOcean 等云服务商将 Kubernetes 纳入其技术栈。如今的 Kubernetes\
+  \ 是一个可移植、可扩展的开源平台，用于管理容器化应用。它包含众多微组件，负责处理编排器的基本功能。让我们首先来看看 *Kubernetes* 的缩写词 K8s\
+  \ 由哪些部分组成。\n\n## K8s 架构/组件\n\nKubernetes 采用客户端-服务器架构，其中 Master 安装在单个机器上，Node 分布在可通过\
+  \ Master 访问的多台机器上。图 1-1 展示了 Kubernetes 架构的组成部分。K8s Master 和 K8s Worker 属于 Kubernetes\
+  \ 控制面板，而容器仓库可能位于控制面板之外。\n\n![../images/483921_1_En_1_Chapter/483921_1_En_1_Fig1_HTML.jpg](img/483921_1_En_1_Fig1_HTML.jpg)\n\
+  \n图 1-1\n\nKubernetes 架构总览\n\n\n\n### Kubernetes Master\n\nKubernetes Master 是负责管理整个集群的主节点。K8s\
+  \ 工作节点的编排工作由此节点处理。该节点可复制，以避免单点故障。控制面板仅通过访问 Master 来对集群进行修改。Master 由四个主要组件构成。\n\n\
+  - **API server**：这是 Kubernetes 控制平面的前端。它维护着用于定义和配置 Kubernetes 集群的 RESTful Web 服务。\n\
+  - **etcd**：这是一个高可用性组件，用于维护系统中所有运行对象的记录。Kubernetes 配置的任何更改都会存储在此处，并且允许监听这些更改以便立即采取行动。\n\
+  - **Scheduler**：该组件以 Pod 的形式将工作负载调度到 Kubernetes 工作节点上。我们将在下一节介绍 Pod。调度器会读取每个 Pod\
+  \ 的资源需求，并根据可用性在整个集群中分配 Pod。默认情况下，它还会尝试将 Pod 副本分发到不同的节点上，以保持高可用性。\n- **Controller\
+  \ manager**：该组件在后台运行控制器，负责集群中的各种重要任务。控制器持续监听 `etcd` 的配置更改，并将集群调整到期望状态；另一方面，控制循环监视集群中的变化，并根据\
+  \ `etcd` 维持期望状态。让我们看几个控制器的例子，以了解它们在集群中的功能。\n    - **Node controller**：该控制器监控集群中的节点，并在节点上线或下线时做出响应。这一点很重要，这样调度器就可以根据节点的可用性来调整\
+  \ Pod，并维持 `etcd` 中定义的状态。\n    - **Endpoint controller**：该控制器通过在 API 中创建端点记录来连接服务和\
+  \ Pod，并修改 DNS 配置，使其返回一个指向运行该服务的某个 Pod 的地址。\n    - **Replication controller**：复制是维持应用程序高可用性的常见做法。复制控制器确保集群中运行着所需数量的\
+  \ Pod 副本/拷贝。\n\n我们将在本章后面部分看到这些控制器是如何实际工作的。此外，还有一个云控制器管理器（cloud controller manager），它允许云提供商通过使用插件轻松地与\
+  \ Kubernetes 集成。\n\n### Kubernetes Workers\n\n现在应该很清楚了，实际应用运行在工作节点上。早期这些节点也被称为 *minions*。在一些文档中，术语\
+  \ *minions* 和 *nodes* 仍然可以互换使用。每个节点有三个主要组件。\n\n- **Kubelet**：Kubelet 是运行在每个节点上的主要\
+  \ *节点代理*，负责监控节点上的容器是否运行且健康。Kubelet 接收一组 `PodSpecs`（描述 Pod 的 YAML 或 JSON 对象），并仅监控这些规格中描述的容器。请注意，节点上可能运行着除\
+  \ `PodSpecs` 中列出的容器之外的其他容器，但 Kubelet 不会监控这些容器。\n- **Kube-proxy**：Kubernetes Master\
+  \ 调度器通常会在一个节点上运行多个服务。Kube-proxy 为这些服务创建一个网络代理和负载均衡器。它可以执行简单的 TCP、UDP 和 SCTP 流转发，或者在一组后端之间进行轮询的\
+  \ TCP、UDP 和 SCTP 转发。如果配置了，它还可以让节点暴露到互联网。\n- **Pods**：Pod 是 Kubernetes 对象模型中可以创建、部署或销毁的最小单元。一个\
+  \ Kubernetes Pod 通常包含单个容器，但也允许包含一组紧密耦合的容器。Pod 代表集群中的一个运行进程。它有两种主要的使用方式。\n    1.\
+  \ **单容器 Pod**：这是最常见的 Kubernetes 使用场景，也称为 *每个 Pod 一个容器*。Pod 包裹着容器，为 Kubernetes 提供访问或修改该容器的抽象层。\n\
+  \    2. **多容器 Pod**：在某些场景下，应用程序需要多个共享资源的紧密耦合容器。在这种情况下，Pod 为这些容器构建一个包装器，并将它们视为一个单一服务。一个例子是，一个容器向最终用户提供\
+  \ REST API，而一个 *边车* 容器则负责计数实现 API 限制的请求数量。Pod 内的容器共享分配给 Pod 的同一个 IP 和同一组存储。在后续章节中，我们将会看到与\
+  \ Istio 配合使用的边车。\n\n如前所述，部署在每个 Pod 内的容器运行着服务。容器的打包和存储取决于容器运行时和镜像仓库。\n\n- **Container\
+  \ runtime**：为了理解这一点，让我们先尝试理解什么是容器。容器是一个将代码与其依赖项打包在一起的单元，它创建了一个可以在不同计算环境中快速运行的产物。容器运行时通过提供一组基本的资源和库，结合容器的包来启动应用程序，从而允许人们运行容器。容器中的应用程序拥有自己的环境（包括存储、网络等），但会受限每个资源的使用量。容器运行时还负责管理节点上的容器镜像。目前有多种容器运行时可用，让我们来看其中几个。\n\
+  \    1. **Rocket**：Rocket，也被称为 *rkt*，是由 CoreOS 提供的一种容器运行时。Rkt 使用了一些与 Kubernetes\
+  \ 类似的术语。Pod 是 Rkt 的核心执行单元。请注意，此处的 Pod 与 Kubernetes 的 Pod 不同。Rocket 允许在更精细的层级进行容器配置；换句话说，可以设置\
+  \ Pod 内运行应用程序的内存限制。Rocket 在其容器中遵循应用容器规范，但也支持 Docker 镜像。Rocket 带来的主要区别在于它以无守护进程模式运行；启动的容器不在守护进程的管理下运行，而是在宿主机上拥有独立的进程\
+  \ ID。这使得它可以在同一个容器内运行多个进程，并在不终止父容器的情况下重启其中任何一个。\n\n\n\n## Docker\n\n- **Docker**：Docker\
+  \ 是当今最流行的容器运行时之一。如前所述，它提供轻量级容器的解决方案催生了编排的需求，进而引出了对 Kubernetes 的需求。Docker 社区非常庞大，因为用户可以轻松地从镜像仓库中获取提供为\
+  \ Docker 镜像的任何常见软件包。\n\n- 选择哪种容器运行时是个人偏好问题，也取决于你的代码库的复杂程度及其依赖的资源类型。使用 Rocket，你或许能够将文件描述符从一个进程传递给另一个进程，同时保持这些文件描述符仍在监听状态。尽管这类场景并不常见，但在选择容器运行时之前，它们是值得考虑的重要因素。本书中，我们将使用\
+  \ Docker 作为我们的容器运行时。\n\n- **容器镜像仓库**：每个容器的生成都需要进行代码开发、从不同的包管理器添加库，并创建运行代码的基本环境。我们可以在每次部署时构建一个容器，但每次都获取最新代码、获取新库并准备环境非常耗时。为简化这一过程，开发者会存储他们曾经创建的容器，并在需要时使用它。容器镜像仓库是一个允许开发者保存其容器镜像，并随时按需使用的地方。诸如\
+  \ Azure、Docker 和 Google 等各自的提供商都拥有自己的容器镜像仓库，它们在一个具有访问级别限制的高可用环境中托管镜像。\n\nKubernetes\
+  \ 使用容器运行时接口 (CRI) 与容器运行时进行交互。自 Kubernetes 1.5 起，容器运行时需要实现 CRI，它充当了 Kubernetes Kubelet\
+  \ 与容器运行时之间的桥梁。CRI 在 Kubernetes 和容器运行时之间提供了一个抽象层，使 Kubernetes 能够独立于容器运行时运行。\n\n现在你已经了解了\
+  \ Kubernetes 的架构，让我们试着理解一些 Kubernetes 中常用的重要术语。\n\n## Kubernetes 术语\n\n本书中会频繁使用一些术语。让我们先了解其中几个，以避免在后续的引用中产生混淆。\n\
+  \n- **Deployment**：Deployment 是一个基于 Pod 构建的抽象单元。要部署一个应用或微服务，就需要在 Pod 内运行它。为此，可以创建一个部署配置，在其中声明需要部署的内容以及应用的副本数量。将此配置提交给\
+  \ Kubernetes 后，部署控制器会根据配置的副本数量生成一组 Pod 来部署应用。\n\n- **Image**：镜像是指将要部署在集群上的软件/容器。在本书中，*image*\
+  \ 和 Docker *image* 将互换使用。\n\n- **Kubectl**：这是一个用于与 Kubernetes 集群交互的命令行工具 (CLI)。我们将使用它来部署集群、检查集群状态以及更新我们的集群。\n\
+  \n- **Namespace**：顾名思义，它用于在同一 Kubernetes 实例上对多个虚拟集群进行分组，或者组织同一集群内的资源。它使得每个资源能够被唯一标识。\n\
+  \n- **Replicaset**：这与复制控制器 (Replication Controller) 类似，但额外支持基于集合的选择器而非基于等式的选择器。这将在本章后面的示例中更清楚。\n\
+  \n- **Service**：这是对部署在一个或多个 Pod 上的应用如何进行内部或外部访问的描述。由于 Pod 不是永久性的，并且 Kubernetes 可能会根据可用性随时迁移\
+  \ Pod，因此不推荐直接访问 Pod。Service 能够发现运行在 Pod 中的应用，并通过端口、负载均衡器或其他机制提供对它们的访问。\n\n- **StatefulSet**：这与\
+  \ Deployment 类似，但负责管理 Pod 的顺序和唯一性。换句话说，如果一个 Pod 宕机，StatefulSet 控制器会生成一个与宕机 Pod 具有相同身份和资源的新\
+  \ Pod。\n\n这些并非本书中使用的所有术语，但这份列表应该足以让我们开始创建第一个 Kubernetes 集群。在开始之前，我们需要先搭建 Kubernetes\
+  \ 环境。\n\n## 搭建 Kubernetes 集群\n\n如前所述，Minikube 是一个在本地运行 Kubernetes 集群的工具。由于是本地运行，它提供的是单节点的\
+  \ Kubernetes 集群。Minikube 会在一个虚拟化平台 (hypervisor) 上启动自己的服务器。为简单起见，我们将使用 VirtualBox\
+  \ 作为虚拟化平台，它适用于 Windows、Linux 和 macOS。\n\n### 搭建 VirtualBox\n\n开始之前，请确保系统 BIOS 中已启用\
+  \ AMD-v 或 VT-x 虚拟化功能。这允许你在机器上运行 VirtualBox 实例。按照 [`https://www.virtualbox.org/wiki/Downloads`](https://www.virtualbox.org/wiki/Downloads)\
+  \ 中的步骤下载并安装 VirtualBox。安装完成后，我们来安装 Kubectl。\n\n### 安装 Kubectl\n\n如前所述，`Kubectl`\
+  \ 是用于与 Kubernetes 集群交互的命令行工具。不同平台上搭建 `Kubectl` 的方式略有不同。让我们逐一了解。\n\n#### Linux 安装\n\
+  \n可以使用以下命令下载最新版本的 `Kubectl`：\n\n```\ncurl -LO https://storage.googleapis.com/kubernetes-release/release/$(curl\
+  \ -s https://storage.googleapis.com/kubernetes-release/release/stable.txt)/bin/linux/amd64/kubectl\n\
+  ```\n\n使下载的文件可执行，并将其移动到你的 `PATH` 中。\n\n```\nchmod +x ./kubectl\nsudo mv ./kubectl\
+  \ /usr/local/bin/kubectl\n```\n\n#### macOS 安装\n\n在 macOS 上的安装与 Linux 类似。\n\n```\n\
+  curl -LO https://storage.googleapis.com/kubernetes-release/release/$(curl -s https://storage.googleapis.com/kubernetes-release/release/stable.txt)/bin/darwin/amd64/kubectl\n\
+  ```\n\n使下载的文件可执行，并将其移动到你的 `PATH` 中。\n\n```\nchmod +x ./kubectl\nsudo mv ./kubectl\
+  \ /usr/local/bin/kubectl\n```\n\n#### Windows 安装\n\n使用以下命令下载最新版本：\n\n```\ncurl -LO\
+  \ https://storage.googleapis.com/kubernetes-release/release/v1.14.0/bin/windows/amd64/kubectl.exe\n\
+  ```\n\n将生成的二进制 EXE 文件添加到 Windows 的 `PATH` 中。\n\n### 搭建 Minikube\n\n安装 Minikube 在不同的操作系统上需要不同的步骤。\n\
+  \n#### Linux 安装\n\n可以使用以下命令下载最新版本的 Minikube：\n\n```\ncurl -Lo minikube https://storage.googleapis.com/minikube/releases/latest/minikube-linux-amd64\n\
+  ```\n\n使下载的文件可执行，并将其移动到你的 `PATH` 中。\n\n```\nchmod +x minikube\nsudo mv ./minikube\
+  \ /usr/local/bin/minikube\n```\n\n#### macOS 安装\n\n在 macOS 上的安装与 Linux 类似。\n\n```\n\
+  curl -Lo minikube https://storage.googleapis.com/minikube/releases/latest/minikube-darwin-amd64\n\
+  ```\n\n使下载的文件可执行，并将其移动到你的 `PATH` 中。\n\n```\nchmod +x minikube\nsudo mv ./minikube\
+  \ /usr/local/bin/minikube\n```\n\n#### Windows 安装\n\n对于 Windows，最好使用包管理器来处理安装的复杂性。Windows\
+  \ 上一个流行的包管理器是 Chocolatey ([`https://chocolatey.org`](https://chocolatey.org))。它允许快速安装\
+  \ Minikube。安装 Chocolatey 后，以管理员身份运行 `choco`。\n\n```\nchoco install minikube kubernetes-cli\n\
+  ```\n\n这样就可以了。\n\n### 搭建 Docker\n\n在本地系统上安装 Docker 可以让 Minikube 访问本地系统中的镜像。与 Minikube\
+  \ 类似，Docker 的搭建在不同操作系统上稍有不同。\n\n\n好的，作为一名高级文档工程师和翻译员，我将严格按照您的要求，将给定的英文文本翻译成中文。\n\
+  \n\n#### Linux 安装\n\n我们将使用 Ubuntu 仓库来安装 Docker。对于其他 Linux 发行版的安装，请访问[`https://docs.docker.com/install/linux/docker-ce/centos/`](https://docs.docker.com/install/linux/docker-ce/centos/)。\n\
+  \n1. 更新本地仓库。\n\n    ```\n    sudo apt-get update\n    ```\n\n2. 安装依赖包。\n\n    ```\n\
+  \    > sudo apt-get install \\\n    apt-transport-https \\\n    ca-certificates\
+  \ \\\n    curl \\\n    gnupg-agent \\\n    software-properties-common\n    ```\n\
+  \n3. 添加 Docker 的 GPG 密钥。\n\n    ```\n    > curl -fsSL https://download.docker.com/linux/ubuntu/gpg\
+  \ | sudo apt-key add -\n    ```\n\n4. 将仓库添加到 `apt`。\n\n    ```\n    > sudo add-apt-repository\
+  \ \\\n    \"deb [arch=amd64] https://download.docker.com/linux/ubuntu \\\n    $(lsb_release\
+  \ -cs) \\\n    stable\"\n    ```\n\n5. 更新本地仓库以拉取 Docker 包。\n\n    ```\n    > sudo\
+  \ apt-get update\n    ```\n\n6. 使用以下命令安装 Docker：\n\n    ```\n    > sudo apt-get\
+  \ update\n    ```\n\n7. 安装 `docker-ce` 和 `cli`。\n\n    ```\n    > sudo apt-get install\
+  \ docker-ce docker-ce-cli containerd.io\n    ```\n\n#### macOS 安装\n\n在 macOS 上安装的最简单方法是下载并安装\
+  \ DMG 文件，下载地址如下：\n\n```\nhttps://hub.docker.com/editions/community/docker-ce-desktop-mac\n\
+  ```\n\n#### Windows 安装\n\n与 macOS 类似，Docker 提供了一个安装程序，下载地址如下：\n\n```\nhttps://hub.docker.com/editions/community/docker-ce-desktop-windows\n\
+  ```\n\n我们将使用 Java 和 Python 开发和部署一些应用程序。因此，我们需要这两种语言的 SDK。\n\n### 设置 Python\n\n按照[`https://www.python.org/downloads/`](https://www.python.org/downloads/)上的步骤可以轻松完成\
+  \ Python 的设置。\n\n### 设置 Java\n\n与 Python 类似，按照[`https://www.oracle.com/technetwork/java/javase/downloads/jdk8-downloads-2133151.html`](https://www.oracle.com/technetwork/java/javase/downloads/jdk8-downloads-2133151.html)上的步骤可以轻松完成\
+  \ Java 的设置。\n\n## 我们的第一个 Kubernetes 集群\n\n设置完成后，让我们启动第一个 Kubernetes 服务器。为简单起见，我们将展示来自\
+  \ Ubuntu 终端的输出。\n\n```\n> minikube start\nStarting local Kubernetes v1.13.2 cluster...\n\
+  Starting VM...\nGetting VM IP address...\nMoving files into cluster...\nSetting\
+  \ up certs...\nConnecting to cluster...\nSetting up kubeconfig...\nStopping extra\
+  \ container runtimes...\nStarting cluster components...\nVerifying kubelet health\
+  \ ...\nVerifying apiserver health ...\nKubectl is now configured to use the cluster.\n\
+  Loading cached images from config file.\nEverything looks great. Please enjoy minikube!\n\
+  ```\n\n这将在 VirtualBox 上生成一个新的虚拟机，并附带一些网络设置，使其可以被宿主机访问。Kubernetes 集群将仅限于此虚拟机。在开发和部署过程中，如果集群运行缓慢，或者本地系统开始消耗超出预期的资源，您随时可以使用以下命令关闭此虚拟机：\n\
+  \n```\n> minikube stop\n```\n\n此外，您可以从 VirtualBox UI 调整此虚拟机使用的资源。请注意，就本书范围而言，建议让此虚拟机至少使用两个\
+  \ CPU 核心和 4 GB 的 RAM。\n\n您可以通过运行以下命令查看 Kubernetes 集群的概要信息：\n\n```\n> minikube dashboard\n\
+  Enabling dashboard ...\nVerifying dashboard health ...\nLaunching proxy ...\nVerifying\
+  \ proxy health ...\nOpening http://127.0.0.1:58969/api/v1/namespaces/kube-system/services/http:kubernetes-dashboard:/proxy/\
+  \ in your default browser...\n```\n\n图 1-2 展示了 Minikube 仪表盘。如果您能看到仪表盘，说明您的集群已启动并运行，随时可以部署应用程序。\n\
+  \n![../images/483921_1_En_1_Chapter/483921_1_En_1_Fig2_HTML.jpg](img/483921_1_En_1_Fig2_HTML.jpg)\n\
+  \n图 1-2\n\nMinikube 仪表盘\n\n## 在 Kubernetes 上运行应用程序\n\n我们的 Kubernetes 集群已经准备就绪，接下来让我们尝试在其上部署一个应用程序，并了解其工作原理。\n\
+  \n### 应用程序详情\n\n首先，我们使用 Flask 创建一个简单的 Python Web 应用程序。`pip` 是 Python 的包管理器。可以使用以下命令安装它：\n\
+  \n```\n> curl https://bootstrap.pypa.io/get-pip.py | python\n```\n\n安装 `pip` 后，可以使用以下命令安装\
+  \ Flask：\n\n```\n> pip install flask\n```\n\n让我们创建一个名为 `WebApp` 的项目，并在其中创建 `app.py`\
+  \ 来处理 web 请求。应用结构应如下所示：\n\n```\n.\n|____WebApp\n| |____app.py\n| |____requirement.txt\n\
+  | |____Dockerfile\n```\n\n编辑 `app.py` 创建一个简单的监听器。请参阅清单 1-1 中的文件内容。\n\n```\nfrom\
+  \ flask import Flask\napp = Flask(__name__)\n@app.route(\"/\")\ndef main():\nreturn\
+  \ \"Welcome!\"\nif __name__ == \"__main__\":\napp.run(host='0.0.0.0')\n清单 1-1\n\
+  Web 请求处理器：app.py\n```\n\n让我们创建一个 Dockerfile 来将应用程序容器化。清单 1-2 说明了容器的创建过程。\n\n```\n\
+  FROM ubuntu:18.04\nRUN apt-get update -y && apt-get install -y python-pip python-dev\n\
+  COPY ./requirement.txt /app/requirement.txt\nWORKDIR /app\nRUN pip install -r requirement.txt\n\
+  COPY . /app\nENTRYPOINT [ \"python\" ]\nCMD [ \"app.py\" ]\n清单 1-2\n用于容器化应用程序的 Dockerfile\n\
+  ```\n\nDocker 环境和存储的镜像对于 Minikube 是不同的。我们不会将镜像存储到本地环境、发送到仓库，然后再拉取到 Minikube，而是直接将容器镜像存储在\
+  \ Minikube 实例上。\n\n```\n> eval $(minikube docker-env)\n```\n\n使用名称 `web-app` 构建\
+  \ `WebApp` 应用程序容器，并指定版本为 1.0。\n\n```\n> docker build -t web-app:1.0 .\n```\n\n图\
+  \ 1-3 展示了新创建的容器镜像。\n\n![../images/483921_1_En_1_Chapter/483921_1_En_1_Fig3_HTML.jpg](img/483921_1_En_1_Fig3_HTML.jpg)\n\
+  \n图 1-3\n\n创建 web-app 后 Minikube 服务器上可用的镜像\n\n\n\n### 部署应用\n\n让我们创建第一个部署配置。这告诉 Kubernetes\
+  \ 为我们的应用创建一个容器。\n清单 1-3 展示了我们 Web 应用的 `webapp-deployment.yaml` 文件。\n\n```yaml\n\
+  apiVersion: extensions/v1beta1\nkind: Deployment\nmetadata:\nname: webapp-deployment\n\
+  labels:\napp: webapp\nspec:\nreplicas: 1\nselector:\nmatchLabels:\napp: webapp\n\
+  template:\nmetadata:\nlabels:\napp: webapp\nspec:\ncontainers:\n- name: webapp\n\
+  image: web-app:1.0\nimagePullPolicy: Never\nports:\n- containerPort: 5000\n清单 1-3\n\
+  Web 应用的 webapp-deployment.yaml 文件\n```\n\n让我们尝试理解这个 YAML 文件。\n\n-   `apiVersion`：这是用于创建此对象的\
+  \ API 版本。\n-   `kind`：这说明了我们正在创建一个 Kubernetes 部署。\n-   `metadata`：这指定了部署的名称（必须包含的键）以及可能希望添加到部署的可选标签。\n\
+  -   `replicas`：这指定了为此部署要创建的 Pod 副本数量。\n-   `selector`：这是部署管理如何定位这些 Pod 的方式。\n- \
+  \  `template.metadata`：从此部署创建的 Pod 将根据这些标签进行命名。\n-   `containers`：这指定了需要在此 Pod 中部署的容器。在我们的案例中，我们使用上一节创建的镜像部署了一个容器。由于我们在上一节中已确保该镜像对\
+  \ Kubernetes 集群可用（我们尚未将镜像上传到任何注册表），因此 `imagePullPolicy` 被设置为 `Never`。\n-   `ports`：这是容器向集群暴露的端口。\n\
+  \n让我们使用以下命令将应用部署到集群上：\n\n```bash\n> kubectl apply -f webapp-deployment.yaml\n```\n\
+  \n上面的命令将 YAML 中定义的配置应用到 Kubernetes 集群上。换句话说，它创建了一个名为 `webapp-deployment` 的部署。\n\
+  图 1-4 展示了集群上的所有部署及其状态，以及运行中和活跃的副本数量。\n\n![../images/483921_1_En_1_Chapter/483921_1_En_1_Fig4_HTML.jpg](img/483921_1_En_1_Fig4_HTML.jpg)\n\
+  \n**图 1-4** – 在 Kubernetes 集群上运行的部署\n\n该图显示有一个 Pod 正在运行 `WebApp` 应用。该部署会生成一个 `ReplicaSet`，它试图始终保持一个\
+  \ Pod 在运行的状态。\n图 1-5 和图 1-6 展示了集群上正在运行的 ReplicaSet 和 Pod。\n\n![../images/483921_1_En_1_Chapter/483921_1_En_1_Fig6_HTML.jpg](img/483921_1_En_1_Fig6_HTML.jpg)\n\
+  \n**图 1-6** – 在集群上运行的 Pod\n\n![../images/483921_1_En_1_Chapter/483921_1_En_1_Fig5_HTML.jpg](img/483921_1_En_1_Fig5_HTML.jpg)\n\
+  \n**图 1-5** – 从部署启动的 ReplicaSet\n\nPod 详细信息包含一个 IP 地址。Pod 可以使用此 IP 地址供内部网络访问，但如前所述，不鼓励直接通过\
+  \ IP 地址访问 Pod，因为 Pod 是易耗品，新 Pod 可能会有不同的 IP 地址。从 IP 地址可以明显看出，虽然 Pod 可以通过此 IP 地址在\
+  \ Kubernetes 网络内部被访问，但可能无法从宿主机访问它。`Kubectl` 提供了一种方法，可以为 Pod 使用代理，并从宿主机访问应用程序。\n\n\
+  ```bash\n> kubectl port-forward webapp-deployment-7946f7db77-gtsbg 5000:5000\n```\n\
+  \n`webapp-deployment-7946f7db77-gtsbg` 是我们的 Pod 名称（参见图 1-6），5000 是 Pod 上暴露出来用于访问应用的端口。\n\
+  图 1-7 展示了端口转发的结果。\n\n![../images/483921_1_En_1_Chapter/483921_1_En_1_Fig7_HTML.jpg](img/483921_1_En_1_Fig7_HTML.jpg)\n\
+  \n**图 1-7** – 将宿主机端口转发到 Pod 端口\n\n现在可以从宿主机访问该应用了。图 1-8 展示了在宿主机浏览器上运行的应用。\n\n![../images/483921_1_En_1_Chapter/483921_1_En_1_Fig8_HTML.jpg](img/483921_1_En_1_Fig8_HTML.jpg)\n\
+  \n**图 1-8** – 应用端口转发到宿主机，并可在浏览器中访问\n\n可以使用以下命令从 Pod 访问应用日志：\n\n```bash\n> kubectl\
+  \ log -f webapp-deployment-7946f7db77-gtsbg 5000:5000\n```\n\n图 1-9 展示了 Pod 日志的输出。\n\
+  \n![../images/483921_1_En_1_Chapter/483921_1_En_1_Fig9_HTML.jpg](img/483921_1_En_1_Fig9_HTML.jpg)\n\
+  \n**图 1-9** – 通过 `log -f` 查看 Pod 日志\n\n### Kubernetes Service\n\nKubernetes Pod\
+  \ 是易耗品。`ReplicaSet` 在扩缩容过程中会创建和销毁 Pod；因此，通过 IP 地址访问 Pod 不是一个可靠的解决方案。那么 Kubernetes\
+  \ 内部的微服务之间是如何通信的呢？答案是 *Kubernetes Service*。让我们来理解 Service 的概念。\n\nKubernetes Service\
+  \ 提供了一个基于虚拟 IP 的桥接来访问 Pod。可以访问单个 Pod，也可以同时引用一组 Pod。交互类型可以分为两种：\n\n- Pod 访问 Service\n\
+  - 公开暴露的 Service\n\n在解释之前，让我们先通过 Service 暴露我们的 Web 应用。清单 1-4 展示了一个简单的 Service，其选择器指向我们的\
+  \ Web 应用。\n\n```yaml\napiVersion: v1\nkind: Service\nmetadata:\nname: webservice\n\
+  spec:\nselector:\napp: webapp\nports:\n- protocol: TCP\nport: 80\ntargetPort: 5000\n\
+  清单 1-4\n我们的 Web 应用的 webapp-service.yaml 文件\n```\n\n该 Service 名为 `webservice`，并通过选择器\
+  \ `app:webapp` 指向部署。该 Service 暴露在 80 端口，并将请求代理到结果 Pod 的 5000 端口。使用以下命令应用该 Service：\n\
+  \n```bash\n> kubectl apply -f webapp-service.yaml\n```\n\n使用以下命令验证 Service 是否成功创建：\n\
+  \n```bash\n> kubectl describe service webservice\n```\n\n图 1-10 展示了创建的 Service 的描述。\n\
+  \n![../images/483921_1_En_1_Chapter/483921_1_En_1_Fig10_HTML.jpg](img/483921_1_En_1_Fig10_HTML.jpg)\n\
+  \n**图 1-10** – 创建了指向选择器为 `app:webapp` 的 Pod 的 Service\n\n该 Service 被分配了一个集群 IP 地址\
+  \ `10.107.243.100`。集群内的任何微服务都可以通过端口 80 使用此 IP 地址访问该 Service。\n\n现在，让我们尝试理解 Kubernetes\
+  \ 集群中可能存在的两种 Service 交互类型。\n\n\n\n### Pod 访问服务\n\n在任何微服务架构中，都需要一个服务来访问私有网络内的多个微服务。访问其他服务可以通过其\
+  \ IP 地址或 DNS 请求实现。Kubernetes 同时支持这两种方式。\n\n![../images/483921_1_En_1_Chapter/483921_1_En_1_Fig11_HTML.jpg](img/483921_1_En_1_Fig11_HTML.jpg)\n\
+  \n图 1-11：定义了服务端点的环境变量\n\n-   **DNS**：虽然这不是默认设置，但它是 Kubernetes 一个可选但推荐使用的附加组件。顾名思义，每个服务在创建时会立即为自己注册一条\
+  \ DNS 记录。DNS 记录遵循 `<服务名称>.<命名空间>` 的模式。同一命名空间内的任何 Pod 可以直接通过 `<服务名称>` 访问该服务，而命名空间外的\
+  \ Pod 则必须包含 `.<命名空间>` 才能访问。\n\n-   **环境变量**：当 Pod 在节点上启动时，`Kubectl` 会声明所有正在运行的服务，使其作为环境变量供\
+  \ Pod 访问。但这强制要求遵循一定的顺序；如果在第一个服务启动后定义了新服务，第一个服务将无法访问到这个新服务。尝试登录到 `webapp` Pod 的 Docker\
+  \ 容器并检查环境变量，新服务是不可见的。如果开发者删除现有部署并重新创建部署，则该服务会出现在环境变量中。图 1-11 展示了第二种情况下的环境变量。\n\n\
+  ### 对外公开的服务\n\n有多种方式可以将服务暴露给外部世界。Kubernetes 提供了多种方式来实现这一点。\n\n#### ClusterIP\n\n\
+  这允许通过集群内部 IP 暴露服务。如前所述，集群内部 IP 地址被暴露，集群内的 Pod 可以访问它。\n\n#### NodePort\n\n这允许在特定端口上通过节点\
+  \ IP 地址暴露服务。这使得服务可以通过 `<NodeIP>:<PORT>` 地址访问。在内部，Kubernetes 会创建一个 `ClusterIP` 服务，作为节点\
+  \ IP 与实际服务之间的连接。端口号可以在 30000 到 32767 之间。每个节点都会将该选定端口代理到服务 Pod。\n\n#### LoadBalancer\n\
+  \n这在 `NodePort` 之上创建一个公共 IP。因此，服务可以通过公共 IP 访问，该 IP 被路由到 `NodePort`，然后进一步路由到 `ClusterIP`。其实现因云提供商而异。在配置中稍作添加即可创建\
+  \ `LoadBalancer` 类型。清单 1-5 展示了在服务中添加 `LoadBalancer` 类型。\n\n```\napiVersion: v1\n\
+  kind: Service\nmetadata:\n  name: webservice\nspec:\n  type: LoadBalancer\n  selector:\n\
+  \    app: webapp\n  ports:\n    - protocol: TCP\n      port: 80\n      targetPort:\
+  \ 5000\n```\n\n清单 1-5：用于我们 Web 应用的 `webapp-service-loadbalancer.yaml` 文件\n\n一旦使用此配置创建了服务，开发者可以使用以下命令检查服务的外部\
+  \ IP 地址：\n\n```\n> kubectl get service webservice\n```\n\n图 1-12 展示了我们的示例。由于我们在\
+  \ Minikube 上运行应用程序，我们并未获取到外部 IP 地址。在云端，外部 IP 会填充一个值。\n\n![../images/483921_1_En_1_Chapter/483921_1_En_1_Fig12_HTML.jpg](img/483921_1_En_1_Fig12_HTML.jpg)\n\
+  \n图 1-12：部署的 `LoadBalancer` 类型服务\n\n#### ExternalName\n\n这通过使用 CNAME 记录将服务映射到一个地址。当在集群内使用外部服务并抽象出外部服务的实际链接时，通常会用到这种方式。清单\
+  \ 1-6 展示了一个类型为 `ExternalName` 的简单服务。\n\n```\napiVersion: v1\nkind: Service\nmetadata:\n\
+  \  name: db1\nspec:\n  type: ExternalName\n  externalName: mysql01.database.test.com\n\
+  ```\n\n清单 1-6：`database-external-name.yaml` 展示 `ExternalName` 配置\n\n当内部 Pod 查找 `db1`\
+  \ 服务时，它们会收到一条 `mysql01.database.text.com` 的 CNAME 记录。这里不涉及转发；仅在 DNS 层面发生一次重定向。\n\
+  \n`ExternalName` 还允许开发者向服务添加自定义 IP 地址，客户端可以通过该 IP 地址访问服务。IP 分配完全由集群管理员负责，并非来自 Kubernetes。清单\
+  \ 1-7 展示了为服务分配外部 IP 的示例。\n\n```\napiVersion: v1\nkind: Service\nmetadata:\n  name:\
+  \ externalIpAssignedService\nspec:\n  selector:\n    app: externalIpService\n  ports:\n\
+  \    - name: http\n      protocol: TCP\n      port: 80\n      targetPort: 9000\n\
+  \  externalIPs:\n    - 70.34.1.23\n```\n\n清单 1-7：分配给服务的外部 IP\n\n如前所述，Kubernetes\
+  \ 是一个自愈平台。让我们尝试操作一下集群，看看 Kubernetes 服务在其中扮演的角色。\n\n### Kubernetes 具有自愈能力\n\n在任何应用程序中，都很难保证单个节点达到\
+  \ 100% 的正常运行时间或可用性。Kubernetes 提供了一种创建服务副本的方法，并确保副本数量保持不变。让我们修改部署并增加副本数量。\n\n```\n\
+  > kubectl scale --replicas=2 deployment webapp-deployment\n> kubectl get deployments\n\
+  ```\n\n图 1-13 显示了部署的结果。\n\n![../images/483921_1_En_1_Chapter/483921_1_En_1_Fig13_HTML.jpg](img/483921_1_En_1_Fig13_HTML.jpg)\n\
+  \n图 1-13：增加副本后的部署状态\n\n```\n> kubectl get pods\n```\n\n图 1-14 显示了正在运行的 Pod。\n\n\
+  ![../images/483921_1_En_1_Chapter/483921_1_En_1_Fig14_HTML.jpg](img/483921_1_En_1_Fig14_HTML.jpg)\n\
+  \n图 1-14：增加副本后的部署状态\n\n如果尝试杀死任何一个 Pod，副本控制器会尝试恢复状态并生成一个新的 Pod。让我们尝试杀死其中一个 Pod，观察应用程序的状态。图\
+  \ 1-15 显示了 Pod 的删除过程。\n\n![../images/483921_1_En_1_Chapter/483921_1_En_1_Fig15_HTML.jpg](img/483921_1_En_1_Fig15_HTML.jpg)\n\
+  \n图 1-15：一个 Pod 被强制从集群中删除\n\n图 1-16 展示了如何自动生成一个新 Pod 以匹配副本数量。\n\n![../images/483921_1_En_1_Chapter/483921_1_En_1_Fig16_HTML.jpg](img/483921_1_En_1_Fig16_HTML.jpg)\n\
+  \n图 1-16：在被删除的 Pod 终止时，一个新 Pod 被生成\n\n通过这种方式，Kubernetes 努力确保服务始终可用。\n\n## 添加一个微服务\n\
+  \n现在你已经了解了如何在 Kubernetes 上部署和运行一个微服务，并了解了微服务之间如何交互的理论知识。让我们创建一个新的微服务，它消费来自 webapp\
+  \ 的响应并将其呈现到 UI 上。我们将这个应用命名为 `istio-frontend`。我们已经创建了一个 Docker 文件。\n\n\n\n### 应用程序设置\n\
+  \n`istio-frontend` 是一个 Java 应用程序，它向 `webapp` 服务发出请求，并用接收到的数据填充其网页。如果未收到数据或 `web-app`\
+  \ 服务不可用，则会在响应中填充 `ERROR RECEIVED`。我们创建了一个标签为 `frontend-app:1.0` 的 Docker 文件。让我们遵循与上一个应用程序相同的方法，为该应用程序创建部署和服务。清单\
+  \ 1-8 和清单 1-9 显示了部署和服务文件。\n\n```\napiVersion: v1\nkind: Service\nmetadata:\nname:\
+  \ frontendservice\nspec:\nselector:\napp: frontend\nports:\n- protocol: TCP\nport:\
+  \ 80\ntargetPort: 8080\n清单 1-9\nfrontend-service.yaml 配置\n```\n\n```\napiVersion:\
+  \ apps/v1\nkind: Deployment\nmetadata:\nname: frontend-deployment\nlabels:\napp:\
+  \ frontend\nspec:\nreplicas: 1\nselector:\nmatchLabels:\napp: frontend\ntemplate:\n\
+  metadata:\nlabels:\napp: frontend\nspec:\ncontainers:\n- name: frontend\nimage:\
+  \ frontend:1.0\nimagePullPolicy: Never\nports:\n- containerPort: 8080\n清单 1-8\n\
+  frontend-deployment.yaml 配置\n```\n\n图 1-17 展示了新的可用服务。让我们尝试代理到新服务以启动应用程序。\n\n![../images/483921_1_En_1_Chapter/483921_1_En_1_Fig17_HTML.jpg](img/483921_1_En_1_Fig17_HTML.jpg)\n\
+  \n图 1-17  \n新的前端服务可用\n\n图 1-18 展示了输出页面。\n\n![../images/483921_1_En_1_Chapter/483921_1_En_1_Fig18_HTML.jpg](img/483921_1_En_1_Fig18_HTML.jpg)\n\
+  \n图 1-18  \n代理端口到前端 Pod 的输出\n\n将 `webapp` 服务的副本数减少到 0，会得到图 1-19 和图 1-20 所示的状态。\n\
+  \n![../images/483921_1_En_1_Chapter/483921_1_En_1_Fig20_HTML.jpg](img/483921_1_En_1_Fig20_HTML.jpg)\n\
+  \n图 1-20  \n如果无法与后端服务通信，前端会显示错误\n\n![../images/483921_1_En_1_Chapter/483921_1_En_1_Fig19_HTML.jpg](img/483921_1_En_1_Fig19_HTML.jpg)\n\
+  \n图 1-19  \n`webapp` 的副本数减至 0\n\n### 发布与部署\n\n在大型组织中，任何投入生产的应用程序都需要定期开发和维护。随着敏捷等新方法的稳固实施，发布频率已增加到一天多次发布，发布回滚也是如此。传统的关闭应用程序、重新部署和重新启动的流程会导致停机。在\
+  \ 99.99% 可用性的世界中，停机范围意味着七天内停机一分钟或更短，因此每周一次发布违反了敏捷方法论。\n\n为了最小化停机时间，使用了多种部署技术，例如蓝绿部署、金丝雀部署和滚动部署。我们将在后续章节中介绍这些技术。Kubernetes\
+  \ 默认采用滚动部署。换句话说，它创建两个相同的环境，一旦新环境启动，流量就会路由到新环境，随后旧环境被终止。\n\n让我们将 `webapp` 升级到 2.0，并观察\
+  \ Kubernetes 上的实际部署。清单 1-10 显示了文件中的更改。我们将简单地在欢迎消息中添加时间。\n\n```\nfrom flask import\
+  \ Flask\nimport datetime\napp = Flask(__name__)\n@app.route(\"/\")\ndef main():\n\
+  currentDT = datetime.datetime.now()\nreturn \"Welcome user! current time is \" +\
+  \ str(currentDT)\nif __name__ == \"__main__\":\napp.run(host='0.0.0.0')\n清单 1-10\n\
+  更新后的 Web 请求处理程序: app.py\n```\n\n按照之前所述的过程创建一个新容器。清单 1-11 显示了包含升级容器详细信息后的修改部署文件。\n\
+  \n```\napiVersion: apps/v1\nkind: Deployment\nmetadata:\nname: webapp-deployment\n\
+  labels:\napp: webapp\nspec:\nreplicas: 1\nselector:\nmatchLabels:\napp: webapp\n\
+  template:\nmetadata:\nlabels:\napp: webapp\nspec:\ncontainers:\n- name: webapp\n\
+  image: web-app:2.0\nimagePullPolicy: Never\nports:\n- containerPort: 5000\n清单 1-11\n\
+  为 webapp 2.0 更新的 webapp-deployment-v2.yaml\n```\n\n让我们使用以下命令在集群上部署应用程序：\n\n```\n\
+  > kubectl apply -f webapp-deployment-v2.yaml\n```\n\n一个新的 Pod 被生成，一旦新 Pod 准备就绪，之前的\
+  \ Pod 就会被终止。图 1-21 展示了新部署应用程序的输出。\n\n![../images/483921_1_En_1_Chapter/483921_1_En_1_Fig21_HTML.jpg](img/483921_1_En_1_Fig21_HTML.jpg)\n\
+  \n图 1-21  \n前端显示来自后端服务的新响应\n\n后台发生的事情是，生成了一个包含单台机器和 2.0 版本的新环境，同时 `webapp` 服务仍然指向旧环境。一旦新生成的\
+  \ Pod 返回 `running` 状态，`webapp` 服务就将流量指向新环境，之前的 Pod 被终止。\n\n问题在于：当新 Pod 被生成但内部的应用程序仍在部署尚未就绪时会发生什么？此时\
+  \ Pod 返回 `running` 状态，但应用程序仍然未启动，同时服务开始将流量导向新环境。这会增加服务停机时间，直到应用程序完全启动。为了解决这个问题，Kubernetes\
+  \ 使用了就绪探针。\n\n\n\n## 就绪探针\n\n用新版本更新部署时，旧 Pod 被新 Pod 替换可能导致停机。如果新部署因某种原因配置错误或存在错误，停机时间将持续到错误被检测到。使用就绪探针时，服务不会将流量转发到新\
+  \ Pod，直到探针成功为止。它还能确保在新部署 Pod 就绪之前，旧 Pod 不会被终止。这样就能保证存在错误的部署根本不会接收到任何流量。\n\n为了集成就绪探针，我们需要为\
+  \ Web 应用添加一个健康检查链接。清单 1-12 显示了 `app.py` 代码中的更改。添加了一个 `/health` 链接，该链接在应用启动并运行后即可访问。代码中加入了\
+  \ 60 秒的延迟，这将有助于演示 Kubernetes 的这一行为。\n\n```python\nfrom flask import Flask\nimport\
+  \ datetime\nimport time\ntime.sleep(60)\napp = Flask(__name__)\n@app.route(\"/\"\
+  )\ndef main():\ncurrentDT = datetime.datetime.now()\nreturn \"Welcome user! current\
+  \ time in v3 is \" + str(currentDT)\n@app.route(\"/health\")\ndef health():\nreturn\
+  \ \"OK\"\nif __name__ == \"__main__\":\napp.run(host='0.0.0.0')\n```\n\n*清单 1-12：在\
+  \ app.py 中添加健康检查链接*\n\n使用标签 `web-app:3.0` 创建一个新的容器，并将其添加到部署文件中，如清单 1-13 所示。\n\n\
+  ```yaml\napiVersion: apps/v1\nkind: Deployment\nmetadata:\nname: webapp-deployment\n\
+  labels:\napp: webapp\nspec:\nreplicas: 1\nselector:\nmatchLabels:\napp: webapp\n\
+  template:\nmetadata:\nlabels:\napp: webapp\nspec:\ncontainers:\n- name: webapp\n\
+  image: web-app:3.0\nimagePullPolicy: Never\nports:\n- containerPort: 5000\nreadinessProbe:\n\
+  httpGet:\npath: /health\nport: 5000\ninitialDelaySeconds: 40\n```\n\n*清单 1-13：为\
+  \ web-app 3.0 更新的 webapp-deployment-v3.yaml*\n\n就绪探针初始化时有一个 40 秒的初始延迟。如果已知应用部署需要一些时间，可以在\
+  \ `initialDelaySeconds` 中设置，以避免对应用进行不必要的检查。初始延迟过后，Kubelet 会定期检查 `/health` 链接，当链接可用时，Pod\
+  \ 被移至就绪状态以接收流量。图 1-22 显示了不同时间点的部署状态。\n\n![../images/483921_1_En_1_Chapter/483921_1_En_1_Fig22_HTML.jpg](img/483921_1_En_1_Fig22_HTML.jpg)\n\
+  \n*图 1-22：带有就绪状态检查的部署*\n\n让我们看看后台发生了什么。\n\n1. 检查了可用的部署。一个 `frontend-deployment`\
+  \ 和一个 `webapp-deployment` 正在运行，每个部署都有一个处于就绪状态的可用 Pod。\n2. 应用了新版本 3 的配置。\n3. 就绪 Pod\
+  \ 数量保持不变。\n4. 查看 Pod 详细信息时，可以看到两个 `webapp-deployment` Pod。旧 Pod 已就绪，新 Pod *正在运行*，但尚未准备好接收流量。\n\
+  5. 在 40 秒时，Kubernetes 未触发就绪探针的请求；因此，Pod 仍处于就绪待定状态。默认情况下，健康检查每 10 秒执行一次。\n6. 部署 60\
+  \ 秒后，新 Pod 升级为*就绪*状态，旧 Pod 被移至*终止*状态。\n\n这确保了在新部署就绪之前，旧部署不会被废弃，并且流量仍被路由到旧部署。这在应用升级或部署新应用时很有帮助。但部署完成且旧部署\
+  \ Pod 被终止后，这就没用了。如果此后部署的 Pod 因已知/未知原因发生故障，就绪探针将失败，流量不会发送到该 Pod。一方面，这确保了应用不会宕机，但可用于提供流量的\
+  \ Pod 数量减少了。一个极端情况是，如果部署中的所有 Pod 都出现相同的问题，那么整个应用可能会宕机。\n\n没有理想的方法来处理此类问题，但 Kubernetes\
+  \ 提供了一个通用解决方案：如果应用无响应，则重启应用。存活探针类似于就绪探针，它会持续检查应用，当应用停止响应时，会重启 Pod。\n\n让我们对应用做一个小改动，让它在\
+  \ 60 秒后自动终止，并观察存活探针的行为。清单 1-14 显示了更改内容。\n\n```python\nfrom flask import Flask\n\
+  import datetime\nimport time\nimport threading\nimport os\ntime.sleep(60)\napp =\
+  \ Flask(__name__)\n@app.route(\"/\")\ndef main():\ncurrentDT = datetime.datetime.now()\n\
+  return \"Welcome user! current time is \" + str(currentDT)\n@app.route(\"/health\"\
+  )\ndef health():\nreturn \"OK\"\ndef exit_after():\ntime.sleep(60)\nos._exit(1)\n\
+  exit_thread = threading.Thread(target=exit_after)\nexit_thread.start()\nif __name__\
+  \ == \"__main__\":\napp.run(host='0.0.0.0')\n```\n\n*清单 1-14：在 app.py 中让应用在一段时间后自动停止*\n\
+  \n使用标签 `web-app:4.0` 创建一个新的容器，并将其添加到部署文件中，如清单 1-15 所示。\n\n```yaml\napiVersion: apps/v1\n\
+  kind: Deployment\nmetadata:\nname: webapp-deployment\nlabels:\napp: webapp\nspec:\n\
+  replicas: 1\nselector:\nmatchLabels:\napp: webapp\ntemplate:\nmetadata:\nlabels:\n\
+  app: webapp\nspec:\ncontainers:\n- name: webapp\nimage: web-app:4.0\nimagePullPolicy:\
+  \ Never\nports:\n- containerPort: 5000\nreadinessProbe:\nhttpGet:\npath: /health\n\
+  port: 5000\ninitialDelaySeconds: 40\nlivenessProbe:\nhttpGet:\npath: /health\nport:\
+  \ 5000\ninitialDelaySeconds: 120\n```\n\n*清单 1-15：为 web-app 4.0 更新的 webapp-deployment-v4.yaml*\n\
+  \n存活探针初始化时有一个 120 秒的延迟。既然我们已经知道应用启动需要 60 秒，那么在应用启动之前重启它是没有用的。应用健康检查遵循与 `readinessProbe`\
+  \ 相同的过程。让我们在图 1-23 中看看这些更改的效果。\n\n![../images/483921_1_En_1_Chapter/483921_1_En_1_Fig23_HTML.jpg](img/483921_1_En_1_Fig23_HTML.jpg)\n\
+  \n*图 1-23：带有就绪和存活状态检查的部署*\n\n假设我们的应用在部署后某个时间点发生故障，这是 Kubernetes 尝试恢复它的过程：\n\n1.\
+  \ 当应用宕机时，就绪探针失败。\n2. Kubernetes 停止该 Pod 上的流量，并将自身限制在其余副本上。在我们的案例中，由于只有一个副本，应用必然会出现停机。\n\
+  3. 由于存活探针基于相同的健康检查链接，因此也会失败。\n4. Kubernetes 尝试重启 Pod 并恢复应用状态。\n5. 重启后，应用启动，就绪探针成功。\n\
+  6. 流量恢复到此 Pod。\n\n### 本章小结\n\n在本章中，我们简要回顾了 Kubernetes 的历史。现在您已经了解了它的基本组件，并学习了其中使用的术语。我们使用\
+  \ Minikube 和 Docker 容器运行时在本地搭建了 Kubernetes 环境。我们还创建了一个示例应用，展示了如何在集群中进行应用部署，以及 Kubernetes\
+  \ 应用如何实现自愈。\n\n在下一章中，我们将探讨微服务架构、其面临的挑战，以及如何使用服务网格来解决这些挑战。\n\n"
+- "# 服务网格简介\n\n在上一章中，我们快速了解了容器编排引擎 Kubernetes。有效利用这种基础设施需要采用基于微服务的应用架构。但这种架构类型带来了一系列新的开发和运维挑战。在本章中，我们将讨论服务网格如何帮助缓解这些挑战。\n\
+  \n\n\n## 微服务架构\n\n单体架构是传统上使用的开发模型。在单体架构中，整个软件是一个统一的、自包含的应用程序。该应用程序包含多个与应用程序其余部分紧密耦合的离散子系统/功能。对应用程序某一部分的更改需要完整发布整个软件。见图\
+  \ 2-1。\n\n![../images/483921_1_En_2_Chapter/483921_1_En_2_Fig1_HTML.jpg](img/483921_1_En_2_Fig1_HTML.jpg)\n\
+  \n图 2-1 单体架构\n\n此类系统的一个示例是处理以下功能的交易应用程序：\n\n-   一个使用桌面客户端的交易录入系统。这些客户端也被称为*应用程序视图*。可能有一个\
+  \ Web 视图，使交易员能够使用基于浏览器的用户界面。该系统负责执行一些验证，然后在系统中记录一笔交易。这些验证使用规则引擎来表达和执行。\n-   一个移动应用和基于浏览器的交易记录表。记录表显示当前已记录的交易集合。此外，该应用程序可能有一个移动视图，可用于查看可用的报告。\n\
+  -   在浏览器中显示的交易风险分析报告。风险子系统显示交易记录后近乎实时的风险敞口。\n-   一个账簿转账系统，用于将资金从系统中的一个账户转移到另一个账户。\n\
+  -   一个资产配置系统，用于在当前可用的不同投资工具之间分配资金。\n-   一个工具和市场黄金数据源（称为*参考数据*），用于定义应用程序使用哪些金融工具。这有助于直接用别名选择工具/市场，而不是每次都提供完整的详细信息。\n\
+  \n除了这组主要功能外，还有其他特性，如风险警报、账簿验证等。所有这些功能都被编译并部署为一个单一的软件应用程序。\n\n单体应用程序开始时很小。在早期阶段，一切开发都很快，因为整个应用程序具有高度的内聚性。整个应用程序更容易部署和测试，因为它是一个单一单元。\n\
+  \n但随着应用程序自然增长，它变得越来越难以维护和操作。随着时间的推移，这样的应用程序通常由多个开发团队维护。这些团队负责应用程序的每个子系统。这些子系统会变得高度耦合，并且随着时间的推移，开发团队之间为了推出新功能会产生相互依赖。但由于是一个单一单元，每个团队都面临以下一系列问题：\n\
+  \n-   **快速功能推出**：团队相互依赖，因此他们很少能独立发布功能。通常，此类应用程序的发布是一次大型的协同努力，一个季度内可能只能进行几次。\n- \
+  \  **过时的技术栈**：由于技术被广泛使用，团队很少能独立更改/更新子系统。这通常需要重写多个子系统，对业务来说风险很高。\n-   **陡峭的学习曲线**：由于整个系统紧密耦合，任何开发人员在不了解其他子系统的情况下都无法工作。这导致新开发人员的学习曲线非常陡峭。通常，此类应用程序拥有庞大的代码库，而开发人员只对特定的子集感兴趣。这导致了整体缓慢的开发周期。\n\
+  -   **扩展问题**：单体应用程序只能垂直扩展。如果某个特定子系统因大量请求而负载过高，则无法部署该子系统的更多单元或仅扩展该特定子系统。单体应用程序是全有或全无的场景，这通常成本非常高。\n\
+  \n这些挑战通常要求组织寻求其他范式。微服务架构是单体架构的一种替代方案。它通常需要将应用程序拆分为各种独立的、松散耦合的单元。目标是拥有具有明确定义的接口和操作的独立业务服务。这些服务中的每一个都有自己的独立上下文。这些服务可以与其他服务交互以执行所需的任务。回顾我们的交易处理应用程序，可以为风险计算、交易转账和黄金数据源构建独立的服务。此外，还可以有报告服务，这些服务消费来自每个基础服务的数据以提供正确的报告。可以使用另一组服务将报告呈现到\
+  \ Web 和移动设备上。因此，完整的单体应用可以被分解为不同的组件，如图 2-2 所示。\n\n![../images/483921_1_En_2_Chapter/483921_1_En_2_Fig2_HTML.jpg](img/483921_1_En_2_Fig2_HTML.jpg)\n\
+  \n图 2-2 微服务架构\n\n采用这种架构不仅需要软件设计的变更，还需要组织交互方式的变革。团队将从这种应用程序设计中获得以下益处。\n\n### 敏捷性\n\
+  \n敏捷性是组织采用微服务架构的最大驱动因素之一。该架构提供的松散耦合可以加速开发。该模型规定了在各自定义边界内工作的小型独立开发团队。每个团队都可以在其上下文中完全自由地工作。这加快了开发速度。\n\
+  \n该架构还促进了弹性和故障隔离。在发生故障的情况下，故障可以定位到特定的服务。因此，系统的其余部分可以保持运行，从而提高了正常运行时间。该特定服务可以独立修复和部署，从而带来更好的服务质量。\n\
+  \n### 创新\n\n微服务架构促进了在其服务边界内拥有完全自主权的小型独立开发团队。这些团队负责始终保持其系统正常运行。这导致了组织内的服务所有权文化。\n\
+  \n开发团队通常非常了解其服务的缺点。服务所有权导致在解决服务问题方面可以自主决策。他们可以根据自己的服务里程碑修复问题并部署改进后的服务。他们被完全授权为此选择合适的工具和框架。这最终会带来组织内技术栈的改进和创新。\n\
+  \n### 可扩展性\n\n在单体系统中，随着负载的增加，并非所有子系统都会获得成比例增加的流量。通常是系统的某些部分获得更多流量，从而影响服务性能。通常是服务的一个子集决定了整个系统的性能。因此，整个系统负载的增长在其所有子系统中并不是线性的。但是，当单体系统负载过大时，可以通过添加更多硬件来扩展系统。这通常会导致额外硬件的利用率不足，因为我们需要为整个软件添加更多硬件，而不是仅为负载过重的子系统添加。\n\
+  \n微服务提供的解耦使得组织能够了解每个微服务所服务的流量。开发人员可以针对有需求的服务做出独立的决策，使其更高效。他们可以采用合适的编程语言和框架，使用最佳的配置进行微调，并部署到生产环境。此外，在负载高峰期，只需按需扩展服务的底层硬件，而不是扩展整个生态系统。\n\
+  \n\n\n#### 可维护性\n\n如前所述，处理单体软件时存在陡峭的学习曲线。通常会有一些当前团队中无人能理解的部分，团队在处理这些部分时会感到不安。这通常被称为*技术债务*。在单体架构中解决技术债务很困难，因为人们可能担心破坏某个正在运行的功能。曾有过这样的案例：在处理特定单体架构中的技术债务时，导致本应废弃的无用代码被重新激活。\n\
+  \n微服务架构可以通过遵循分而治之的原则来帮助缓解这一问题。其好处可与面向对象的应用程序设计相关联，在后者中，系统被分解为多个对象。每个对象都有明确的契约，从而改善整个系统的可维护性。开发人员可以对每个正在重构的对象进行单元测试，以验证其正确性。类似地，围绕业务上下文创建的微服务也具有明确的契约。开发人员可以在验证服务契约的同时，处理该服务的技术债务。\n\
+  \n#### 挑战\n\n微服务解决了单体架构的许多现有问题，但也带来了新的挑战。意识到这些挑战非常重要。微服务将单个系统分解为分布式系统。分布式架构需要被仔细建模。必须小心处理各种故障点，微服务也不例外。在\
+  \ 20 世纪 90 年代末，James Gosling 整理了一份错误假设清单，这些假设可能导致分布式系统效率低下、不安全且更难维护。让我们结合微服务架构的背景来探讨它们。\n\
+  \n##### 网络是可靠的\n\n根据墨菲定律：“凡是可能出错的事，就一定会出错。”\n\n在分布式架构中，有许多活动的部件，任何一个服务随时都有可能发生故障。故障可能由软件问题、硬件故障（如网络交换机）或\
+  \ DNS 问题引起。这将导致消费者服务的交付失败，并可能导致系统状态过时。作为软件设计者，我们需要通过在系统中增加足够的冗余来准备处理此类场景。\n\n具体来说，对于云原生微服务，Kubernetes\
+  \ 为此挑战提供了一个开箱即用的解决方案。我们通常将服务部署到 Kubernetes 集群中并指定副本因子。Kubernetes 确保服务以指定的冗余度部署，并且在发生故障时，所有服务调用都会路由到集群中部署的辅助服务。同时，Kubernetes\
+  \ 会尝试启动一个新实例，并为该服务保持副本因子。让我们看一个 Kubernetes 配置示例。\n\n```\napiVersion: extensions/v1beta1\n\
+  kind: Deployment\nmetadata:\nname: spring-gs\nspec:\nreplicas: 1\ntemplate:\nmetadata:\n\
+  labels:\napp: spring-gs\nversion: v0.1.0\nspec:\ncontainers:\n- name: spring-gs\n\
+  image: k8s-sample /spring-gs:0.1.0\nimagePullPolicy: IfNotPresent\nports:\n- containerPort:\
+  \ 8080\n```\n\n在上述配置中，我们指定了 `replicas : 1`。这将确保 Kubernetes 至少部署两个服务实例。这种机制是用于从应用程序崩溃中恢复的服务器端解决方案。在客户端，我们需要添加重试机制来处理网络故障。在客户端完全放弃请求之前，必须尝试发送几次请求。这样，应用程序将能够处理瞬时故障。这只是一个例子；作为微服务架构的采用者，我们需要在构建服务时添加所需的弹性模式。\n\
+  \n##### 延迟为零\n\n如今，每种编程语言都会为 Web 服务/远程调用生成存根。生成的客户端屏蔽了调用函数所需的样板逻辑。但同时，开发人员有时会认为客户端调用与本地服务调用相当。事实并非如此；通过网络进行的调用比本地调用慢得多。如果处理不当，它可能会长时间阻塞应用程序。服务中断是极少发生的极端情况。更常见的情况是，由于负载原因，服务响应缓慢。测试服务响应延迟非常困难。在单元测试用例中，大多数外部依赖都被模拟；因此，为此构建测试需要一定水平的开发人员成熟度。在没有足够负载复制的验收环境中，这相当困难。\n\
+  \n由 Michael Nygard 提出的断路器模式旨在处理这些场景。该模式的核心是将远程函数调用封装在一个跟踪失败的对象中。如果失败次数过多，该服务将不再调用外部调用；相反，它会立即返回一个错误代码。断路器通过以下三种状态来跟踪连接（见图\
+  \ 2-3）：\n\n![../images/483921_1_En_2_Chapter/483921_1_En_2_Fig3_HTML.jpg](img/483921_1_En_2_Fig3_HTML.jpg)\n\
+  \n图 2-3\n\n断路器状态\n\n*   **关闭**：这是外部服务调用正常、无任何报告失败时的状态。断路器会跟踪失败次数。这使得断路器对服务性能的短暂波动更有弹性。但当失败次数超过阈值时，断路器跳闸，进入开启状态。\n\
+  *   **开启**：在此状态下，断路器在不调用外部调用的情况下返回错误。\n*   **半开**：在配置的时间间隔后，断路器进入半开状态，并验证外部调用是否仍然失败。如果在半开状态下调用失败，断路器将再次跳闸。如果成功，断路器将重置为正常的关闭状态。\n\
+  \n高效的断路器策略对于发布现有服务的新版本也至关重要。一次性升级整个系统是徒劳的。这通常会导致大量开销。相反，对现有服务进行周期性的滚动更新要有效得多，但这只有在其依赖的服务能够有效处理失败的情况下才可能实现。采用微服务架构的团队需要接受服务中断，并且不能将其视为极端情况。如果不加以处理，这些故障可能会在整个生态系统中产生级联效应。这将导致服务雪崩式的不必要激增。\n\
+  \n缓存应用程序数据是另一种处理故障的方式。这适用于我们可以使用过时数据进行操作的情况。应用程序可以缓存它们收到的最后一个响应。后续调用要么获取新数据，要么提供较旧的缓存数据。\n\
+  \n##### 带宽是无限的\n\n在微服务架构中，部署到生产环境中的服务数量呈指数级增长。通常，在处理一个新的用例时，我们会思考是否需要一个新的服务，或者该功能是否可以构建在现有服务中。在绿地项目中，我们通常会更倾向于将其构建为一个新服务。但这会对现有已部署的服务带来成本。假设有一个\
+  \ SSO 服务；如果每个新服务都调用 SSO 验证，那么一旦出现一个异常服务，SSO 团队就会开始遇到问题。为了克服这一点，应用程序需要具备配额分配和消费跟踪的机制。\n\
+  \n服务的爆炸式增长也会给服务器端负载均衡器带来问题。负载均衡器中大量的调用往往会使其流量饱和，从而降低其性能。面对这种情况时，客户端负载均衡通常是一种很好的方法。\n\
+  \n\n  \n### 网络是安全的  \n\n在微服务这类分布式架构中，安全责任落在每个团队身上。首先，技术选型众多，团队需要跟踪每种技术的漏洞修复与问题。每种技术都必须正确配置，以避免安全隐患。其次，服务间通信需要加以控制。服务级授权是过滤恶意或未知服务连接的必备手段。此外，以明文形式交换数据的应用会暴露敏感信息，因此通信必须使用安全协议。\
+  \  \n\n### 拓扑结构不会变化  \n\n敏捷性是采用微服务架构的原因之一。敏捷意味着能够快速构建、发布和部署，这要求依赖服务之间低耦合。但说来容易做来难。例如，因负载需求，生产环境中部署了某个现有服务的新实例，其他服务必须连接这个动态新增的实例。这反过来意味着服务不能再硬编码或固定其依赖服务的地址位置。需要一种有效的服务解析机制，帮助确定服务的当前位置。\
+  \  \n\n增加服务发现能力还能提升整体系统弹性。生产环境中难免出现意外故障，系统宕机、拓扑结构发生变化。服务发现能让所有运行中的服务自动感知这些变化，而非痛苦地对每个服务进行配置修改。\
+  \  \n\n### 只有一个管理员  \n\n运维是微服务这类分布式系统中的另一个关注领域。传统上，单一系统可由少数人监控和管理。但一旦微服务数量爆发式增长，这种模式便会失效。仅凭少数人几乎不可能掌握生态系统中所有微服务的完整运维知识。微服务旨在让团队自治，因此每个团队负责维护和管理自己的服务。这要求为每个团队成员提供生产系统访问权限。要成功实现这种模式，需要基于角色的高效访问控制，且能分散到各开发团队中。\
+  \  \n\n### 传输成本为零  \n\n微服务中，我们会频繁调用依赖服务。需注意，数据交换会产生成本：数据一端需序列化，另一端需反序列化。因此成本体现在消耗的\
+  \ CPU 资源和传输的数据量上。通信协议会影响服务性能，像 SOAP/XML 交换这类传统协议效率极低。JSON 被认为是比 SOAP 更好的选择，但 Protocol\
+  \ Buffers 这类二进制协议的性能已超越 JSON。考虑到信息交换发生在应用之间，为整个生态系统选择二进制协议更为合适。  \n\n### 网络是同质的\
+  \  \n\n如果所有系统运行相同的硬件，且所有应用通过标准协议通信，则网络可视为同质网络。在所有系统上运行相同硬件几乎不可能，但通过 Kubernetes 我们可以限制资源，使每次部署应用容器时都获得相同数量的资源。\
+  \  \n\n```yaml\napiVersion: v1\nkind: Pod\nmetadata:\n  name: frontend\nspec:\n\
+  \  containers:\n  - name: gs\n    image: istio-ks/spring-gs\n    resources:\n  \
+  \    requests:\n        memory: \"64Mi\"\n        cpu: \"250m\"\n      limits:\n\
+  \        memory: \"128Mi\"\n        cpu: \"500m\"\n```\n\n在上述代码中，`spring-gs` 应用容器请求了指定数量的\
+  \ CPU 和内存资源，并定义了 CPU 和内存消耗的上限。  \n\n同样，为整个生态系统运行单一的通信协议也是不可能的。这一想法与微服务倡导的独立自治团队理念相悖。\
+  \  \n\n詹姆斯指出，构建分布式系统时若未明确处理这些问题，注定会失败。企业级系统在这些方面总会遇到问题。因此，要成功采用微服务架构，必须缓解这些挑战。除了上述通用的分布式系统挑战，微服务自身也存在一系列问题，这些问题源于敏捷性和自治团队的哲学。\
+  \  \n\n### 基础设施  \n\n微服务架构比单体架构复杂得多。它包含许多运动部件，每个部件都依赖一个或多个微服务。由于每个团队可以自主选择其微服务的技术栈，满足所有这些基础设施需求颇具挑战。\
+  \  \n\n基础设施团队首先需要找到一种经济高效的方式，按需提供基础设施。在微服务采用过程中，随着部署的服务增多，硬件需求也随之增加。微服务所要求的细粒度使我们能在负载高峰时对单个服务进行扩展。为此，基础设施必须在需要时随时可用。基础设施不能再像单体架构那样成为瓶颈。\
+  \  \n\n基础设施配置不仅涉及硬件可用性，还涉及获取正确的库和框架。技术选择的多样性使得在满足新需求时不破坏现有服务变得困难。开发团队与基础设施团队需要更紧密的合作。\
+  \  \n\n### 监控与调试  \n\n监控微服务与监控单体架构完全不同。用于监控单体架构的技术对微服务不适用。单一功能涉及多个运动部件，因此需要更自动化的监控。收集有效的指标也很重要，这会影响服务如何扩缩容。当服务扩缩容时，监控系统需能自动发现并采取相应行动。\
+  \  \n\n传统的日志处理机制不适用于微服务。首先，整个系统产生的日志量大幅增加。需要有效的日志归档，否则系统会迅速耗尽存储空间。其次，必须能快速查找并关联多个服务之间的日志。在生产故障发生时，我们可不想陷入难以关联两个相互依赖服务排查问题的困境。\
+  \  \n\n至此，我们讨论了主要的运维挑战。接下来将探讨解决问题的方法。其他挑战，如服务测试方法、知识分布等，不在本书讨论范围内。如果仔细审视，所有运维挑战都源于联邦式应用架构与传统应用管理方法之间的不匹配。实施像\
+  \ Kubernetes 这样的容器编排工具有助于解决部分基础设施相关挑战。团队可以使用 Kubernetes 快速配置资源，帮助服务按需扩展，但它无法解决其余问题。需要更多工具来有效应对每项挑战。\n\
+  \n\n### 语言库\n\n在 2010 年代初期，Netflix 和 Twitter 等公司开始为其解决方案采用微服务架构。它们面临着之前讨论过的所有挑战。这些公司各自开始构建解决这些挑战的工具和基础架构库。这些库由每家公司使用的技术构成；例如，Netflix\
+  \ 的服务主要基于 Java，因此 Netflix 创建了以下 Java 库来应对这些问题：\n\n- **Eureka**：此工具旨在实现服务发现。它由两个组件组成：服务注册表和服务客户端。服务在启动时通过服务客户端向\
+  \ Eureka 服务器注册自身。应用程序也使用服务客户端来发现其依赖项的实例。\n- **Hystrix**：此工具是一个 Java 库，提供服务交互之间的容错能力。\n\
+  - **Ribbon**：此工具是一个 Java 库，支持客户端负载均衡。\n- **Zuul**：此工具是一个应用网关，支持基于服务发现的动态路由。\n\n\
+  这些解决方案大约在 2012 年开源，并被开发者采用。随着时间的推移，Spring Boot 发布，这些项目与 Spring Boot 整合为 Spring Cloud\
+  \ Netflix。\n\n接下来，我们用这些库构建一个简单的微服务示例。\n\n### 动手实践示例\n\n本书采用动手实践的方式，您将通过完成一个示例来学习。我们选择了一个简单示例，以理解之前讨论问题的要点。深入探讨这些库的细节超出了本书的范围。\n\
+  \n我们将构建一个简单的问候服务。该服务功能简单。我们可以使用`userName`调用该服务，它将为指定的用户返回问候语。因此，作为契约，用户可以调用以下 HTTP\
+  \ GET 请求：`http://localhost:8080/greeting/Rahul`。该服务将响应以下内容：\n\n```\nHello ! Rahul\n\
+  ```\n\n为了让解决方案运行起来，我们需要进行一些基本设置。请在您的机器上安装以下内容：\n\n1. **Java**：我们需要 Java 8 或更高版本。请从\
+  \ Oracle 官方网站 `http://www.oracle.com/technetwork/java/javase/downloads/index.html`\
+  \ 下载 Java 的最新更新。在撰写本文时，最新的 Java 版本是 12.01。您可以通过运行以下命令检查 Java 版本：\n\n```\n$ java\
+  \ --version\nopenjdk 11.0.3 2019-04-16\nOpenJDK Runtime Environment (build 11.0.3+7-Ubuntu-1ubuntu218.04.1)\n\
+  OpenJDK 64-Bit Server VM (build 11.0.3+7-Ubuntu-1ubuntu218.04.1, mixed mode, sharing)\n\
+  ```\n\n2. **IDE**：本章中的代码是使用 IntelliJ 构建的。但您可以选择任何您喜欢的 Java IDE。\n\n3. **Maven**：Maven\
+  \ 是 JVM 生态系统中流行的构建工具。它用于依赖管理和运行自动化任务。您无需在本地机器上安装 Maven。请从 `https://maven.apache.org/`\
+  \ 下载最新版本的 Apache Maven。要了解更多关于 Maven 的信息，您可以参考 Maven 文档。您可以通过以下命令检查 Maven 版本：\n\n\
+  ```\n$ mvn -version\nApache Maven 3.6.0 (97c98ec64a1fdfee7767ce5ffb20918da4f719f3;\
+  \ 2018-10-25T00:11:47+05:30)\nMaven home: /home/home/Tools/apache-maven-3.6.0\n\
+  Java version: 1.8.0_201, vendor: Oracle Corporation, runtime: /usr/lib/jvm/java-8-oracle/jre\n\
+  Default locale: en_IN, platform encoding: UTF-8\nOS name: \"linux\", version: \"\
+  4.15.0-50-generic\", arch: \"amd64\", family: \"unix\"\n```\n\n现在，我们已经有了所有先决条件，让我们使用以下命令创建一个\
+  \ Maven 项目：\n\n```\n$ mvn archetype:generate greeting-rest-service\n```\n\n现在更新`POM.xml`以添加\
+  \ Spring Boot 依赖项。\n\n```\n4.0.0\ncom.example\neureka-client\n0.0.1-SNAPSHOT\njar\n\
+  \norg.springframework.boot\nspring-boot-starter-parent\n2.1.4.RELEASE\n\nUTF-8\n\
+  1.8\n\norg.springframework.boot\nspring-boot-starter-web\n\norg.springframework.boot\n\
+  spring-boot-maven-plugin\n\n```\n\n在 POM 文件中，我们完成了以下操作：\n\n- 添加了`spring-boot-starter-parent:20104.RELEASE`作为我们的父级。这确保我们获得所需\
+  \ Spring Boot 依赖项的正确版本。\n- 添加了`spring-boot-starter-web`作为启动器，以确保我们拥有创建基于 REST 的服务所需的依赖项。\n\
+  - 添加了`spring-boot-maven-plugin`，这使我们能够通过使用`mvn spring-boot:run`从命令行将项目作为可执行文件运行。\n\
+  \n现在，让我们按以下方式为我们的功能添加一个 REST 控制器：\n\n```\n@RestController\nclass ApplicationRestController\
+  \ {\n@RequestMapping(\"/greeting/{user}\")\npublic String greeting(@PathVariable\
+  \ String user) {\nreturn \"Hello! \" + user;\n}\n}\n```\n\n在上面的代码中，我们完成了以下操作：\n\n\
+  - 创建了一个`ApplicationRestController`，并使用`RestController`进行注解，以提供 REST API 端点。\n- 添加了一个\
+  \ greeting 方法来处理`\"/greeting/{user}\"`位置，并向其发送`String`响应。\n\n要运行此应用程序，我们需要添加以下主类：\n\
+  \n```\n@SpringBootApplication\npublic class ApplicationMain {\npublic static void\
+  \ main(String[] args) {\nSpringApplication.run(ApplicationMain .class, args);\n\
+  }\n}\n```\n\n在上面的代码中，我们完成了以下操作：\n\n- 使用`SpringBootApplication`注解标注了`ApplicationMain`。它将使用所需的配置引导\
+  \ Spring。\n- main 方法使用标注的主类调用`SpringApplication`。\n\n现在，让我们在 IDE（Eclipse/IntelliJ）中运行它。通过访问`http://localhot:8080/greeting/Rahul`在浏览器中进行验证。见图\
+  \ 2-4。\n\n![../images/483921_1_En_2_Chapter/483921_1_En_2_Fig4_HTML.jpg](img/483921_1_En_2_Fig4_HTML.jpg)\n\
+  \n图 2-4\n\n问候服务输出\n\n现在我们有了一个简单的 REST 服务，可以用来获取使用各种 Netflix 库的一些经验。\n\n\n\n### 启用断路器\n\
+  \n现在，我们来构建一个可以作为我们 Web 服务客户端的服务。\n\n```java\n@Service\nclass GreetingService {\n\
+  \    private final RestTemplate restTemplate;\n    public GreetingService(RestTemplate\
+  \ rest) {\n        this.restTemplate = rest;\n    }\n    public String greet(String\
+  \ username) {\n        URI uri = URI.create(\"http://localhost:8080/greeting/\"\
+  +username);\n        return this.restTemplate.getForObject(uri, String.class);\n\
+  \    }\n}\n```\n\n在上面的代码中，我们完成了以下操作：\n\n- 添加了一个 `GreetingService`，它向 `greeting{User}`\
+  \ 端点发起 REST 调用。\n- `greet()` 方法封装了 REST 调用，使其对其他组件而言看起来像本地调用。\n\n该方法可在测试中按如下方式调用：\n\
+  \n```java\n@Test\npublic void testGreetingService() {\n    String response = greetingService.greet(\"\
+  user\");\n    then(response).contains(\"Hi! User\");\n}\n```\n\n在上面的测试用例中，我们调用了\
+  \ `greetingService` 并验证了响应。但如果 greeting 服务不可用或遇到性能问题，此测试将失败，并出现以下错误：\n\n```\nI/O\
+  \ error on GET request for \"http://localhost:8080/greeting/user\": Connection refused\
+  \ (Connection refused); nested exception is java.net.ConnectException: Connection\
+  \ refused (Connection refused)\n    at org.springframework.web.client.RestTemplate.doExecute(RestTemplate.java:744)\n\
+  \    at org.springframework.web.client.RestTemplate.execute(RestTemplate.java:710)\n\
+  \    at org.springframework.web.client.RestTemplate.getForObject(RestTemplate.java:329)\n\
+  \    at hello.GreetingService.greet(RestTemplateClientTest.java:87)\n```\n\n现在，我们来配置\
+  \ Hystrix 断路器以处理这些常见的生产问题。在继续之前，我们需要添加 `spring-cloud-starter-netflix-hystrix` 依赖项。为此，按如下方式更新\
+  \ `POM.xml` 文件：\n\n```xml\norg.springframework.cloud\nspring-cloud-dependencies\n\
+  Finchley.SR2\npom\nimport\n\n.....\n\norg.springframework.cloud\nspring-cloud-starter-netflix-hystrix\n\
+  \n...\n```\n\n在上面的代码中，我们完成了以下操作：\n\n- 添加了 `spring-cloud-dependencies` BOM，它配置了 `spring-cloud`\
+  \ 依赖项的正确版本。\n- 添加了 `spring-cloud-starter-netflix-hystrix` 依赖项。\n\n现在，为我们的 `GreetingService`\
+  \ 配置 Hystrix 断路器。\n\n```java\n@HystrixCommand(fallbackMethod = \"fallbackGreeting\"\
+  , commandProperties = {\n    @HystrixProperty(name = \"execution.isolation.thread.timeoutInMilliseconds\"\
+  , value = \"1000\")\n})\npublic String greet(String username) {\n    URI uri = URI.create(\"\
+  http://localhost:8080/greeting/\"+username);\n    return this.restTemplate.getForObject(uri,\
+  \ String.class);\n}\npublic String fallbackGreeting(String username) {\n    return\
+  \ \"Hi! there\";\n}\n```\n\n在上面的代码中，我们通过以下方式配置了 Hystrix 断路器：\n\n- 我们使用 `HystrixCommand`\
+  \ 注解启用了断路器。\n- `fallbackGreeting` 方法用于为失败情况提供备用方法。它通过 `HystrixCommand` 的 `fallbackMethod`\
+  \ 属性进行配置。\n- 我们使用 `execution.isolation.thread.timeoutInMilliseconds` 属性配置了超时。\n\n\
+  现在，当我们运行测试用例时，不再看到异常。我们会从 `fallbackGreeting` 方法而不是原始 `greet` 方法获得响应。\n\n### 启用服务发现\n\
+  \n现在，我们使用 Netflix Eureka 配置服务发现。第一步，我们需要运行 Eureka 服务器。这通过添加 `spring-cloud-starter-netflix-eureka-server`\
+  \ 依赖项来完成。\n\n```xml\n....\norg.springframework.cloud\nspring-cloud-starter-netflix-eureka-server\n\
+  ....\n```\n\n现在，可以通过以下方式从 Spring Boot 应用程序启动 Eureka 服务器：\n\n- `EnableEurekaServer`\
+  \ 注解启动 Eureka 服务。\n- 服务器可以通过以下附加应用程序属性进行配置：\n\n```java\n@EnableEurekaServer\n@SpringBootApplication\n\
+  public class EurekaServiceApplication {\n    public static void main(String[] args)\
+  \ {\n        SpringApplication.run(EurekaServiceApplication.class, args);\n    }\n\
+  }\n```\n\n```properties\nserver.port=8761\neureka.client.register-with-eureka=false\n\
+  ```\n\n让我们运行应用程序并查看 `http://localhost:8671/`。参见图 2-5。\n\n![../images/483921_1_En_2_Chapter/483921_1_En_2_Fig5_HTML.jpg](img/483921_1_En_2_Fig5_HTML.jpg)\n\
+  \n图 2-5 用于服务发现的 Eureka 服务器\n\n现在，我们需要配置之前创建的 REST 服务，使其使用此 Eureka 服务器进行服务注册，然后为我们的\
+  \ `greetingService` 使用服务发现。要启用服务注册，添加 `spring-cloud-starter-netflix-eureka-client`\
+  \ 依赖项。\n\n```xml\n....\norg.springframework.cloud\nspring-cloud-starter-netflix-eureka-client\n\
+  ...\n```\n\n此依赖项将使用配置的 `spring.application.name` 属性名称配置一个服务注册表。启动服务并查看 Eureka 服务器。它会列出一个已注册的服务。参见图\
+  \ 2-6。\n\n![../images/483921_1_En_2_Chapter/483921_1_En_2_Fig6_HTML.jpg](img/483921_1_En_2_Fig6_HTML.jpg)\n\
+  \n图 2-6 已在 Eureka 服务器注册的服务\n\n现在，让我们在 `greeting-rest-service` 中使用 `service-discovery`。配置它的方法有很多种。Spring\
+  \ Boot 提供了一个原生的 `EurekaClient` 来与 Eureka 服务器交互。或者，如果我们使用 `restTemplate`，可以通过启用 Netflix\
+  \ Ribbon 进行客户端负载均衡来实现同样的效果。\n\n```java\n@Bean\n@LoadBalanced\npublic RestTemplate\
+  \ restTemplate() {\n    return new RestTemplate();\n}\n// Rest removed for Brevity\n\
+  public String greet(String username) {\n    URI uri = URI.create(\"http://A-BOOTIFUL-CLIENT/greeting/\"\
+  +username);\n    return this.restTemplate.getForObject(uri, String.class);\n}\n\
+  ```\n\n在上面的代码中，我们完成了以下操作：\n\n- 使用 `@LoadBalanced` 注解标记了 `RestTemplate` 配置。如果类路径中存在\
+  \ `spring-cloud-starter-netflix-ribbon`，这将启用 Ribbon。\n- 使用服务名称连接到服务，而不是主机和端口地址。首先在\
+  \ Eureka 服务器中查找服务名称，以确定已注册服务的地址。\n\n在上一节中，我们了解了 Netflix OSS 如何解决微服务架构中的各种问题。类似地，谷歌和推特等其他公司也围绕其框架（如\
+  \ Stubby 和 Finagle）构建了技术栈。\n\n但使用基础设施库时会遇到问题。首先，应用程序代码与其基础设施耦合。这使得服务依赖于基础设施组件。此外，由于每次调用都在应用程序中进行了微调，团队必须与运维团队协作调整和微调超时。\n\
+  \n基础设施库可能使应用团队难以更新其框架。而且，这些框架通常是面向特定语言的。Netflix 技术栈基于 Java，而推特基于 Scala。每个技术栈都提供一组不同的功能。如果我们在所选择的技术栈中找不到所需的功能，就无法更改它。因此，简而言之，如果我们真正希望灵活选择技术，就不能绑定到任何这些框架。最后，围绕每个框架构建服务需要开发者具备一定的学习曲线。参见图\
+  \ 2-7。\n\n![../images/483921_1_En_2_Chapter/483921_1_En_2_Fig7_HTML.jpg](img/483921_1_En_2_Fig7_HTML.jpg)\n\
+  \n图 2-7 特定于语言的库\n\n\n\n## 服务网格\n\n前面我们讨论了采用微服务架构时所面临的挑战。如果深入探究每一个挑战，就会发现它们并非与微服务业务逻辑相关，而是与服务之间的交互方式有关。在像\
+  \ `Kubernetes` 这样的云原生生态系统中，这些问题可以通过部署服务网格来解决。\n\n服务网格被定义为一个分布式系统，旨在以集成的方式解决微服务网络层面的挑战。整个系统提供的功能是对\
+  \ `Kubernetes` 的补充。它建立在一个专用层的基础之上，该层控制着 `Kubernetes` 集群中所有的服务交互。这个专用层通常由与服务一同部署的轻量级网络代理组成，而服务本身对此毫不知情。参见图\
+  \ 2-8。\n\n![../images/483921_1_En_2_Chapter/483921_1_En_2_Fig8_HTML.jpg](img/483921_1_En_2_Fig8_HTML.jpg)\n\
+  \n**图 2-8** - 服务网格\n\n部署服务网格的目标是拥有一个能够主动监控所有服务流量的集成平台。通过这种方式，服务网格可以解决与容错、服务安全以及应用监控相关的担忧。正如前一节所讨论的，有独立的库可以解决这些问题。但服务网格提供了一种新的、非侵入式的方式，能够在云原生环境中高效地完成这些工作。与特定于语言的框架相比，服务网格在服务外部解决这些挑战。这些服务本身并不知道它们是在与服务网格协作。\n\
+  \n服务网格是协议无关的，并且工作在第五层。这样，它们就可以部署在异构语言环境中。这种抽象使得开发人员能够专注于他们的应用业务逻辑，同时允许系统工程师高效地运维基础设施。这对两者来说都是双赢的局面。总的来说，服务网格解决了这些挑战带来的担忧，并增加了以下优势。\n\
+  \n### 流量控制\n\n在单体应用中，流量流向是南北向的。但在微服务应用中，服务之间相互通信以提供完整的功能。因此，东西向流量更多。服务需要发现新部署的服务，并将调用路由到这些服务。\n\
+  \n在 `Kubernetes` 集群中，已部署的服务可以通过 `DNS` 进行解析。`Kubernetes` 还充当负载均衡器，将所有流量平均分配到所有可用的服务节点。当我们想要更新服务时，这一点非常有用。我们可以通过一次更新一个实例的方式来更新所有实例。但是，`Kubernetes`\
+  \ 不提供细粒度的流量控制机制，无法通过其他多种方式路由流量。参见图 2-9。\n\n![../images/483921_1_En_2_Chapter/483921_1_En_2_Fig9_HTML.jpg](img/483921_1_En_2_Fig9_HTML.jpg)\n\
+  \n**图 2-9** - 服务网格流量路由\n\n另一方面，服务网格允许我们对流向某个服务每个已部署实例的流量进行微调。服务网格能够查找第 7 层请求头，然后将请求路由到特定的服务实例。这种暗启动/金丝雀部署过程可用于向部分用户发布服务。该过程让我们在向所有用户发布新版本之前对其充满信心。这创建了一个从一个版本到另一个版本的平滑发布流程，如果新版本产生新的错误或问题，则可以自动回滚。\n\
+  \n### 安全性\n\n服务级别的安全性是在 `Kubernetes` 集群中使用服务网格的另一个关键优势。部署在 `Kubernetes` 集群中的应用在进行通信之前，会执行基于\
+  \ `SSL` 的握手。`SSL` 协议验证服务身份并相应地授权。安全问题远远超出了旨在最大化服务运行时间的 `Kubernetes` 的范围。参见图 2-10。\n\
+  \n![../images/483921_1_En_2_Chapter/483921_1_En_2_Fig10_HTML.jpg](img/483921_1_En_2_Fig10_HTML.jpg)\n\
+  \n**图 2-10** - TLS 安全性\n\n我们还可以应用能够查找应用用户属性的细粒度策略。由于服务网格构建在 L4 通信之上，它可以在不了解服务协议的情况下应用所有安全策略。服务网格还允许我们配置速率限制，以限制恶意服务用户。\n\
+  \n### 分析\n\n服务网格允许我们系统地跟踪和关联各种服务之间的交互。它以请求时间线的形式呈现这些信息。这种能力被称为*链路追踪*。链路追踪使我们能够调试请求是如何从一个服务流转到另一个服务的。在单体应用中，我们过去有一个请求日志，可以指出请求所属的服务。但是在服务网格中，每个服务都在调用下一个服务，因此很难调试请求的生命周期。链路追踪使我们能够重建请求流，并确定应用中的性能问题。参见图\
+  \ 2-11。\n\n![../images/483921_1_En_2_Chapter/483921_1_En_2_Fig11_HTML.jpg](img/483921_1_En_2_Fig11_HTML.jpg)\n\
+  \n**图 2-11** - 分布式链路追踪\n\n服务网格中的微服务通过转发追踪上下文头来实现这一点。这样，分布式追踪有助于可视化服务间的依赖关系。服务网格还会捕获关于请求量和失败率的指标。\n\
+  \n另一个重要方面是服务日志处理。在传统应用中，通常有一个日志文件记录所有内容。在微服务架构中，我们有大量服务在进行日志记录，我们需要查找所有日志才能了解应用的行为。服务网格提供了集中式日志记录和基于日志构建的图形化仪表盘。其目标是在微服务内部提供运营可见性。\n\
+  \n总之，服务网格使我们能够将基础设施与应用代码解耦。它还简化了底层网络拓扑，因为网络仅提供物理连接。所有的防火墙、负载均衡器和子网都可以移除，因为它们不再需要控制任何服务交互。相反，所有这些都可以通过服务网格进行配置。\n\
+  \n\n\n## 边车模式\n\n服务网格通常遵循边车模式实现。如前所述，一个独立的进程（即边车）会与应用代码一同部署。这种模式之所以命名为边车，是因为它类似于摩托车旁挂的边斗。边车负责提供网络、监控、追踪、日志记录等功能。边车依赖于父级应用程序，并与其具有相同的生命周期。通过这种方式，我们可以跨不同技术栈扩展应用程序，包括那些不具备扩展能力的遗留应用。\n\
+  \n在 Kubernetes 集群中，每个运行的服务旁边都会有一个边车。该边车代理进出该服务的所有流量。边车与其他边车通信，并由 Kubernetes 框架管理。参见图\
+  \ 2-12。\n\n![../images/483921_1_En_2_Chapter/483921_1_En_2_Fig12_HTML.jpg](img/483921_1_En_2_Fig12_HTML.jpg)\n\
+  \n图 2-12 — 边车模式\n\n需要注意的是，这种模式适用于应用的横切关注点，且无需考虑性能开销。如果性能是一个考量因素，那么该模式带来的网络开销将使其不再适用。由于边车与父级应用具有相同的生命周期，它会随着父级应用一同扩缩容。该模式不允许单独扩缩边车。在服务网格中，边车代理执行以下任务：\n\
+  \n- **服务发现**：代理确定可用的上游和下游服务实例列表。\n- **健康检查**：代理检查服务发现返回的上游服务实例是否健康，并准备好接受网络流量。这些检查可以包括查询\
+  \ `/health` 端点。也可能基于服务故障率（例如，使用连续三个 `5xx` 值作为不健康状态的指示）。\n- **路由**：对于来自服务网格中某个服务的对\
+  \ `/foo` 的 REST 请求，代理决定应将请求路由到哪个集群。\n- **负载均衡**：在路由期间选定上游服务集群后，请求应发送到哪个上游服务实例？代理还负责实施熔断器（可能带有超时）和重试。\n\
+  - **认证与授权**：它通过使用 mTLS 或任何其他机制来验证服务交互。\n- **可观测性**：对于每个请求，会生成详细的统计信息、日志和分布式追踪数据，以便运维人员能够理解分布式流量流动并在问题出现时进行调试。\n\
+  \n以上所有项都是服务网格边车的职责。换句话说，边车负责有条件地转换、转发和观察进出服务实例的每一个网络数据包。边车也被称为服务网格数据平面。\n\n## Envoy：边车提供者\n\
+  \n> *网络应对应用程序透明。当网络和应用问题确实发生时，应该能轻松确定问题的根源。*\n>\n> —Envoy 设计目标\n\n现在我们已经理解了边车的作用，接下来使用\
+  \ Envoy 创建一个边车。Envoy 是一个用 C++ 编写的高性能 L7 代理和通信总线。它已经在大型现代面向服务架构中经受了实战考验。Envoy 架构提供了以下优势：\n\
+  \n- 用本地语言编写的高度优化的进程外服务代理\n- 在 L3/L4 层可插拔，以对接收的 TCP 消息执行各种任务\n- 在 HTTP L7 层可插拔，以执行请求路由、速率限制等任务\n\
+  - 多功能的应用可观测性，使其能够捕获并报告所有组件的统计数据\n- 支持多种应用，如 MongoDB、DynamoDB、MySQL、Thrift 等\n\n\
+  自发布以来，Envoy 在社区中广受欢迎，并已成为应用边车的事实标准。Envoy 架构的核心由以下组件组成：\n\n- **端口监听器**：监听器允许 Envoy\
+  \ 在指定地址监听网络流量。Envoy 仅支持基于 TCP 的监听器。实践中，建议运行一个配置了多个监听器的 Envoy 实例。\n- **过滤器**：过滤器使\
+  \ Envoy 能够对接收到的消息执行路由、协议转换、生成统计信息等各种操作。每个端口监听器都配置了自己的一套过滤器。所有这些过滤器组合成一个过滤器链，该链会在每个\
+  \ TCP 消息时被调用。Envoy 拥有大量开箱即用的过滤器。这些过滤器大致可分为以下几类：\n  - **监听器过滤器**：监听器过滤器在连接请求的握手阶段被调用。它们负责诸如\
+  \ TLS 检查或服务远程目的地等事务。这些过滤器在初始阶段访问原始数据并操纵 L4 连接的元数据。\n  - **网络过滤器**：网络过滤器在连接建立后的每个\
+  \ TCP 消息时被调用。它们执行广泛的任务，例如应用授权、速率限制、TLS 认证等。它们不限于通用事务。还有针对特定应用协议（如 MySQL 和 MongoDB）的过滤器，这些过滤器被调用来收集统计信息、执行基于角色的访问等。\n\
+  \  - **HTTP 过滤器**：Envoy 内置了大量 HTTP 过滤器。这些过滤器可以执行各种操作，如 gzip 压缩、gRPC 到 JSON 的转换等。这些过滤器可以操纵\
+  \ Envoy 代理接收到的 HTTP 请求。这些过滤器由 HTTP 网络连接管理器网络过滤器创建。\n- **集群**：集群被定义为一组逻辑上相似的主机，Envoy\
+  \ 会连接到它们。Envoy 集群可以定义为静态配置，也可以使用内置的服务发现动态生成。\n\n图 2-13 总结了每个服务的 Envoy 组件。\n\n![../images/483921_1_En_2_Chapter/483921_1_En_2_Fig13_HTML.jpg](img/483921_1_En_2_Fig13_HTML.jpg)\n\
+  \n图 2-13 — Envoy 过滤器链\n\n需要注意的是，这些组件是在配置文件中静态定义的。或者，Envoy 也可以配置为动态服务配置。配置由以下组件生成：\n\
+  \n- **端点发现服务 (EDS)**：Envoy 可以通过此服务向集群添加/移除服务。该服务提供了 DNS 的替代方案，可用于解决 DNS 瓶颈。\n- **集群发现服务\
+  \ (CDS)**：该服务使 Envoy 能够动态发现路由中使用的应用集群。发现集群后，Envoy 会优雅地将其添加、更新和移除出配置。\n- **路由发现服务\
+  \ (RDS)**：该服务使 Envoy 能够动态构建一个连接到 HTTP 连接管理器过滤器的过滤器链。\n- **监听器发现服务 (LDS)**：该服务使 Envoy\
+  \ 能够动态构建一个完整的监听器链，连接到 HTTP 连接管理器过滤器。\n- **密钥发现服务 (SDS)**：该服务使 Envoy 能够发现应用密钥，如 TLS\
+  \ 证书、私钥等。该服务还负责提供客户端的公钥。\n\n现在我们已经简要了解了 Envoy 的工作原理，接下来尝试为我们的 Spring Boot 问候服务配置它。\n\
+  \n\n\n## 配置 Envoy\n\n在使用 Envoy 之前，我们需要先在我们的机器上安装它。在撰写本文时，`1.10.0` 是最新版本。Envoy 是一个开源应用程序；它需要针对特定系统进行编译和构建。您可以按照\
+  \ [`https://www.envoyproxy.io/docs/envoy/latest/install/building`](https://www.envoyproxy.io/docs/envoy/latest/install/building)\
+  \ 上的说明进行构建。\n\n或者，我们也可以使用 Envoy 项目发布的 Docker 镜像。为此，我们需要确保已安装 Docker，如下所示：\n\n```\n\
+  $ docker --version\nDocker version 18.09.6, build 481bc77\n```\n\n在 [`https://docs.docker.com/install`](https://docs.docker.com/install)\
+  \ 下载最新版本的 Docker。\n\nEnvoy 的官方发行版本也以 Docker 镜像的形式发布。这些镜像可在以下仓库中找到：\n\n- `envoyproxy/envoy`：包含基于\
+  \ Ubuntu Xenial 基础镜像的 Envoy 二进制文件\n- `envoyproxy/envoy-alpine`：包含基于 glibc alpine\
+  \ 基础镜像的 Envoy 二进制文件\n- `envoyproxy/envoy-alpine-debug`：包含基于 glibc alpine 基础镜像并带有调试符号的\
+  \ Envoy 二进制文件\n\n安装 Docker 后，我们来下载 Envoy proxy alpine 镜像。\n\n```\n$ docker run -it\
+  \ envoyproxy/envoy-alpine envoy –version\nenvoy version: e95ef6bc43daeda16451ad4ef20979d8e07a5299/1.10.0/Clean/RELEASE/BoringSSL\n\
+  ```\n\nEnvoy 有一个可用于配置它的命令行界面。我们来看一些常用的选项。\n\n- `--version`：描述 Envoy 的发布版本。\n- `-c`：提供\
+  \ Envoy 使用的配置文件。配置可以以 YAML 或 YSON 格式提供。\n- `--mode`：Envoy 可用于启动代理服务器或验证代理配置。这通过调用\
+  \ validate 模式来实现。Envoy 默认以服务器模式运行。\n- `-l`、`--log-level`：用于设置 Envoy 的日志级别。还有其他选项可用于配置日志路径和日志格式。\n\
+  - `--service-node`：定义运行 Envoy 的本地服务节点。\n- `--service-cluster`：定义运行 Envoy 的本地集群节点。\n\
+  \nEnvoy CLI 有大量的选项。其中大部分是可选值。我们只讨论了那些经常使用的选项。您应该阅读官方文档以详细了解每一个选项。\n\n现在让我们配置 Envoy\
+  \ 来代理我们的问候服务。为此，我们首先运行问候服务，并通过查看 `http://localhost:8080/greeting/Rahul` 来验证它。参见图\
+  \ 2-14。\n\n![../images/483921_1_En_2_Chapter/483921_1_En_2_Fig14_HTML.jpg](img/483921_1_En_2_Fig14_HTML.jpg)\n\
+  \n图 2-14 Spring Boot 问候服务\n\n现在，让我们使用以下配置来配置 Envoy：\n\n```\nstatic_resources:\n\
+  listeners:\n- address:\nsocket_address:\naddress: 0.0.0.0\nport_value: 80\nfilter_chains:\n\
+  - filters:\n- name: envoy.http_connection_manager\ntyped_config:\n\"@type\": type.googleapis.com/envoy.config.filter.network.http_connection_manager.v2.HttpConnectionManager\n\
+  codec_type: auto\nstat_prefix: ingress_http\nroute_config:\nname: local_route\n\
+  virtual_hosts:\n- name: service\ndomains:\n- \"*\"\nroutes:\n- match:\nprefix: \"\
+  /greeting\"\nroute:\ncluster: greeting_service\nhttp_filters:\n- name: envoy.router\n\
+  typed_config: {}\nclusters:\n- name: local_service\nconnect_timeout: 0.25s\ntype:\
+  \ strict_dns\nlb_policy: round_robin\nload_assignment:\ncluster_name: greeting_service\n\
+  endpoints:\n- lb_endpoints:\n- endpoint:\naddress:\nsocket_address:\naddress: 172.17.0.1\n\
+  port_value: 8080\nadmin:\naccess_log_path: \"/dev/null\"\naddress:\nsocket_address:\n\
+  address: 0.0.0.0\nport_value: 8081\n```\n\n此配置包含多个部分，如下所述：\n\n- `listeners` 部分指定\
+  \ Envoy 正在监听我们容器的 `80` 端口。\n- 监听器与一个 `filter_chain`（过滤器链）关联。该过滤器链包含一个第 7 层 HTTP\
+  \ 过滤器。\n- 该过滤器有一个路由配置，匹配所有前往 `/greeting` 路径的域名。配置将所有此类请求路由到一个 `greeting_service`。\n\
+  - `greeting_service` 位置由 `clusters`（集群）定义。它可用于定义服务的多个实例以及它们之间可能的负载均衡机制。在上面的配置中，我们在\
+  \ `8080` 端口上运行服务。机器的 IP 地址指定了 Docker 网关的地址。我们可以使用以下命令确定 Docker 网关地址：\n\n```\n  \
+  \  $ docker network inspect bridge\n    [\n    {\n    \"Name\": \"bridge\",\n  \
+  \  \"Id\": \"93196df71406f690bf83ba65d7556a4ba9fae676b828e578c53832f8b59608ef\"\
+  ,\n    \"Created\": \"2019-05-30T07:42:54.43279813+05:30\",\n    \"Scope\": \"local\"\
+  ,\n    \"Driver\": \"bridge\",\n    \"EnableIPv6\": false,\n    \"IPAM\": {\n  \
+  \  \"Driver\": \"default\",\n    \"Options\": null,\n    \"Config\": [\n    {\n\
+  \    \"Subnet\": \"172.17.0.0/16\",\n    \"Gateway\": \"172.17.0.1\"\n    }\n  \
+  \  ]\n    },\n    // 为简洁起见已删除\n    }\n    ]\n    ```\n\n- 最后，Envoy 有一个 `admin` 服务，可用于获取统计信息、配置代理等。在上述配置中，admin\
+  \ 服务运行在容器的 `8081` 端口上。\n\n现在，使用以下 Docker 命令运行带有上述配置的 Envoy：\n\n```\n$ docker run\
+  \ -v /home/rahul/Projects/envoy-conf:/envoy-conf -p 80:80 -p 8081:8081 -it envoyproxy/envoy-alpine\
+  \ envoy -c /envoy-conf/service-envoy.yaml\n[2019-05-30 06:03:17.152][1][info][main]\
+  \ [source/server/server.cc:205] initializing epoch 0 (hot restart version=10.200.16384.127.options=capacity=16384,\
+  \ num_slots=8209 hash=228984379728933363 size=2654312)\n[2019-05-30 06:03:17.152][1][info][main]\
+  \ [source/server/server.cc:207] statically linked extensions:\n[2019-05-30 06:03:17.152][1][info][main]\
+  \ [source/server/server.cc:209]   access_loggers: envoy.file_access_log,envoy.http_grpc_access_log\n\
+  [2019-05-30 06:03:17.152][1][info][main] [source/server/server.cc:212]   filters.http:\
+  \ envoy.buffer,envoy.cors,envoy.ext_authz,envoy.fault,envoy.filters.http.grpc_http1_reverse_bridge,envoy.filters.http.header_to_metadata,envoy.filters.http.jwt_authn,envoy.filters.http.rbac,envoy.filters.http.tap,envoy.grpc_http1_bridge,envoy.grpc_json_transcoder,envoy.grpc_web,envoy.gzip,envoy.health_check,envoy.http_dynamo_filter,envoy.ip_tagging,envoy.lua,envoy.rate_limit,envoy.router,envoy.squash\n\
+  [2019-05-30 06:03:17.152][1][info][main] [source/server/server.cc:215]   filters.listener:\
+  \ envoy.listener.original_dst,envoy.listener.original_src,envoy.listener.proxy_protocol,envoy.listener.tls_inspector\n\
+  [2019-05-30 06:03:17.152][1][info][main] [source/server/server.cc:218]   filters.network:\
+  \ envoy.client_ssl_auth,envoy.echo,envoy.ext_authz,envoy.filters.network.dubbo_proxy,envoy.filters.network.mysql_proxy,envoy.filters.network.rbac,envoy.filters.network.sni_cluster,envoy.filters.network.thrift_proxy,envoy.filters.network.zookeeper_proxy,envoy.http_connection_manager,envoy.mongo_proxy,envoy.ratelimit,envoy.redis_proxy,envoy.tcp_proxy\n\
+  [2019-05-30 06:03:17.152][1][info][main] [source/server/server.cc:220]   stat_sinks:\
+  \ envoy.dog_statsd,envoy.metrics_service,envoy.stat_sinks.hystrix,envoy.statsd\n\
+  [2019-05-30 06:03:17.152][1][info][main] [source/server/server.cc:222]   tracers:\
+  \ envoy.dynamic.ot,envoy.lightstep,envoy.tracers.datadog,envoy.zipkin\n[2019-05-30\
+  \ 06:03:17.152][1][info][main] [source/server/server.cc:225]   transport_sockets.downstream:\
+  \ envoy.transport_sockets.alts,envoy.transport_sockets.tap,raw_buffer,tls\n[2019-05-30\
+  \ 06:03:17.152][1][info][main] [source/server/server.cc:228]   transport_sockets.upstream:\
+  \ envoy.transport_sockets.alts,envoy.transport_sockets.tap,raw_buffer,tls\n[2019-05-30\
+  \ 06:03:17.152][1][info][main] [source/server/server.cc:234] buffer implementation:\
+  \ old (libevent)\n[2019-05-30 06:03:17.160][1][info][main] [source/server/server.cc:281]\
+  \ admin address: 0.0.0.0:8081\n```\n\n在上述 Docker 命令中，我们正在执行以下操作：\n\n\n\n- `-v /home/rahul/Projects/envoy-conf:/envoy-conf`：`-v`选项将主机上的`/home/rahul/Projects/envoy-conf`目录挂载到容器内的`/envoy-conf`目录。\n\
+  - `-p 80:80 -p 8081:8081`：`-p`选项将容器内的 80 和 8081 端口绑定到主机。\n- `envoy -c /envoy-conf/service-envoy.yaml`：此\
+  \ Envoy 命令运行配置文件中指定的配置。\n\n该命令在 80 端口上运行 Envoy 代理，并将其绑定到本地主机的 80 端口。\n\n### 验证服务\n\
+  \n让我们通过访问`http://localhost/greeting/rahul`来验证服务。见图 2-15。\n\n![../images/483921_1_En_2_Chapter/483921_1_En_2_Fig15_HTML.jpg](img/483921_1_En_2_Fig15_HTML.jpg)\n\
+  \n**图 2-15** 通过 Envoy 代理的问候服务\n\nEnvoy 现在是我们服务的代理。它正在监控对问候服务发出的所有请求。如果我们关闭问候服务并访问`http://localhost/greeting/rahul`，我们将收到\
+  \ 503 错误，而不是 404 错误。见图 2-16。\n\n![../images/483921_1_En_2_Chapter/483921_1_En_2_Fig16_HTML.jpg](img/483921_1_En_2_Fig16_HTML.jpg)\n\
+  \n**图 2-16** Envoy 服务返回 503 错误\n\n现在，让我们在 8081 端口上查找 Envoy 管理 UI，例如访问`http://localhost:8081/`。该界面使我们不仅能够查看代理的状态，还能对其进行修改。见图\
+  \ 2-17。\n\n![../images/483921_1_En_2_Chapter/483921_1_En_2_Fig17_HTML.jpg](img/483921_1_En_2_Fig17_HTML.jpg)\n\
+  \n**图 2-17** Envoy 管理 UI\n\n我们可以在`/stats`路径下找到服务统计信息。还可以找到正在报告的熔断器统计信息。这些统计信息采用\
+  \ Prometheus 格式，可以注入到 Prometheus 服务器中进行详细监控。\n\n```\ncluster.local_service.bind_errors:\
+  \ 0\ncluster.local_service.circuit_breakers.default.cx_open: 0\ncluster.local_service.circuit_breakers.default.cx_pool_open:\
+  \ 0\ncluster.local_service.circuit_breakers.default.rq_open: 0\ncluster.local_service.circuit_breakers.default.rq_pending_open:\
+  \ 0\ncluster.local_service.circuit_breakers.default.rq_retry_open: 0\ncluster.local_service.circuit_breakers.high.cx_open:\
+  \ 0\ncluster.local_service.circuit_breakers.high.cx_pool_open: 0\ncluster.local_service.circuit_breakers.high.rq_open:\
+  \ 0\ncluster.local_service.circuit_breakers.high.rq_pending_open: 0\ncluster.local_service.circuit_breakers.high.rq_retry_open:\
+  \ 0\n```\n\n在上一个配置中，我们基于 Envoy 构建了一个简单的前端代理。我们可以向配置中添加服务，以实现扩展和金丝雀部署。Envoy 是一个功能多变的框架，被用于\
+  \ Ambassador、Istio 等各种工具中。此处旨在让您对 Envoy 有一个简要的了解。全面的 Envoy 知识超出了本书的讨论范围。\n\n###\
+  \ 总结\n\n在本章中，我们阐述了服务网格的必要性。本章首先介绍了微服务架构及其挑战。由于微服务架构是一个分布式系统，它容易陷入“分布式计算的谬误”。像 Netflix\
+  \ 和 Twitter 这样率先采用微服务架构的企业，已经构建了特定语言的框架来应对微服务的挑战。这些框架因面向语言，未能提供解决问题的简洁方案。接着，我们探讨了\
+  \ Kubernetes 如何与服务网格协同，以语言中立的方式帮助应对这些挑战。我们还了解了服务网格提供的各种优势。在后续的探索中，我们使用 Sidecar 模式审视了服务网格的架构。本章以对\
+  \ Envoy（事实上的 Sidecar 代理框架）的简要介绍作为结束。在下一章中，我们将深入了解 Istio 服务网格，并针对各种用例对其进行配置。\n\n"
+- "# 3. 安装 Istio\n\n在上一章中，我们了解了微服务架构及其挑战。您学到了编排引擎如何解决这些挑战，但要使解决方案更优雅且可复用，您需要一个服务网格。在本章中，我们将向您展示如何搭建\
+  \ Istio 环境并理解 Istio 的基础知识。\n\n## Istio 服务网格\n\n如上一章所述，在使用微服务架构时，当您想要提供响应时，通过网络调用服务的可靠性会降低。为了简化流程，客户端应该能够在确保服务可用性的前提下动态发现服务。必须以一种方式发现服务，使得调用方服务同意所发现服务的\
+  \ API 版本契约。在此基础上，调用方服务应处理网络调用期间发生的任何错误，重试任何失败的调用，并在必要时设置超时。这些步骤对于在微服务架构中创建顺畅的网络交互是必要的。此外，应用程序需要记录调用、对事务进行检测，并限制不同服务的访问。所有这些都会给应用程序内部带来额外的冗余工作，并且与应用逻辑没有太多关系。\n\
+  \n仔细审视，所有这些问题和挑战都直接或间接地与网络通信相关。Istio 服务网格为服务间通信提供了一个基础设施层，抽象掉了网络复杂性和挑战。以下是 Istio\
+  \ 提供的核心功能：\n\n- **弹性**：Istio 消除了在应用程序中编写熔断器代码的需求。它还负责处理服务的超时和重试机制，而应用程序无需感知这些。\n\
+  - **安全**：Istio 通过支持基于 TLS 的加密（包括密钥管理）来处理访问控制。\n- **遥测**：由于 Istio 是网络层上的抽象，它可以跟踪网络调用，从而追踪源自单一源的跨多个服务的调用，并且还可以收集围绕这些调用的指标。\n\
+  - **服务发现**：在生产环境中运行的应用程序的主要需求之一是高可用性。这要求能够随着负载增加而扩展服务，并在不需要时缩减服务以节省成本。服务发现会追踪那些可用且准备好接收新任务的服务节点。如果一个节点不可用，服务发现会将其从可用节点列表中移除，并停止向该节点发送新任务/请求。\n\
+  - **路由**：Istio 提供了灵活性，使得可以精细控制服务可用节点之间的流量。以下列表突出显示了 Istio 提供的基础支持：\n  1. **负载均衡**：Istio\
+  \ 允许基于不同算法进行负载均衡，例如轮询、随机、加权和最少请求。\n  2. **健康检查**：Istio 不仅关注节点可用性，在将节点纳入可用节点之前，还会检查服务是否已启动、正在运行并且仍在响应。\n\
+  \  3. **自动部署**：根据所使用的部署类型，Istio 以加权模式将流量引导至新节点。\n\n图 3-1 展示了使用 Istio 时，服务与其节点之间发生的情况。\n\
+  \n![../images/483921_1_En_3_Chapter/483921_1_En_3_Fig1_HTML.jpg](img/483921_1_En_3_Fig1_HTML.jpg)\n\
+  \n**图 3-1** Istio 特性\n\n这些特性对于应用程序来说是必备的，将这部分功能从应用程序代码中剥离出来，可以使代码更加清晰，并消除不必要的模块和跨多种语言的冗余。接下来，让我们通过了解其架构，来看看\
+  \ Istio 是如何实现这些功能的。\n\n\n\n## Istio 架构\n\n如前所述，Istio 的功能也可以在应用程序内部实现。Istio 使用了 **Sidecar**\
+  \ 模式，将这些功能提取为小型组件，并封装每个服务，从而对所有入站和出站请求进行观察、验证和记录。所有流量都被导向代理，代理根据规则或策略来决定流量应如何、何时以及是否应被部署到服务。利用这些规则，它还支持诸如故障注入、熔断和金丝雀部署等技术，而服务本身无需操心这些。\n\
+  \n图 3-2 展示了 Istio 架构的不同组件。\n\n![../images/483921_1_En_3_Chapter/483921_1_En_3_Fig2_HTML.jpg](img/483921_1_En_3_Fig2_HTML.jpg)\n\
+  \n图 3-2\n\nIstio 组件\n\nIstio 在逻辑上分为两大组件：数据平面和控制平面。\n\n### 数据平面\n\n数据平面负责转换、转发和监控进出每个实例的每一个网络数据包。顾名思义，它负责在服务网格中收集元数据。它拥有关键特性，例如健康检查、路由、服务发现、负载均衡、安全和遥测。正如前一章所讨论的，Sidecar\
+  \ 使用 Envoy 代理来处理所有这些关键特性。本质上，数据平面可以被视为部署在整个服务网格中的 Sidecar 代理。图 3-3 展示了数据平面的概览。\n\
+  \n![../images/483921_1_En_3_Chapter/483921_1_En_3_Fig3_HTML.jpg](img/483921_1_En_3_Fig3_HTML.jpg)\n\
+  \n图 3-3\n\n带有 Envoy Sidecar 的数据平面服务\n\n如果数据平面处理了所有基本要素，那么控制平面又做什么呢？\n\n### 控制平面\n\
+  \n数据平面是一组相互独立的节点，而控制平面则将其构建成一个分布式系统。当发起一个网络请求时，代理不知道该连接到哪个其他代理。控制平面正是在网格中提供此信息的组件。当发现一个新服务时，控制平面会更新现有的服务列表，代理随后使用该列表来发现新服务的存在并引导流量。熔断、负载均衡、超时、安全信息等基本配置都存储在控制平面中。当有新部署发生时，数据平面虽然知道新节点何时准备好接受请求，但究竟是进行蓝绿部署还是逐渐转移流量，则由控制平面决定。\n\
+  \n控制平面为数据平面提供策略和配置，而不触及网格中的任何网络数据包。图 3-4 展示了系统中网络数据包和元数据的流动。所有操作都在数据平面中进行，而配置则从控制平面获取。\n\
+  \n![../images/483921_1_En_3_Chapter/483921_1_En_3_Fig4_HTML.jpg](img/483921_1_En_3_Fig4_HTML.jpg)\n\
+  \n图 3-4\n\n控制平面引导请求并从数据平面接收元数据\n\n数据平面在任何架构中都是存在的。数据平面中提到的大部分特性，在诸如 Nginx、HAproxy\
+  \ 和 Envoy 等流行项目中也都可用，如前一章所述。但这些都需要手动配置，或通过自编写脚本，或使用多个其他工具来设置。Istio 将所有这些功能整合在一起，提供了一个统一的平台，消除了样板配置，并提供了解决方案的持久性。Istio\
+  \ 使用四个主要组件来简化这些繁琐的任务。\n\n## Mixer\n\n`Mixer` 是一个与平台无关的组件。它提供了一种机制来收集服务的遥测数据，并实施授权策略。它将基础设施后端提供的基本支持功能（例如遥测捕获、配额执行、计费系统等）从\
+  \ Istio 系统中抽象出来。服务通常为了获取这些细节而与基础设施后端紧密耦合，这导致需要遵循特定的协议，从而增加了限制和依赖性。\n\n考虑一个将日志写入文件系统的服务示例。由于容器是易失的，服务日志可能会随时间丢失。为了解决这个问题，人们开始将日志发送到云服务。几个月后，可能想要引入一个具备日志搜索能力的新日志捕获器。传统上，需要修改服务以将日志同时发送到这两个日志服务，但理想情况下，服务应该只关心其自身的任务，而不是日志。Istio\
+  \ 负责收集这些数据，而 `Mixer` 则为 Istio 与基础设施后端交互提供了一个统一的抽象层。\n\n图 3-5 展示了 `Mixer` 遵循的拓扑结构。所有请求都会先进行策略检查，之后，请求的遥测数据会被报告给\
+  \ `Mixer`。该过程通过使用缓存和缓冲进行了优化。\n\n![../images/483921_1_En_3_Chapter/483921_1_En_3_Fig5_HTML.jpg](img/483921_1_En_3_Fig5_HTML.jpg)\n\
+  \n图 3-5\n\n请求被发送以进行策略检查，并报告遥测数据\n\n基础设施后端可能依赖于基础设施提供商。为了使 `Mixer` 成为一个模块化且可扩展的组件，将其绑定到特定协议并要求基础设施提供商遵循该协议是不合适的。因此，`Mixer`\
+  \ 提供了称为`适配器`的通用插件。\n\n#### 适配器\n\n`适配器` 允许 `Mixer` 与基础设施后端交互，并使 Istio 的其余部分与提供商保持抽象。通过\
+  \ `Mixer` 的配置来驱动要使用的 `适配器`，以便在运行时针对任何基础设施后端。以下是一些与不同后端交互的流行 `适配器`：\n\n- **遥测后端**：帮助处理从\
+  \ Pod 收集的遥测数据。\n    1.  **StatsD**：将指标数据传送到 StatsD 监控后端。\n\n- **授权后端**：帮助授权 Istio\
+  \ 网格内部和外部的任何请求。\n    1.  **List**：对 IP 地址或正则表达式模式执行简单的白名单和黑名单检查。\n\n- **配额后端**：帮助跟踪不同端点的配额。\n\
+  \    1.  **Redis Quota**：支持固定或滑动窗口算法的速率限制配额。顾名思义，它使用 Redis 来存储数据。\n\n- **日志后端**：此适配器帮助处理和保存来自服务的日志。\n\
+  \    1.  **CloudWatch**：允许 `Mixer` 将指标传送到 Amazon CloudWatch，并将日志发送到 Amazon CloudWatchLogs。\n\
+  \    2.  **Fluentd**：将日志传送到 Fluentd 守护进程。\n\n图 3-6 描绘了 `Mixer` 与基础设施后端的交互。\n\n![../images/483921_1_En_3_Chapter/483921_1_En_3_Fig6_HTML.jpg](img/483921_1_En_3_Fig6_HTML.jpg)\n\
+  \n图 3-6\n\nIstio 通过 Mixer 适配器与后端服务交互\n\n由于 `Mixer` 与不同的基础设施后端交互，它如何决定将数据发送到哪个后端或从哪个后端请求数据呢？`Mixer`\
+  \ 本质上依赖于其可用的属性来做出这个决定。\n\n\n\n## 属性\n\n属性是定义请求特征的最小数据块。属性包括请求路径、请求目标 IP 地址、响应码、响应大小、请求大小等。`Mixer`处理这些属性，并根据配置触发对不同基础设施后端的调用。如图\
+  \ 3-7 所示，数据流从数据平面出发，通过`Mixer`传递到基础设施后端。\n\n![../images/483921_1_En_3_Chapter/483921_1_En_3_Fig7_HTML.jpg](img/483921_1_En_3_Fig7_HTML.jpg)\n\
+  \n图 3-7：数据平面将属性发送至属性处理器或`Mixer`\n\n`Mixer`接收属性后，通过适配器调用基础设施后端。但如前所述，需要定义配置来指定激活的适配器、如何将输入属性映射到适配器属性，以及哪些实例属性应被传送到哪些适配器。这属于`Mixer`配置模型的范畴。\n\
+  \n### 配置模型\n\n配置模型基于适配器和模板。模板定义了属性如何输入到适配器中。二者结合可实现三种类型的配置。\n\n-   **处理器**：负责定义适配器的配置。以`StatsD`为例，请求计数可作为输入适配器的一个属性，这需要在配置中定义。\n\
+  \n-   **实例**：定义实例属性如何映射到适配器输入。对于请求计数，实例配置指标可定义数值为 1（即每次请求计数一次）。\n\n-   **规则**：现在我们已经知道要从实例中读取哪些属性，以及如何将这些属性映射到适配器属性。规则定义了何时执行这个流程。假设我们只想对某个特定服务推送请求计数，那么需要在配置的匹配规范中设定检查条件，例如\
+  \ `destination.service.name == <Service Name>`。\n\n这为运维人员提供了精细化的控制能力，让他们能够了解使用哪个基础设施后端，并在需要时添加或移除它，而无需对服务本身做任何更改，这极大地简化了开发人员的工作。\n\
+  \n## Pilot\n\n`Pilot`负责驱动流量。它能发现新路径、管理流量并处理死胡同。换句话说，它执行路由、提供服务发现，并支持超时、重试、熔断等功能。`Pilot`将特定平台的服务发现方式与`Istio`解耦，从而使`Istio`能够在多种环境中运行，例如`Kubernetes`、`Nomad`等。`Istio`在所有\
+  \ Pod 的边车中使用`Envoy`代理来处理流量和配置。`Pilot`将流量相关的配置转换为`Envoy`配置，并在运行时推送给边车。图 3-8 展示了`Pilot`的架构及其工作原理。\n\
+  \n![../images/483921_1_En_3_Chapter/483921_1_En_3_Fig8_HTML.jpg](img/483921_1_En_3_Fig8_HTML.jpg)\n\
+  \n图 3-8：`Pilot`架构\n\n为了实现对每个服务的流量控制，`Pilot`为网格中的每个服务维护一个模型。对副本和服务的任何更新都会按服务维度在模型中进行跟踪。这有助于遵循一致的协议，在跨多个环境的数据模型中保持数据一致性。这也意味着环境适配器必须根据其资源可用的数据来操作，并将其转换为`Pilot`服务模型。\n\
+  \n让我们考虑一个部署在`Kubernetes`上的网格示例。当`Kubernetes`创建一个新的 Pod 时，它会通知其适配器，适配器将有关服务新副本的信息存储到特定服务的模型中。然后，根据网络规则和配置，生成`Envoy`特定的配置，并且`Envoy`\
+  \ API 会通知边车进行新的服务发现。这里的关键点在于，由于环境适配器负责服务发现，服务可能分布在多个环境中，这意味着`Istio`可以跨多个环境部署网格。图\
+  \ 3-9 展示了从环境到`Istio`的元数据流。\n\n![../images/483921_1_En_3_Chapter/483921_1_En_3_Fig9_HTML.jpg](img/483921_1_En_3_Fig9_HTML.jpg)\n\
+  \n图 3-9：`Istio`中的服务发现\n\n在服务模型中，`Pilot`存储副本数量，并配置`Envoy`以支持不同类型的负载均衡，例如轮询、加权、随机等，这些功能并非环境提供方原生支持。\n\
+  \n服务能够相互调用，从而确保可用性和响应性。但是，是否所有服务都能调用其他服务？这些服务是否应该通过未加密的连接进行通信？所有这些问题都由`Citadel`负责处理。\n\
+  \n## Citadel\n\n我们已经看到引入微服务如何改善应用程序的开发时间和性能，但这也带来了安全问题，因为网络连接已成为应用程序的一部分。必须保护这种连接免受常见的安全威胁，例如中间人攻击；因此，需要\
+  \ TLS 支持。`Citadel`提供了在`Istio`网格内加密请求的功能。它还提供了网格内服务基于角色的访问控制。请注意，`Citadel`仅启用加密（即提供证书以实现服务间的安全连接），但此配置由`Pilot`推送给`Envoy`。\n\
+  \n## Galley\n\n可以将`Galley`视为管理平面。其核心职责是使用户和底层环境与`Istio`网格的配置输入相分离。`Galley`存储用户配置，进行验证，然后将其发送给`Pilot`以进行后续操作。\n\
+  \n既然你已经对`Istio`架构有了基本了解，让我们看看如何在不同的环境中设置`Istio`。\n\n## 设置 Istio\n\n如前所述，`Istio`支持多种环境，例如`Kubernetes`、`Nomad`等。我们将把设置范围限定在`Kubernetes`上。在机器上安装`Istio`有两种方法：一种是使用`Helm`图表，另一种是快速演示安装。让我们来了解一下这两种方法。\n\
+  \n### 使用 Helm 安装\n\n`Helm`是运行在`Kubernetes`上的包管理器。它允许我们通过`Helm`图表定义应用程序结构。生产环境应采用此安装方式。它提供了自定义数据平面和控制平面组件的灵活性。`Helm`帮助我们生成配置文件，然后由`Kubernetes`控制器使用该文件进行安装。\n\
+  \n#### 下载 Istio 版本\n\n从`GitHub`下载`Istio`版本并设置`Istio`路径。\n\n1.  从`GitHub`拉取`Istio`并安装。在撰写本文时，版本\
+  \ 1.2.2 是最新版本。\n\n    ```\n    curl -L https://git.io/getLatestIstio | ISTIO_VERSION=1.2.2\
+  \ sh -\n    ```\n\n2.  将`Istio`路径添加到环境变量中。当前的`Istio`文件夹是`istio-1.2.2`。\n\n    ```\n\
+  \    export PATH=$PWD/bin:$PATH\n    ```\n\n图 3-10 显示了在 Mac 机器上安装`Istio`的输出。\n\n\
+  ![../images/483921_1_En_3_Chapter/483921_1_En_3_Fig10_HTML.png](img/483921_1_En_3_Fig10_HTML.png)\n\
+  \n图 3-10：安装`Istio`版本\n\n\n\n#### 安装 Helm\n\n在不同平台上设置 Helm 的步骤各不相同，但无论哪种平台，过程都十分简单直接。\n\
+  \n1. **在 macOS 上安装**：在 Mac 上，可以使用 Homebrew 来安装 Helm。\n    ```\n    brew install\
+  \ kubernetes-helm\n    ```\n2. **在 Ubuntu 上安装**：在 Ubuntu 上，使用 Snap 来安装 Helm。\n \
+  \   ```\n    sudo snap install helm --classic\n    ```\n3. 将 Helm 初始化为客户端，以便获取远程仓库。\n\
+  \    ```\n    helm init --client-only\n    ```\n\n安装好 Helm 后，我们需要将 `istio-release`\
+  \ 仓库添加到 Helm 中。这将包含 Istio 提供的 Chart。\n\n1. 将 Istio 仓库添加到 Helm。\n    ```\n    helm\
+  \ repo add istio.io https://storage.googleapis.com/istio-release/releases/1.2.2/charts/\n\
+  \    ```\n\n图 3-11 展示了安装过程。\n\n![../images/483921_1_En_3_Chapter/483921_1_En_3_Fig11_HTML.jpg](img/483921_1_En_3_Fig11_HTML.jpg)\n\
+  \n图 3-11 安装 Helm\n\n#### 安装 Istio\n\n让我们使用 Helm 来安装 Istio。我们将使用在第一章 1 中创建的 Minikube\
+  \ Kubernetes 集群。请确保 Minikube 已启动并正在运行。图 3-12 展示了如何检查状态以及在 Minikube 关闭时如何启动它。\n\n\
+  ![../images/483921_1_En_3_Chapter/483921_1_En_3_Fig12_HTML.jpg](img/483921_1_En_3_Fig12_HTML.jpg)\n\
+  \n图 3-12 启动 Minikube Kubernetes\n\n1. 我们将创建一个名为 `istio-system` 的命名空间，Istio 服务将部署在该命名空间下。\n\
+  \    ```\n    kubectl create namespace istio-system\n    ```\n2. Istio 附带了 23 个自定义资源定义（CRD），可在配置\
+  \ Istio 时使用。让我们使用 `kubectl` 来安装它们。请确保您位于 `istio` 文件夹内，因为 `install` 文件夹预期在当前目录下。\n\
+  \    ```\n    helm template install/kubernetes/helm/istio-init --name istio-init\
+  \ --namespace istio-system | kubectl apply -f -\n    ```\n3. 验证所有 CRD 是否已正确安装。\n\
+  \    ```\n    kubectl get crds | grep 'istio.io\\|certmanager.k8s.io' | wc -l\n\
+  \    ```\n4. `install` 文件夹中有多个配置文件可用。请查看 `install/kubernetes/helm/istio`。我们将使用 demo\
+  \ 配置文件，它允许我们体验 Istio 的大部分功能。\n    ```\n    helm template install/kubernetes/helm/istio\
+  \ --name istio --namespace istio-system \\\n    --values install/kubernetes/helm/istio/values-istio-demo.yaml\
+  \ | kubectl apply -f -\n    ```\n\n图 3-13 展示了安装输出。\n\n![../images/483921_1_En_3_Chapter/483921_1_En_3_Fig13_HTML.png](img/483921_1_En_3_Fig13_HTML.png)\n\
+  \n图 3-13 使用 Helm 安装 Istio\n\n### 无需 Helm 的演示安装\n\n此安装方法更快、更简单，并允许使用 Istio 的大部分功能。无需安装任何其他第三方软件即可完成。请确保您位于\
+  \ `istio` 文件夹内。\n\n1. 所有 Istio 自定义资源定义都位于 Istio `init` 文件夹内。\n    ```\n    for i\
+  \ in install/kubernetes/helm/istio-init/files/crd*yaml; do kubectl apply -f $i;\
+  \ done\n    ```\n2. 我们允许 Istio 同时使用双向 TLS 和非 TLS 模式。`istio` 文件夹内的 `Istio-demo.yaml`\
+  \ 支持此配置。\n    ```\n    kubectl apply -f install/kubernetes/istio-demo.yaml\n   \
+  \ ```\n\n关于此安装过程及预期结果，请参考图 3-14。\n\n![../images/483921_1_En_3_Chapter/483921_1_En_3_Fig14_HTML.jpg](img/483921_1_En_3_Fig14_HTML.jpg)\n\
+  \n图 3-14 使用 demo.yaml 在不使用 Helm 的情况下设置 Istio\n\n### GKE 安装\n\n在 GKE 上安装 Istio 与另外两种安装方法类似，只是需要额外安装一个工具。假设已为\
+  \ GKE 项目启用 Kubernetes。请按照以下步骤操作：\n\n1. 在本地机器上安装 `gcloud`。此工具有助于管理 GKE 上的资源。安装步骤在\
+  \ Google Cloud 文档中，位于 [`https://cloud.google.com/sdk/docs/#deb`](https://cloud.google.com/sdk/docs/%2523deb)。\n\
+  2. `kubectl` 可以使用 `gcloud` 安装。\n    ```\n    kubectl get svc -n istio-system\n \
+  \   ```\n3. 设置已启用 Kubernetes 并计划安装 Istio 的项目 ID 和区域。\n    ```\n    gcloud config\
+  \ set project [PROJECT_ID]\n    gcloud config set compute/zone [COMPUTE_ENGINE_ZONE]\n\
+  \    ```\n4. 创建一个新集群。\n    ```\n    gcloud container clusters create istio-installation\
+  \ --machine-type=n1-standard-2 --num-nodes=2\n    ```\n5. 现在有一个 Kubernetes 集群可用于安装\
+  \ Istio。请使用这两种方法中的任何一种来设置 Istio。\n\n### 验证安装\n\n安装完成后，让我们验证安装是否正确完成，这意味着所有服务都在运行且其\
+  \ Pod 处于活动状态。\n\n1. 查找 Istio 命名空间中所有正在运行的服务。\n    ```\n    kubectl get svc -n istio-system\n\
+  \    ```\n\n图 3-15 展示了正在运行的服务。\n\n![../images/483921_1_En_3_Chapter/483921_1_En_3_Fig15_HTML.png](img/483921_1_En_3_Fig15_HTML.png)\n\
+  \n图 3-15 Istio 中正在运行的服务\n\n1. 确保 Istio 系统中所有 Pod 都已启动并运行。\n    ```\n    kubectl\
+  \ get pods -n istio-system\n    ```\n\n图 3-16 展示了预期输出。\n\n![../images/483921_1_En_3_Chapter/483921_1_En_3_Fig16_HTML.jpg](img/483921_1_En_3_Fig16_HTML.jpg)\n\
+  \n图 3-16 Istio 中正在运行的 Pod\n\n现在，我们已经拥有一个准备好部署应用程序的 Istio 环境。让我们来看看这些服务。\n\n### Istio\
+  \ 服务\n\n大多数服务都很直观，可以与本章前面讨论的组件关联起来。Citadel、Galley、Pilot、Policy 和 Telemetry 是其中的一部分。演示安装提供了以下额外服务：\n\
+  \n- **Grafana**：该服务将来自不同服务的数据呈现在仪表板中，用于分析和监控。它是监控集群内情况的一个出色工具。\n- **Kiali**：该服务跟踪服务网格中的服务、它们之间的连接方式、数据流向以及各自的性能。当某个微服务宕机或影响网格整体性能时，这是一个绝佳的检查工具。\n\
+  - **Jaeger**：该服务用于监控和排查分布式系统中的事务。它有助于进行性能和延迟优化。\n- **Prometheus**：这是一个流行的基于指标的开源系统监控和警报工具包。它具有强大的数据模型和查询语言，可以分析应用程序和基础设施。\n\
+  - **Tracing 和 Zipkin**：这些工具用于跟踪跨分布式系统的请求。\n\n现在，我们已经拥有一个准备好部署应用程序的 Istio 环境，但在继续创建部署之前，让我们先了解一些重要的\
+  \ Istio 命令和 CRDs。\n\n\n\n## 与 Istio 协同工作\n\n在安装过程中，我们在 Kubernetes 集群之上安装了大量自定义资源定义，后续章节将使用这些定义来实际体验\
+  \ Istio 的功能。下面我们来了解其中几个，并明确它们的作用。\n\n-   **Virtualservices（虚拟服务）**：该定义规定了服务在向其他主机发起调用时需遵循的一组流量规则。这些规则指明了在调用时应用规则前需要匹配的条件。\n\
+  -   **DestinationRules（目标规则）**：该定义在路由完成后生效，涵盖负载均衡、连接池大小等基本配置。\n-   **ServiceEntries（服务条目）**：该定义向\
+  \ Istio 服务注册表中添加条目，以便自动发现的服务能够访问到手动定义的服务。它配置了服务的地址、协议、端口等基础信息。当服务网格外存在服务时，该功能尤为实用。\n\
+  -   **Gateways（网关）**：可将其视为置于服务网格入口处的负载均衡器，监听指定端口上的外部连接，并将流量分发至网格内部。\n-   **EnvoyFilters（Envoy\
+  \ 过滤器）**：利用此工具，可以在 Pilot 已生成的配置之上定义 Envoy 代理专用的过滤器。换言之，它能在 Istio 无法自动纠错的情况下修改网格流量，因此使用时需格外谨慎。\n\
+  -   **Policies（策略）**：此工具强制执行规则，例如对服务的流量进行限速、重写请求头、对服务访问进行黑名单和白名单管理。\n\n安装过程中还定义了许多其他\
+  \ CRD，但以上列出的是最常见且最常用的。我们将在本书的后续章节中使用它们。\n\n## 使用 Istio 命令行工具\n\n现在，我们已经使用 `kubectl`\
+  \ 部署了服务，并配置了 Istio 来处理与服务网格相关的所有任务。Istio 自带了专用命令行工具，为配置 Istio 设置提供了灵活性。调试应用的首要方法是查看日志，但若要深入排查，`istioctl`\
+  \ 允许我们调试和诊断网格中的每个部署。下面我们来了解一些有助于应用调试和设置的 `istioctl` 命令。\n\n### authn\n\n这是一个命令行参数，用于与\
+  \ Istio 身份认证策略进行交互。例如，我们检查一个 Istio Pod 上的 `tls-authentication` 设置。我们将在第 10 章详细讨论身份认证。\n\
+  \n```\nistioctl authn tls-check\n```\n\n### deregister\n\n这是一个命令行参数，用于从其注册的服务中注销现有的\
+  \ IP 地址。当需要强制从服务中移除某个 Pod 时，会用到此命令。\n\n```\nistioctl deregister  \n```\n\n### register\n\
+  \n这是一个命令行参数，用于将 Pod 注册到服务中。\n\n```\nistioctl register   \n```\n\n### experimental\n\
+  \n此命令用于探索 `istioctl` 的功能，并生成可修改或废弃的实验性命令。它允许在四个领域进行实验。\n\n#### experimental auth\n\
+  \n此命令用于与网格中的身份认证和授权策略进行交互。\n\n```\nistioctl experimental auth check\n```\n\n####\
+  \ experimental convert-ingress\n\n此命令将 Kubernetes Ingress 尽力转换为 `VirtualService`\
+  \ 配置。转换结果是 Istio 配置的起点。少数场景下会生成警告，提示转换可能失败，需要人工干预。考虑清单 3-1 中的 Ingress 示例。我们尝试将其转换为\
+  \ `VirtualService`。\n\n```\napiVersion: extensions/v1beta1\nkind: Ingress\nmetadata:\n\
+  name: gateway\nspec:\nrules:\n- http:\npaths:\n- path: /\nbackend:\nserviceName:\
+  \ frontendservice\nservicePort: 80\n清单 3-1\nIngress 配置示例 ingress-smaple.yaml\n```\n\
+  \n图 3-17 展示了将 Ingress 转换为 Istio `VirtualService` 后生成的输出。\n\n![../images/483921_1_En_3_Chapter/483921_1_En_3_Fig17_HTML.jpg](img/483921_1_En_3_Fig17_HTML.jpg)\n\
+  \n图 3-17\n\n将 Ingress 配置转换为 Istio VirtualService\n\n#### experimental dashboard\
+  \ grafana\n\n使用 `istioctl` 可以轻松查看 Grafana 仪表盘。\n\n```\nistioctl experimental dashboard\
+  \ grafana\n```\n\n此命令会为 Grafana 服务设置代理，并通过随机端口在网页浏览器中访问。图 3-18 和图 3-19 展示了命令和仪表盘。\n\
+  \n![../images/483921_1_En_3_Chapter/483921_1_En_3_Fig19_HTML.jpg](img/483921_1_En_3_Fig19_HTML.jpg)\n\
+  \n图 3-19\n\nGrafana 仪表盘显示在随机端口上，此处为 53869\n\n![../images/483921_1_En_3_Chapter/483921_1_En_3_Fig18_HTML.jpg](img/483921_1_En_3_Fig18_HTML.jpg)\n\
+  \n图 3-18\n\n展示 Grafana 仪表盘的请求\n\n在当前设置中，Envoy、Jaeger、Kiali、Prometheus 和 Zipkin 也有类似的仪表盘。\n\
+  \n#### experimental metrics\n\n此命令打印 Kubernetes 中指定服务的指标。该功能依赖于 Prometheus。当请求服务指标时，此命令会向\
+  \ Prometheus 发起一系列关于指标的请求并打印结果。\n\n```\nistioctl experimental metrics\n```\n\n\n\
+  \n### kube-inject\n\n该工具通过将 Envoy 边车注入到任何现有的 Kubernetes 资源中，将 Kubernetes 配置转换为 Istio\
+  \ 配置。对于不支持的资源，配置将保持不变。让我们从第 1 章中选取一个部署，尝试将 Kubernetes 配置转换为 Istio 配置（参见清单 3-2）。\n\
+  \n```\napiVersion: apps/v1\nkind: Deployment\nmetadata:\nname: webapp-deployment\n\
+  labels:\napp: webapp\nspec:\nreplicas: 1\nselector:\nmatchLabels:\napp: webapp\n\
+  template:\nmetadata:\nlabels:\napp: webapp\nspec:\ncontainers:\n- name: webapp\n\
+  image: web-app:4.0\nimagePullPolicy: Never\nports:\n- containerPort: 5000\nreadinessProbe:\n\
+  httpGet:\npath: /health\nport: 5000\ninitialDelaySeconds: 40\nlivenessProbe:\nhttpGet:\n\
+  path: /health\nport: 5000\ninitialDelaySeconds: 120\n清单 3-2\n示例入口配置 ingress-smaple.yaml\n\
+  ```\n\n清单 3-3 展示了转换后的配置。\n\n```\napiVersion: apps/v1\nkind: Deployment\nmetadata:\n\
+  creationTimestamp: null\nlabels:\napp: webapp\nname: webapp-deployment\nspec:\n\
+  replicas: 1\nselector:\nmatchLabels:\napp: webapp\nstrategy: {}\ntemplate:\nmetadata:\n\
+  annotations:\nsidecar.istio.io/status: '{\"version\":\"761ebc5a63976754715f22fcf548f05270fb4b8db07324894aebdb31fa81d960\"\
+  ,\"initContainers\":[\"istio-init\"],\"containers\":[\"istio-proxy\"],\"volumes\"\
+  :[\"istio-envoy\",\"istio-certs\"],\"imagePullSecrets\":null}'\ncreationTimestamp:\
+  \ null\nlabels:\napp: webapp\nspec:\ncontainers:\n- image: web-app:4.0\nimagePullPolicy:\
+  \ Never\nlivenessProbe:\nhttpGet:\npath: /health\nport: 5000\ninitialDelaySeconds:\
+  \ 120\nname: webapp\nports:\n- containerPort: 5000\nreadinessProbe:\nhttpGet:\n\
+  path: /health\nport: 5000\ninitialDelaySeconds: 40\nresources: {}\n- args:\n- proxy\n\
+  - sidecar\n- --domain\n- $(POD_NAMESPACE).svc.cluster.local\n- --configPath\n- /etc/istio/proxy\n\
+  - --binaryPath\n- /usr/local/bin/envoy\n- --serviceCluster\n- webapp.$(POD_NAMESPACE)\n\
+  - --drainDuration\n- 45s\n- --parentShutdownDuration\n- 1m0s\n- --discoveryAddress\n\
+  - istio-pilot.istio-system:15010\n- --zipkinAddress\n- zipkin.istio-system:9411\n\
+  - --dnsRefreshRate\n- 300s\n- --connectTimeout\n- 10s\n- --proxyAdminPort\n- \"\
+  15000\"\n- --concurrency\n- \"2\"\n- --controlPlaneAuthPolicy\n- NONE\n- --statusPort\n\
+  - \"15020\"\n- --applicationPorts\n- \"5000\"\nenv:\n- name: POD_NAME\nvalueFrom:\n\
+  fieldRef:\nfieldPath: metadata.name\n- name: POD_NAMESPACE\nvalueFrom:\nfieldRef:\n\
+  fieldPath: metadata.namespace\n- name: INSTANCE_IP\nvalueFrom:\nfieldRef:\nfieldPath:\
+  \ status.podIP\n- name: ISTIO_META_POD_NAME\nvalueFrom:\nfieldRef:\nfieldPath: metadata.name\n\
+  - name: ISTIO_META_CONFIG_NAMESPACE\nvalueFrom:\nfieldRef:\nfieldPath: metadata.namespace\n\
+  - name: ISTIO_META_INTERCEPTION_MODE\nvalue: REDIRECT\n- name: ISTIO_META_INCLUDE_INBOUND_PORTS\n\
+  value: \"5000\"\n- name: ISTIO_METAJSON_LABELS\nvalue: |\n{\"app\":\"webapp\"}\n\
+  image: docker.io/istio/proxyv2:1.2.2\nimagePullPolicy: IfNotPresent\nname: istio-proxy\n\
+  ports:\n- containerPort: 15090\nname: http-envoy-prom\nprotocol: TCP\nreadinessProbe:\n\
+  failureThreshold: 30\nhttpGet:\npath: /healthz/ready\nport: 15020\ninitialDelaySeconds:\
+  \ 1\nperiodSeconds: 2\nresources:\nlimits:\ncpu: \"2\"\nmemory: 1Gi\nrequests:\n\
+  cpu: 10m\nmemory: 40Mi\nsecurityContext:\nreadOnlyRootFilesystem: true\nrunAsUser:\
+  \ 1337\nvolumeMounts:\n- mountPath: /etc/istio/proxy\nname: istio-envoy\n- mountPath:\
+  \ /etc/certs/\nname: istio-certs\nreadOnly: true\ninitContainers:\n- args:\n- -p\n\
+  - \"15001\"\n- -u\n- \"1337\"\n- -m\n- REDIRECT\n- -i\n- '*'\n- -x\n- \"\"\n- -b\n\
+  - \"5000\"\n- -d\n- \"15020\"\nimage: docker.io/istio/proxy_init:1.2.2\nimagePullPolicy:\
+  \ IfNotPresent\nname: istio-init\nresources:\nlimits:\ncpu: 100m\nmemory: 50Mi\n\
+  requests:\ncpu: 10m\nmemory: 10Mi\nsecurityContext:\ncapabilities:\nadd:\n- NET_ADMIN\n\
+  runAsNonRoot: false\nrunAsUser: 0\nvolumes:\n- emptyDir:\nmedium: Memory\nname:\
+  \ istio-envoy\n- name: istio-certs\nsecret:\noptional: true\nsecretName: istio.default\n\
+  status: {}\n\n清单 3-3\n已注入边车的 Kubernetes 部署\n```\n\n### proxy-config bootstrap|cluster|endpoint|listener|route\n\
+  \n该工具用于检索 Pod 中 Envoy 实例的 Bootstrap、集群、端点、监听器或路由特定配置的信息。\n\n### validate\n\n该命令用于在将\
+  \ Istio 配置应用到网格之前对其进行验证。让我们验证清单 3-3 中的输出。图 3-20 显示了该文件产生的一个警告，因为我们尚未为部署添加版本。\n\n\
+  ![../images/483921_1_En_3_Chapter/483921_1_En_3_Fig20_HTML.jpg](img/483921_1_En_3_Fig20_HTML.jpg)\n\
+  \n图 3-20\n\n对生成的 Istio 配置进行验证\n\n这些命令有助于在服务网格中创建、修改、注入和操作 Istio 配置。\n\n### 总结\n\n\
+  在本章中，我们深入探讨了 Istio 架构，你了解了控制平面和数据平面解耦如何有助于组织配置和数据流。我们介绍了负责配置的控制平面组件 Mixer、Pilot、Citadel\
+  \ 和 Galley，并展示了它们如何组织数据流以及如何将多个 Pod 转换为分布式系统。我们还学习了如何通过 Helm chart 在本地机器和 GKE 上设置\
+  \ Istio，而无需任何第三方软件。我们简要介绍了一些重要的 Istio CRD。此外，我们还对 Istio CLI 工具有了初步了解，该工具将在后续章节中被广泛使用。在下一章中，我们将深入探讨\
+  \ Istio CRD `VirtualService`，并提供一些如何创建 Istio 网格的示例。\n\n"
+- "# 4. Istio VirtualService\n\n在上一章中，我们详细讨论了 Istio 架构。我们使用控制平面来配置数据平面。两个组件之间的解耦允许它们独立运行，从而改进了故障处理。该架构使得集中式运维团队能够使用通用规则配置基础设施。Istio\
+  \ 针对不同目的提供了不同类型的规则。在本章中，我们将演示如何使用 Istio 的流量管理规则。具体来说，我们将采用一个现有的 Kubernetes 服务，并通过它来路由流量。\n\
+  \n\n\n## 请求路由\n\n在本章中，我们将从第 1 章开始逐步开发我们的应用程序，因此让我们先回顾一下到目前为止所做的工作。在第 1 章中，我们开发了一个多语言应用程序并将其部署到\
+  \ Kubernetes 集群。该应用程序有一个基于 Java 的前端和一个基于 Python 的后端。这两个应用程序都部署在同一个 Kubernetes 命名空间中。Web\
+  \ 应用通过以下配置进行部署：\n\n```\napiVersion: apps/v1\nkind: Deployment\nmetadata:\nname:\
+  \ webapp-deployment\nlabels:\napp: webapp\nspec:\nreplicas: 1\nselector:\nmatchLabels:\n\
+  app: webapp\ntemplate:\nmetadata:\nlabels:\napp: webapp\nspec:\ncontainers:\n- name:\
+  \ webapp\nimage: web-app:4.0\nimagePullPolicy: Never\nports:\n- containerPort: 5000\n\
+  \napiVersion: v1\nkind: Service\nmetadata:\nname: webservice\nspec:\nselector:\n\
+  app: webapp\nports:\n- protocol: TCP\nport: 80\ntargetPort: 5000\n```\n\n此配置在 Kubernetes\
+  \ 集群中创建了一个 Pod 和一个服务。部署前端 Java 应用程序时也使用了类似的配置。由于这两个应用程序属于同一命名空间，它们可以通过 DNS 名称相互引用。类似地，不同命名空间中的服务可以通过完全限定的服务名称相互引用。\n\
+  \n到目前为止，我们一直在用新版本更新 Kubernetes 部署。因此，我们的应用程序始终只有一个版本。但这是一种边缘用例，不符合常规的 Kubernetes\
+  \ 部署。实际上，Kubernetes 集群通常会运行同一应用程序的多个版本。这有助于我们满足不同的用例，例如应用程序发布、A/B 测试等。但是，一旦部署的应用程序有多个版本，我们就会遇到各种请求处理问题。\n\
+  \n在扩展我们的示例时，我们需要在应用程序响应中添加一个版本标识符。这可以通过在响应头中添加版本信息，或者在响应中添加版本前缀来实现。让我们修改 Python\
+  \ 应用程序，在其欢迎消息前加上版本前缀（这样很容易识别）。\n\n```\napp = Flask(__name__)\n@app.route(\"/\")\n\
+  def main():\ncurrentDT = datetime.datetime.now()\nreturn \"[{}]Welcome user! current\
+  \ time is {} \".format(os.environ['VERSION'],str(currentDT))\n### 为简洁起见已删除\n```\n\
+  \n现在我们需要通过我们 Dockerfile 设置 `VERSION` 环境变量。\n\n```\nFROM python:3.7-alpine\nCOPY\
+  \ ./requirement.txt /app/requirement.txt\nWORKDIR /app\nRUN pip install -r requirement.txt\n\
+  COPY . /app\nENTRYPOINT [ \"python\" ]\nARG ver=NA\nENV VERSION=$ver\nCMD [ \"app.py\"\
+  \ ]\n```\n\n为了验证之前的行为，我们需要将应用程序的几个版本部署到我们的集群。因此，首先使用以下命令行构建不同版本的 Docker 镜像：\n\n\
+  ```\n$docker build . -t web-app:6.0 --build-arg ver=6.0\n$docker build . -t web-app:6.1\
+  \ --build-arg ver=6.1\n$docker build . -t web-app:6.2 --build-arg ver=6.2\n```\n\
+  \n现在将前面所有版本部署到 Kubernetes 集群。这是通过使用之前讨论过的 `webapp-deployment` 命令，并指定不同的 Docker 镜像来完成的。此外，webapp\
+  \ Kubernetes 服务配置了选择器 `app: webapp`。这将选择所有匹配这些属性的 Pod，并将请求路由到其中一个。如果我们请求 webapp\
+  \ 服务，会得到所有版本服务的响应。\n\n图 4-1 展示了在 Kubernetes 中运行的 Web 应用的多个版本。我们来查找一下 `http://10.152.183.146/`，这是前端服务。\n\
+  \n![../images/483921_1_En_4_Chapter/483921_1_En_4_Fig1_HTML.jpg](img/483921_1_En_4_Fig1_HTML.jpg)\n\
+  \n图 4-1\n\nKubernetes 部署的服务\n\n图 4-2、图 4-3 和图 4-4 显示了响应。\n\n![../images/483921_1_En_4_Chapter/483921_1_En_4_Fig4_HTML.jpg](img/483921_1_En_4_Fig4_HTML.jpg)\n\
+  \n图 4-4\n\n来自 6.0 版本的响应\n\n![../images/483921_1_En_4_Chapter/483921_1_En_4_Fig3_HTML.jpg](img/483921_1_En_4_Fig3_HTML.jpg)\n\
+  \n图 4-3\n\n来自 6.2 版本的响应\n\n![../images/483921_1_En_4_Chapter/483921_1_En_4_Fig2_HTML.jpg](img/483921_1_En_4_Fig2_HTML.jpg)\n\
+  \n图 4-2\n\n来自 6.1 版本的响应\n\n在本章的其余部分，我们将为所需版本配置 Istio 请求路由规则。Istio 可以很好地处理 TCP 和\
+  \ HTTP 服务。Istio 还支持使用 L4 和 L7 属性进行请求路由。\n\n### Kubernetes 实践\n\n在配置 Istio 请求路由之前，我们需要确保\
+  \ Kubernetes 集群遵循下面列出的实践。如果有服务不满足这些要求，那么对这些服务的调用将不受 Istio 管理。此类请求将由 Kubernetes 组件处理。\n\
+  \n#### 命名服务端口\n\nIstio 路由要求 Kubernetes 服务中定义的端口名称采用 `<协议>[<-后缀>]` 格式。以下是 Istio 支持的协议：\n\
+  \n* `http`\n* `http2`\n* `https`\n* `grpc`\n* `mysql`\n* `mongo`\n* `redis`\n* `tcp`\n\
+  * `tls`\n* `udp`\n\n在我们的示例中，我们必须将 Web 服务的端口命名为 `http-webapp` 或 `http`。不同的服务可以对其端口使用相同的名称，但同一个服务不能对不同端口使用相同的名称。需要注意的是，这是\
+  \ Istio 遵循的命名约定，不会为 Kubernetes 规范添加任何额外的协议值。因此，让我们用以下配置更新 Web 服务：\n\n```\napiVersion:\
+  \ v1\nkind: Service\nmetadata:\nname: webservice\nspec:\nselector:\napp: webapp\n\
+  ports:\n- name: http-webservice\nprotocol: TCP\nport: 80\ntargetPort: 5000\n```\n\
+  \n在前面的配置中，我们添加了一个 `name` 属性，其值为 `http-webservice`。使用以下命令应用前面的配置：\n\n```\n$kubectl\
+  \ apply -f ../config/webservice.yaml\n```\n\n#### 带版本标签的 Pod\n\nIstio 将根据应用程序版本进行路由。为了选择某个版本的节点，必须相应地为其添加标签。因此，我们所有的部署和\
+  \ Pod 都必须应用 app 和 version 标签。Istio 还在指标和遥测数据收集中使用这些标签。现在让我们为 Web 服务添加标签。\n\n```\n\
+  apiVersion: apps/v1\nkind: Deployment\nmetadata:\nname: webapp-deployment-6.2\n\
+  labels:\napp: webapp\nversion: v6.2\nspec:\nreplicas: 1\nselector:\nmatchLabels:\n\
+  app: webapp\ntemplate:\nmetadata:\nlabels:\napp: webapp\nversion: v6.2\nspec:\n\
+  containers:\n### 为简洁起见已删除\n```\n\n在前面的配置中，我们在部署和模板中添加了 `version: v6.2`。Kubernetes\
+  \ 标签仅支持字符串值；因此，我们的应用程序版本被定义为 `v6.2`。最后，使用以下命令应用前面的配置：\n\n```\n$kubectl apply -f\
+  \ ../config/webapp-deployent.yaml\n```\n\n\n\n### 声明 Pod 端口\n\n仅当 Pod 暴露的端口在部署模板中声明时，Istio\
+  \ 路由才能生效。端口可以在部署模板中以列表形式声明为 `containerPort` 字段。根据 Kubernetes 文档，`containerPort`\
+  \ 字段仅用于信息目的。容器可以在 `0.0.0.0` 上运行一个监听服务并指定端口。该端口将对集群中的所有容器可访问。如果 Istio 路由应用于未包含在部署模板中的端口，则会被绕过。\n\
+  \n```\napiVersion: apps/v1\nkind: Deployment\nmetadata:\nname: webapp-deployment-6.2\n\
+  ### 为简洁起见已删除\ncontainers:\n- name: webapp\nimage: web-app:6.0\nimagePullPolicy:\
+  \ Never\nports:\n- containerPort: 5000\nreadinessProbe:\nhttpGet:\npath: /health\n\
+  port: 5000\ninitialDelaySeconds: 40\n```\n\n在上述配置中，我们声明了 `5000` 作为容器暴露的端口。使用以下命令应用上述配置：\n\
+  \n```\n$kubectl apply -f ../config/webapp-deployent.yaml\n```\n\n到目前为止，我们已经了解了 Istio\
+  \ 路由的先决条件。在配置它之前，让我们先理解它的工作原理。请求路由在服务网格中使用 `VirtualService` 和 `DestinationRule`\
+  \ 组件进行配置。图 4-5 描述了各个参与组件之间的交互。\n\n![../images/483921_1_En_4_Chapter/483921_1_En_4_Fig5_HTML.jpg](img/483921_1_En_4_Fig5_HTML.jpg)\n\
+  \n图 4-5\n\n目标解析\n\n如图 4-5 所示，涉及以下交互：\n\n1.  服务 X 尝试使用完全限定域名连接到服务 Y。\n2.  虚拟服务查找服务\
+  \ Y 的 FQDN，以确定是否需要处理它。\n3.  如果需要，则匹配 `DestinationRule` 以确定最终的 Kubernetes 服务。\n4.\
+  \  最后，将调用转发到所需的服务 Y。\n\n## 目标规则\n\n`DestinationRule` 将请求的目标位置解析为 Kubernetes 集群中的网络地址。在上一节中，您了解到\
+  \ Istio 规定版本号作为 Pod 标签的一部分。然后可以在 `DestinationRule` 中匹配这些标签，以定义基于版本的服务子集来处理请求。现在让我们为我们的\
+  \ Web 服务配置一些目标规则。\n\n```\napiVersion: networking.istio.io/v1alpha3\nkind: DestinationRule\n\
+  metadata:\nname: webapp-destination\nspec:\nhost: webservice\nsubsets:\n- name:\
+  \ v1\nlabels:\nversion: v6.2\n```\n\n上述定义的规则配置了一个简单的目标规则 `v1`。使用 `host: webservice`\
+  \ 来选择配置了 Web 服务 Kubernetes 服务的 Pod。然后，它从这些节点集合中选择匹配 `version: v6.2` 标签的节点来定义子集 `v1`。我们可以使用以下命令创建该规则：\n\
+  \n```\n$kubectl create -f ../config/webapp-destinationrules.yaml\n```\n\n之后，使用以下命令验证创建的目标规则，如图\
+  \ 4-6 所示：\n\n![../images/483921_1_En_4_Chapter/483921_1_En_4_Fig6_HTML.jpg](img/483921_1_En_4_Fig6_HTML.jpg)\n\
+  \n图 4-6\n\n目标规则\n\n```\n$istioctl get destinationrules:\n```\n\n在上述配置中，`subsets`\
+  \ 部分可用于定义多个命名的子集。然后，每个子集可以配置各种 `VirtualService` 组件。\n\n```\napiVersion: networking.istio.io/v1alpha3\n\
+  kind: DestinationRule\nmetadata:\nname: webapp-destination\nspec:\nhost: webservice\n\
+  subsets:\n- name: v1\nlabels:\nversion: v6.2\n- name: v0\nlabels:\nversion: v6.0\n\
+  ```\n\n使用以下命令更新规则，然后使用 `istioctl` 进行验证（见图 4-7）：\n\n![../images/483921_1_En_4_Chapter/483921_1_En_4_Fig7_HTML.png](img/483921_1_En_4_Fig7_HTML.png)\n\
+  \n图 4-7\n\n多个目标规则\n\n```\n$kubectl apply -f ../config/webapp-destinationrules.yaml\n\
+  ```\n\n`DestinationRule` 组件应由服务所有者配置。服务所有者不仅可以创建不同的子集，还可以为每个子集定义 `connectionPool`、负载均衡和异常检测属性。这些设置确定了消费者服务如何连接到各个相应的节点。\n\
+  \n## 连接池\n\n毋庸置疑，池化连接具有优势。在启用了 TLS 握手的情况下，每个新连接的成本相对较高。传统上，我们会在消费者应用程序中添加各种连接池驱动程序。但\
+  \ Istio 提供了开箱即用的连接池支持。`connectionPool` 配置决定了消费者服务如何连接到这个提供者服务。这些设置必须由服务所有者进行微调。连接池设置适用于消费者服务的每个主机。\n\
+  \nIstio 连接池支持 `keepAlive` TCP 方法。因此，我们不仅可以使用连接池，还可以重用未使用的连接。这些设置有一组独立的属性来配置 HTTP\
+  \ 和 TCP 连接池。这些属性使我们能够微调 HTTP 连接的重用。以下是最重要的属性。我们不会涵盖所有属性；请参阅 Istio 文档以了解更多信息。\n\n\
+  *   `maxConnections`：此设置定义了到该服务的连接数的上限。默认值为 1024。此设置适用于 TCP 和 HTTPv1.0 服务。\n*  \
+  \ `connectionTimeout`：此设置定义了 TCP 连接超时时间。\n*   `Http2MaxRequets`：此设置适用于 HTTPv2.0。在\
+  \ HTTP 2.0 中，我们建立一个单一连接并重用于多个请求。该设置定义了在一个连接上可以执行的请求数量的上限。\n*   `Http1MaxPendingRequests`：此设置定义了在一个连接上挂起的\
+  \ HTTP 请求数量的上限。此设置也适用于 HTTPv2.0/GRPC 服务。\n\n我们可以为每个定义的子集配置 `connectionPool` 属性。\n\
+  \n```\napiVersion: networking.istio.io/v1alpha3\nkind: DestinationRule\nmetadata:\n\
+  name: webapp-destination\nspec:\nhost: webservice\nsubsets:\n- name: v0\nlabels:\n\
+  version: v6.0\ntrafficPolicy:\nconnectionPool:\ntcp:\nmaxConnections: 100\nconnectTimeout:\
+  \ 30ms\ntcpKeepalive:\ntime: 7200s\ninterval: 75s\n```\n\n在前面的代码中，我们为服务的 `v6.0`\
+  \ 版本配置了 `connectionPool`。这些设置配置了池化资源的最大数量以及连接和保活超时时间。\n\n### 注意\n\n需要特别注意的是，连接池由\
+  \ Envoy 代理监控。如果配置的限制被突破，Envoy 会触发以下断路器：\n\n*   `upstream_cx_overflow`：当集群中的某个服务突破了最大连接数时，会触发此断路器。这通常适用于\
+  \ TCP 和 HTTP/1 服务。由于 HTTP/2 重用同一连接，该限制不适用于它。\n*   `upstream_rq_pending_overflow`：当集群中的某个服务发出的\
+  \ HTTP 请求超过配置的限制时，会触发此断路器。这通常适用于 HTTP/2。\n*   `upstream_rq_retry_overflow`：当集群中的某个服务发出的\
+  \ HTTP 请求超过配置的限制时，会触发此断路器。\n\n\n\n## 负载均衡\n\n负载均衡是在所选目标的不同主机之间分配请求的过程。实现这一目标有多种机制。可以通过`loadBalancer`设置进行配置。Istio\
+  \ 支持以下类型的负载均衡器：\n\n- **轮询**：随机选择一台主机。如果未对所选 Pod 启用健康检查，此方法性能更佳。\n- **最少连接**：该方法执行\
+  \ O(1) 查找以确定两台健康主机，并选择当前服务连接数最少的那一台。\n- **随机**：随机选择一台主机。如果未对所选 Pod 启用健康检查，此方法性能更佳。\n\
+  - **一致性哈希**：此方法基于请求标头或 Cookie 配置哈希。\n\n由于我们只运行了 Web 服务的单个实例，因此不会为其配置负载均衡。\n\n###\
+  \ 异常点检测\n\n异常点检测是在负载均衡集群中判定不健康主机的过程。该过程之后，会将此类主机从负载均衡集合中移除。在 Istio 中，Envoy 断路器用于跟踪目标主机引起的错误。这些错误可能由服务本身或相应的\
+  \ Sidecar 代理导致。无论哪种情况，该主机都将被标记为不健康。\n\nIstio 仅记录服务抛出的连续错误。默认值设置为连续五次错误。对于基于 TCP\
+  \ 的服务，连接超时会计为错误。而基于 HTTP 的服务，5xx HTTP 响应也会被记录为错误。在记录这些错误时，Istio 默认会将服务从负载均衡集合中驱逐\
+  \ 30 秒。经过这段时间后，该主机会重新加入负载均衡集合，并每隔 10 秒（默认值）重新评估一次。这些时间设置可以通过配置可用的各种属性来更改。\n\n总之，我们在\
+  \ `DestinationRule` 中配置了子集。子集通过匹配配置的选择器来选择节点。然后，Istio 将 `connectionPool`、负载均衡和异常点检测设置应用于这些子集。这些设置可以在\
+  \ `DestinationRule` 级别进行配置，并会应用于其下创建的每个子集。但如果子集级别存在任何配置，则会覆盖 `DestinationRule` 级别的配置。\n\
+  \n```\napiVersion: networking.istio.io/v1alpha3\nkind: DestinationRule\nmetadata:\n\
+  name: webapp-destination\nspec:\nhost: webservice l\ntrafficPolicy:\nconnectionPool:\n\
+  tcp:\nmaxConnections: 100\nconnectTimeout: 30ms\nsubsets:\n- name: v1\nlabels:\n\
+  version: v6.2\n- name: v0\nlabels:\nversion: v6.0\n```\n\n在上面的代码中，我们为 `webapp-destination\
+  \ DestinationRule` 组件中定义的所有子集（v0 和 v1）配置了 `connectionPool`。这些设置配置了池化资源的最大数量和连接超时时间。如前所述，`DestinationRule`\
+  \ 组件仅在 `virtualService` 向其发送请求时才生效。在下一节中，我们将介绍如何定义 `virtualService` 并处理其不同配置。\n\n\
+  ## VirtualService\n\nIstio `VirtualService` 组件的行为类似于 Kubernetes 中的 `Service` 组件。基本上，`VirtualService`\
+  \ 是一个抽象层，它将请求映射到服务网格中定义的服务。该服务可以是 Kubernetes 服务，也可以是 Istio 定义的服务。`VirtualService`\
+  \ 组件的目标解析是通过 `DestinationRule` 执行的。`VirtualService` 组件可以通过执行目标解析来处理以下用例：\n\n- 服务的单一版本\n\
+  - 基于 HTTP 标头进行查找以选择服务\n- 一组选定服务版本之间的加权比较\n\n`VirtualService` 抽象将请求路由与应用程序部署解耦。因此，在集群中，我们可以部署同一服务的多个版本，并以精细控制的方式在它们之间分配负载。\n\
+  \n### 转发\n\n在我们之前的示例中，我们定义了 v0 和 v1 子集。以下配置会将所有请求发送到 v1 子集：\n\n```\napiVersion:\
+  \ networking.istio.io/v1alpha3\nkind: VirtualService\nmetadata:\nname: webservice-vs\n\
+  spec:\nhosts:\n- webservice\nhttp:\n- route:\n- destination:\nhost: webservice\n\
+  subset: v1\n```\n\n上面的配置是 `VirtualService` 的最简单形式之一。它将来自虚拟服务的所有请求仅路由到目标服务的特定版本。请参见图\
+  \ 4-8。\n\n![../images/483921_1_En_4_Chapter/483921_1_En_4_Fig8_HTML.jpg](img/483921_1_En_4_Fig8_HTML.jpg)\n\
+  \n图 4-8\n\n单一服务\n\n`VirtualService` 的行为通过以下属性进行配置：\n\n- `hosts` 属性定义了请求必须匹配的主机名或主机与端口的列表。主机地址可以是一个服务名称，该名称会通过\
+  \ DNS（在我们的示例中是 Kubernetes DNS）解析为完全限定域名 (FQDN)。它也可以是一个主机 IP 和端口。\n- 请求匹配后，将被转发到目标主机的\
+  \ `subset` v1。\n\n我们可以通过以下命令创建如图 4-8 所示的虚拟服务：\n\n```\n$kubectl create -f ../config/webapp-simple-vs.yaml\n\
+  ```\n\n之后，通过以下命令验证创建的虚拟服务（请参见图 4-9）：\n\n![../images/483921_1_En_4_Chapter/483921_1_En_4_Fig9_HTML.jpg](img/483921_1_En_4_Fig9_HTML.jpg)\n\
+  \n图 4-9\n\nv1 虚拟服务\n\n```\n$istioctl get virtualservices\n```\n\n上述配置会将所有请求发送到 Web\
+  \ 服务的 v6.2 版本。让我们通过多次加载前端 Web 服务（`http://10.152.183.146/`）来验证这一点。我们可以看到，所有响应都来自\
+  \ webapp 的 6.2 版本（请参见图 4-10）。\n\n![../images/483921_1_En_4_Chapter/483921_1_En_4_Fig10_HTML.jpg](img/483921_1_En_4_Fig10_HTML.jpg)\n\
+  \n图 4-10\n\n请求路由到 6.2 版本\n\n\n\n### 重写\n\n在前面的示例中，我们创建了请求转发，但虚拟服务同样能够执行请求重写。此行为通过以下属性进行配置：\n\
+  \n- `match` 属性定义了哪些请求将执行重写。匹配可以基于 URI、HTTP 头部、查询参数、HTTP 方法或协议等。要执行重写，我们必须指定 URI\
+  \ 以及（如有需要）其他选择器。\n- `rewrite` 属性定义了需要将请求发送到的新 URI 路径。根据匹配类型，重写操作只会替换匹配的 URI 部分。这意味着，如果我们匹配\
+  \ URI 前缀，那么重写只会更改前缀。如果匹配了完整 URI，那么重写将更改整个 URI。\n- `subset` 属性定义了重写后的请求所转发到的目标主机。\n\
+  \n以下配置匹配 `/hello` 请求，并将其发送到 web service 6.2 版本的 `/` 路径：\n\n```\napiVersion: networking.istio.io/v1alpha3\n\
+  kind: VirtualService\nmetadata:\n  name: webservice-rewrite-vs\nspec:\n  hosts:\n\
+  \  - webservice\n  http:\n  - match:\n    - uri:\n        prefix: /hello\n    rewrite:\n\
+  \      uri: /\n    route:\n    - destination:\n        host: webservice\n      \
+  \  subset: v1\n```\n\n我们可以使用以下命令创建这个虚拟服务：\n\n```\n$ kubectl create -f ../config/webapp-rewrite-vs.yaml\n\
+  ```\n\n现在有两个虚拟服务正在处理 `webservice` 主机。这会产生问题，因此我们首先使用以下命令删除先前创建的虚拟服务：\n\n```\n$ kubectl\
+  \ delete -f ../config/webapp-simple-vs.yaml\n```\n\n但是我们如何验证更改呢？我们可以每次都更改前端容器。或者，我们可以使用\
+  \ Kubernetes 提供的 `exec` 命令。`exec` 命令允许我们在某个容器中执行命令。因此，我们可以执行 `wget` 命令来验证请求路由。\n\
+  \n```\n$ kubectl exec pod/frontend-deployment-c9c975b4-p8z2t -- wget -O - http://webservice/hello\n\
+  Defaulting container name to frontend.\nUse 'kubectl describe pod/frontend-deployment-c9c975b4-p8z2t\
+  \ -n default' to see all of the containers in this pod.\n[6.0]Welcome user! current\
+  \ time is 2019-07-21 07:15:59.395367 Connecting to webservice (10.152.183.230:80)\n\
+  -               100% |********************************|  62  0:00:00 ETA\n```\n\n\
+  ### HTTP 属性查找\n\nIstio 能够执行 HTTP 属性查找。如前一节所述，`match` 属性支持 URI、HTTP 头部、查询参数、HTTP\
+  \ 方法、协议等。我们可以匹配前述的任何属性，并将请求转发到匹配的主机。\n\n```\napiVersion: networking.istio.io/v1alpha3\n\
+  kind: VirtualService\nmetadata:\n  name: webservice-httplookup-vs\nspec:\n  hosts:\n\
+  \  - webservice\n  http:\n  - match:\n    - headers:\n        x-upgrade:\n     \
+  \     exact: \"TRUE\"\n    route:\n    - destination:\n        host: webservice\n\
+  \        subset: v1\n  - route:\n    - destination:\n        host: webservice\n\
+  \        subset: v0\n```\n\n在前面的配置中，我们配置了 `match` 属性来查找 `x-upgrade` 头部。如果该头部存在，则请求被转发到服务的新版本。我们还添加了一个默认路由，所有不匹配的请求都将转发到该路由。\n\
+  \n### 注意\n\n对于 `match` 属性的所有配置部分，Istio 配置都接受字符串。像 `true`、`TRUE`、25 等字符串会被转换为适当的数据类型，因此不能直接传递。这些值可以通过用双引号括起来转换为字符串，就像我们在前面的配置中所做的那样。\n\
+  \n让我们应用这个配置。\n\n```\n$ kubectl create -f code/config/webservice-httplookup-vs.yaml\n\
+  ```\n\n之后，使用以下命令验证创建的虚拟服务（见图 4-11）：\n\n![../images/483921_1_En_4_Chapter/483921_1_En_4_Fig11_HTML.jpg](img/483921_1_En_4_Fig11_HTML.jpg)\n\
+  \n图 4-11：基于 HTTP 的虚拟服务\n\n```\n$ istioctl get virtualservices\n```\n\n让我们确保之前创建的任何虚拟服务都不存在。\n\
+  \n首先，在不设置头部的情况下发起一个请求。\n\n```\n$ kubectl exec pod/frontend-deployment-c9c975b4-p8z2t\
+  \ -- wget -O - http://webservice/\nDefaulting container name to frontend.\nUse 'kubectl\
+  \ describe pod/ frontend-deployment-c9c975b4-p8z2 -n default' to see all of the\
+  \ containers in this pod.\n[6.0]Welcome user! current time is 2019-07-21 11:19:35.349452\
+  \ Connecting to webservice (10.152.183.230:80)\n```\n\n现在，在 `wget` 命令行中传递适当的头部。\n\
+  \n```\n$ kubectl exec frontend-deployment-c9c975b4-p8z2t -- wget -O - --header='x-upgrade:\
+  \ TRUE' http://webservice/\nDefaulting container name to frontend.\nUse 'kubectl\
+  \ describe pod/frontend-deployment-c9c975b4-p8z2t -n default' to see all of the\
+  \ containers in this pod.\n[6.2]Welcome user! current time is 2019-07-21 11:19:28.565401\
+  \ Connecting to webservice (10.152.183.230:80)\n```\n\n### 加权分发\n\nIstio 能够按照配置的比率在服务的不同版本之间分发请求。比率由目标的\
+  \ `weight` 属性决定。见图 4-12。\n\n![../images/483921_1_En_4_Chapter/483921_1_En_4_Fig12_HTML.jpg](img/483921_1_En_4_Fig12_HTML.jpg)\n\
+  \n图 4-12：加权分发服务\n\n以下配置在 v0 和 v1 子集之间分发流量。每四个请求中，我们希望将其中三个发送到旧版本，一个发送到新版本。\n\n```\n\
+  apiVersion: networking.istio.io/v1alpha3\nkind: VirtualService\nmetadata:\n  name:\
+  \ webservice-wtdist-vs\nspec:\n  hosts:\n  - webservice\n  http:\n  - route:\n \
+  \   - destination:\n        host: webservice\n        subset: v1\n      weight:\
+  \ 25\n    - destination:\n        host: webservice\n        subset: v0\n      weight:\
+  \ 75\n```\n\n使用以下命令应用配置：\n\n```\n$ kubectl create -f code/config/webservice-wtdist-vs.yaml\n\
+  ```\n\n之后，使用以下命令验证创建的虚拟服务：\n\n```\n$ istioctl get virtualservices\n```\n\n让我们确保之前创建的任何虚拟服务都不存在。见图\
+  \ 4-13。\n\n![../images/483921_1_En_4_Chapter/483921_1_En_4_Fig13_HTML.jpg](img/483921_1_En_4_Fig13_HTML.jpg)\n\
+  \n图 4-13：加权分发虚拟服务\n\n现在，多次执行 `wget` 请求。我们可以看到，每第四个请求被路由到 v6.2，而其余的请求由 v6.0 提供服务。\n\
+  \n```\n$ kubectl exec pod/frontend-deployment-c9c975b4-p8z2t -it -- sh -il\nDefaulting\
+  \ container name to frontend.\nUse 'kubectl describe pod/frontend-deployment-c9c975b4-p8z2t\
+  \ -n default' to see all of the containers in this pod.\nfrontend-deployment-c9c975b4-p8z2t:/#\
+  \  wget -qO - http://webservice\n[6.0]Welcome user! current time is 2019-07-22 17:52:24.164478\
+  \ frontend-deployment-c9c975b4-p8z2t:/#\nfrontend-deployment-c9c975b4-p8z2t:/# \
+  \ wget -qO - http://webservice\n[6.0]Welcome user! current time is 2019-07-22 17:52:28.977615\
+  \ frontend-deployment-c9c975b4-p8z2t:/#\nfrontend-deployment-c9c975b4-p8z2t:/# \
+  \ wget -qO - http://webservice\n[6.0]Welcome user! current time is 2019-07-22 17:52:33.068721\
+  \ frontend-deployment-c9c975b4-p8z2t:/#\nfrontend-deployment-c9c975b4-p8z2t:/# \
+  \ wget -qO - http://webservice\n[6.2]Welcome user! current time is 2019-07-22 17:52:41.291074\
+  \ frontend-deployment-c9c975b4-p8z2t:/#\nfrontend-deployment-c9c975b4-p8z2t:/#\n\
+  ```\n\n在此示例中，我们使用了交互式会话，这与之前我们在容器中执行命令的示例不同。交互式会话允许我们一个接一个地执行多个命令。\n\n### 注意\n\n\
+  到目前为止，我们已将目标配置为 Kubernetes 服务和基于版本的子集。但我们也可以在没有子集定义的情况下，在不同的 Kubernetes 服务之间分发请求。在我们的示例中，`host`\
+  \ 属性可以指向 Kubernetes 服务 `prod.webservice` 和 `test.webservice`。\n\n\n\n## 金丝雀发布\n\n\
+  金雀发布是指将软件发布给部分用户的过程。该流程允许开发者在向全体用户发布新版本之前，先在一部分用户中验证新版。如果新版本发现问题，可以回滚到受影响较小的服务器集群。这有助于减轻影响并提升服务正常运行时间。Kubernetes\
+  \ 通过管理应用的实例/副本数量也支持金丝雀测试。但这种管理 Pod 实例的流程很快就会变得复杂且难以维护。相比之下，**Istio** 对请求选择提供了丰富的支持，因此能够相当轻松地完成这项任务。\n\
+  \n金丝雀发布是对第一章讨论的蓝绿部署的补充。作为通用流程，需要执行以下步骤：\n\n1.  使用蓝绿部署流程，我们在少量容器上部署新版本。\n2.  当服务被标记为健康后，不路由所有请求，而是从部分百分比的请求开始。\n\
+  3.  我们持续测试新版本，直到对结果满意为止。\n4.  最后，将此变更部署到服务于所有用户的整个集群中。\n\n在前面的章节中，我们讨论了简单的请求匹配。`match`\
+  \ 方法验证一个简单的属性并进行请求转发。但对于金丝雀发布这样相当高级的用例来说，这还不够。匹配需要处理通过 AND/OR 等操作连接起来的多个子句。Istio\
+  \ 的 `match` 属性以下列方式支持这两种操作：\n\n- AND 操作是通过在单个 `match` 属性下嵌套多个条件来执行的。\n- OR 操作是通过在单个\
+  \ `match` 属性下设置独立的条件来执行的。\n\n### 注意\n\n在 YAML 语法中，列表的值是通过在每个值前放置一个连字符 (-) 来创建的。这意味着带有前缀连字符的条件是一个不同的值。\n\
+  \n```\napiVersion: networking.istio.io/v1alpha3\nkind: VirtualService\nmetadata:\n\
+  name: webservice-and-or-vs\nspec:\nhosts:\n- webservice\nhttp:\n- match:\n- headers:\n\
+  x-upgrade:\nexact: \"TRUE\"\n- queryParams:\nver:\nexact: v1\nmethod:\nexact: GET\n\
+  route:\n- destination:\nhost: webservice\nsubset: v1\n- route :\n- destination:\n\
+  host: webservice\nsubset: v0\n```\n\n上述配置会尝试匹配以下两个条件中的任意一个（OR 操作）：\n\n- HTTP 标头的\
+  \ `x-upgrade` 值正确。\n- `queryString` 包含 `ver=v1` *且* HTTP 方法为 GET。\n\n部署并验证上述配置。\n\
+  \n```\n$kubectl exec frontend-deployment-c9c975b4-p8z2t -- wget -O - --header='x-upgrade:\
+  \ TRUE' http://webservice/\nDefaulting container name to frontend.\nUse 'kubectl\
+  \ describe pod/frontend-deployment-c9c975b4-p8z2t -n default' to see all of the\
+  \ containers in this pod.\n[6.2]Welcome user! current time is 2019-07-21 18:09:25.296747\
+  \ Connecting to webservice (10.152.183.230:80)\n$kubectl exec frontend-deployment-c9c975b4-p8z2t\
+  \ -- wget -O – http://webservice/?ver=v1\nDefaulting container name to frontend.\n\
+  Use 'kubectl describe pod/frontend-deployment-c9c975b4-p8z2t -n default' to see\
+  \ all of the containers in this pod.\n[6.2]Welcome user! current time is 2019-07-21\
+  \ 18:10:03.728678 Connecting to webservice (10.152.183.230:80)\n```\n\n由于我们在制定多个新规则，理解\
+  \ Istio 如何评估它们非常重要。Istio 根据规则的声明顺序评估所有匹配规则。首先评估第一个声明的匹配条件。如果条件不匹配，Istio 会评估下一个条件。在以下配置中，我们将默认路由放在了第一个位置：\n\
+  \n```\napiVersion: networking.istio.io/v1alpha3\nkind: VirtualService\nmetadata:\n\
+  name: webservice-httplookup-vs\nspec:\nhosts:\n- webservice\nhttp:\n- route :\n\
+  - destination:\nhost: webservice\nsubset: v0\n- match:\n- headers:\nx-upgrade:\n\
+  exact: \"TRUE\"\nroute:\n- destination:\nhost: webservice\nsubset: v1\n```\n\n让我们部署并验证上述配置。\n\
+  \n```\n$ kubectl exec frontend-deployment-c9c975b4-p8z2t -- wget -O - --header='x-upgrade:\
+  \ TRUE' http://webservice/\nDefaulting container name to frontend.\nUse 'kubectl\
+  \ describe pod/frontend-deployment-c9c975b4-p8z2t -n default' to see all of the\
+  \ containers in this pod.\n[6.0]Welcome user! current time is 2019-07-21 18:19:55.581391\
+  \ Connecting to webservice (10.152.183.230:80)\n```\n\n这意味着服务所有者必须始终确保最具体的规则被首先声明。所有用于匹配的规则都应按照从最具体到最通用的顺序声明。\n\
+  \n一个生产就绪的 Istio 配置应包含匹配条件、规则优先级和请求的加权分发。因此，对于我们的示例 Web 服务，以下配置包含了所有这些方面：\n\n```\n\
+  apiVersion: networking.istio.io/v1alpha3\nkind: VirtualService\nmetadata:\nname:\
+  \ webservice-canary-vs\nspec:\nhosts:\n- webservice\nhttp:\n- match:\n- headers:\n\
+  host:\nexact: \"user1.com\"\nroute:\n- destination:\nhost: webservice\nsubset: v1\n\
+  weight: 10\n- destination:\nhost: webservice\nsubset: v0\nweight: 90\n- route :\n\
+  - destination:\nhost: webservice\nsubset: v0\n```\n\n根据上述配置，除了来自 `user1.com` 的请求外，所有请求都由\
+  \ v0 服务处理。并且，来自 `user1.com` 的请求中，有 10% 由 v1 Web 服务处理；其余所有请求都被路由到 v0 版本。\n\n### 总结\n\
+  \n在本章中，我们使用 `VirtualService` 和 `DestinationRule` 执行了请求路由。我们从向 Kubernetes 集群部署多个版本的\
+  \ Web 应用开始讨论。接着，我们确保遵循了 Istio 规定的端口和 Pod 命名约定。之后，我们使用目标规则定义了版本子集。当虚拟服务连接时，会评估这些已定义的目标规则。因此，我们为单服务路由、HTTP\
+  \ 属性路由和加权路由构建了不同的虚拟服务配置。最后，我们探讨了金丝雀部署。我们了解了该流程如何帮助减少应用程序停机时间并提升应用稳定性。我们使用多个匹配条件、目标优先级和请求加权分发构建了金丝雀部署示例。本章的重点是服务请求路由。在下一章中，我们将研究如何配置\
+  \ `Ingress`、`Egress` 和 `ServiceEntry` 组件，以便与 Kubernetes 集群外部的世界进行交互。\n\n"
+- "# Istio 网关\n\n在上一章中，我们讨论了 Istio 请求路由。我们展示了如何配置虚拟服务和部署规则，以与应用的不同版本进行交互。到目前为止，我们所有的服务都部署在\
+  \ Kubernetes 集群内。但在实际场景中，我们需要与 Kubernetes 集群外部的组件进行交互。有许多适用的用例。例如，集群内部运行的应用可能与部署在集群外的数据库交互。同样，集群中可能部署了用户应用程序。这些应用需要能从互联网访问。在本章中，我们将展示如何配置\
+  \ Istio 网关和服务条目，这将使我们能够实现所讨论的行为。\n\n\n\n## Ingress\n\n术语 **ingress**（入站网关）被定义为一个入口立面。它是一个位置，为所有外部发起的请求提供服务访问。Ingress\
+  \ 通过 Istio 网关进行配置。这是一个边缘组件，用于将服务暴露到集群外部。它可以用于暴露 HTTP 和 TCP 服务。网关提供了诸如 TLS 终止和请求转发等功能。\n\
+  \n在大多数生产集群中，网关会与 Kubernetes 负载均衡器服务配合配置。在这种场景下，Kubernetes 服务会创建一个基于云的 L4 层负载均衡器。该负载均衡器拥有一个公网\
+  \ IP 地址，Kubernetes 集群外部的世界可以访问这个地址。当负载均衡器收到一个请求时，它会将该请求委派给匹配的 Istio 网关。然后，网关使用 Istio\
+  \ 流量路由，并将请求分派给相应的服务版本。Istio 还会将必要的遥测和安全策略应用于网关。见图 5-1。\n\n可以将 Istio 网关与 Kubernetes\
+  \ ingress 资源进行比较，但与 ingress 资源不同，网关本身并未配置任何流量路由规则。网关将所有入站流量委派给一个虚拟服务，并应用相关的路由配置。总之，网关仅在第\
+  \ 4、5 和 6 层工作。\n\n![../images/483921_1_En_5_Chapter/483921_1_En_5_Fig1_HTML.jpg](img/483921_1_En_5_Fig1_HTML.jpg)\n\
+  \n图 5-1\n\nIstio ingress\n\n现在，让我们扩展第 4 章中的 Web 服务示例。之前，在第 1 章中，我们开发了一个多语言应用程序并将其部署到\
+  \ Kubernetes 集群中。该应用程序有一个基于 Java 的前端和一个基于 Python 的后端。这两个应用程序都部署在同一个 Kubernetes 命名空间中。在第\
+  \ 4 章中，我们扩展了 Web 服务应用程序。我们向 Kubernetes 集群部署了两个版本的 Web 服务。最后，我们使用以下虚拟服务和相关的 `destinationRules`\
+  \ 将请求路由到这两个版本：\n\n```\napiVersion: networking.istio.io/v1alpha3\nkind: VirtualService\n\
+  metadata:\nname: webservice-wtdist-vs\nspec:\nhosts:\n- webservice\nhttp:\n- route:\n\
+  - destination:\nhost: webservice\nsubset: v1\nweight: 25\n- destination:\nhost:\
+  \ webservice\nsubset: v0\nweight: 75\n```\n\n之前的配置将每四个请求中的一个发送到 v1 版本，其余三个发送到 v0\
+  \ 版本。但这仅适用于 Istio 网格内部的服务。如果我们想从外部世界发送请求，则需要创建以下 `ingress` 网关：\n\n```\napiVersion:\
+  \ networking.istio.io/v1alpha3\nkind: Gateway\nmetadata:\nname: webapp-gateway\n\
+  spec:\nselector:\nistio: ingressgateway\nservers:\n- port:\nnumber: 80\nname: http\n\
+  protocol: HTTP\nhosts:\n- \"*.greetings.com\"\n```\n\n之前的网关配置了一个负载均衡器，以允许针对 `*.greetings.com`\
+  \ 的外部 HTTP 流量进入网格。接下来，我们必须配置相关的虚拟服务，以处理来自已配置网关的请求。\n\n```\napiVersion: networking.istio.io/v1alpha3\n\
+  kind: VirtualService\nmetadata:\nname: webservice-wtdist-vs\nspec:\nhosts:\n- webservice\n\
+  - webservice.greetings.com\ngateways :\n- webapp-gateway\nhttp:\n##为简洁起见，其余内容已删除\n\
+  ```\n\n在之前的配置中，我们修改了 `webservice-wtdist-vs` 虚拟服务以处理 `webapp-gateway`。这是通过将网关名称添加到\
+  \ `gateways` 字段来实现的。此外，虚拟服务必须与其配置所针对的主机网关匹配。这可以是精确匹配，也可以是网关支持的通配符的子集。因此，我们将 `webservice.greetings.com`\
+  \ 添加到了 hosts 列表中。\n\n现在我们需要测试此配置。为此，我们需要负载均衡器的地址。执行以下命令来确定地址（见图 5-2）：\n\n\n\n![../images/483921_1_En_5_Chapter/483921_1_En_5_Fig2_HTML.jpg](img/483921_1_En_5_Fig2_HTML.jpg)\n\
+  \n**图 5-2** 入站网关地址\n\n```\n$ kubectl get svc istio-ingressgateway -n istio-system\n\
+  ```\n\n`EXTERNAL-IP` 的值显示负载均衡器的 IP 地址。这在 AWS、Azure 等云环境中有效。在我们的案例中，由于已将应用部署到 Minikube，`EXTERNAL-IP`\
+  \ 列显示为 `<PENDING>`。在这种情况下，我们可以跳过负载均衡器，直接使用 `istio-ingressgateway` 的 `nodePort` 地址。在我们的案例中，节点\
+  \ IP 地址是 Minikube 服务器的地址，端口是 `31380`。我们可以通过以下命令确定 IP 地址：\n\n```\n$ minikube ip\n\
+  192.168.1.27\n```\n\n由于我们已将服务暴露给外部，可以通过在集群外的主机上执行 `curl` 命令来验证。由于我们不拥有 `greetings.com`\
+  \ 域名，因此无法处理其任何子域名。但这并非必需。网关会检查 `Host` 标头字段。我们可以通过使用相应的 `curl` 选项来设置该标头字段。\n\n```\n\
+  $ curl -v -HHost:webservice.greetings.com http://192.168.1.27:31380/\n* Trying 192.168.1.27...\n\
+  * TCP_NODELAY set\n* Connected to 192.168.1.27 port 31380 (#0)\n> GET / HTTP/1.1\n\
+  > Host:webservice.greetings.com\n> User-Agent: curl/7.58.0\n> Accept: */*\n>\n<\
+  \ HTTP/1.1 200 OK\n< content-type: text/html; charset=utf-8\n< content-length: 62\n\
+  < server: istio-envoy\n< date: Sun, 04 Aug 2019 08:04:22 GMT\n< x-envoy-upstream-service-time:\
+  \ 8\n<\n* Connection #0 to host 192.168.1.27 left intact\n[6.0]Welcome user! current\
+  \ time is 2019-08-04 08:04:22.383137\n```\n\n在上一个输出中，我们可以看到网关匹配了标头字段并正确路由了请求。我们可以尝试多次执行\
+  \ `curl` 命令。可以看到，每第四个请求由新版本的 Web 服务处理。\n\n```\n[6.0]Welcome user! current time is\
+  \ 2019-08-04 14:18:13.330905\n[6.0]Welcome user! current time is 2019-08-04 14:18:13.359514\n\
+  [6.0]Welcome user! current time is 2019-08-04 14:18:13.381638\n[6.2]Welcome user!\
+  \ current time is 2019-08-04 14:18:13.402238\n```\n\n在上一章中，我们为网格中的 Sidecar 代理配置了虚拟服务。但是，一旦使用网关配置了虚拟服务，该虚拟服务就会从每个\
+  \ Istio 服务代理中移除。我们可以通过使用第 4 章的测试来验证这一点，如下所示：\n\n```\n$ kubectl exec pod/frontend-deployment-c9c975b4-p8z2t\
+  \ -it -- sh -il\nDefaulting container name to frontend.\nUse 'kubectl describe pod/frontend-deployment-c9c975b4-p8z2t\
+  \ -n default' to see all of the containers in this pod.\nfrontend-deployment-c9c975b4-p8z2t:/#\
+  \ wget -qO - http://webservice/\n[6.2]Welcome user! current time is 2019-08-04 16:55:03.230895\n\
+  frontend-deployment-c9c975b4-p8z2t:/# wget -qO - http://webservice/\n[6.0]Welcome\
+  \ user! current time is 2019-08-04 16:55:07.876481\nfrontend-deployment-c9c975b4-p8z2t:/#\
+  \ wget -qO - http://webservice/\n[6.0]Welcome user! current time is 2019-08-04 16:55:12.130989\n\
+  frontend-deployment-c9c975b4-p8z2t:/# wget -qO - http://webservice/\n[6.2]Welcome\
+  \ user! current time is 2019-08-04 16:55:14.911224\n```\n\n在上一个输出中，我们从前端 Pod 中执行了\
+  \ `wget` 命令。可以看到，请求以轮询方式在 Web 服务的两个版本之间进行处理。如果我们希望对网格内的所有服务代理应用相同的路由，则需要将 `mesh`\
+  \ 关键字添加到 `gateways` 字段中。\n\n```\napiVersion: networking.istio.io/v1alpha3\nkind:\
+  \ VirtualService\nmetadata:\n  name: webservice-wtdist-vs\nspec:\n  hosts:\n  -\
+  \ webservice\n  - webservice.example.com\n  gateways:\n  - webapp-gateway\n  - mesh\n\
+  \  http:\n    # REMOVED for BREVITY\n```\n\n我们可以使用之前执行的命令来验证先前的配置。我们的请求将根据配置的权重进行处理。\n\
+  \n当省略 `gateways` 属性时，`mesh` 是默认行为。\n\n## 安全套接字层\n\nIstio 网关为 SSL 交换提供完整支持。我们可以在网关中设置\
+  \ SSL 证书交换。或者，网关可以作为透传介质。这样，SSL 终止可以由在 Kubernetes 集群中运行的 HAProxy 或 Nginx 处理。\n\n\
+  在启用 SSL 之前，我们需要一个证书和一个私钥。在本节中，我们将使用自签名证书。自签名证书可以使用 `openssl` 生成。我们将介绍一些基本步骤，但证书生成超出了本书的范围。如果您已经拥有证书，可以直接跳到下一节。\n\
+  \n我们将使用以下 `openssl` 命令生成自签名证书。随后会有提示要求提供更多详细信息。\n\n```\n$ openssl req -x509 -newkey\
+  \ rsa:4096 -keyout key.pem -out cert.pem -days 365\nGenerating a RSA private key\n\
+  .................................................++++\n...........................................................++++\n\
+  writing new private key to 'key.pem'\nEnter PEM pass phrase:\nVerifying - Enter\
+  \ PEM pass phrase:\n\nYou are about to be asked to enter information that will be\
+  \ incorporated\ninto your certificate request.\nWhat you are about to enter is what\
+  \ is called a Distinguished Name or a DN.\nThere are quite a few fields but you\
+  \ can leave some blank\nFor some fields there will be a default value,\nIf you enter\
+  \ '.', the field will be left blank.\n-----\nCountry Name (2 letter code) [AU]:\
+  \ US\nState or Province Name (full name) [Some-State]:\nLocality Name (eg, city)\
+  \ []:\nOrganization Name (eg, company) [Internet Widgits Pty Ltd]:packt\nOrganizational\
+  \ Unit Name (eg, section) []:istio-book\nCommon Name (e.g. server FQDN or YOUR name)\
+  \ []:*.greetings.com\nEmail Address []:email@greetings .com\n```\n\n请确保通用名称为 `*.greetings.com`\
+  \ 通配符，这将允许我们为不同的服务使用该证书。另一点需要注意的是，Kubernetes 无法读取生成的密钥，因为它受密码保护。我们可以使用以下命令移除密码：\n\
+  \n```\n$ openssl rsa -in key.pem -out key2.pem\nEnter pass phrase for key.pem:\n\
+  writing RSA key\n```\n\n现在我们有了所需的 `cert.pem` 和 `key2.pem` 文件。我们可以使用它们以不同方式配置 SSL。\n\
+  \n\n\n### 配置 `istio-ingressgateway-certs`\n\nKubernetes 对机密管理提供了良好的支持。我们可以在集群中创建一个命名机密（named\
+  \ secret）。然后，可以通过 `.spec.volumes[].secret.secretName` 属性来配置 Pod。Kubernetes 会将命名机密挂载到\
+  \ Pod 的指定文件路径上。\n\n```\napiVersion: v1\nkind: Pod\nmetadata:\n  name: mypod\nspec:\n\
+  \  containers:\n  - name: mypod\n    image: redis\n    volumeMounts:\n    - name:\
+  \ foo\n      mountPath: \"/etc/foo\"\n      readOnly: true\n  volumes:\n  - name:\
+  \ foo\n    secret:\n      secretName: mysecret\n```\n\n在我们的场景中，我们不打算配置 `istio-ingressgateway`。相反，Istio\
+  \ 网关已经通过名为 `istio-ingressgateway-certs` 的 `secret` 进行了配置。因此，我们只需要创建一个具有该名称的 Kubernetes\
+  \ 机密即可。\n\n```\n$ kubectl create -n istio-system secret tls istio-ingressgateway-certs\
+  \ --key key2.pem --cert cert.pem\nsecret \"istio-ingressgateway-certs\" created\n\
+  ```\n\n我们可以使用以下命令验证机密（见图 5-3）：\n\n![../images/483921_1_En_5_Chapter/483921_1_En_5_Fig3_HTML.jpg](img/483921_1_En_5_Fig3_HTML.jpg)\n\
+  \n图 5-3\n\nIstio 机密\n\n```\n$kubectl describe secret istio-ingressgateway-certs\
+  \ -n istio-system\n```\n\n`istio-ingressgateway-certs` 机密已为 `/etc/istio/ingressgateway-certs`\
+  \ 文件路径配置。这意味着 Kubernetes 会将密钥和证书文件挂载到之前指定的路径。现在，我们可以按以下方式配置证书：\n\n```\napiVersion:\
+  \ networking.istio.io/v1alpha3\nkind: Gateway\nmetadata:\n  name: webapp-gateway\n\
+  spec:\n  selector:\n    istio: ingressgateway\n  servers:\n  - port:\n      number:\
+  \ 443\n      name: https\n      protocol: HTTPS\n    tls:\n      mode: SIMPLE\n\
+  \      serverCertificate: /etc/istio/ingressgateway-certs/tls.crt\n      privateKey:\
+  \ /etc/istio/ingressgateway-certs/tls.key\n    hosts:\n    - \"*.greetings.com\"\
+  \n```\n\n在上面的配置中，我们在 443 端口上配置了 HTTPS 协议。我们还提供了带有密钥的证书。密钥和证书分别命名为 `tls.key` 和 `tls.crt`。我们将\
+  \ `tls.mode` 设置为 `SIMPLE`。这是标准的 SSL 配置，其中网关不验证客户端身份。这样就完成了所有必需的配置；我们现在可以使用 `curl`\
+  \ 来验证网关。\n\n```\n$for i in 1 2 3 4; do curl -HHost:webservice.greetings.com --resolve\
+  \ webservice.greetings.com:31390:127.0.0.1 -k https://webservice.greetings.com:31390/;\
+  \ echo \"; done\n[6.0]Welcome user! current time is 2019-08-10 18:16:05.814646\n\
+  [6.0]Welcome user! current time is 2019-08-10 18:16:05.843160\n[6.0]Welcome user!\
+  \ current time is 2019-08-10 18:16:05.872700\n[6.2]Welcome user! current time is\
+  \ 2019-08-10 18:16:05.901381\n```\n\n在上面的 `curl` 命令中，除了 `-HHost` 标头之外，我们还使用了几个选项。\n\
+  \n*   `--resolve webservice.greetings.com:31390:127.0.0.1`：由于我们使用的是 `NodePort`，此设置会将\
+  \ `webservice.greetings.com:31390:` 解析为 `localhost`。\n*   `-k`：由于我们添加了自签名证书，除非启用不安全访问，否则\
+  \ `curl` 将失败。\n\n### 配置 `istio-ingressgateway-ca-certs`\n\n到目前为止，我们已经配置了服务端 TLS。这对于最终用户应用来说已经足够。但通常需要双向\
+  \ TLS 认证。Istio 网关可以通过使用客户端 SSL 证书来配置双向 TLS。同样，证书链可以加载到名为 `istio-ingressgateway-ca-certs`\
+  \ 的 Kubernetes `secret` 中。\n\n```\n$ kubectl create -n istio-system secret tls istio-ingressgateway-ca-certs\
+  \ --cert cert.pem\nsecret \"istio-ingressgateway-ca-certs\" created\n```\n\n`istio-ingressgateway-ca-certs`\
+  \ 机密已为 `/etc/istio/ingressgateway-ca-certs` 文件路径配置。现在，我们可以按以下方式配置客户端的证书链：\n\n```\n\
+  apiVersion: networking.istio.io/v1alpha3\nkind: Gateway\nmetadata:\n  name: webapp-gateway\n\
+  ## 为简洁起见已删除部分内容\n  tls:\n    mode: MUTUAL\n    serverCertificate: /etc/istio/ingressgateway-certs/tls.crt\n\
+  \    privateKey: /etc/istio/ingressgateway-certs/tls.key\n    caCertificates: /etc/istio/ingressgateway-ca-certs/ca-chain.cert.pem\n\
+  \    hosts:\n    - \"*.greetings.com\"\n```\n\n在上面的配置中，我们启用了 `MUTUAL` 双向 TLS 认证。客户端证书链命名为\
+  \ `ca-chain.cert.pem`。我们现在可以使用 `curl` 来验证网关。我们将分别使用 `cacerts` 和 `key` 选项传递客户端证书和密钥。\n\
+  \n```\n$for i in 1 2 3 4; do curl -HHost:webservice.greetings.com --resolve webservice.greetings.com:31390:127.0.0.1\
+  \ --cacerts client.certs.pem --key client.key.pem https://webservice.greetings.com:31390/;\
+  \ echo \"; done\n[6.0]Welcome user! current time is 2019-08-10 19:16:05.814646\n\
+  [6.0]Welcome user! current time is 2019-08-10 19:16:05.843160\n[6.0]Welcome user!\
+  \ current time is 2019-08-10 19:16:05.872700\n[6.2]Welcome user! current time is\
+  \ 2019-08-10 19:16:05.901381\n```\n\n到目前为止，我们已在网关中配置了 TLS 终止。但网关还有一个 `PASSTHROUGH`\
+  \ 模式，在该模式下它不执行任何终止操作。终止的责任委托给了虚拟服务。我们将把尝试使用 Nginx 或 HAProxy 配置 TLS 终止的任务留给你去完成。\n\
+  \n## 外部服务访问\n\n到目前为止，我们已经将我们的服务暴露给了外部世界。但是，如何使用集群外部运行的服务呢？在 Istio 服务网格内运行的服务可以访问集群外部的服务。默认的\
+  \ Istio 配置不会对外部服务访问施加任何限制。这看起来是一个简单的默认设置，但可能并非我们想要的结果。企业通常有监控和控制流向组织外部流量的需求。之前我们看到所有流量都流经\
+  \ sidecar 代理。因此，根据服务网格的配置方式，可以实现以下功能：\n\n*   允许/拒绝所有外部访问\n*   允许访问有限的服务\n*   控制权限以允许访问\n\
+  \n默认情况下，Istio 配置为 `ALLOW_ANY` 模式。这种配置会绕过服务网格内所有未知服务的代理。在这种模式下，请求不会被路由到 sidecar。相反，它们由应用\
+  \ Pod 网络直接处理。见图 5-4。\n\n![../images/483921_1_En_5_Chapter/483921_1_En_5_Fig4_HTML.png](img/483921_1_En_5_Fig4_HTML.png)\n\
+  \n图 5-4\n\nSidecar 旁路\n\n我们可以通过以下命令验证 Istio 的模式：\n\n```\n$kubectl get configmap\
+  \ istio -n istio-system -o yaml |grep -o \"mode: .*\"\nmode: ALLOW_ANY\\n\\nlocalityLbSetting:\\\
+  n  {}\\n \\n\\n# The namespace to treat\n```\n\n现在，我们可以尝试从服务网格中的一个节点访问维基百科。我们可以执行\
+  \ `wget` 命令来确定其行为。\n\n```\n$ kubectl exec pod/frontend-deployment-c9c975b4-p8z2t\
+  \ -it -- sh -il\nfrontend-deployment-c9c975b4-p8z2t:/# wget -qSO - http://en.wikipedia.org/\
+  \ >/dev/null\nHTTP/1.1 301 Moved Permanently\nDate: Sun, 11 Aug 2019 14:36:07 GMT\n\
+  Content-Type: text/html; charset=utf-8\n```\n\n我们可以看到能够访问 `en.wikipedia.org`，并收到\
+  \ 301 响应码。现在，让我们将模式更改为 `REGISTRY_ONLY`。Istio 的配置存储在名为 `istio` 的 `configmap` 中。让我们更新它并检查行为。\n\
+  \n```\n$ kubectl get configmap istio -n istio-system -o yaml | sed 's/mode: ALLOW_ANY/mode:\
+  \ REGISTRY_ONLY/g' | kubectl replace -n istio-system -f -\nconfigmap/istio replaced\n\
+  $ kubectl exec pod/frontend-deployment-c9c975b4-p8z2t -it -- sh -il\nDefaulting\
+  \ container name to frontend.\nfrontend-deployment-c9c975b4-p8z2t:/# wget -qSO -\
+  \ http://en.wikipedia.org/\nHTTP/1.1 502 Bad Gateway\nwget: server returned error:\
+  \ HTTP/1.1 502 Bad Gateway\n```\n\n我们可以看到该位置不再可访问。它返回 502 响应，表明需要检查代理配置。我们需要对有限的一组位置进行受控访问。我们可以使用以下组件进行配置。\n\
+  \n\n\n### 服务条目\n\n一个`ServiceEntry`是一种将网格外部的服务配置到 Istio 服务注册表中的方式。通常，配置外部运行的业务组件非常有用。一旦配置了服务条目，所有发往该服务的流量都将由\
+  \ Istio 监控。参见图 5-5。\n\n![../images/483921_1_En_5_Chapter/483921_1_En_5_Fig5_HTML.jpg](img/483921_1_En_5_Fig5_HTML.jpg)\n\
+  \n图 5-5：服务条目\n\n让我们继续之前的示例，并启用到`en.wikipedia.org`的访问。我们可以使用以下配置来配置其服务条目端点：\n\n```\n\
+  apiVersion: networking.istio.io/v1alpha3\nkind: ServiceEntry\nmetadata:\n  name:\
+  \ wikipedia\nspec:\n  hosts:\n  - en.wikipedia.org\n  ports:\n  - number: 443\n\
+  \    name: https\n    protocol: HTTPS\n  resolution: DNS\n  location: MESH_EXTERNAL\n\
+  ```\n\n上述配置具有以下属性：\n\n*   `spec.hosts`：此属性定义了使用此服务条目配置的主机列表。\n\n*   `spec.ports`：此属性定义了已配置的端口。\n\
+  \n*   `spec.resolution`：此属性定义了地址查找的执行方式。它可以是基于`DNS`的，如果配置中定义了主机 IP 地址，则可以是静态的。\n\
+  \n*   `spec.location`：此属性定义了服务所在的位置。服务位置可以定义为`INTERNAL`或`EXTERNAL`。对于`EXTERNAL`服务，Istio\
+  \ 会禁用双向 TLS 行为。\n\n现在将配置应用到 Kubernetes 集群。我们应该能够访问维基百科。\n\n```\n$ kubectl create\
+  \ -f config/service-entry.yaml\nserviceentry.networking.istio.io/wikipedia configured\n\
+  virtualservice.networking.istio.io/wikipedia configured\n$ kubectl exec pod/frontend-deployment-c9c975b4-p8z2t\
+  \ -it -- sh -il\nDefaulting container name to frontend.\nfrontend-deployment-c9c975b4-p8z2t:/#\
+  \ wget -qSO - https://en.wikipedia.org/\nHTTP/1.1 302 Found\nDate: Sun, 11 Aug 2019\
+  \ 16:44:19 GMT\nContent-Type: text/html; charset=utf-8\nContent-Length: 0\nConnection:\
+  \ close\n........\nfrontend-deployment-c9c975b4-p8z2t:/# wget -qSO - http://en.wikipedia.org/\n\
+  HTTP/1.1 502 Bad Gateway\nwget: server returned error: HTTP/1.1 502 Bad Gateway\n\
+  ```\n\n我们可以看到只允许访问 HTTPS 服务。对 HTTP 服务的访问失败并返回错误。我们可以使用以下配置，该配置将允许访问两种协议：\n\n```\n\
+  apiVersion: networking.istio.io/v1alpha3\nkind: ServiceEntry\nmetadata:\n  name:\
+  \ wikipedia\nspec:\n  hosts:\n  - en.wikipedia.org\n  ports:\n  - number: 80\n \
+  \   name: http\n    protocol: HTTP\n  - number: 443\n    name: https\n    protocol:\
+  \ HTTPS\n  resolution: DNS\n  location: MESH_EXTERNAL\n```\n\n### 出口网关\n\n在上一节中，我们将访问限制为一组有限的外部服务。但网格中运行的所有服务仍然可以连接到可用的外部服务。有时，业务要求必须评估所有外部流量，以确保其遵循授权规则。必须检查每个请求，以限制仅对授权请求的访问。此外，所有流向网格外部的流量必须经过一个被监控的单一位置。为此，Istio\
+  \ 定义了出口网关。这是一个可以拦截离开服务网格的流量的组件。参见图 5-6。\n\n![../images/483921_1_En_5_Chapter/483921_1_En_5_Fig6_HTML.jpg](img/483921_1_En_5_Fig6_HTML.jpg)\n\
+  \n图 5-6：出口网关\n\n在我们之前的示例中，我们配置了到`en.wikipedia.org`的直接访问。现在，在以下配置中，我们定义了出口主机并拦截了其中的所有请求：\n\
+  \n```\napiVersion: networking.istio.io/v1alpha3\nkind: Gateway\nmetadata:\n  name:\
+  \ wikipedia-egressgateway\nspec:\n  selector:\n    istio: egressgateway\n  servers:\n\
+  \  - port:\n      number: 80\n      name: http\n      protocol: HTTP\n    hosts:\n\
+  \    - en.wikipedia.org\n---\napiVersion: networking.istio.io/v1alpha3\nkind: VirtualService\n\
+  metadata:\n  name: wiki-egress-gateway\nspec:\n  hosts:\n  - en.wikipedia.org\n\
+  \  gateways:\n  - wikipedia-egressgateway\n  - mesh\n  http:\n  - match:\n    -\
+  \ gateways:\n      - mesh\n      port: 80\n    route:\n    - destination:\n    \
+  \    host: istio-egressgateway.istio-system.svc.cluster.local\n        port:\n \
+  \         number: 80\n      weight: 100\n  - match:\n    - gateways:\n      - wikipedia-egressgateway\n\
+  \      port: 80\n    route:\n    - destination:\n        host: en.wikipedia.org\n\
+  \        port:\n          number: 80\n      weight: 100\n---\napiVersion: networking.istio.io/v1alpha3\n\
+  kind: ServiceEntry\nmetadata:\n  name: wikipedia\nspec:\n  hosts:\n  - en.wikipedia.org\n\
+  \  ports:\n  - number: 80\n    name: http\n    protocol: HTTP\n  resolution: DNS\n\
+  \  location: MESH_EXTERNAL\n```\n\n上述配置充分利用了 Istio 的路由能力。我们在其中定义了以下行为：\n\n*   配置了`en.wikipedia.org`的服务条目，以便网格内的服务可以访问它。\n\
+  \n*   我们定义了`wikipedia-egressgateway` ，它可以处理匹配指定主机和端口的请求。\n\n*   我们定义了一个`wiki-egress-gateway`虚拟服务。该服务是连接这两个组件的桥梁。它被配置用于以下事项：\n\
+  \    *   虚拟服务处理所有对`en.wikipedia.org`的请求。它适用于网关和所有 Sidecar 代理。\n    *   来自 Sidecar\
+  \ 的请求被路由到`istio-egressgateway`。该网关部署在`istio-system`命名空间中。\n    *   网关匹配这些对`wikipedia-egressgateway`的传入请求。然后，虚拟服务将网关发起的请求路由到服务条目主机。\n\
+  \n这样，所有发往`en.wikipedia.org`的流量都会被`istio-egress`网关捕获。让我们应用配置并使用`wget`命令进行测试，如下所示：\n\
+  \n```\n$ kubectl create -f config/egress-gateway.yaml\ngateway.networking.istio.io/wikipedia-egressgateway\
+  \ created\nvirtualservice.networking.istio.io/wiki-egress-gateway created\nserviceentry.networking.istio.io/wikipedia\
+  \ created\n$ kubectl exec pod/frontend-deployment-c9c975b4-p8z2t -it -- sh -il\n\
+  frontend-deployment-c9c975b4-p8z2t:/# wget -qSO - http://en.wikipedia.org/\nHTTP/1.1\
+  \ 301 Moved Permanently\ndate: Sun, 11 Aug 2019 17:53:52 GMT\nserver: envoy\n......\n\
+  ```\n\n我们可以检查`egressgateway`中的日志。它应该已经捕获了该请求。\n\n```\n$ microk8s.kubectl logs -l\
+  \ istio=egressgateway -c istio-proxy -n istio-system\n......\n[2019-08-11T17:53:52.214Z]\
+  \ \"GET / HTTP/2\" 301 - \"-\" \"-\" 0 0 395 355 \"10.1.1.8\" \"Wget\" \"e2766b89-6b38-9744-9b02-fe9a32c6deea\"\
+  \ \"en.wikipedia.org\" \"103.102.166.224:80\" outbound|80||en.wikipedia.org - 10.1.1.7:80\
+  \ 10.1.1.8:49880 -\n```\n\n### 总结\n\n在本章中，我们将 Kubernetes 集群暴露给了外部世界。首先，我们定义了入口网关，以允许外部客户端连接到集群中运行的服务。我们还在边缘网关上配置了\
+  \ SSL 终止。接下来，我们尝试控制对集群外部运行的服务的访问。我们将默认的`ALLOW_ANY`策略修改为`RESTRICTED_ONLY`。然后，我们使用服务条目配置了对\
+  \ Istio 服务的访问。服务条目有助于监控外部连接。Istio 提供了出口网关，以便对服务条目定义的服务进行日志记录和访问控制。最后，我们使用出口网关来控制服务条目的访问。\n\
+  \n\n\n"
+- "# 6. 服务弹性\n\n在上一章中，我们学习了如何配置 `Ingress`、`Egress` 和 `ServiceEntry` 组件，以便与 Kubernetes\
+  \ 集群外部的世界进行交互。我们还学习了如何对微服务之间的请求进行加密。因此，现在我们可以将安全的应用程序部署在 Kubernetes 上，并且能够控制其与外部网络的交互。在理想情况下，这种配置足以运行生产级应用，但正如\
+  \ Peter Deutsch 和 Sun Microsystems 的员工正确指出的那样，开发者们往往会忘记分布式计算的谬误。\n\n人们在开发应用时，必须审视分布式系统中的这些谬误并加以解决。\n\
+  \n*   网络被假定为可靠的。这种假设导致开发者几乎不针对网络错误编写错误处理代码。其结果是出现网络问题、应用程序卡顿和响应时间变长。当网络恢复后，卡顿的应用程序可能无法恢复正常功能，需要重启。\n\
+  *   当使用网络作为通信通道时，所有响应都是瞬时的；换句话说，操作中不会引入任何延迟。\n*   通信可用的带宽没有上限。在实际场景中，如果超过了带宽阈值，服务将无法通信。\n\
+  \n图 6-1 展示了分布式系统中的挑战。\n\n![../images/483921_1_En_6_Chapter/483921_1_En_6_Fig1_HTML.jpg](img/483921_1_En_6_Fig1_HTML.jpg)\n\
+  \n图 6-1 分布式系统中的挑战\n\n此外，如果某个服务节点宕机或无响应，即使其他节点工作正常，也会导致故障。这会导致部分请求失败并影响最终用户。要解决这些场景，必须做到以下几点：\n\
+  \n*   让应用程序能够处理服务中的网络故障，使其在网络恢复后能够自动恢复。\n*   应用程序应能适应延迟增加的情况，并且最终不应影响最终客户。\n*  \
+  \ 在带宽阻塞或其他节点故障的情况下，服务应进行重试，或拥有类似于网络中断场景的处理程序。\n\n以前，开发者使用 CORBA、EJB、RMI 等流行框架来使网络调用看起来像本地方法调用，但这使得系统容易发生级联故障，即一个服务的故障会传播到所有调用它的服务。Istio\
+  \ 通过 sidecar 提供了弹性实现，帮助开发者专注于业务逻辑。\n\n## 应用设置\n\n我们继续使用第 4 章和第 5 章中的示例。参见图 6-2。\n\
+  \n![../images/483921_1_En_6_Chapter/483921_1_En_6_Fig2_HTML.jpg](img/483921_1_En_6_Fig2_HTML.jpg)\n\
+  \n图 6-2 Istio 示例应用\n\n让我们快速浏览一下描述 `istio-frontent` 部署和服务、webapp 部署和服务的配置。参见代码清单\
+  \ 6-1、代码清单 6-2、代码清单 6-3 和代码清单 6-4。\n\n```\napiVersion: v1\nkind: Service\nmetadata:\n\
+  name: frontendservice\nspec:\nselector:\napp: frontend\nports:\n- protocol: TCP\n\
+  port: 80\ntargetPort: 8080\n代码清单 6-4\nfrontend-service.yaml 用于暴露前端部署\n```\n\n```\n\
+  apiVersion: v1\nkind: Service\nmetadata:\nname: webservice\nspec:\nselector:\napp:\
+  \ webapp\nports:\n- name: http-webservice\nprotocol: TCP\nport: 80\ntargetPort:\
+  \ 5000\n代码清单 6-3\nwebapp-service.yaml 用于暴露 Web 应用部署\n```\n\n```\napiVersion: apps/v1\n\
+  kind: Deployment\nmetadata:\nname: frontend-deployment\nlabels:\napp: frontend\n\
+  spec:\nreplicas: 1\nselector:\nmatchLabels:\napp: frontend\ntemplate:\nmetadata:\n\
+  labels:\napp: frontend\nspec:\ncontainers:\n- name: frontend\nimage: frontend-app:1.0\n\
+  imagePullPolicy: Never\nports:\n- containerPort: 8080\n代码清单 6-2\nfrontend-deployment.yaml\n\
+  ```\n\n```\napiVersion: apps/v1\nkind: Deployment\nmetadata:\nname: webapp-deployment-7.0\n\
+  labels:\napp: webapp\nversion: v7.0\nspec:\nreplicas: 2\nselector:\nmatchLabels:\n\
+  app: webapp\nversion: v7.0\ntemplate:\nmetadata:\nlabels:\napp: webapp\nversion:\
+  \ v7.0\nspec:\ncontainers:\n- name: webapp\nimage: web-app:7.0\nimagePullPolicy:\
+  \ Never\nports:\n- containerPort: 5000\n代码清单 6-1\nWebApp-deployment-v7.yaml\n```\n\
+  \n现在定义一个目标规则作为与 `webapp-service` 交互的中间层。它包含允许跨 Pod 分发流量的策略。参见代码清单 6-5。\n\n```\n\
+  apiVersion: networking.istio.io/v1alpha3\nkind: DestinationRule\nmetadata:\nname:\
+  \ webapp-destination\nspec:\nhost: webservice\nsubsets:\n- name: v0\nlabels:\nversion:\
+  \ v7.0\n代码清单 6-5\nDestination-rule.yaml\n```\n\n现在定义一个网关，使前端服务能够在 Minikube 中的 Kubernetes\
+  \ 集群外部访问。没有这个网关，Pod 和服务只能通过私有 IP 或域名在私有网络内部访问。参见代码清单 6-6。\n\n```\napiVersion: networking.istio.io/v1alpha3\n\
+  kind: Gateway\nmetadata:\nname: webapp-gateway\nspec:\nselector:\nistio: ingressgateway\
+  \ # 使用 istio 默认控制器\nservers:\n- port:\nnumber: 80\nname: http\nprotocol: HTTP\n\
+  hosts:\n- \"*\"\n\napiVersion: networking.istio.io/v1alpha3\nkind: VirtualService\n\
+  metadata:\nname: frontendservice\nspec:\nhosts:\n- \"*\"\ngateways:\n- webapp-gateway\n\
+  http:\n- match:\n- uri:\nprefix: /\nroute:\n- destination:\nhost: frontendservice\n\
+  代码清单 6-6\ngateway.yaml\n```\n\n部署服务后，我们使用 Minikube 的 IP 访问网关时的输出如图 6-3 所示。\n\n![../images/483921_1_En_6_Chapter/483921_1_En_6_Fig3_HTML.jpg](img/483921_1_En_6_Fig3_HTML.jpg)\n\
+  \n图 6-3 应用输出\n\n我们现在有一个运行中的应用了；让我们根据前面解释的谬误，看看可能出什么问题。\n\n*   Webapp 服务的一个节点宕机了。前端服务调用\
+  \ webapp 服务时，会在响应中看到 `UNKNOWN ERROR`。\n*   某个 webapp 节点的响应时间比预期的要长。这可能是由于网络缓慢或节点本身有问题。前端服务会一直等待，直到收到响应。\n\
+  *   某个 webapp 节点现在因接收到的请求超出预期而过载，但新的请求仍在不断涌入，这使问题进一步复杂化。\n\n我们如何在一个环境中解决这些问题？\n\n\
+  1.  如果前端服务收到指示服务宕机的错误，则重试该请求，并检查是否有其他节点可以处理相同的请求。\n2.  前端服务应为请求添加超时时间，以避免用户长时间等待。之后，根据产品流程，它可以选择重试请求或向用户显示错误，从而避免浪费用户时间。\n\
+  3.  如果某个节点或服务过载并反复返回错误，则应给它一些时间来冷却或从中恢复。为实现这一点，后续的传入请求应直接返回错误，而不是实际去访问服务。这个过程称为*熔断*，类似于家用电路中为防止电器永久性损坏而采取的措施。\n\
+  \n让我们逐一分析这些场景，看看 Istio 如何帮助解决这些挑战。\n\n\n\n## 负载均衡\n\n负载均衡是一个常见概念，指将负载分布到多个节点以提高吞吐量和效率。负载均衡器是所有请求进入的节点，它负责将这些负载转发/代理到分布式节点。虽然这看似是一个好方法，但它恰恰造成了我们首要避免的单点故障问题。同时，由于所有请求都通过这个单一入口点路由，它也形成了瓶颈。\n\
+  \n`Istio` 引入了客户端负载均衡的概念。请求服务可以根据负载均衡标准来决定将请求发送到何处。这意味着没有单点故障，且吞吐量更高。`Istio` 支持以下负载均衡技术：\n\
+  \n*   **轮询（Round-robin）**：请求依次均匀地分布到所有节点。\n*   **随机（Random）**：随机选择一个节点来服务请求。最终效果与轮询类似，但没有任何顺序。\n\
+  *   **加权（Weighted）**：可以为实例添加权重，并根据百分比转发请求。\n*   **最少请求（Least requests）**：这似乎是一种有效的技术，但取决于具体用例。它会将请求转发到截至当时收到请求数最少的节点。\n\
+  \n`Istio` 利用平台的服务发现功能来获取新节点的详细信息，并将其存在通知到其他节点。其余节点会将新服务纳入其负载均衡中。让我们使用 `webapp 4.0`\
+  \ 来看看负载均衡器的实际运作。配置请参考清单 6-7。\n\n```\napiVersion: apps/v1\nkind: Deployment\nmetadata:\n\
+  name: webapp-deployment-4\nlabels:\napp: webservice\nversion: v4\nspec:\nreplicas:\
+  \ 1\nselector:\nmatchLabels:\napp: webservice\nversion: v4\ntemplate:\nmetadata:\n\
+  labels:\napp: webservice\nversion: v4\nspec:\ncontainers:\n- name: webapp\nimage:\
+  \ web-app:4.0\nimagePullPolicy: Never\nports:\n- containerPort: 5000\n\napiVersion:\
+  \ networking.istio.io/v1alpha3\nkind: DestinationRule\nmetadata:\nname: webservice\n\
+  spec:\nhost: webservice\nsubsets:\n- name: v0\nlabels:\nversion: v7.0\n- name: v1\n\
+  labels:\nversion: v4\ntrafficPolicy:\nloadBalancer:\nsimple: ROUND_ROBIN\n\napiVersion:\
+  \ v1\nkind: Service\nmetadata:\nname: webservice\nspec:\nselector:\napp: webservice\n\
+  ports:\n- name: http-webservice\nprotocol: TCP\nport: 80\ntargetPort: 5000\n\napiVersion:\
+  \ networking.istio.io/v1alpha3\nkind: VirtualService\nmetadata:\nname: webservice\n\
+  spec:\nhosts:\n- \"*\"\ngateways:\n- webapp-gateway\nhttp:\n- route:\n- destination:\n\
+  host: webservice\nmatch:\n- uri:\nprefix: /\n清单 6-7\n部署配置与负载均衡配置\n```\n\n图 6-4 展示了服务上请求分布的输出。\n\
+  \n![../images/483921_1_En_6_Chapter/483921_1_En_6_Fig4_HTML.jpg](img/483921_1_En_6_Fig4_HTML.jpg)\n\
+  \n图 6-4\n\n轮询负载均衡\n\n由于采用了轮询均衡，在大多数情况下，交替的请求会发送到每个版本。\n\n## 请求重试\n\n当服务调用因延迟或服务临时故障而失败时，最终用户会看到错误，我们假设用户可能会重试该请求。在微服务架构中，这种重试会在网络调用的每一层被放大。随着用户重试请求，每层请求失败的情况会组合增加。在图\
+  \ 6-2 中，假设网关和前端服务之间的调用失败，那么前端服务和 `webapp` 服务之间也有第二次失败的可能性。指望用户在没有任何失败之前不放弃是不现实的期望。解决方案是在每次网络调用时构建自动重试机制。\n\
+  \n在微服务架构中，要么在每个网络调用中集成重试和超时（这会增加开发工作量和编码时间，且与业务逻辑无关），要么将其留给网络层来处理故障。\n\n让我们对 `webapp`\
+  \ 服务做一个小的改动，使其随机返回 `503` 错误码，表示服务不可用。当服务过载且无法接受新请求，并导致部分已有请求失败时，就会发生这种情况。更改内容请参考清单\
+  \ 6-8。\n\n```\nfrom flask import Flask\nimport datetime\nimport time\nimport os\n\
+  import random\napp = Flask(__name__)\n@app.route(\"/\")\ndef main():\ncurrentDT\
+  \ = datetime.datetime.now()\nstatus = 200\nif random.random() > 0.5:\nstatus = 503\n\
+  return \"[{}]Welcome user! current time is {} \".format(os.environ['VERSION'],str(currentDT)),\
+  \ status\n@app.route(\"/health\")\ndef health():\nreturn \"OK\"\nif __name__ ==\
+  \ \"__main__\":\napp.run(host='0.0.0.0')\n清单 6-8\n在 Web 应用服务中修改代码，使其约 50% 的情况下返回错误\n\
+  ```\n\n现在，让我们在网关上发送一些流量并查看结果。我们将使用 `siege` 对应用程序进行连续请求。见图 6-5。\n\n![../images/483921_1_En_6_Chapter/483921_1_En_6_Fig5_HTML.jpg](img/483921_1_En_6_Fig5_HTML.jpg)\n\
+  \n图 6-5\n\n服务节点返回错误时的请求输出\n\n服务的停机或故障会传播给用户。通过简单地对失败的请求进行再次重试，可以提高可用性。与其更改代码，不如通过\
+  \ Istio 的 `VirtualService` 组件来实现这一点。`VirtualService` 允许我们在请求失败时进行重试。默认情况下，`Envoy`\
+  \ 会在请求失败时重试一次。让我们按照清单 6-9 添加此配置。\n\n```\napiVersion: networking.istio.io/v1alpha3\n\
+  kind: VirtualService\nmetadata:\nname: webservice\nspec:\nhosts:\n- webservice\n\
+  http:\n- route :\n- destination:\nhost: webservice\nretries:\nattempts: 1\n清单 6-9\n\
+  修改 webapp-virtualservice 以允许一次重试\n```\n\n只需使用 `istioctl` 应用此配置，然后再次发送相同的流量，并观察发送给用户的失败请求。\n\
+  \n如图 6-6 所示，可用性已从 40% 提高到 80%。我们可以进一步增加重试次数，从而减少失败，但这会以响应时间为代价。每次失败的请求都需要时间，并且该时间会增加到调用服务的总响应时间里。见图\
+  \ 6-7。\n\n![../images/483921_1_En_6_Chapter/483921_1_En_6_Fig7_HTML.jpg](img/483921_1_En_6_Fig7_HTML.jpg)\n\
+  \n图 6-7\n\n调用服务的响应时间随每次重试而增加\n\n![../images/483921_1_En_6_Chapter/483921_1_En_6_Fig6_HTML.jpg](img/483921_1_En_6_Fig6_HTML.jpg)\n\
+  \n图 6-6\n\n有了重试机制，最终用户获得了更高的可用性\n\n尽管重试似乎是提高可用性的好方法，但在某些明显的情况下应避免使用重试。\n\n\n\n-\
+  \   重试应具有幂等性。如果响应会随请求次数而变化，则应避免重试请求。\n-   如果某个请求已知会耗费大量时间，即属于开销高昂的请求，那么应避免重试。这可能导致后续请求也失败，并可能消耗额外的资源。\n\
+  \n我们修改了代码，以测试应用程序在某个微服务出现错误时的耐久性。通过故障注入有一种更简单的方法。我们可以配置虚拟服务，故意注入一个故障来测试耐久性。让我们将\
+  \ `webapp` 代码恢复到之前的版本，并使用 `VirtualService` 在服务中注入一个故障。清单 6-10 演示了终止注入，使得 50% 的请求失败。\n\
+  \n```\napiVersion: networking.istio.io/v1alpha3\nkind: VirtualService\nmetadata:\n\
+  name: webservice\nspec:\nhosts:\n- webservice\nhttp:\n- fault:\nabort:\nhttpStatus:\
+  \ 503\npercent: 50\nroute :\n- destination:\nhost: webservice\nretries:\nattempts:\
+  \ 0\n清单 6-10\n修改后的 VirtualService 组件，用于强制注入故障\n```\n\n特意将重试次数设为零，以便使用 `siege` 演示失败的请求。图\
+  \ 6-8 显示了失败请求的输出。\n\n![../images/483921_1_En_6_Chapter/483921_1_En_6_Fig8_HTML.jpg](img/483921_1_En_6_Fig8_HTML.jpg)\n\
+  \n图 6-8：`Istio` 故障注入下的 `Siege` 响应\n\n这里失败的数量超过 50%，因为对 `webapp` 的请求也从代码内部开始失败。将重试次数改为\
+  \ 1 可以提高应用程序的可用性。\n\n虽然当一个服务的部分 Pod 无响应或宕机时，重试可以解决问题（它尝试使用可用的 Pod 来服务请求），但如果一个 Pod\
+  \ 过载并且请求已放入队列中会发生什么？结果可能是响应在很长时间后才被提供，或者调用方服务在很长时间后才收到错误。在这两种情况下，最终用户都会受到响应延迟的影响。在用户放弃之前，超时成为一个重要因素。\n\
+  \n### 超时请求\n\n`Timeout` 是使系统可用性的一个重要组件。在对服务进行网络调用时，如果调用耗时过长，很难判断该服务是宕机了，还是仅仅响应慢或过载了。在这种情况下，调用方服务不能空闲等待请求完成，因为这种延迟会影响最终用户。另一种选择是快速失败，而不是让用户一直等待。`Istio`\
+  \ 提供了一个特性：如果响应时间超过阈值，则对请求进行超时处理。\n\n让我们在 `webapp` 服务中注入一个故障，使得 50% 的请求的响应时间超过五秒。清单\
+  \ 6-11 显示了修改后的 `VirtualService` 配置。\n\n```\napiVersion: networking.istio.io/v1alpha3\n\
+  kind: VirtualService\nmetadata:\nname: webservice\nspec:\nhosts:\n- webservice\n\
+  http:\n- fault:\ndelay:\nfexedDelay: 5s\npercent: 50\nroute :\n- destination:\n\
+  host: webservice\nretries:\nattempts: 0\n清单 6-11\n修改后的虚拟服务，强制为某些请求注入延迟\n```\n\n\
+  请求的平均响应时间增加到了 2.5 秒，使得 50% 的用户需要等待五秒才能得到响应。图 6-9 显示了使用 `siege` 的性能。如果服务一直等待响应，这是一个常见场景。\n\
+  \n![../images/483921_1_En_6_Chapter/483921_1_En_6_Fig9_HTML.jpg](img/483921_1_En_6_Fig9_HTML.jpg)\n\
+  \n图 6-9：注入延迟后的 `Siege` 响应\n\n现在一种方法是在一秒内未收到响应时对请求进行超时。由于我们在 `webapp` 服务中注入了故障，我们将为前端服务添加一个超时。修改后的\
+  \ `VirtualService` 配置如清单 6-12 所示。\n\n```\napiVersion: networking.istio.io/v1alpha3\n\
+  kind: VirtualService\nmetadata:\nname: frontendservice\nspec:\nhosts:\n- \"*\"\n\
+  gateways:\n- webapp-gateway\nhttp:\n- match:\n- uri:\nprefix: /\nroute:\n- destination:\n\
+  host: frontendservice\ntimeout: 1s\nretries:\nattempts: 0\n清单 6-12\n修改后的前端虚拟服务，将超时设置为\
+  \ 1 秒\n```\n\n应用程序的 `siege` 输出显示了一些错误，但响应时间的上限为一秒。见图 6-10。\n\n![../images/483921_1_En_6_Chapter/483921_1_En_6_Fig10_HTML.jpg](img/483921_1_En_6_Fig10_HTML.jpg)\n\
+  \n图 6-10：设置超时为一秒后的 `Siege` 响应\n\n我们已经成功满足了一个条件：用户无需等待响应。现在让我们尝试满足用户收到 OK 响应的条件。为此，只需将失败的请求再重试一次。请注意，这意味着错误响应时间现在将增加到\
+  \ 1.5 秒，或者每次尝试 0.5 秒。配置的更改如清单 6-13 所示。\n\n```\napiVersion: networking.istio.io/v1alpha3\n\
+  kind: VirtualService\nmetadata:\nname: frontendservice\nspec:\nhosts:\n- \"*\"\n\
+  gateways:\n- webapp-gateway\nhttp:\n- match:\n- uri:\nprefix: /\nroute:\n- destination:\n\
+  host: frontendservice\nport:\nnumber: 80\nretries:\nattempts: 1\nperTryTimeout:\
+  \ 0.5s\n清单 6-13\n修改后的 Web 应用虚拟服务，将超时设置为 1 秒并将重试次数设置为 1\n```\n\n图 6-11 显示了所有请求都成功的\
+  \ `siege` 结果，但这在某些情况下是以三次点击为代价的。从图中很容易看出，任何响应时间接近 1.5 秒的请求都被点击了三次。\n\n![../images/483921_1_En_6_Chapter/483921_1_En_6_Fig11_HTML.jpg](img/483921_1_En_6_Fig11_HTML.jpg)\n\
+  \n图 6-11：三次重试且每次超时 0.5 秒下的 `Siege` 响应\n\n随着点击次数的增加，我们确保用户能够获得响应，但从供应端来看；换句话说，提供响应的服务可能需要处理远超预期的请求。在某些场景下，服务会因请求过载而开始连续失败。即使超时能避免最终用户直面问题，服务依然会继续处理那些即使已经超时的请求，从而导致进一步的资源消耗。在这种情况下，服务将始终处于请求过载状态，如果应用程序全天候被使用，它可能永远无法恢复。\n\
+  \n为了解决这个问题，服务需要一个冷却时间来完成所有挂起的请求（即使已超时），然后开始处理新的请求。这可以通过断路器来实现。\n\n\n\n## 熔断器\n\n\
+  熔断器在电器设备中相当常见。它能确保任何单一设备都不会过载电流。电流过载可能导致电路过热，进而引发火灾和整体故障。为避免这种情况，熔断器会切断过电流设备的电源供应。\n\
+  \n在微服务架构中，最常见的问题是服务故障的级联效应。如果某个服务因故无响应，重复向其发送请求会增加延迟，并给该服务带来不必要的负载。熔断器能让过载的服务在开始处理新请求前获得一段冷却时间。图\
+  \ 6-12 展示了熔断器启用前后的请求行为。\n\n![../images/483921_1_En_6_Chapter/483921_1_En_6_Fig12_HTML.jpg](img/483921_1_En_6_Fig12_HTML.jpg)\n\
+  \n**图 6-12** 熔断器启用\n\n当服务 C 的连续故障次数超过阈值时，熔断器跳闸，在一段时间内，所有对服务 C 的调用都会立即失败。一段时间后，允许少量请求通过电路测试服务\
+  \ C 是否已恢复。如果请求成功，则服务 C 恢复；否则，服务将再次保持熔断状态一段时间。图 6-13 展示了熔断器启用后服务的恢复过程。\n\n![../images/483921_1_En_6_Chapter/483921_1_En_6_Fig13_HTML.jpg](img/483921_1_En_6_Fig13_HTML.jpg)\n\
+  \n**图 6-13** 服务恢复后熔断器释放\n\n软件中的熔断器可以使用流行的客户端熔断器库来实现。如果使用 Java 作为开发语言，Netflix 的库\
+  \ `Hystrix` 是客户端熔断器的一个例子。但这同样需要开发人员在应用程序内处理熔断逻辑，而这些逻辑与应用本身关系不大。同时，对于多语言应用，还需要用多种语言来实现。`Istio`\
+  \ 则将熔断器抽象出来，并使用 `Envoy` 配置来处理该过程。`Envoy` 在网络层实施熔断，而不是在应用代码层。\n\nIstio 在连接池级别和负载均衡器级别实现了熔断器。\n\
+  \n### 连接池熔断器\n\n为每次调用每个服务都创建新连接是一个代价高昂的过程。它需要创建套接字、协商安全参数，然后通过网络进行通信，最后安全地关闭连接。与其为每个请求都这样做，不如维护一个连接池，以减少每次创建新连接的开销。`Envoy`\
+  \ 为 `Istio` 提供了开箱即用的支持；换句话说，它支持在诸如 `HTTP/1.1` 和 `HTTP/2` 等线路协议之上建立一个抽象连接池。\n\n####\
+  \ HTTP/1.1 连接池\n\n它会创建一定数量的连接，其数量达到配置中声明的阈值。请求会在连接可用时被绑定到连接上。连接的可用性取决于现有连接是否空闲，或者由于连接数量仍低于配置阈值而创建新连接。如果某个连接中断，则会建立一个新的连接来替换它。\n\
+  \n#### HTTP/2 连接池\n\n它会为上游主机创建一个单一连接，并要求所有请求在该连接上多路复用。如果主机重置了连接，或者连接达到了其最大流限制，连接池会创建一个新连接并释放之前的连接。\n\
+  \n`Istio` 在 `Envoy` 层抽象了上述连接池，并优化了连接。现在让我们看一个例子来了解熔断器是如何工作的。\n\n我们将创建 `webapp` 服务的一个新版本，并在服务网格中为其创建一个新的部署。为了与旧版本区分，我们向代码中添加了\
+  \ `0.5` 秒的延迟。代码清单 6-14 介绍了服务的新方法，该方法会向服务注入一个故障。\n\n```python\nfrom flask import\
+  \ Flask\nimport datetime\nimport time\nimport os\nimport random\napp = Flask(__name__)\n\
+  global status\nstatus = 200\n@app.route(\"/\")\ndef main():\ncurrentDT = datetime.datetime.now()\n\
+  if (status == 200):\ntime.sleep(0.5)\nreturn \"[{}]Welcome user! current time is\
+  \ {} \".format(os.environ['VERSION'],str(currentDT)), status\n@app.route(\"/health\"\
+  )\ndef health():\nreturn \"OK\"\n@app.route(\"/addfault\")\ndef addfault():\nglobal\
+  \ status\nif (status == 200):\nstatus = 503\nelse:\nstatus = 200\nreturn \"OK\"\n\
+  if __name__ == \"__main__\":\napp.run(host='0.0.0.0')\n```\n\n**代码清单 6-14** 向 Webapp\
+  \ 应用注入故障\n\n代码清单 6-15 显示了新的部署配置。\n\n```yaml\napiVersion: networking.istio.io/v1alpha3\n\
+  kind: VirtualService\nmetadata:\nname: frontendservice\nspec:\nhosts:\n- \"*\"\n\
+  gateways:\n- webapp-gateway\nhttp:\n- match:\n- uri:\nprefix: /\nroute:\n- destination:\n\
+  host: frontendservice\nport:\nnumber: 80\nretries:\nattempts: 1\nperTryTimeout:\
+  \ 0.5s\n```\n\n**代码清单 6-15** `Webapp-deployment-v7.1.yaml`\n\n让我们修改目标规则（Destination\
+  \ Rule）以同时容纳 `v7.0` 和 `v7.1`（参见代码清单 6-16）。\n\n```yaml\napiVersion: networking.istio.io/v1alpha3\n\
+  kind: DestinationRule\nmetadata:\nname: webservice\nspec:\nhost: webservice\nsubsets:\n\
+  - name: v0\nlabels:\nversion: v7.0\n- name: v1\nlabels:\nversion: v7.1\n```\n\n\
+  **代码清单 6-16** 修改后的目标规则，添加了 `v7.1`\n\n通过这些更改，让我们使用 `siege` 来检查应用的性能。请参见图 6-14。\n\n\
+  ![../images/483921_1_En_6_Chapter/483921_1_En_6_Fig14_HTML.jpg](img/483921_1_En_6_Fig14_HTML.jpg)\n\
+  \n**图 6-14** 使用 `v7.0` 和 `v7.1` webapp 的应用性能\n\n我们可以轻易地区分出 `v7.1` 是响应时间在 `0.5+`\
+  \ 秒的那个版本。在实验中，所有调用似乎都成功了，但在实际环境中，如果并发用户增加，`0.5` 秒的延迟可能会不断累积，导致调用服务（前端服务）排队等待。这将增加服务的响应时间，导致我们之前步骤配置的超时发生，但同时仍然让服务处理请求。因此，假设在经历一定数量的响应失败后服务会宕掉，我们可以配置一个熔断器，防止服务被其无法处理的更多请求所淹没。让我们创建一个规则来演示请求失败，并观察熔断器的工作。\n\
+  \n代码清单 6-17 显示了一个目标规则，限制了连接到 `v7.1` 的连接数和每个连接的最大请求数。\n\n```yaml\napiVersion: networking.istio.io/v1alpha3\n\
+  kind: DestinationRule\nmetadata:\nname: webservice-circuitbreaker\nspec:\nhost:\
+  \ webservice\nsubsets:\n- name: v1\nlabels:\nversion: v7.1\ntrafficPolicy:\nconnectionPool:\n\
+  tcp:\nmaxConnections: 1\nhttp:\nhttp1MaxPendingRequests: 1\nmaxRequestsPerConnection:\
+  \ 1\n```\n\n**代码清单 6-17** 限制连接数的 `v7.1` 目标规则\n\n使用此配置，我们将用并发请求冲击该服务。此限制的结果如图 6-15\
+  \ 所示。\n\n![../images/483921_1_En_6_Chapter/483921_1_En_6_Fig15_HTML.jpg](img/483921_1_En_6_Fig15_HTML.jpg)\n\
+  \n**图 6-15** 用四个并发请求冲击服务\n\n与之前的结果相比，我们的大部分请求在 `0.1` 秒内完成。从用户的角度来看，错误数量有所增加，但服务获得了一个冷却期，以便将负载降至阈值以下。在我们的例子中，由于我们将\
+  \ `maxConnections` 限制设置为 `1`，我们能够轻松地在例子中演示这一点。\n\n\n\n## 负载均衡器熔断机制\n\n到目前为止，我们已经了解了在性能低下的情况下，服务如何避免流量冲击，但这会增加用户收到的错误数量。如果只是临时故障，这还可以接受，但如果故障持续很长时间，最终用户就会一直收到这些错误。在这种情况下，解决办法应该是将该服务节点从集群中移除，直到其恢复。Istio\
+  \ 会尝试检测表现异常或异常的节点，并将其从负载均衡器中移除。\n\n让我们重新配置目标规则，添加对异常节点的检查，并在必要时将其从负载均衡器中移除。清单 6-18\
+  \ 展示了修改后的配置。\n\n```\napiVersion: networking.istio.io/v1alpha3\nkind: DestinationRule\n\
+  metadata:\n  name: webservice-circuitbreaker\nspec:\n  host: webservice\n  subsets:\n\
+  \  - name: v1\n    labels:\n      version: v7.1\n  trafficPolicy:\n    connectionPool:\n\
+  \      tcp:\n        maxConnections: 1\n      http:\n        http1MaxPendingRequests:\
+  \ 1\n        maxRequestsPerConnection: 1\n    outlierDetection:\n      baseEjectionTime:\
+  \ 10s\n      consecutiveErrors: 1\n      interval: 1s\n      maxEjectionPercent:\
+  \ 100\n清单 6-18\nv7.1 版本的目标规则：添加用于移除异常节点的配置\n```\n\n在此配置中，如果连续发生多次错误，则弹出故障节点。它会以\
+  \ `interval` 指定的频率持续检查该节点是否恢复正常。我们还允许在必要时弹出服务的所有副本。有关向服务添加故障及完整结果的说明，请参考图 6-16。现在异常节点已被弹出，每个请求的最大响应时间都低于\
+  \ 0.15 秒。\n\n![../images/483921_1_En_6_Chapter/483921_1_En_6_Fig16_HTML.jpg](img/483921_1_En_6_Fig16_HTML.jpg)\n\
+  \n**图 6-16** 从负载均衡器中移除异常节点，所有请求均指向 webapp 服务的 v7.0 版本\n\n熔断器本身足以避免灾难，但并不能解决分布式系统的全部问题。\n\
+  \n### 弹性\n\n整个系统的架构不仅要能够处理最终用户的请求，还要确保应用程序持续运行以处理未来的请求。结合所有这些 Istio 特性，您应该能获得一个稳定的系统，如下所示：\n\
+  \n1. 最终用户请求服务响应。如果响应耗时过长，请求会超时。\n2. 一旦请求超时，不必让最终用户重试请求，而是在每个网络跳点进行重试。这次，请求应发送到不同的\
+  \ Pod，假设之前的 Pod 可能遇到了临时故障。\n3. 通过负载均衡将后续请求分发到服务的不同 Pod，确保没有单个 Pod 过载。\n4. 由于使用的是客户端负载均衡，负载均衡器本身不会过载。如果客户端宕机，在其替代品启动之前，其副本可以接管工作。\n\
+  5. 如果某个节点无响应，使用熔断器为其提供一个冷却期，同时调用方服务可以尝试将请求发送到其他节点。\n6. 如果冷却期不足，则将该节点从服务池中弹出，以避免后续请求，直到该服务恢复。\n\
+  \n### 总结\n\n在本章中，我们了解了 Istio 的弹性机制。我们看到了重试和超时如何向最终用户隐藏应用程序中的错误和延迟。负载均衡至关重要，因为重试可能会在同一个实例上再次失败。采用无单点故障概念的客户端负载均衡可以防止针对单个节点的请求被节流以进行均衡。熔断器和连接池则试图保持应用程序服务处于健康状态，防止其过载以及网络连接的开销。在下一章中，我们将介绍如何使用\
+  \ Grafana 和 Prometheus 等工具进行应用程序度量与监控。\n\n"
+- "# 7. 应用程序度量\n\n在上一章中，我们了解了 Istio 提供的弹性，它通过将复杂性从代码抽象到 Envoy 代理来提高服务的可用性和持久性。在生产环境中，总会有可能失败的时候。这可以通过从系统收集的数据来判断，然后可以据此做出相应的准备。度量收集是任何系统的重要组成部分，但在分布式系统中，简单地读取数据并快速理解其含义是很困难的。有一些开源工具可以帮助收集和可视化数据。本章我们将介绍其中几种。\n\
+  \n## 应用程序监控\n\n对于应用程序的不同用例来说，监控是主观的。对于一个静态网站，只需检查网站是否在运行就足够了。这可以通过像 Pingdom 这样的流行服务提供商来完成，因为网站是公开暴露的。而对于使用微服务架构运行的\
+  \ Web 应用程序，包括数据库在内的许多服务可能并非公开。对于这种情况，外部检查可能会说 Web 应用程序没有运行，但无法确定故障点。在这种情况下，对哪个服务正在失败的内部检查可能会更有帮助。这就是为什么我们需要在应用程序运行的私有网络内部设置监控工具。我们在本书中一直使用的\
+  \ K8s 提供了故障服务的自动恢复。图 7-1 展示了不同类型应用程序的监控机制。\n\n![../images/483921_1_En_7_Chapter/483921_1_En_7_Fig1_HTML.jpg](img/483921_1_En_7_Fig1_HTML.jpg)\n\
+  \n**图 7-1** 静态网站监控与分布式系统监控\n\n识别和修复故障组件是好的，但这个过程中会产生一些停机时间。如今，所有应用程序都以 99.9% 的可用性为目标，这可以通过采取预防措施而不是事后修复故障系统来实现。在任何应用程序上线之前，都需要进行负载容量测试，并确定系统可能失败的阈值。尽管如此，仍然存在系统因未知情况而失败的情况。考虑到这一点，开发人员会捕获服务的基本指标，例如请求数、响应时间、响应状态等，以及运行服务的节点的基本指标，例如\
+  \ CPU 利用率和内存消耗。负载容量有助于确定请求和响应相关的阈值，并且对于节点何时过载或内存耗尽也有相应的标准。一旦我们有了这些指标和阈值细节，我们就可以通过收集和分析这些指标来监控应用程序。基于分析，我们可以判断应用程序何时将要失败。\n\
+  \n当应用程序即将失败时，向开发者、DevOps 或相关利益相关者发送消息可能有助于他们在应用程序崩溃前做好准备或拯救系统。这就是告警的用武之地。根据告警的严重程度和应用程序的用例，告警可以通过从简单的电子邮件到电话等多种渠道进行。\n\
+  \n图 7-2 展示了几个参数的阈值以及超过阈值时的操作。\n\n![../images/483921_1_En_7_Chapter/483921_1_En_7_Fig2_HTML.jpg](img/483921_1_En_7_Fig2_HTML.jpg)\n\
+  \n**图 7-2** 达到阈值后向利益相关者发送告警\n\n如图 7-2 所示，整个监控过程可以分为三个主要步骤。\n1. 应用程序度量收集\n2. 度量分析\n\
+  3. 在必要时向利益相关者发送告警\n\n让我们看看 Istio 如何在这三个步骤中提供帮助。\n\n\n\n## Istio Mixer\n\n在之前的章节中，我们了解了\
+  \ Mixer 如何从 Istio 数据平面获取遥测数据。收集的数据涉及服务之间的交互方式以及实例的 CPU 和内存消耗情况。图 7-3 展示了数据从 Mixer\
+  \ 流向后端服务的过程；在这种情况下，我们使用的是 Prometheus。\n\n![../images/483921_1_En_7_Chapter/483921_1_En_7_Fig3_HTML.jpg](img/483921_1_En_7_Fig3_HTML.jpg)\n\
+  \n图 7-3\n\n指标从数据平面流向 Prometheus\n\n指标从数据平面流向 Mixer，Mixer 从中提取 *attributes*（属性）并将其传递给配置模型，该模型决定哪些数据需要以何种形式传递给适配器。适配器将数据传递给后端服务，在本例中为\
+  \ Prometheus。在进一步深入探讨之前，我们先来了解一下 Prometheus 的工作原理。\n\n## Prometheus\n\nPrometheus\
+  \ 是一个开源监控和警报工具。它从根本上将所有数据存储为时间序列，这些时间序列根据指标名称和称为标签（labels）的键值对进行分组。Prometheus 提供以下功能：\n\
+  \n*   不同指标的时间序列数据\n*   用于分析数据的查询语言\n*   一个警报系统，用于根据第二步的分析结果发送通知\n\nPrometheus 通过基于\
+  \ HTTP 的拉取模型收集指标。换句话说，需要在 Prometheus 配置中提供端点来抓取指标数据。它将所有数据存储在本地，并对数据运行规则以生成新的时间序列数据或触发警报。图\
+  \ 7-4 展示了数据在所有相关组件之间的流动。\n\n![../images/483921_1_En_7_Chapter/483921_1_En_7_Fig4_HTML.jpg](img/483921_1_En_7_Fig4_HTML.jpg)\n\
+  \n图 7-4\n\nPrometheus 指标流\n\n让我们从在 K8s 集群上设置 Prometheus 开始。\n\n### 安装\n\nPrometheus\
+  \ 已与 Istio 预配置。Mixer 内置了一个 Prometheus 适配器，它公开了提供生成指标值的端点。Prometheus 服务器作为附加组件存在于已安装的\
+  \ Istio 集群中。它也可以使用 Helm chart 一步安装。\n\n```\nhelm install --name prometheus stable/prometheus\n\
+  ```\n\n这可以进一步配置以提供不同的存储、入口规则等，但此处我们不做介绍。有关更多配置信息，请参考 Prometheus 文档。\n\nIstio 的 Prometheus\
+  \ 附加组件已预配置为抓取 Mixer 端点以收集暴露的指标。可用的端点如下：\n\n*   `istio-telemetry.istio-system:42422/metrics`：返回所有\
+  \ Mixer 生成的指标。\n*   `istio-telemetry.istio-system:15014/metrics`：返回所有 Mixer 特定的指标。这些指标来自\
+  \ Mixer。\n*   `istio-proxy:15090/metrics`：返回 Envoy 生成的原始统计数据。Prometheus 配置为查找暴露了\
+  \ `envoy-prom` 端点的 Pod。附加组件配置在收集过程中会过滤掉大量 Envoy 指标，以限制附加组件处理的数据规模。\n*   `istio-pilot.istio-system:15014/metrics`：返回\
+  \ Pilot 生成的指标。\n*   `istio-galley.istio-system:15014/metrics`：返回 Galley 生成的指标。\n\
+  *   `istio-policy.istio-system:15014/metrics`：返回所有与策略相关的指标。\n*   `istio-citadel.istio-system:15014/metrics`：返回所有\
+  \ Citadel 生成的指标。\n\n该附加组件将其时间序列数据保存在其文件系统中。这对我们来说效果很好。对于生产环境，最好单独设置 Prometheus 或为其定义不同的数据存储。\n\
+  \n如图 7-3 所示，指标通过配置模型到达 Prometheus，该模型包含由规则连接的实例（instances）和处理器（handlers）。Istio Prometheus\
+  \ 配置提供的预定义实例如下：\n\n*   `accesslog`：捕获请求源和目的地详细信息的日志条目\n*   `attributes`：捕获源和目标 Pod、工作负载及命名空间的详细信息\n\
+  *   `requestcount`：捕获从源到目标的请求数量\n*   `requestduration`：捕获网格中所有调用的响应时间\n*   `requestsize`：捕获从源发送到目标的有效负载的请求大小\n\
+  *   `responsesize`：捕获从源发送到目标的有效负载的响应大小\n*   `tcpaccesslog`：捕获 TCP 请求的指标\n*   `tcpbytereceived`：捕获\
+  \ TCP 请求中目标接收到的字节数\n*   `tcpbytesent`：捕获 TCP 请求中源发送的字节数\n*   `tcpconnectionsclosed`：捕获\
+  \ TCP 连接关闭的次数\n*   `tcpconnectionsopened`：捕获 TCP 连接打开的次数\n\n每个实例数据都通过其处理器推送到 Prometheus。在进一步操作之前，让我们访问网格中的\
+  \ Prometheus 节点并查看仪表板。\n\n\n\n### Prometheus 仪表板\n\n`Prometheus`节点位于`istio-system`命名空间内，如前所述，它将时间序列数据保存在本地文件系统上。通过端口转发请求即可访问该`Pod`，如图\
+  \ 7-5 和 7-6 所示。虽然可以配置网关和规则来访问它，但此处不描述这些步骤。\n\n![../images/483921_1_En_7_Chapter/483921_1_En_7_Fig5_HTML.jpg](img/483921_1_En_7_Fig5_HTML.jpg)\n\
+  \n图 7-5：端口转发至 Istio 网格中的 Prometheus 实例\n\n图 7-6 展示了如何在`localhost:9090`上访问仪表板。\n\n\
+  ![../images/483921_1_En_7_Chapter/483921_1_En_7_Fig6_HTML.jpg](img/483921_1_En_7_Fig6_HTML.jpg)\n\
+  \n图 7-6：在 Istio 网格中运行的 Prometheus 仪表板\n\n此仪表板允许我们查询从网格中收集的不同指标。我们来看一个请求计数指标的简单示例。为此，先向服务发送一些请求，如图\
+  \ 7-7 所示。\n\n![../images/483921_1_En_7_Chapter/483921_1_En_7_Fig7_HTML.jpg](img/483921_1_En_7_Fig7_HTML.jpg)\n\
+  \n图 7-7：对前端服务执行 siege 请求\n\n这些请求的指标由`Mixer`收集并传递给后端的`Prometheus`服务。收集到的指标现在可以在仪表板中看到，如图\
+  \ 7-8 所示。\n\n![../images/483921_1_En_7_Chapter/483921_1_En_7_Fig8_HTML.jpg](img/483921_1_En_7_Fig8_HTML.jpg)\n\
+  \n图 7-8：Prometheus 记录的所有请求指标\n\n我们只发起了四个请求，但控制台中显示了很多请求指标。这是因为`Prometheus`跟踪了所有请求，包括发送给`istio-system`以记录遥测数据的请求。让我们尝试使用\
+  \ Prometheus 查询语言（即`PromQL`）将请求限制在我们自己的命名空间内。图 7-9 显示了过滤后的结果。\n\n![../images/483921_1_En_7_Chapter/483921_1_En_7_Fig9_HTML.jpg](img/483921_1_En_7_Fig9_HTML.jpg)\n\
+  \n图 7-9：将指标限制在默认命名空间\n\n这可能看起来不太易读，但图表部分给出了一个合理的估计：发往网格的请求数量正在增加。我们向服务发送更多请求，以使图表上的变化可见，如图\
+  \ 7-10 所示。\n\n![../images/483921_1_En_7_Chapter/483921_1_En_7_Fig10_HTML.jpg](img/483921_1_En_7_Fig10_HTML.jpg)\n\
+  \n图 7-10：发往网格的请求数量的图表视图\n\n可以使用如下查询过滤对单个服务的请求：\n\n```\nistio_requests_total{destination_service_namespace=\"\
+  default\", destination_service_name=\"webservice\"}\n```\n\n这些都是预定义的指标，对于大多数监控场景应该足够，但`Istio`也允许添加自定义指标。\n\
+  \n### 自定义指标\n\n`Istio Mixer`收集所有属性并将其注入`Prometheus`，但在某些场景下，需要重新计算指标才有意义。`Mixer`允许添加配置来实现这一点。如本章前面所述，可以配置实例和处理器，并添加规则以将指标添加到`Prometheus`。\n\
+  \n我们创建一个场景，将对`webapp`服务的所有请求计数加倍。实例配置见代码清单 7-1。\n\n```\napiVersion: config.istio.io/v1alpha2\n\
+  kind: instance\nmetadata:\nname: requestdouble\nnamespace: istio-system\nspec:\n\
+  compiledTemplate: metric\nparams:\nvalue: \"2\"\ndimensions:\nsource: source.workload.name\
+  \ | \"unknown\"\ndestination: destination.workload.name | \"unknown\"\n```\n\n代码清单\
+  \ 7-1：`Requestdouble-instance.yaml`配置\n\n此配置简单地获取网格中的指标，并将每个指标重复`value`次，此处为 2 次。引入特定于此实例的两个新维度，这些维度将在代码清单\
+  \ 7-2 的处理器中进一步处理。\n\n```\napiVersion: config.istio.io/v1alpha2\nkind: handler\n\
+  metadata:\nname: doublehandler\nnamespace: istio-system\nspec:\ncompiledAdapter:\
+  \ prometheus\nparams:\nmetrics:\n- name: doublerequest_count # Prometheus metric\
+  \ name\ninstance_name: requestdouble.instance.istio-system\nkind: COUNTER\nlabel_names:\n\
+  - source\n- destination\n```\n\n代码清单 7-2：`Requestdouble-handler.yaml`配置\n\n上述配置简单地将指标从指定的`instance_name`推送到`Prometheus`。它还容纳了两个新维度，并将它们作为标签传播到`Prometheus`。连接处理器与实例的规则定义见代码清单\
+  \ 7-3。\n\n```\napiVersion: config.istio.io/v1alpha2\nkind: rule\nmetadata:\nname:\
+  \ requestdouble-prometheus\nnamespace: istio-system\nspec:\nactions:\n- handler:\
+  \ doublehandler\ninstances: [ requestdouble ]\n```\n\n代码清单 7-3：`Requestdouble-rule.yaml`配置\n\
+  \n这会将所有请求在`Prometheus`中记录两次。`Prometheus`中指标的输出如图 7-11 所示。\n\n![../images/483921_1_En_7_Chapter/483921_1_En_7_Fig11_HTML.jpg](img/483921_1_En_7_Fig11_HTML.jpg)\n\
+  \n图 7-11：在`istio_doublerequest_count`指标中所有请求被计数两次\n\n让我们调整规则，使实例和处理器仅针对 web 服务连接。代码清单\
+  \ 7-4 展示了`match`的添加。\n\n```\napiVersion: config.istio.io/v1alpha2\nkind: rule\n\
+  metadata:\nname: requestdouble-prometheus\nnamespace: istio-system\nspec:\nmatch:\
+  \ match(destination.service.name, \"webservice\")\nactions:\n- handler: doublehandler\n\
+  instances: [ requestdouble ]\n```\n\n代码清单 7-4：`Requestdouble-rule.yaml`配置\n\n现在，只有这一个服务的请求计数增加了，如图\
+  \ 7-12 所示。\n\n![../images/483921_1_En_7_Chapter/483921_1_En_7_Fig12_HTML.jpg](img/483921_1_En_7_Fig12_HTML.jpg)\n\
+  \n图 7-12：只有 web 服务的请求计数翻倍\n\n现在，我们已成功收集到指标。虽然能够看到指标，但同时可视化多个不同指标变得困难。`Prometheus`支持`Grafana`来实现可视化。接下来让我们看看`Grafana`的实际应用。\n\
+  \n## Grafana\n\n`Grafana`是一个用于可视化、分析和监控指标的开源平台。它支持从多个来源导入数据，并允许在单一平台上进行分析。在我们的案例中，我们将仅限于使用从`Prometheus`捕获的数据。\n\
+  \n`Grafana`可以看作是一个 UI 可视化工具，它使用来自`Prometheus`的数据，并在需要时发送警报。图 7-13 展示了从`Istio`流向`Grafana`的指标。让我们从设置`Grafana`以使用我们的`Prometheus`服务器开始。\n\
+  \n![../images/483921_1_En_7_Chapter/483921_1_En_7_Fig13_HTML.jpg](img/483921_1_En_7_Fig13_HTML.jpg)\n\
+  \n图 7-13：数据从 Istio 流向 Grafana\n\n\n好的，作为一名高级文档工程师和翻译员，我将严格遵循您的注意事项，将给定的英文文本翻译成中文。\n\
+  \n\n### 安装\n\n与 Prometheus 类似，Grafana 也预配置了 Istio。我们在第 3 章中看到 Grafana 带有一个演示设置，并且我们还查看了\
+  \ Grafana 仪表盘。在这里，我们将通过设置新的仪表盘和告警来使用 Grafana。\n\nIstio Grafana 预配置为从网格内运行的 Prometheus\
+  \ 服务中获取数据。Grafana 的数据存储可以通过更改配置，从 SQLite 切换到 MySQL、Redis 或 Postgres。\n\n可以使用带有自定义配置的\
+  \ Helm Chart 来安装 Grafana。让我们通过 Helm Chart 设置一个单独的 Grafana 配置。\n\n```\nhelm install\
+  \ --name grafana --tiller-namespace kube-system stable/grafana\n```\n\n可以在此处进行自定义配置，提供单独的数据库连接、凭据、告警管理等。Grafana\
+  \ 设置完成后，我们可以在 Grafana 中设置一个数据源。\n\n让我们尝试访问网格中可用的默认 Grafana 仪表盘，如图 7-14 所示。\n\n![../images/483921_1_En_7_Chapter/483921_1_En_7_Fig14_HTML.jpg](img/483921_1_En_7_Fig14_HTML.jpg)\n\
+  \n**图 7-14** 访问网格中的 Grafana 仪表盘\n\nGrafana 已可供我们访问并准备使用。让我们看一下这个仪表盘。\n\n### Grafana\
+  \ 仪表盘\n\nGrafana 有一组预配置的仪表盘，可以直接使用。直接访问 Istio 预配置的仪表盘以查看 Istio 网格的性能，如图 7-15 所示。\n\
+  \n![../images/483921_1_En_7_Chapter/483921_1_En_7_Fig15_HTML.jpg](img/483921_1_En_7_Fig15_HTML.jpg)\n\
+  \n**图 7-15** 预配置的 Istio 网格仪表盘\n\n如前所述，此 Grafana 配置已预配置为从预配置的 Prometheus 数据源读取指标，如图\
+  \ 7-16 所示。也可以在 Grafana 中添加额外的数据源以创建新的仪表盘。\n\n![../images/483921_1_En_7_Chapter/483921_1_En_7_Fig16_HTML.jpg](img/483921_1_En_7_Fig16_HTML.jpg)\n\
+  \n**图 7-16** Grafana 预配置的 Prometheus 数据源\n\n让我们创建一个新的仪表盘来监控最近配置的 `RequestDouble`\
+  \ 指标。我们将创建一个可视化视图，显示对 `webapp-deployment-8` 的请求速率，如图 7-17 所示。\n\n![../images/483921_1_En_7_Chapter/483921_1_En_7_Fig17_HTML.jpg](img/483921_1_En_7_Fig17_HTML.jpg)\n\
+  \n**图 7-17** 用于监控请求速率的新仪表盘及图表\n\n保存仪表盘将创建此特定目标上的请求速率视图。我们假设如果该服务超过三个请求的阈值，可能会受到影响。为了准备基础设施和团队，我们将设置告警，以便在达到阈值之前发出告警。\n\
+  \n### Grafana 告警\n\nGrafana 提供了一种简单的机制，在指标超过特定阈值时向利益相关者发出告警。让我们设置一个告警，当对 `webapp-deployment-v8`\
+  \ 的请求速率超过阈值 2.5 时触发。在开始之前，让我们设置告警通知渠道。Grafana 提供了相当多的渠道来发送通知。其中包括：\n\n-   HipChat\n\
+  -   OpsGenie\n-   Sensu\n-   Threema Gateway\n-   Prometheus Alertmanager\n-   Discord,\
+  \ Email\n-   VictorOps\n-   Google Hangouts Chat\n-   Kafka REST Proxy\n-   LINE\n\
+  -   Pushover\n-   Webhook\n-   钉钉\n-   PagerDuty\n-   Slack\n-   Microsoft Teams\n\
+  -   Telegram\n\n让我们以设置 webhook 为例。我们将向此链接推送告警：\n\n```\nhttps://jsonblob.com/api/jsonBlob/0d0ef717-d0a0-11e9-8538-43dbd386b327\n\
+  ```\n\n请参考图 7-18，了解如何在 Grafana 上添加 webhook。\n\n![../images/483921_1_En_7_Chapter/483921_1_En_7_Fig18_HTML.jpg](img/483921_1_En_7_Fig18_HTML.jpg)\n\
+  \n**图 7-18** 添加新的 webhook 渠道\n\n任何发送的通知都可以通过之前共享的链接查看。现在让我们设置一个告警。编辑我们在上一步创建的面板，如图\
+  \ 7-19 所示。\n\n![../images/483921_1_En_7_Chapter/483921_1_En_7_Fig19_HTML.jpg](img/483921_1_En_7_Fig19_HTML.jpg)\n\
+  \n**图 7-19** 编辑 `RequestDouble` 速率面板\n\n访问“告警”选项卡，并设置一个当请求阈值超过 2.5 个请求时触发的告警，如图\
+  \ 7-20 所示。\n\n![../images/483921_1_En_7_Chapter/483921_1_En_7_Fig20_HTML.jpg](img/483921_1_En_7_Fig20_HTML.jpg)\n\
+  \n**图 7-20** 根据条件创建包含自定义消息的告警\n\n让我们使用 `siege` 对前端服务发起多个请求。\n\n```\nsiege -c40 -r10\
+  \ \"http://192.168.99.160:31380\"\n```\n\n几秒钟内，Grafana 就会显示告警，如图 7-21 所示。\n\n![../images/483921_1_En_7_Chapter/483921_1_En_7_Fig21_HTML.jpg](img/483921_1_En_7_Fig21_HTML.jpg)\n\
+  \n**图 7-21** `RequestDouble` 仪表盘显示阈值被超过\n\nwebhook 会收到包含详细信息的响应，如代码清单 7-5 所示。\n\n\
+  ```\n{\n  \"evalMatches\": [\n    {\n      \"value\": 107.19741952834556,\n    \
+  \  \"metric\": \"{destination=\\\"webapp-deployment-8\\\", instance=\\\"172.17.0.6:42422\\\
+  \", job=\\\"istio-mesh\\\", source=\\\"frontend-deployment\\\"}\",\n      \"tags\"\
+  : {\n        \"destination\": \"webapp-deployment-8\",\n        \"instance\": \"\
+  172.17.0.6:42422\",\n        \"job\": \"istio-mesh\",\n        \"source\": \"frontend-deployment\"\
+  \n      }\n    }\n  ],\n  \"message\": \"Requests threshold of web-deployment-8\
+  \ reaching threshold, action required\",\n  \"ruleId\": 1,\n  \"ruleName\": \"RequestDouble\
+  \ Rate alert\",\n  \"ruleUrl\": \"http://localhost:3000/d/hpc70ncWk/requestdouble-dashboard?fullscreen\\\
+  u0026edit\\u0026tab=alert\\u0026panelId=2\\u0026orgId=1\",\n  \"state\": \"alerting\"\
+  ,\n  \"title\": \"[Alerting] RequestDouble Rate alert\"\n}\n```\n\n**代码清单 7-5**\
+  \ 在 webhook 上收到的响应\n\n### 本章小结\n\n在本章中，我们介绍了使用 Prometheus 进行监控以及如何设置自定义指标。我们初步了解了\
+  \ PromQL 如何帮助过滤数据，但它仍一次只显示一个指标。我们将 Grafana 与 Prometheus 集成，并创建了一个可视化多个指标的新仪表盘。我们配置了\
+  \ Grafana 中的告警，并集成了发送这些告警的渠道。在下一章中，我们将处理从分布式服务收集日志以及跟踪调用，以分析系统中的任何挑战。\n\n"
+- '# 8. 日志与跟踪
+
+
+  在上一章中，我们使用了 Istio 提供的一些可观测性功能。我们能够捕获应用程序指标，但指标只是可观测性的一个维度。可观测性是关于在所有可能的维度上收集数据。在应用程序中断期间，查看可观测性的各个方面有助于开发人员理解应用程序行为，以便进行事件分析。有许多工具可以帮助实现这一目标。然而，了解添加一种行为所需的成本非常重要。运维团队应该能够配置他们选择的工具，而无需开发人员的参与。在本章中，我们将看到如何无缝地捕获其他行为，例如请求跟踪和应用程序日志。我们还将使用
+  Istio 的即插即用模型，该模型为捕获额外的应用程序行为提供了统一的机制。
+
+
+
+
+  ## 分布式追踪
+
+
+  在微服务应用中，一个请求通常由集群中部署的多个应用共同处理。分布式追踪是指跨不同应用跟踪请求流转的过程。追踪通常通过显示某一时刻的请求、响应和延迟来描述应用行为。运维团队常用追踪来确定哪些服务导致应用性能问题。目前有许多分布式追踪解决方案，例如
+  Zipkin、Jagger、Skywalking 等。Istio 服务网格可与所有这些方案协同工作。追踪数据通常由 Envoy 代理生成，随后发送至追踪后端。
+
+
+  分布式追踪依赖一组额外的 HTTP 标头，这些标头被广泛称为 b3 请求标头。这些标头构建用于标识父请求的请求上下文，并在系统间传播。Envoy 代理可为每个出站请求生成这些标头。但对于每个入站请求，这些标头必须传播至子请求。若未正确执行此操作，Envoy
+  将生成新标头，导致跨度之间无法关联。
+
+
+  综上所述，必须将以下标头集合从入站请求传播至所有出站子请求：
+
+
+  - `x-request-id`
+
+  - `x-b3-traceid`
+
+  - `x-b3-spanid`
+
+  - `x-b3-parentspanid`
+
+  - `x-b3-sampled`
+
+  - `x-b3-flags`
+
+
+  存在特定于语言的 OpenTracing 库可帮助实现所需的标头传播。OpenTracing 的详细内容超出本书范围，请参考前述库以了解更多信息。
+
+
+  在继续之前，我们需要向 Kubernetes 集群部署一个追踪应用。本章将使用 Jagger——Uber 开发的开源分布式追踪应用。Jagger 基于 Dapper
+  和 OpenZipkin 提出的概念构建。为满足需求，我们将使用 Jagger 运算符 (`https://github.com/jaegertracing/jaeger-operator`)
+  部署 Jagger。Kubernetes 具有运算符扩展，可用于在 Kubernetes 集群上打包和部署应用。首先，需通过执行以下命令安装 Jagger 运算符：
+
+
+  ```
+
+  $ git clone https://github.com/jaegertracing/jaeger-operator.git
+
+  $ kubectl create namespace observability
+
+  namespace/observability created
+
+  $ kubectl create -f jaeger-operator/deploy/crds/jaegertracing_v1_jaeger_crd.yaml
+
+  serviceaccount/jaeger-operator created
+
+  $ kubectl create -f jaeger-operator/deploy/service_account.yaml
+
+  serviceaccount/jaeger-operator created
+
+  $ kubectl create -f jaeger-operator/deploy/role.yaml
+
+  clusterrole.rbac.authorization.k8s.io/jaeger-operator created
+
+  $ kubectl create -f jaeger-operator/deploy/role_binding.yaml
+
+  clusterrolebinding.rbac.authorization.k8s.io/jaeger-operator created
+
+  $ kubectl create -f jaeger-operator/deploy/operator.yaml
+
+  deployment.apps/jaeger-operator created
+
+  ```
+
+
+  这些执行的命令将运算符部署在 `observability` 命名空间中。有关 Kubernetes 运算符的详细信息超出本书范围，请参考 Kubernetes
+  文档了解更多。
+
+
+  我们可以按如下方式验证运算符：
+
+
+  ```
+
+  $ kubectl get all -n observability
+
+  NAME                                  READY   STATUS    RESTARTS   AGE
+
+  pod/jaeger-operator-5574c4fb9-4vn5q   1/1     Running   0          2m4s
+
+  NAME                              READY   UP-TO-DATE   AVAILABLE   AGE
+
+  deployment.apps/jaeger-operator   1/1     1            1           2m4s
+
+  NAME                                        DESIRED   CURRENT   READY   AGE
+
+  replicaset.apps/jaeger-operator-5574c4fb9   1         1         1       2m4s
+
+  ```
+
+
+  Jagger 运算符现已可用于我们的 Kubernetes 集群，用于部署 Jagger 实例。我们将部署最简单的配置，即配置了内存存储的默认 AllInOne
+  Jagger 包。"all-in-one" 镜像在单个 Pod 中部署了代理、收集器、查询、摄取器和 Jaeger UI。可通过以下配置实现：
+
+
+  ```
+
+  apiVersion: jaegertracing.io/v1
+
+  kind: Jaeger
+
+  metadata:
+
+  name: simplest
+
+  ```
+
+
+  使用以下命令将此配置应用于 Kubernetes 集群：
+
+
+  ```
+
+  $kubectl apply -f jagger.yaml
+
+  ```
+
+
+  现在检查 Jagger 安装是否正常运行。首先可检查集群中已部署的服务，如下所示：
+
+
+  `$kubectl get all`
+
+
+  ```
+
+  NAME                                         READY   STATUS              RESTARTS   AGE
+
+  pod/frontend-deployment-c9c975b4-p8z2t       2/2     Running             38         35d
+
+  pod/simplest-56c7bd47bf-z7cnx                0/1     ContainerCreating   0          16s
+
+  pod/webapp-deployment-6.2-654c5fd8f9-mrc22   2/2     Running             140        43d
+
+  NAME                                 TYPE       CLUSTER-IP     EXTERNAL-IP   PORT(S)                                  AGE
+
+  service/simplest-agent               ClusterIP  None                   5775/TCP,5778/TCP,6831/TCP,6832/TCP      16s
+
+  service/simplest-collector           ClusterIP  10.152.183.169         9411/TCP,14250/TCP,14267/TCP,14268/TCP   16s
+
+  service/simplest-collector-headless  ClusterIP  None                   9411/TCP,14250/TCP,14267/TCP,14268/TCP   17s
+
+  service/simplest-query               ClusterIP  10.152.183.25          16686/TCP                                16s
+
+  ```
+
+
+  可以看到所有部署的组件都在运行。现在通过查找 `simplest-query` 服务的 NodePort 地址打开 UI。见图 8-1。
+
+
+  ![../images/483921_1_En_8_Chapter/483921_1_En_8_Fig1_HTML.jpg](img/483921_1_En_8_Fig1_HTML.jpg)
+
+
+  图 8-1
+
+
+  Jagger UI
+
+
+  我们仅使用内存模式部署了 Jagger，这足以用于测试目的。Jagger 提供了生产环境部署配置选项（带持久化存储），请参考 Jagger 文档了解更多。
+
+
+  Jagger 就绪后，需要让 Istio 服务网格引用它。有几种方法可实现：
+
+
+  - 如果正在安装服务网格，可在变量 `global.tracer.zipkin.address=jagger-FQDN:16686` 中提供 Jagger 地址。
+
+  - 在现有安装中，需要编辑配置并指定 `trace_zipkin_url` 变量。使用以下命令编辑配置：
+
+
+  ```
+
+  $ kubectl -n istio-system edit deployment istio-telemetry
+
+  ```
+
+
+  现在基础设施已正确配置。接下来需要指示边车开始生成追踪数据。Envoy 代理可配置为对收到的部分请求进行采样。可通过以下方式之一实现：
+
+
+  - 在 Istio 安装时设置 `pilot.traceSampling` 变量。
+
+  - 使用以下命令为现有安装设置 `PILOT_TRACE_SAMPLING` 变量：
+
+
+  ```
+
+  $ kubectl -n istio-system edit deploy istio-pilot
+
+  ```
+
+
+  此后，Envoy 将生成请求跨度并发送至 Jagger 服务器。我们可以通过向前端 Java 应用发送请求来验证：
+
+
+  ```
+
+  $ for i in {1..500}; do  curl http://10.152.183.230/;echo "; done
+
+  ```
+
+
+  现在查看 Jagger UI 并搜索之前执行的请求。所有请求都将包含前端和 Web 应用应用的跨度。见图 8-2。
+
+
+  ![../images/483921_1_En_8_Chapter/483921_1_En_8_Fig2_HTML.jpg](img/483921_1_En_8_Fig2_HTML.jpg)
+
+
+  图 8-2
+
+
+  Jagger 追踪
+
+
+  如图 8-2 所示，Jagger 提供了所有已执行请求的直方图，显示了处理请求时的耗时以及所调用的应用。我们可以点击单个追踪，详细查看各应用延迟和时间线。
+
+
+
+
+  ## 应用程序日志
+
+
+  Istio 并不提供任何对我们 Kubernetes 集群中运行的应用所生成日志的管理支持。这在大型部署中是一个巨大挑战，因为每个应用生成的日志都保留在其运行的容器中。让我们回顾一下第
+  3 章中开发的示例。我们创建了一个 Java 前端应用和一个 Python 后端 Web 服务。我们在集群中部署了两个后端实例和一个前端应用实例。我们可以向前端发起请求，这些请求会调用后端。要调试行为，我们需要查看应用日志。这可以通过对每个容器执行以下命令进行日志查找来实现：
+
+
+  ```
+
+  $ kubectl logs pod/frontend-deployment-c9c975b4-p8z2t -c frontend
+
+  2019-08-26 13:52:42.032  INFO 1 --- [           main] istio.IstioFrontendApplication           :
+  Starting IstioFrontendApplication v0.0.1-SNAPSHOT on frontend-deployment-c9c975b4-p8z2t
+  with PID 1 (/app.war started by root in /)
+
+  2019-08-26 13:52:42.039  INFO 1 --- [           main] istio.IstioFrontendApplication           :
+  No active profile set, falling back to default profiles: default
+
+  2019-08-26 13:53:01.243  INFO 1 --- [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  :
+  Tomcat initialized with port(s): 8080 (http)
+
+  2019-08-26 13:53:01.471  INFO 1 --- [           main] o.apache.catalina.core.StandardService   :
+  Starting service [Tomcat]
+
+  2019-08-26 13:53:01.471  INFO 1 --- [           main] org.apache.catalina.core.StandardEngine  :
+  Starting Servlet engine: [Apache Tomcat/9.0.19]
+
+  ```
+
+
+  这种方法相当繁琐且容易出错，因为我们需要逐个查找每个容器。此外，随着容器的重启，应用日志中的信息也会丢失。日志包含了系统最详尽的状态信息，团队必须能够引用日志来跟踪、验证和诊断应用的状态。因此，我们可以说，应用日志的处理方式还不够好，我们需要一个更好的解决方案。
+
+
+  除了应用日志，应用还可以创建访问日志。传统上，我们在前端代理（例如 Apache HTTP 服务器）中会看到它创建 `access.log` 文件。这些日志包含了应用接收到的请求及其对应的响应。这是非常有用的信息。现在，如果我们看看
+  Istio 服务网格，所有请求都通过 Envoy 边车路由。因此，边车会跟踪它接收到的请求-响应信息。我们可以配置 Envoy 代理来打印这些日志或创建一个日志文件。但这并没有帮助，因为容器重启后所有信息都会丢失。
+
+
+  Kubernetes 描述了一种集群级日志记录方法，该方法利用像 ELK、Splunk、Stackdriver 等日志后端应用。这种方法利用了服务网格所使用的边车模式。应用日志的完整解决方案如下所示：
+
+
+  ![../images/483921_1_En_8_Chapter/483921_1_En_8_Fig3_HTML.jpg](img/483921_1_En_8_Fig3_HTML.jpg)
+
+
+  图 8-3
+
+
+  Kubernetes 日志记录
+
+
+  *   部署在集群中的应用需要将日志写入文件。日志文件创建在由 `volume-mount` 指定的位置。
+
+  *   我们运行第二个容器，该容器挂载了导出的卷。这些容器将运行一个 `fluentd` 进程来执行日志解析。
+
+  *   然后，边车容器读取日志并将其发送到相应的后端。参见图 8-3。
+
+
+  查看上述解决方案，我们前端应用的配置如下：
+
+
+  ```
+
+  apiVersion: apps/v1
+
+  kind: Deployment
+
+  metadata:
+
+  name: frontend-deployment
+
+  ###############   省略以示简洁
+
+  containers:
+
+  - name: frontend
+
+  image: frontend-app:1.0
+
+  imagePullPolicy: Never
+
+  env:
+
+  - name: LOG_PATH
+
+  value: /var/log
+
+  volumeMounts:
+
+  - name: varlog
+
+  mountPath: /var/log
+
+  ###############   省略以示简洁
+
+  - name: log-agent
+
+  image: k8s.gcr.io/fluentd-gcp:1.30
+
+  env:
+
+  - name: FLUENTD_ARGS
+
+  value: -c /etc/fluentd-config/fluentd.conf
+
+  volumeMounts:
+
+  - name: varlog
+
+  mountPath: /var/log
+
+  - name: config-volume
+
+  mountPath: /etc/fluentd-config
+
+  ###############   省略以示简洁
+
+  ```
+
+
+  在上面的代码中，我们完成了以下工作：
+
+
+  *   我们将 `/var/log` 卷添加到了前端的 Spring Boot 容器中。该路径已导出到 `LOG_PATH` 变量。该变量指示 Spring Boot
+  在 `/var/log` 路径下创建 `spring.log` 文件。
+
+  *   接着，在我们的 Pod 中有一个日志代理（log-agent）容器。该容器使用配置文件 `/etc/fluentd-config/fluentd.conf`
+  运行 `fluentd` 进程。
+
+
+  下面的 `fluentd.conf` 文件读取我们应用生成的日志，并将它们发送到 ELK 聚合器：
+
+
+  ```
+
+  type tail
+
+  format /^\[[^ ]* (?[^\]]*)\] \[(?[^\]]*)\] (?.*)$/
+
+  time_format %b %d %H:%M:%S %Y
+
+  path /var/log/spring.log
+
+  pos_file /var/log/agent/spring.log.pos
+
+  tag hostname.system
+
+
+  type forward
+
+  ...
+
+
+  ```
+
+
+  在应用上述配置之前，我们需要部署 `fluentd` 聚合器。这可以通过使用 Kubernetes 操作器来完成。配置 `fluentd` 的细节超出了本书的范围。更多详情请参考
+  [`https://github.com/vmware/kube-fluentd-operator`](https://github.com/vmware/kube-fluentd-operator)。
+
+
+  最后，我们需要设置 `fluentd` 聚合器。`fluentd` 聚合器需要将数据发送到 ELK 堆栈。它需要使用以下示例配置运行：
+
+
+  ```
+
+  type elasticsearch
+
+  log_level info
+
+  host elasticsearch
+
+  port 9200
+
+  logstash_format true
+
+  buffer_chunk_limit 2M
+
+  buffer_queue_limit 8
+
+  flush_interval 5s
+
+  num_threads 2
+
+
+  ```
+
+
+  如果之前的配置生效，我们将在 ELK 堆栈中看到应用日志。下一步是将 Istio 生成的访问日志发送到 ELK 实例。在下一节中，我们将介绍 Mixer 扩展，它可以用来发送所需的日志。
+
+
+
+
+  ## Mixer
+
+
+  Istio 通过可扩展的 Mixer 子系统捕获所有遥测数据。该子系统非常灵活，允许针对不同的监控和告警系统采用即插即用的方式。这种抽象使得运维团队无需修改任何代码即可改变应用的监控方式。Istio
+  Mixer 部署时附带多个适配器。每个适配器都会将所需数据提交到监控系统，例如 Prometheus、StatsD 等。Envoy 边车代理会为每个请求调用 Mixer，从而通过适配器捕获所有数据。由于
+  Envoy 会为其收到的每个请求调用 Mixer，因此将 Mixer 组件嵌入边车代理似乎是合乎逻辑的做法。但是，将 Mixer 作为独立组件的方法具有以下优点：
+
+
+  -   Mixer 是 Istio 内置的组件，因此更符合 Istio 的设计原则。另一方面，Envoy 是 Lyft 开发的代理服务。这种本质上的差异使得 Mixer
+  对整个架构更具可扩展性。
+
+  -   这种方法使系统更具容错性。Mixer 有许多外部依赖，因此更容易出现网络故障。另一方面，Envoy 无法容忍故障。即使 Mixer 的依赖不可用，它也必须继续运行。
+
+  -   将 Mixer 和 Envoy 作为独立组件的方法使整个生态系统更加安全。Mixer 与各种外部系统集成，因此可能存在许多安全漏洞。但这些问题会被限制在
+  Mixer 层面。每个 Envoy 实例都可以配置为具有非常狭窄的交互范围，从而限制了潜在攻击的影响。
+
+  -   Istio 为每个实例都部署了一个边车代理，因此边车代理必须尽可能轻量。将所有第三方适配与边车代理分离，使得边车代理更加敏捷。
+
+
+  Mixer 使 Istio 系统更加灵活，但也增加了系统的复杂性。目前，Mixer 支持以下三种用例：
+
+
+  -   前置条件检查
+
+  -   配额管理，例如 API 限制
+
+  -   遥测报告，例如日志和请求
+
+
+  Istio 提供了多种可与 Mixer 配置的适配器。我们可以尝试扩展上一节中的日志记录示例。我们已经能够将应用日志发送到 ELK 实例。现在我们需要发送访问日志。接下来，让我们尝试使用
+  Mixer 实现这一点。在继续之前，请执行以下命令以获取可用适配器的列表：
+
+
+  ```
+
+  $ kubectl get crd -listio=mixer-adapter
+
+  NAME                              CREATED AT
+
+  adapters.config.istio.io          2019-07-14T07:46:10Z
+
+  bypasses.config.istio.io          2019-07-14T07:45:59Z
+
+  circonuses.config.istio.io        2019-07-14T07:45:59Z
+
+  deniers.config.istio.io           2019-07-14T07:46:00Z
+
+  fluentds.config.istio.io          2019-07-14T07:46:00Z
+
+  Kubernetes envs.config.istio.io   2019-07-14T07:46:00Z
+
+  listcheckers.config.istio.io      2019-07-14T07:46:00Z
+
+  memquotas.config.istio.io         2019-07-14T07:46:01Z
+
+  noops.config.istio.io             2019-07-14T07:46:01Z
+
+  opas.config.istio.io              2019-07-14T07:46:02Z
+
+  prometheuses.config.istio.io      2019-07-14T07:46:02Z
+
+  rbacs.config.istio.io             2019-07-14T07:46:03Z
+
+  redisquotas.config.istio.io       2019-07-14T07:46:03Z
+
+  servicecontrols.config.istio.io   2019-07-14T07:46:04Z
+
+  signalfxs.config.istio.io         2019-07-14T07:46:04Z
+
+  solarwindses.config.istio.io      2019-07-14T07:46:04Z
+
+  stackdrivers.config.istio.io      2019-07-14T07:46:05Z
+
+  statsds.config.istio.io           2019-07-14T07:46:05Z
+
+  stdios.config.istio.io            2019-07-14T07:46:05Z
+
+  ```
+
+
+  Istio 1.2 附带了一套丰富的适配器，如 Zipkin、StatsD、Stackdriver、CloudWatch 等。完整的适配器列表可访问 [`https://istio.io/docs/reference/config/policy-and-telemetry/adapters/`](https://istio.io/docs/reference/config/policy-and-telemetry/adapters/)
+  查看。
+
+
+  现在我们知道了有多种可用的适配器，我们将尝试为我们的应用配置它们。每个可用的适配器都可以使用图 8-4 所示的组件进行配置。
+
+
+  ![../images/483921_1_En_8_Chapter/483921_1_En_8_Fig4_HTML.jpg](img/483921_1_En_8_Fig4_HTML.jpg)
+
+
+  **图 8-4** 适配器组件
+
+
+  ### Handler
+
+
+  Handler 描述了如何调用适配器。它提供了必要的选项，可用于配置关联适配器的行为。可用的 Handler 列表取决于服务网格中部署的适配器。此外，我们需要查阅适配器文档以了解有哪些可用的配置选项。以
+  `fluentds.config.istio.io` 适配器为例。该适配器用于将访问日志发送到 `fluentd` 聚合器守护进程。
+
+
+  ```
+
+  apiVersion: config.istio.io/v1alpha2
+
+  kind: handler
+
+  metadata:
+
+  name: fluentdhandler
+
+  namespace: istio-system
+
+  spec:
+
+  compiledAdapter: fluentd
+
+  params:
+
+  address: "fluentd-aggregator-host:port"
+
+  ```
+
+
+  请注意，我们尚未描述日志格式，而我们在应用日志中做了这件事。
+
+
+
+
+  ### 实例
+
+
+  实例定义了我们需要为某个请求捕获哪些数据。这些数据以一组属性的形式表示，每个属性包含名称和类型，其中类型定义了该属性所持有的数据种类。因此，我们可以说一个属性描述了请求的单一特性。例如，一个属性可用于指定
+  HTTP 响应码或各个 HTTP 头部。对于每个请求，`Envoy` 边车会将相关属性发送给 `Mixer` 子系统。`Envoy` 边车通过使用可用的环境/请求/响应值来生成这些属性。
+
+
+  `Istio` 拥有一组所有请求都通用的标准属性。这些属性的列表可在 [`https://istio.io/docs/reference/config/policy-and-telemetry/attribute-vocabulary/`](https://istio.io/docs/reference/config/policy-and-telemetry/attribute-vocabulary/)
+  查看。
+
+
+  适配器无法理解任意类型的数据。适配器能理解的数据被编译到四个模板中。每个模板包含一组该适配器可以捕获的属性。每个适配器都有一个可用于发送数据的模板列表。因此，实例可以定义为从边车发送的属性到关联适配器模板的映射。以下命令显示了可用的模板列表：
+
+
+  ```
+
+  $ kubectl get crd -listio=mixer-instance
+
+  NAME                                    CREATED AT
+
+  apikeys.config.istio.io                 2019-07-14T07:46:06Z
+
+  authorizations.config.istio.io          2019-07-14T07:46:06Z
+
+  checknothings.config.istio.io           2019-07-14T07:46:06Z
+
+  edges.config.istio.io                   2019-07-14T07:46:07Z
+
+  instances.config.istio.io               2019-07-14T07:46:11Z
+
+  Kubernetes es.config.istio.io            2019-07-14T07:46:06Z
+
+  listentries.config.istio.io             2019-07-14T07:46:07Z
+
+  logentries.config.istio.io              2019-07-14T07:46:07Z
+
+  metrics.config.istio.io                 2019-07-14T07:46:08Z
+
+  quotas.config.istio.io                  2019-07-14T07:46:08Z
+
+  reportnothings.config.istio.io          2019-07-14T07:46:08Z
+
+  servicecontrolreports.config.istio.io   2019-07-14T07:46:08Z
+
+  tracespans.config.istio.io              2019-07-14T07:46:09Z
+
+  ```
+
+
+  我们可以使用以下命令，根据之前的模板来确定现有的实例：
+
+
+  ```
+
+  $ kubectl get logentries.config.istio.io --all-namespaces
+
+  NAMESPACE      NAME           AGE
+
+  istio-system   accesslog      41d
+
+  istio-system   tcpaccesslog   41d
+
+  我们可以查看 accesslog 的定义，了解它捕获了哪些细节：
+
+  $ kubectl get logentries.config.istio.io accesslog -n istio-system -o yaml
+
+  apiVersion: config.istio.io/v1alpha2
+
+  kind: logentry
+
+  metadata:
+
+  // 为简洁起见，已省略
+
+  spec:
+
+  monitored_resource_type: ''"global"''
+
+  severity: ''"Info"''
+
+  timestamp: request.time
+
+  variables:
+
+  apiClaims: request.auth.raw_claims | ""
+
+  apiKey: request.api_key | request.headers["x-api-key"] | ""
+
+  .......
+
+  destinationApp: destination.labels["app"] | ""
+
+  destinationIp: destination.ip | ip("0.0.0.0")
+
+  destinationName: destination.name | ""
+
+  latency: response.duration | "0ms"
+
+  method: request.method | ""
+
+  protocol: request.scheme | context.protocol | "http"
+
+  receivedBytes: request.total_size | 0
+
+  // 为简洁起见，已省略
+
+  ```
+
+
+  前面的日志条目捕获了完整的请求-响应属性集。该模板还为缺失的属性分配了默认值。前面的条目是一个预编译的实例。但如果该实例不可用，我们可以使用以下 YAML 配置来添加一个实例：
+
+
+  ```
+
+  apiVersion: config.istio.io/v1alpha2
+
+  kind: instance
+
+  metadata:
+
+  name: myaccesslog
+
+  namespace: istio-system
+
+  spec:
+
+  compiledTemplate: logentry
+
+  params:
+
+  severity: ''"info"''
+
+  timestamp: request.time
+
+  variables:
+
+  source: source.labels["app"] | source.workload.name | "unknown"
+
+  user: source.user | "unknown"
+
+  destination: destination.labels["app"] | destination.workload.name | "unknown"
+
+  responseCode: response.code | 0
+
+  responseSize: response.size | 0
+
+  latency: response.duration | "0ms"
+
+  monitored_resource_type: ''"UNSPECIFIED"''
+
+  ```
+
+
+  ## 规则
+
+
+  规则将已部署的处理程序与已部署的实例关联起来。它会在调用相关实例之前，针对指定条件匹配请求。规则必须指定处理程序和实例的完整限定名称。如果所有内容都部署在同一个命名空间中，则规则可以使用短名称。以下规则将
+  `accesslog` 和 `myaccesslog` 日志发送到之前创建的 `fluentd` 处理程序：
+
+
+  ```
+
+  apiVersion: config.istio.io/v1alpha2
+
+  kind: rule
+
+  metadata:
+
+  name: fluentdrule
+
+  namespace: istio-system
+
+  spec:
+
+  match: "true"
+
+  actions:
+
+  - handler: fluentdhandler
+
+  instances: [ myaccesslog, accesslog ]
+
+  ```
+
+
+  现在，我们可以使用以下命令来部署所有这些组件：
+
+
+  ```
+
+  $ kubectl apply -f fluentd-adapter.yaml
+
+  ```
+
+
+  接下来，让我们使用 `curl` 命令访问我们的服务。这将生成日志并将其发送到 ELK 实例。让我们通过在 Kibana 中执行查询来验证这一点。
+
+
+  前面的例子只是一个简单的入门示例。`Istio` 还可以扩展到其他用例。
+
+
+  *   使用 `StatsD` 构建统计信息并将其发送到 Icinga/Nagios
+
+  *   验证类似配额 API 的限制
+
+
+  ### 总结
+
+
+  在本章中，我们研究了 `Istio` 提供的可观测性特性。我们从捕获请求追踪开始，以确定应用程序性能。`Istio` 允许我们使用自己选择的追踪解决方案。接下来，我们想要捕获应用程序级别的日志。我们意识到
+  `Istio` 并不提供应用程序日志记录的解决方案。不过，我们可以扩展我们的 Kubernetes 集群，为其部署的应用程序提供一个日志记录解决方案。该解决方案需要在不增加额外开发工作的情况下运行。为此，我们部署了一个
+  ELK 实例，并使用 Sidecar 模式路由应用程序日志。下一个目标是扩展日志记录解决方案，使其包含由 `Istio` 生成的日志。在此过程中，我们使用了 `Mixer`
+  组件来启用边车日志的接收。总而言之，我们使用了 `Istio` 的扩展性特性，该特性可用于使其与第三方系统对接。
+
+
+  '
+- "# 9. 策略与规则\n\n在微服务架构中，应用程序安全是一项挑战。开发人员使用各种语言构建业务流程微服务。所有这些应用程序都必须通过适当的身份验证和授权来确保安全。大多数企业都有一种进行身份验证和授权的方式。在本章中，我们将讨论\
+  \ `Istio` 提供的安全特性。之前我们看到，`Istio` 的每个特性都是由 `Envoy` 代理驱动的。安全性也不例外。`Istio` 使用 `Envoy`\
+  \ 代理提供安全特性。因此，它将身份验证和授权逻辑从业务服务中卸载出来。\n\n## 身份验证\n\n*身份验证* 是为接收到的请求建立用户身份的过程。但在分布式架构中，单个用户请求会跨越不同应用程序的多个子请求。验证原始请求的用户身份相对容易，但每个子请求也必须建立用户的身份。这通常通过使用基于令牌的身份验证（例如\
+  \ SSO、OAuth 等）来完成。此外，分布式架构容易受到网络漏洞的攻击。在这种架构中，应用程序通过一个不受任何一方控制的网络进行通信。网络中可能存在能够伪造、复制、重放、篡改、破坏和延迟响应的\
+  \ adversary。为了有效工作，应用程序必须能够信任通信交换。`Istio` 使用各种身份验证机制支持上述所有需求。\n\n\n\n### 传输身份认证\n\
+  \n在微服务架构中，应用程序容易遭受网络攻击。应用程序可以通过为其通信实现`TLS`协议来防范这些攻击。该协议旨在为两个或多个通信应用程序提供隐私和数据的完整性。但对于每个服务而言，实现`TLS`通信成本高昂且复杂。`Istio`服务网格通过支持使用`Envoy`代理进行`TLS`交换来分担这一成本。\n\
+  \n`TLS`协议基于公钥基础设施（`PKI`）的概念运作。`PKI`表明，存在一个定义了身份的私钥。每个私钥还对应一个公钥。公钥被指定在颁发给应用程序的证书中。应用程序通过网络通信时，使用自己的私钥加密请求，并使用其他服务的公钥解密响应。为了成功运作，公钥/证书需要由受信任方（证书颁发机构）签名。`Istio`通过使用两个组件来实现`PKI`逻辑：`Citadel`和`Node-Agent`。`Citadel`扮演证书颁发机构的角色，负责颁发证书。颁发证书的过程如下：\n\
+  \n1.  `Istio node agent`生成一个私钥和一个证书签名请求（`CSR`）。\n2.  `Istio node agent`将其密钥随`CSR`一起发送给`Citadel`进行签名。\n\
+  3.  `Citadel`验证与`CSR`关联的凭据，并对`CSR`进行签名以生成证书。\n4.  `node agent`将从`Citadel`收到的证书和私钥一起发送给`Envoy`代理。\n\
+  \n上述过程会定期重复进行，以实现密钥和证书的轮换。现在每个 sidecar 都拥有一个证书-密钥对，因此它们可以通过以下步骤执行`TLS`通信：\n\n1.\
+  \  客户端的`Envoy`与服务器端的`Envoy`代理启动双向`TLS`握手。\n2.  在握手期间，客户端的`Envoy`代理执行安全命名检查，以验证服务器证书中呈现的服务账号是否被授权运行目标服务。\n\
+  3.  客户端的`Envoy`代理和服务器端的`Envoy`代理建立双向`TLS`连接，然后`Istio`将流量从客户端的`Envoy`代理转发至服务器端的`Envoy`代理。\n\
+  \n授权后，服务器端的`Envoy`代理通过本地`TCP`连接将流量转发至服务器服务。\n\n如图 9-1 所示，此过程强制要求所有交互都使用`TLS`通信。为整个应用程序体系实施此过程颇具挑战性。在集群内部，`Istio`提供了一种经济高效的解决方案。在服务网格中启用`mtls`模式通常被视为最佳实践。但如果服务与部署在服务网格外部的应用程序通信，那么实施握手就会成为主要障碍。因此，`Istio`提供了一种宽容模式，允许服务同时接收明文流量和双向`TLS`流量。这极大地简化了服务网格的接入过程。\n\
+  \n![../images/483921_1_En_9_Chapter/483921_1_En_9_Fig1_HTML.jpg](img/483921_1_En_9_Fig1_HTML.jpg)\n\
+  \n**图 9-1** Citadel CA\n\n`Istio`双向`TLS`身份认证是通过创建策略来配置的。该策略强制规定了应用程序所支持的交换类型。策略可以在不同级别创建。一旦创建，该策略将适用于指定级别下部署的所有服务。如果多个级别都存在策略，那么`Istio`将应用最具体的策略。\n\
+  \n- **网格**：这是一个影响整个服务网格的全局策略。\n- **命名空间**：此策略影响在特定命名空间中运行的服务。\n- **服务**：此策略仅影响特定服务。\n\
+  \n网格策略已部署在`Istio`中。该策略显示了与`Istio`安装捆绑在一起的配置。\n\n```\n$ kubectl get meshpolicies.authentication.istio.io\
+  \ -o yaml\napiVersion: v1\nitems:\n- apiVersion: authentication.istio.io/v1alpha1\n\
+  kind: MeshPolicy\nmetadata:\n### 为简洁起见已删除\ngeneration: 1\nlabels:\napp: security\n\
+  chart: security\nheritage: Tiller\nrelease: istio\nname: default\nspec:\npeers:\n\
+  - mtls:\nmode: PERMISSIVE\nkind: List\nmetadata:\nresourceVersion: \"\"\nselfLink:\
+  \ \"\"\n```\n\n我们可以看到`mtls`被设置为`PERMISSIVE`（宽容）模式。因此，我们之前能够从网格外部执行`curl`命令。现在我们可以为我们的\
+  \ webapp 配置`STRICT`（严格）模式。在下面的代码中，我们将 web 服务配置为仅接受基于`mtls`的请求：\n\n```\napiVersion:\
+  \ \"authentication.istio.io/v1alpha1\"\nkind: \"Policy\"\nmetadata:\nname: \"strict-policy\"\
+  \nspec:\ntargets:\n- name: webservice\npeers:\n- mtls:\nmode: null\n```\n\n让我们部署该策略并从网格外部执行我们的`curl`命令。我们需要\
+  \ web 服务的 IP 地址。（你可以使用`kubectl`来确定。）\n\n```\n$curl  http://10.152.183.230/\ncurl:\
+  \ (56) Recv failure: Connection reset by peer\n```\n\n在上面的`curl`命令中，我们尝试发送一个明文请求，该请求被`Envoy`代理丢弃。执行上述步骤后，我们会注意到\
+  \ pod 开始失败。这是因为来自`Kubernetes`服务器的存活探测请求开始失败，并且该 pod 被标记为失败。见图 9-2。\n\n![../images/483921_1_En_9_Chapter/483921_1_En_9_Fig2_HTML.jpg](img/483921_1_En_9_Fig2_HTML.jpg)\n\
+  \n**图 9-2** 因 mtls 导致失败的 pod\n\n作为第一步，我们必须修复来自`Kubernetes`服务器的请求。这可以通过在应用程序端口以外的端口上执行检查来实现。这将使这些请求绕过`Envoy`代理。或者，我们可以为这些检查配置`ProbeRewrite`。这会将检查请求发送到`Pilot-Agent`，再由`Pilot-Agent`将其发送到应用程序容器。在完成此操作之前，我们需要使用以下命令启用`ProbeRewrite`：\n\
+  \n```\n$ kubectl get cm istio-sidecar-injector -n istio-system -o yaml | sed -e\
+  \ \"s/ rewriteAppHTTPProbe: false/ rewriteAppHTTPProbe: true/\" | kubectl apply\
+  \ -f -\nconfigmap/istio-sidecar-injector configured\n```\n\n之后，我们需要为我们的部署配置`rewriteAppHTTPProbers`注解。\n\
+  \n```\napiVersion: apps/v1\nkind: Deployment\nmetadata:\nname: webapp-deployment-6.0\n\
+  ### 为简洁起见已删除\ntemplate:\nmetadata:\nlabels:\napp: webapp\nversion: v6.0\nannotations:\n\
+  sidecar.istio.io/rewriteAppHTTPProbers: \"true\"\nspec:\ncontainers:\n- name: webapp\n\
+  ### 为简洁起见已删除\n```\n\n现在 pod 应该不会再失败了。Pod 运行正常，但我们无法从网格外部执行`curl`命令。在网格中运行的服务已经设置好了密钥-证书对，因此我们可以尝试从前端\
+  \ pod 中执行`curl`命令。\n\n```\nfrontend-deployment-78d98b75f4-rwkbm:/# curl  http://webservice/\n\
+  curl: (56) Recv failure: Connection reset by peer\n```\n\n请求仍然失败，并出现与之前相同的错误消息，因为`mtls`交换尚未发生。让我们了解下其内部机制。之前我们启用了应用程序服务器来强制使用`mtls`。现在，我们需要指示客户端执行`mtls`握手。这通过配置目标规则来完成。\n\
+  \n```\napiVersion: \"networking.istio.io/v1alpha3\"\nkind: \"DestinationRule\"\n\
+  metadata:\nname: \"wb-rule\"\nnamespace: \"default\"\nspec:\nhost: webservice\n\
+  trafficPolicy:\ntls:\nmode: ISTIO_MUTUAL\n```\n\n在第 4 章中，我们使用目标规则和虚拟服务来定义子集。在上述配置中，我们指示了`Envoy`\
+  \ sidecar 对 web 服务目标执行`mtls`握手。现在再次执行请求。我们可以看到它按预期工作了。\n\n\n\n在之前的示例中，我们在服务级别启用了策略；或者，我们可以在网格或命名空间级别启用策略。这将使策略适用于配置范围内的所有服务。应用此类策略将要求特定的服务规则来覆盖它。\n\
+  \n### 用户认证\n\n`Istio`提供基于`OAuth`令牌的认证。每个请求都附带一个`OAuth`令牌。在响应请求之前，`Envoy`代理会使用配置的`OpenID`提供者验证该令牌。然后，令牌以`JSON\
+  \ Web Token（JWT）`格式发送。`Istio`认证按照以下步骤执行：\n\n1.  向授权服务器发出初始请求，以交换凭据并生成令牌。生成的`JWT`与一组特定的用户角色和权限相关联。\n\
+  2.  每个后续请求都必须指定该令牌，允许用户访问该令牌授权的路由、服务和资源。\n\n`Envoy`代理验证该令牌。它还会在每个子请求上复制该令牌。请参见图\
+  \ 9-3。\n\n![../images/483921_1_En_9_Chapter/483921_1_En_9_Fig3_HTML.jpg](img/483921_1_En_9_Fig3_HTML.jpg)\n\
+  \n图 9-3 基于`JWT`的认证\n\n`JWT`是一个开放标准（`RFC 7519`），它定义了一种紧凑且自包含的方式，以`JSON`对象的形式在各方之间安全地传输信息。由于该信息是经过数字签名的，因此可以被验证和信任。加密的令牌可用于指定与其关联的用户角色和权限。因此，它最常用于指定用户授权。\n\
+  \n在我们继续之前，我们需要有一个`OpenID`提供者。`Istio`允许我们与许多提供者合作，例如`Auth0`、`Google Auth`等。在本章中，我们将使用`KeyCloak`（`http://KeyCloak.org`）。我们已在我们的一台工作站上部署了一个`KeyCloak`实例。请参见图\
+  \ 9-4。\n\n![../images/483921_1_En_9_Chapter/483921_1_En_9_Fig4_HTML.jpg](img/483921_1_En_9_Fig4_HTML.jpg)\n\
+  \n图 9-4 KeyCloak\n\n现在，我们需要在`KeyCloak`中添加用户。这些用户将有权访问我们的`Kubernetes`应用程序。为此，我们首先需要在`KeyCloak`中选择/添加一个`realm`。在`KeyCloak`中，一个`realm`可以拥有由`ID`-`secret`对指定的客户端。这些客户端可以等同于生态系统中的不同应用程序。反过来，这些应用程序中的每一个都有用户。这是通过为每个客户端创建不同的用户来映射的。每个创建的用户可以有不同的属性/权限。前面的描述是对`KeyCloak`安全提供者的一个概括性介绍。`KeyCloak`的详细信息超出了本书的范围。请参考`KeyCloak`文档以了解更多信息。\n\
+  \n以下是向`KeyCloak`添加用户的步骤。如果我们已经在`OpenID`提供者中设置了用户，则可以跳过此部分。\n\n1.  使用管理员帐户登录到`KeyCloak`管理控制台。\n\
+  2.  `Master`下拉菜单显示现有的`realm`；单击`Add Realm`并创建一个`K8s-dev` `realm`。\n3.  现在选择`K8s-dev`\
+  \ `realm`，然后单击`Users`打开用户列表页面。\n4.  打开`Add User`页面。为用户名输入一个名称，然后单击`Save`。\n5.  在`User`页面上，单击`Credentials`选项卡为新的用户设置临时密码。输入一个新密码并确认。\n\
+  \n在我们当前的示例中，我们创建了一个`K8s-dev` `realm`。该`realm`包含一个用于 Web 服务和前端应用程序的客户端`ID`。这两个客户端都有一个映射到它们的用户。此时，我们还没有为这些用户添加任何额外的权限。请参见图\
+  \ 9-5。\n\n![../images/483921_1_En_9_Chapter/483921_1_En_9_Fig5_HTML.jpg](img/483921_1_En_9_Fig5_HTML.jpg)\n\
+  \n图 9-5 KeyCloak 配置\n\n执行完前面配置后，我们将获得`OpenID`端点的详细信息。这些端点用于执行用户认证和令牌验证。以下是我们将使用的一些重要端点：\n\
+  \n```\nissuer             \"http://172.18.0.1:8181/auth/realms/k8s-dev\"\nauthorization_endpoint\
+  \     \"http://172.18.0.1:8181/auth/realms/k8s-dev/protocol/openid-connect/auth\"\
+  \ntoken_endpoint      \"http://172.18.0.1:8181/auth/realms/k8s-dev/protocol/openid-connect/token\"\
+  \njwks_uri     \"http://172.18.0.1:8181/auth/realms/k8s-dev/protocol/openid-connect/certs\"\
+  \n```\n\n现在，我们将使用先前提供的端点配置`Istio`用户认证。我们将创建一个策略，如上一节所示。\n\n```\napiVersion: \"authentication.istio.io/v1alpha1\"\
+  \nkind: \"Policy\"\nmetadata:\n  name: \"user-auth\"\nspec:\n  targets:\n  - name:\
+  \ webservice\n  origins:\n  - jwt:\n      issuer: http://172.18.0.1:8181/auth/realms/k8s-dev\n\
+  \      jwksUri: http://172.18.0.1:8181/auth/realms/k8s-dev/protocol/openid-connect/certs\n\
+  \  trigger_rules:\n  - excluded_paths:\n    - exact: /health\n  principalBinding:\
+  \ USE_ORIGIN\n```\n\n在之前的配置中，我们完成了以下操作：\n\n1.  我们配置了`JWT`设置，使其指向我们的`K8s-dev` `realm`。\n\
+  2.  现在，我们的代理中可能存在两个安全主体。一个来自`mtls`配置，另一个来自用户身份令牌。在这种情况下，我们从用户令牌配置绑定主体。\n3.  我们从认证中排除了`/health`\
+  \ URL，因为`Kubernetes`使用它进行存活检查。如果我们阻止此路径，那么 Pod 将开始失败，就像我们启用`mtls`时所看到的那样。\n\n`JWT`令牌认证可以针对特定路径启用或禁用。此外，我们可以添加多个`JWT`块来处理不同的路径。如果对某个请求路径禁用了所有`JWT`，那么认证也会通过，好像没有定义任何认证一样。现在，让我们通过执行以下`curl`命令来测试我们的配置：\n\
+  \n```\n$curl  -v http://10.152.183.230/\n< HTTP/1.1 401 Unauthorized\n< content-length:\
+  \ 29\n< content-type: text/plain\n< date: Thu, 05 Sep 2019 08:50:03 GMT\n< server:\
+  \ istio-envoy\n< x-envoy-decorator-operation: webservice.default.svc.cluster.local:80/*\n\
+  <\nOrigin authentication failed.\n```\n\n该服务返回了`401`错误代码。要使其正常工作，我们需要向请求添加一个`JWT`。让我们先通过发送一个`OAuth`请求来生成一个。我们将使用`Postman`生成，但你也可以使用任何其他合适的方法。目标是获得一个可以传递在`authorization`头中的`JWT`值。\n\
+  \n我们可以按照以下方式使用`Postman`：\n\n![../images/483921_1_En_9_Chapter/483921_1_En_9_Fig6_HTML.jpg](img/483921_1_En_9_Fig6_HTML.jpg)\n\
+  \n图 9-6 JWT 令牌\n\n1.  在`Postman`中选择`Authorization`选项卡，并将类型设置为`OAuth 2.0`。\n2.  单击`Get\
+  \ New Access Token`。这将打开一个新表单，我们需要在其中填写来自`OpenID`配置的值。\n3.  填写正确的值后，单击`Request Token`。请参见图\
+  \ 9-6。\n\n然后它会要求输入登录凭据。成功登录后，它会发回一个令牌。我们需要复制该值并将其发送到认证头中。\n\n\n\n```\n$curl --header\
+  \ \"Authorization: Bearer $TOKEN\" -v http://10.152.183.230/\n> GET / HTTP/1.1\n\
+  > Host: 10.152.183.230\n> User-Agent: curl/7.58.0\n> Accept: */*\n> Authorization:\
+  \ Bearer eyJhbGciOiJSUzI1NiIsInR5cCIgOiAiSldUIiwia2lkIiA6ICJpejZyRi1RQUw4STVlNFRDcVdaSE9SLWpLN1A2UjVEUnR2d2ZsZk5MSnZVIn0.eyJqdGkiOiI4NzYyOGQ4Ni04MTg3LTQ1ZGEtOWRiMi1iZGIyNThkYzk5MGMiLCJleHAiOjE1Njc2MTkyMDcsIm5iZiI6MCwiaWF0IjoxNTY3NjE4OTA3LCJpc3MiOiJodHRwOi8vMTcyLjE4LjAuMTo4MTgxL2F1dGgvcmVhbG1zL2s4cy1kZXYiLCJhdWQiOiJhY2NvdW50Iiwic3ViIjoiNmY3MTNlMDMtOWYyNC00MmMyLTgzMDktZWI2ZGY0NmZiNzU1IiwidHlwIjoiQmVhcmVyIiwiYXpwIjoid2Vic2VydmljZS11c2VyIiwiYXV0aF90aW1lIjoxNTY3NjE4MDQyLCJzZXNzaW9uX3N0YXRlIjoiYzNhOTk1NWMtYTA5YS00NGFlLWE3NzEtMzM3OTE0OTRjZTg1IiwiYWNyIjoiMCIsImFsbG93ZWQtb3JpZ2lucyI6WyIqIl0sInJlYWxtX2FjY2VzcyI6eyJyb2xlcyI6WyJvZmZsaW5lX2FjY2VzcyIsInVtYV9hdXRob3JpemF0aW9uIl19LCJyZXNvdXJjZV9hY2Nlc3MiOnsid2Vic2VydmljZS11c2VyIjp7InJvbGVzIjpbInVzZXIiXX0sImFjY291bnQiOnsicm9sZXMiOlsibWFuYWdlLWFjY291bnQiLCJtYW5hZ2UtYWNjb3VudC1saW5rcyIsInZpZXctcHJvZmlsZSJdfX0sInNjb3BlIjoib3BlbmlkIHByb2ZpbGUgZW1haWwiLCJlbWFpbF92ZXJpZmllZCI6ZmFsc2UsInByZWZlcnJlZF91c2VybmFtZSI6InJhaHVsIiwiZW1haWwiOiJyYWh1bEBrOHMuY29tIn0.aHrwRFT2jG0FFBEhNA-bbaY-NxGIGGDBqn9XxqvHUJLIagnjhkTZGioH44kog_A_LT9IeGj2bMeOBeb0NQn4K1a-c66EpQa4bwt9kcsFfcSKb1Z1dtOhp8tg7jjST93220dq9h9SqHdrMbhJ_eL0rdOKs5VE8DiOOONaP1OkQj4B5Ya58VMuIEAeajgOsSivRRKZlseXp-kr2rPlS2fbPmGFPCfxZl_OEygGaiKWPyQ79DvI_ecEDKxUmg4iLtp86ieVWcu6H_X6ETHmdk9QInWTXI4ORHygd9loY0BoDFtVG9K3STPv9Cn6eDwn6jHCuyyEJ9V0k-2OXqqopF-ggA\n\
+  >\n< HTTP/1.1 200 OK\n< content-type: text/html; charset=utf-8\n< content-length:\
+  \ 62\n< server: istio-envoy\n< date: Wed, 04 Sep 2019 17:44:50 GMT\n< x-envoy-upstream-service-time:\
+  \ 3\n< x-envoy-decorator-operation: webservice.default.svc.cluster.local:80/*\n\
+  <\n* Connection #0 to host 10.152.183.230 left intact\n[6.0]Welcome user! current\
+  \ time is 2019-09-05 17:44:50.140684\n```\n\n## 授权\n\n在上一节中，我们完成了身份验证。这意味着我们已经确定了用户的身份。但并非所有用户都被允许访问应用程序的所有部分。仅控制对允许部分的访问权限的过程被称为*授权*。通常使用基于角色的访问控制（RBAC）来将用户限制在与其相关的功能上。绝不允许用户执行超出其权限范围的操作。Istio\
+  \ 在 Envoy 代理中运行一个 RBAC 引擎。代理从 Pilot 获取适用的 RBAC 策略。它将请求中的 JWT 与已配置的授权策略进行比较。根据比较结果，它将允许或拒绝该请求。\n\
+  \n默认情况下，Istio 会禁用基于角色的访问控制。第一步，我们需要为 Istio 启用 RBAC。这可以通过应用以下配置来完成：\n\n```\napiVersion:\
+  \ \"rbac.istio.io/v1alpha1\"\nkind: ClusterRbacConfig\nmetadata:\n  name: default\n\
+  spec:\n  mode: 'ON_WITH_INCLUSION'\n  inclusion:\n    namespaces: [\"default\"]\n\
+  ```\n\n此前的配置为 \"default\" 命名空间启用了 RBAC 控制。需要注意的是，`ClusterRbacConfig` 是一个单例的集群范围对象，名称为\
+  \ `default`。模式还有其他值可用于微调 RBAC：\n\n*   **OFF**：禁用 Istio 授权。\n*   **ON**：为网格中所有服务启用\
+  \ Istio 授权。\n*   **ON_WITH_INCLUSION**：仅为`inclusion`字段中指定的服务和命名空间启用 Istio 授权。\n\
+  *   **ON_WITH_EXCLUSION**：为网格中所有服务（除了`exclusion`字段中指定的服务和命名空间）启用 Istio 授权。\n\n我们可以尝试使用\
+  \ `curl` 命令访问该服务，但会失败，并返回 403 响应。\n\n```\n$ curl --header \"Authorization: Bearer\
+  \ $TOKEN\" -v http://10.152.183.230/\n< HTTP/1.1 403 Forbidden\n< content-length:\
+  \ 19\n< content-type: text/plain\nRBAC: access denied\n```\n\n一旦启用了 RBAC，我们就需要定义角色/权限。可以在服务级别定义权限。还可以针对路径、HTTP\
+  \ 方法和请求头进行微调。这些权限通过 `ServiceRole` 配置来定义。\n\n```\napiVersion: \"rbac.istio.io/v1alpha1\"\
+  \nkind: ServiceRole\nmetadata:\n  name: http-viewer\nspec:\n  rules:\n  - services:\
+  \ [\"webservice\"]\n    methods: [\"GET\"]\n```\n\n此前的配置定义了一个用于访问 `webservice` 的\
+  \ `http-viewer` 角色。定义的角色需要分配给用户。可以为单个用户或通过其令牌属性标识的用户进行分配。或者，也可以将其保留为匿名访问。在应用程序中，我们可能希望允许\
+  \ GET 请求，以便用户可以查看数据。但是 POST 请求需要基于角色的授权。因此，让我们再定义一个用于执行更新的角色。\n\n```\napiVersion:\
+  \ \"rbac.istio.io/v1alpha1\"\nkind: ServiceRole\nmetadata:\n  name: http-update-webservice\n\
+  spec:\n  rules:\n  - services: [\"webservice\"]\n    methods: [\"POST\"]\n```\n\n\
+  我们为 POST 方法添加了更新角色，但也可以通过 URL 路径进行限制。现在，我们需要将 `http-viewer` 权限分配给所有人，而只将 `http-update-webservice`\
+  \ 分配给经过身份验证的用户。这可以通过配置 `ServiceRoleBinding` 来完成。\n\n```\napiVersion: \"rbac.istio.io/v1alpha1\"\
+  \nkind: ServiceRoleBinding\nmetadata:\n  name: bind-http-viewer\nspec:\n  subjects:\n\
+  \  - user:  \"*\"\n  roleRef:\n    kind: ServiceRole\n    name: \"http-viewer\"\n\
+  ```\n\n此前的绑定将 `http-viewer` 角色分配给所有用户。或者，我们可以验证用户主体并为其分配相应的角色。这在以下配置中完成：\n\n```\n\
+  apiVersion: \"rbac.istio.io/v1alpha1\"\nkind: ServiceRoleBinding\nmetadata:\n  name:\
+  \ bind-http-update\nspec:\n  subjects:\n  - properties:\n      request.auth.claims[scope]:\
+  \ \"webservice\"\n  roleRef:\n    kind: ServiceRole\n    name: \"http-update-webservice\"\
+  \n```\n\n此前的绑定将 `http-update-webservice` 角色分配给具有 `webservice` 范围的 `jwt` 的请求。`request.auth.claims`\
+  \ 用于读取 JWT 的不同部分。应用之前的 `ServiceRole` 和 `ServiceRoleBinding` 配置。现在我们可以尝试 `curl` 命令。它应该会按预期工作。\n\
+  \n\n\n## 规则\n\n在上一节中，我们实施了身份认证和授权的策略。但策略也可用于实施应用规则。这对运维团队非常有用，他们可以创建规则来管理资源利用率或控制应用白名单/黑名单等。需要注意的是，这些需求基于运行时行为，因此种类繁多。使用规则引擎而非开发自定义代码来实现这些不断变化的需求是个好主意。Istio\
+  \ 支持使用 Mixer 组件进行规则验证。之前我们配置 Mixer 组件与 Jaeger 等第三方扩展协同工作。Mixer 由三部分组成。\n\n- `Handler`：定义适配器配置\n\
+  - `Instance`：定义需要为请求捕获的属性\n- `Rule`：将 handler 与能够发送所需数据的 instances 关联起来\n\nEnvoy\
+  \ 代理将请求发送到 Istio Pilot。Pilot 调用 Mixer，Mixer 根据 instance 配置中定义的规则捕获数据，并将其发送给 handler。之前，handler\
+  \ 在外部系统中捕获数据。或者，handler 可以对收到的请求执行布尔检查。Envoy 代理可以根据检查结果允许或拒绝请求。与大多数其他功能类似，Istio\
+  \ 提供了一个 `disablePolicyChecks` 标志来切换规则检查。让我们先使用以下命令启用它：\n\n```\n$ kubectl get cm\
+  \ istio -n istio-system -o yaml | sed -e \"s/ disablePolicyChecks: true/ disablePolicyChecks:\
+  \ false/\" | kubectl apply -f -\nconfigmap/istio configured\n```\n\n在下面的示例中，我们将配置一个白名单规则。基本上，我们希望只允许从前端服务访问\
+  \ webapp。任何其他来源都不应被允许。为此，我们需要使用 `listentry` 模板配置一个 `listchecker` handler。\n\n```\n\
+  apiVersion: config.istio.io/v1alpha2\nkind: handler\nmetadata:\nname: whitelist\n\
+  spec:\ncompiledAdapter: listchecker\nparams:\noverrides: [\"frontend\"]\nblacklist:\
+  \ true\n\napiVersion: config.istio.io/v1alpha2\nkind: instance\nmetadata:\nname:\
+  \ appsource\nspec:\ncompiledTemplate: listentry\nparams:\nvalue: source.labels[\"\
+  app\"]\n\napiVersion: config.istio.io/v1alpha2\nkind: rule\nmetadata:\nname: checksrc\n\
+  spec:\nmatch: destination.labels[\"app\"] == \"webapp\"\nactions:\n- handler: whitelist\n\
+  instances: [ appsource ]\n```\n\n现在我们可以执行 `curl` 命令，该命令将失败并显示以下错误：\n\n```\n$curl\
+  \ -v  http://10.152.183.230/\n> GET / HTTP/1.1\n> Host: 10.152.183.146\n> User-Agent:\
+  \ curl/7.58.0\n> Accept: */*\n>\n* Empty reply from server\n* Connection #0 to host\
+  \ 10.152.183.\ncurl: (52) Empty reply from server\n```\n\n但是，如果我们尝试对前端服务执行 `curl`，将会得到预期的响应。在前面的代码中，我们实现了白名单，并且可以通过更改\
+  \ handler 的 `blacklist` 属性将其切换为黑名单。到目前为止，我们操作的是应用白名单。Istio 捆绑了一些 handler，可用于执行多种检查，例如配额管理、简单拒绝等。\n\
+  \n### 总结\n\n在本章中，我们探讨了 Istio 的安全特性。我们了解了 Istio 提供的两种身份认证。传输认证是通过对所有服务通信使用双向 TLS\
+  \ 模式实现的。这要求服务器和客户端必须拥有私钥和证书对。Istio 实现了 PKI 逻辑，简化了服务网格中的 `mtls` 握手。Istio 支持 `PERMISSIVE`\
+  \ 模式以提供明文交互。这简化了与服务网格外部部署的服务的交互。Istio 使用基于 JWT 格式的 OAuth 令牌提供用户认证。接下来，我们讨论了使用 Istio\
+  \ RBAC 进行授权。RBAC 可用于为服务、路径、HTTP 方法和请求属性构建细粒度权限。最后，我们讨论了 Istio 规则引擎，它可用于实施诸如黑名单、请求配额等检查。\n\
+  \n"
+- '# 10. 故障排除
+
+
+  在 Istio 服务网格中排查问题相当复杂。有许多组件协同工作以提供所需行为，并且每个系统都有其自身的细微差别。几乎不可能考虑到所有情况。因此，在发生事件时，故障排除过程可能如同大海捞针。在本章中，我们将介绍一些可用于排查服务网格问题的工具。本章讨论的命令适用于裸金属
+  Kubernetes 安装。了解我们正在寻找什么配置非常重要。在基于云的集群中，可能需要稍有不同的命令。
+
+
+  ## Configmaps
+
+
+  Istio 的许多功能由相应的功能标志驱动。我们在策略检查、请求追踪等功能中已经看到过这些标志。配置标志是确定某个功能如何配置的首要依据。它们可以回答一系列广泛的问题，例如：
+
+
+  - Envoy 代理使用了什么配置？
+
+  - 网关是如何工作的？
+
+  - Istio 的分布式追踪是否已启用，以及配置了哪个追踪提供程序？
+
+
+  这些标志是使用 Kubernetes ConfigMaps 定义的 Istio 配置的一部分。具体来说，Istio 由两个 ConfigMap 驱动。
+
+
+  - `istio`：此 ConfigMap 定义了 Istio Pilot、Mixer、Tracing、Prometheus、Grafana 等组件的配置。每个组件的配置选项都以组件名称为前缀。
+
+  - `istio-sidecar-injector`：此 ConfigMap 定义了 Istio Sidecar 的配置，包括 Pilot、Kubernetes
+  API 服务器等的位置。
+
+
+  我们可以使用以下命令获取这些 ConfigMap：
+
+
+  ```
+
+  $kubectl -n istio-system get cm istio -o jsonpath="{@.data.mesh}"
+
+  disablePolicyChecks: false
+
+  enableTracing: true
+
+  accessLogFile: "/dev/stdout"
+
+  #REMOVED for BREVITY
+
+  $kubectl -n istio-system get cm istio-sidecar-injector -o jsonpath="{@.data.config}"
+
+  policy: enabled
+
+  alwaysInjectSelector:
+
+  []
+
+  template: |-
+
+  rewriteAppHTTPProbe: {{ valueOrDefault .Values.sidecarInjectorWebhook.rewriteAppHTTPProbe
+  false }}
+
+  {{- if or (not .Values.istio_cni.enabled) .Values.global.proxy.enableCoreDump }}
+
+  initContainers:
+
+  #REMOVED for BREVITY
+
+  ```
+
+
+  接下来，我们可以确定 Sidecar 是如何注入的。Istio 支持自动注入，前提是已为命名空间配置了此功能。我们可以使用以下命令列出所有启用了自动 `istion-sidecar`
+  注入的命名空间：
+
+
+  ```
+
+  $kubectl get namespace -L istio-injection
+
+  NAME              STATUS   AGE    ISTIO-INJECTION
+
+  default           Active   221d   enabled
+
+  istio-system      Active   60d    disabled
+
+  kube-node-lease   Active   75d
+
+  kube-public       Active   221d
+
+  kube-system       Active   221d
+
+  ```
+
+
+
+
+  ## 代理
+
+
+  Istio 大部分功能都是通过 Envoy 代理来实现的。Istio 代理会与 Istio Pilot 连接以获取最新配置。因此，了解 Envoy 代理是否与
+  Pilot 中的最新策略保持同步至关重要。`istioctl proxy-status` 是一个用于获取所有代理状态的实用命令。
+
+
+  ```
+
+  $ istioctl proxy-status
+
+  PROXY                                               CDS     LDS     EDS     RDS       PILOT                         VERSION
+
+  istio-ingress-6458b8c98f-7ks48.istio-system         SYNCED  SYNCED  SYNCED  NOT
+  SENT  istio-pilot-75bdf98789-n2kqh  1.1.2
+
+  istio-ingressgateway-7d6874b48f-qxhn5.istio-system  SYNCED  SYNCED  SYNCED  SYNCED    istio-pilot-75bdf98789-n2kqh  1.1.2
+
+  productpage-v1-6c886ff494-hm7zk.default             SYNCED  SYNCED  SYNCED  STALE     istio-pilot-75bdf98789-n2kqh  1.1.2
+
+  ratings-v1-5d9ff497bb-gslng.default                 SYNCED  SYNCED  SYNCED  SYNCED    istio-pilot-75bdf98789-n2kqh  1.1.2
+
+  webservice-v1-55d4c455db-zjj2m.default              SYNCED  SYNCED  SYNCED  SYNCED    istio-pilot-75bdf98789-n2kqh  1.1.2
+
+  webservice-v2-686bbb668-99j76.default               SYNCED  SYNCED  SYNCED  SYNCED    istio-pilot-75bdf98789-tfdvh  1.1.2
+
+  webservice-v3-7b9b5fdfd6-4r52s.default              SYNCED  SYNCED  SYNCED  SYNCED    istio-pilot-75bdf98789-n2kqh  1
+
+  ```
+
+
+  所有正在运行的代理将处于以下状态之一：
+
+
+  - `SYNCED`：表示 Sidecar 已随所有更改同步更新。
+
+  - `STALE`：表示存在更改，但 Sidecar 尚未获取这些更改。
+
+  - `NOT SENT`：表示没有更改。
+
+
+  如果某个代理在列表中缺失，则表示它未连接到 Istio Pilot。我们可以使用以下命令来查找代理配置：
+
+
+  ```
+
+  $ istioctl proxy-config bootstrap -n istio-egressgateway-9b7866bf5-8p5rt.istio-system
+
+  {
+
+  "bootstrap": {
+
+  "node": {
+
+  "id": "router~172.30.86.14~ istio-egressgateway-9b7866bf5-8p5rt -system~istio-system.svc.cluster.local",
+
+  "cluster": "istio-ingressgateway",
+
+  "metadata": {
+
+  "POD_NAME": " istio-egressgateway-9b7866bf5-8p5rt ",
+
+  "istio": "sidecar"
+
+  },
+
+  "buildVersion": "0/1.8.0 //RELEASE"
+
+  },
+
+  ### 为简洁起见，已移除
+
+  }
+
+  ```
+
+
+  最后，我们可以检查代理的日志以了解其行为。可以使用 `logs` 命令访问代理日志。
+
+
+  ```
+
+  $kubectl logs pod/frontend-deployment-78d98b75f4-rwkbm  istio-proxy
+
+  [2019-09-15T20:17:00.310Z] "GET / HTTP/2" 204 - 154 0 226 100 "10.0.35.28"
+
+  "" "cc21d9b0-cf5c-432b-8c7e-98aeb7988cd2" "" "tcp://10.0.2.1:8080"
+
+  [2019-09-15T20:17:01.102Z] "GET / HTTP/2" 204 - 154 0 226 100 "10.0.35.28"
+
+  "" "cc21d9b0-tfdvh-432b-n2kqh-75bdf98789" "" "tcp://10.0.2.1:8080"
+
+  ```
+
+
+  ## 路由
+
+
+  流量路由是 Istio 最重要的功能之一。您已在第 4 章和第 5 章中学习了流量路由。有时，虚拟服务（Virtual Service）将无法正常工作，并且关联的目标规则（Destination
+  Rule）也可能失败。我们可以通过确定 Istio Sidecar 正在监听的端口来开始对流量路由进行故障排除。
+
+
+  ```
+
+  $ istioctl proxy-config listeners istio-ingressgateway-75ddf64567-jtl68.istio-system
+
+  ADDRESS     PORT      TYPE
+
+  0.0.0.0     15090     HTTP
+
+  ```
+
+
+  上述命令总结了代理正在监听的端口。要获取代理如何在特定端口上为流量设置的详细信息，我们需要更多细节。这可以通过以下命令完成：
+
+
+  ```
+
+  $ istioctl proxy-config listeners istio-egressgateway-9b7866bf5-8p5rt.istio-system
+  -o json --address 0.0.0.0 --port 15090
+
+  [
+
+  . . . . .
+
+  {
+
+  "address": {
+
+  "socketAddress": {
+
+  "address": "0.0.0.0",
+
+  "portValue": 15090
+
+  }
+
+  },
+
+  . . . . .
+
+  ]
+
+  ```
+
+
+  上述命令显示了用于指定端口的路由名称。我们可以通过以下命令找出该路由解析到哪些主机：
+
+
+  ```
+
+  $ istioctl proxy-config routes frontend-v1-6549877cc8-67cc8 --name 8080 -o json
+
+  [
+
+  {
+
+  "name": "8080",
+
+  "virtualHosts": [
+
+  {
+
+  "name": "webservice.default.svc.cluster.local:8080",
+
+  "domains": [
+
+  "webservice.default.svc.cluster.local",
+
+  "webservice.default.svc.cluster.local:8080",
+
+  "webservice",
+
+  "webservice:8080",
+
+  "webservice.default.svc.cluster",
+
+  "webservice.default.svc.cluster:8080",
+
+  ### 为简洁起见，已移除
+
+  ],
+
+  "routes": [
+
+  {
+
+  "match": {
+
+  "prefix": "/"
+
+  },
+
+  "route": {
+
+  "cluster": "outbound|8080||webservice.default.svc.cluster.local",
+
+  "timeout": "0.000s"
+
+  },
+
+  ...
+
+  ```
+
+
+  我们可以看到不同的 Web 服务域名和 IP 地址被解析到一个出站地址。解析后的出站地址被配置到集群位置，可以通过以下命令确定：
+
+
+  ```
+
+  $ istioctl proxy-config cluster frontend-v1-6549877cc8-67cc8  --fqdn webservice.default.svc.cluster.local
+  -o json
+
+  [
+
+  {
+
+  "name": "outbound|8080||webservice.default.svc.cluster.local",
+
+  "type": "EDS",
+
+  "edsClusterConfig": {
+
+  "edsConfig": {
+
+  "ads": {}
+
+  },
+
+  "serviceName": "outbound|8080||webservice.default.svc.cluster.local"
+
+  },
+
+  "connectTimeout": "1.000s",
+
+  "circuitBreakers": {
+
+  "thresholds": [
+
+  {}
+
+  ]
+
+  }
+
+  }
+
+  ]
+
+  ```
+
+
+  最后，我们可以验证集群位置的位置端点。
+
+
+  ```
+
+  $ istioctl proxy-config endpoints frontend-v1-6549877cc8-67cc8 --cluster "outbound|8080||webservice.default.svc.cluster.local"
+
+  ENDPOINT             STATUS      OUTLIER CHECK     CLUSTER
+
+  172.17.0.17:8080     HEALTHY     OK                outbound|8080||webservice.default.svc.cluster.local
+
+  172.17.0.18:8080     HEALTHY     OK                outbound|8080||webservice.default.svc.cluster.local
+
+  172.17.0.5:8080      HEALTHY     OK                outbound|8080||webservice.default.svc.cluster.local
+
+  ```
+
+
+  目标规则也用于在客户端配置双向 TLS 认证。但有时目标规则不起作用，并且握手会失败并返回 503 错误码。在这种情况下，我们必须检查目标规则是否违反了现有配置。
+
+
+  ```
+
+  $ istioctl authn tls-check istio-ingressgateway-75ddf64567-jtl68.istio-system
+
+  HOST:PORT                                           STATUS  SERVER     CLIENT  AUTHN
+  POLICY                                 DESTINATION RULE
+
+  grafana.istio-system.svc.cluster.local:3000         OK      HTTP       HTTP    grafana-ports-mtls-disabled/istio-system     -
+
+  istio-citadel.istio-system.svc.cluster.local:8060   OK      HTTP/mTLS  HTTP    default/                                     -
+
+  istio-citadel.istio-system.svc.cluster.local:15014  OK      HTTP/mTLS  HTTP    default/                                     -
+
+  ```
+
+
+  ### 总结
+
+
+  在本章中，我们讨论了排查 Istio 问题的命令。我们展示了如何使用 Kubernetes `cm` 命令来查找 Istio 配置详情。之后，我们查看了代理日志并检查了
+  Istio 中部署的目标规则。Istio 是一个复杂的分布式应用程序，很难理解每一个细微之处。在出现故障时，您可以使用本章涵盖的命令来调试配置以进行根因分析。
+
+
+  ## 索引
+
+
+  ### A, B
+
+
+  应用程序，Kubernetes 容器创建部署配置 Web 应用程序容器 Web 请求处理器 YAML 文件 应用程序日志 应用程序监控 应用程序设置 架构，Istio
+  控制平面 数据平面 混合器 适配器 属性 堡垒 配置模型 厨房 Pilot 平台无关组件 服务日志 拓扑 身份验证 基于令牌的流程 传输 用户 授权
+
+
+  ### C
+
+
+  断路器 级联服务与断路器 连接池 HTTP/1.1 HTTP/2 模式 多语言应用程序 服务恢复 云基础设施 云原生环境 云原生微服务 集群发现服务（CDS）
+  连接池配置 容器运行时接口（CRI） 控制器管理器 端点控制器 节点控制器 副本控制器
+
+
+
+
+  ### D
+
+
+  目标规则 连接池 Kubernetes 集群 负载均衡 异常点检测 VirtualService 组件 分布式架构 分布式追踪 定义 已部署服务 Envoy 代理
+  HTTP 标头 Jagger 操作符 NodePort 地址 可观测性 命名空间 服务网格 Docker 安装 Linux macOS Windows
+
+
+  ### E, F
+
+
+  端点发现服务 (EDS) Envoy 配置 Envoy 代理 外部服务访问属性 出口 HTTP 服务网格 节点 Pod 网络 服务条目 Sidecar 代理
+
+
+  ### G
+
+
+  Grafana 仪表板 数据流 安装 相关方 告警 Webhook 渠道
+
+
+  ### H
+
+
+  HTTP 过滤器 Hystrix 断路器
+
+
+  ### I
+
+
+  Istio CLI 身份认证策略 注销 实验 身份认证 Grafana 仪表板 指标 VirtualService Kubernetes 配置 注册 验证 Istio
+  环境 架构 适配器 属性 Citadel 组件 配置模型 控制面 数据面 服务 Galley Pilot 功能 安装 GKE Helm 验证 服务网格 服务 设置
+  工作 Istio 网关 入口配置 curl 命令 负载均衡器 服务网格 Minikube 服务器 Sidecar 代理 流量路由 虚拟服务 Web 服务 wget
+  命令 Istio Mixer
+
+
+  ### J
+
+
+  JSON Web 令牌 (JWT)
+
+
+  ### K
+
+
+  Kubectl 安装 Linux macOS Windows Kubernetes (K8s) 架构 自动停止 应用行为 容器创建 部署框架 Master 组件
+  API 服务器 控制器管理器 调度器 部署状态 术语 部署 镜像 Kubectl 命名空间 Replicaset 服务 Statefulset Worker 容器注册表
+  Kube-proxy 节点代理 Pods 运行时容器 Kubernetes 集群, 设置 Docker 安装 Java Kubectl 安装 Minikube
+  仪表板 Minikube 安装 Python Ubuntu 终端 VirtualBox 虚拟机 Kubernetes 日志
+
+
+  ### L
+
+
+  标签 语言库 断路器 实践方法 Java IDE Maven 项目 POM 文件 REST 控制器 服务 输出 服务发现 Eureka 服务器 框架 LoadBalancer
+  注解 服务注册表 监听器发现服务 (LDS) 监听器过滤器 负载均衡 部署 配置 最少请求 随机 节点 轮询 权重
+
+
+  ### M
+
+
+  微服务架构 管理员 敏捷性 调试 异构 无限带宽 基础设施 创新 语言库 可维护性 监控 可靠 网络 可扩展性 安全网络 传输成本 零延迟 微服务应用 设置 部署
+  Minikube 安装 Linux macOS Windows Mixer 子系统 适配器 优势 处理程序 实例 即插即用方法 规则 系统监控 使用案例 YAML
+  配置 单体架构 应用设计 开发团队 功能 扩展问题 陡峭学习曲线
+
+
+  ### N
+
+
+  命名服务端口 网络过滤器
+
+
+  ### O
+
+
+  openssl 命令 编排平台 异常点检测
+
+
+  ### P, Q
+
+
+  多语言环境 Prometheus 自定义指标 仪表板 Istio 网格 限制指标 网格请求 PromQL siege 请求 安装 指标流 公钥基础设施 (PKI)
+
+
+  ### R
+
+
+  弹性 重试 请求成本 响应时间 最终用户 可用性 前端服务 Istio 故障注入 网络层 服务节点 VirtualService 组件 Web 应用服务 基于角色的访问控制
+  (RBAC) 路由发现服务 (RDS) 规则
+
+
+  ### S
+
+
+  密钥发现服务 (SDS) 安全套接层 (SSL) 客户端证书链 HAProxy/Nginx -H 主机标头 HTTPS 协议 Istio 密钥 openssl
+  命令 PASSTHROUGH 模式 Pod 位置 Kubernetes 密钥 TLS 认证 服务级安全 服务分析 定义 协议无关 Sidecar 模式 TLS
+  安全 流量控制机制 服务网格, Istio 路由 服务发现 服务弹性, Istio 分布式系统 服务 Kubernetes clusterIP ExternalName
+  类型 交互 LoadBalancer 类型 NodePort Pods 访问 Web 应用 Sidecar 模式 认证 组件 CDS EDS LDS RDS SDS
+  Envoy 架构 优势 集群 过滤器 端口 监听器 负载均衡 路由 服务 验证 spring-cloud 依赖
+
+
+  ### T
+
+
+  技术债 超时 请求, 服务 siege, 延迟注入 虚拟服务 配置修改 追踪 传输认证 证书颁发机构 Citadel CA curl 命令 目标规则 命名空间
+  级别 PKI 策略 rewriteAppHTTPProbers 注解 服务网格 TLS 通信 故障排查 Configmaps 路由
+
+
+  ### U
+
+
+  用户认证 Istio 配置 JWT KeyCloak OAuth 令牌
+
+
+  ### V
+
+
+  虚拟服务, Istio 金丝雀发布 定义 部署与验证 匹配方法 组件 目标解析 DNS 名称 Docker 镜像 转发 HTTP 属性 查找 命名服务端口 Pod
+  端口 Python 应用 重写 路由 请求 单一服务 版本标签 webapp-deployment 命令 加权分发
+
+
+  ### W, X, Y, Z
+
+
+  权重分发服务 wget 命令
+
+  '

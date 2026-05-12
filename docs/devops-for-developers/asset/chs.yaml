@@ -1,0 +1,977 @@
+- '
+
+  ![](img/cover.jpg)
+
+
+  '
+- '# DevOps 开发者指南
+
+  ![image](img/FM-00.jpg)
+
+  Michael Hüttermann
+
+  ![image](img/FM-01.jpg)
+
+
+  **DevOps 开发者指南** 版权所有 © 2012 Michael Hüttermann。本作品受版权保护。出版社保留所有权利，无论是涉及材料的全部或部分，特别是翻译、重印、重用插图、朗诵、广播、微缩胶片复制或任何其他物理方式，以及信息存储与检索的传输或电子改编、计算机软件，或现在已知或以后开发的类似或不同方法的权利。与本法律保留条款的豁免仅限于与评论或学术分析相关的简短摘录，或专门为输入并在计算机系统上执行而提供的材料，仅供购买者独家使用。本出版物或其部分的复制仅在出版社所在地现行版权法的规定下允许，并且使用许可必须始终从
+  Springer 获取。使用许可可通过版权清算中心的 RightsLink 获得。违反者将根据相应的版权法被起诉。
+
+  ISBN-13 (平装): 978-1-4302-4569-8
+
+  ISBN-13 (电子版): 978-1-4302-4570-4
+
+  本书中可能出现商标名称、徽标和图像。我们不以每次出现商标名称、徽标或图像时都使用商标符号，而是仅以编辑方式使用这些名称、徽标和图像，以利于商标所有者，且无意侵犯商标权。在本出版物中使用商品名称、商标、服务标志和类似术语，即使它们未被如此标识，也不应被视为对其是否受专有权利保护的表达意见。尽管本书中的建议和信息在出版之日被认为是真实和准确的，但作者、编辑和出版社均不对可能存在的任何错误或遗漏承担法律责任。出版社对本文所含材料不作任何明示或暗示的保证。
+
+  总裁兼出版人：Paul Manning
+
+  首席编辑：Ben Renow-Clarke
+
+  技术审阅人：Patrick Debois, Lisa Crispin
+
+  编辑委员会：Steve Anglin, Ewan Buckingham, Gary Cornell, Louise Corrigan, Morgan Ertel,
+  Jonathan Gennick, Jonathan Hassell, Robert Hutchinson, Michelle Lowman, James Markham,
+  Matthew Moodie, Jeff Olson, Jeffrey Pepper, Douglas Pundick, Ben Renow-Clarke, Dominic
+  Shakeshaft, Gwenan Spearing, Matt Wade, Tom Welch
+
+  协调编辑：Anamika Panchoo
+
+  文字编辑：Mary Bearden
+
+  排版：SPi Global
+
+  索引编制：SPi Global
+
+  插图：SPi Global
+
+  封面设计：Anna Ishchenko
+
+  向全球图书贸易发行由 Springer Science+Business Media New York 负责，地址：233 Spring Street, 6th
+  Floor, New York, NY 10013。电话：1-800-SPRINGER，传真：(201) 348-4505，电子邮件：`orders-ny@springersbm.com`，或访问：`www.springeronline.com`。
+
+  如需翻译相关信息，请发送电子邮件至：`rights@apress.com`，或访问：`www.apress.com`。
+
+  Apress 和 friends of ED 的书籍可批量购买，用于学术、企业或推广用途。大多数图书也提供电子书版本和许可证。更多信息，请参阅我们的特殊批量销售–电子书许可网页：`www.apress.com/bulk-sales`。
+
+
+  ## 献词
+
+  *献给我的妻子、我的两个儿子，以及我的猫斯纳格斯医生。*
+
+
+  ## 内容概览
+
+  关于作者 关于技术审阅人 致谢 引言 ![image](img/sq1.jpg) 第一部分：基础 ![image](img/sq1.jpg) 第 1 章：开发者
+  DevOps 入门 ![image](img/sq1.jpg) 第 2 章：DevOps 介绍 ![image](img/sq1.jpg) 第 3 章：DevOps
+  的构建模块 ![image](img/sq1.jpg) 第二部分：度量和测量视角 ![image](img/sq1.jpg) 第 4 章：质量与测试 ![image](img/sq1.jpg)
+  第 5 章：引入共享激励 ![image](img/sq1.jpg) 第三部分：流程视角 ![image](img/sq1.jpg) 第 6 章：获取快速反馈
+  ![image](img/sq1.jpg) 第 7 章：统一与整体方法 ![image](img/sq1.jpg) 第四部分：技术视角 ![image](img/sq1.jpg)
+  第 8 章：自动化发布 ![image](img/sq1.jpg) 第 9 章：基础设施即代码 ![image](img/sq1.jpg) 第 10 章：实例化需求
+  ![image](img/sq1.jpg) 索引
+
+
+  ## 目录
+
+  关于作者 关于技术审阅人 致谢 引言 ![images](img/sq1.jpg) 第一部分：基础 ![images](img/sq1.jpg) 第 1 章：开发者
+  DevOps 入门 1.  DevOps 的定义
+
+  2.  影响与起源
+
+  3.  开发与运维的冲突
+
+  4.  扩展敏捷的应用范围
+
+  5.  DevOps 的视角
+
+  6.  DevOps 不是什么
+
+  7.  角色与结构
+
+  8.  DevOps 与工具套件
+
+  9.  本书的结构
+
+  10. 总结 ![images](img/sq1.jpg) 第 2 章：DevOps 介绍 1.  传统项目设置
+
+  2.  敏捷项目设置
+
+  3.  推诿游戏：开发 vs. 运维
+
+  4.  部署期间的冲突
+
+  5.  部署后的冲突
+
+  6.  关于性能的冲突
+
+  7.  运维作为瓶颈
+
+  8.  横向优化
+
+  9.  运维与 ITSM
+
+  10. DevOps 来救场
+
+  11. DevOps 的本质
+
+  12. 价值观与目标
+
+  13. 流程
+
+  14. 工具
+
+  15. 总结 ![images](img/sq1.jpg) 第 3 章：DevOps 的构建模块 1.  测量与度量
+
+  2.  度量的传统用法
+
+  3.  度量的敏捷方法
+
+  4.  改进功能的流动
+
+  5.  周期时间
+
+  6.  前置时间、节拍时间与吞吐量
+
+  7.  改进并加速交付
+
+  8.  自动化发布
+
+  9.  解耦部署与发布
+
+  10. 总结 ![images](img/sq1.jpg) 第二部分：度量和测量视角 ![images](img/sq1.jpg) 第 4 章：质量与测试 1.  什么是质量？
+
+  2.  主要和辅助属性
+
+  3.  改进质量的模式
+
+  4.  内部与外部质量
+
+  5.  使用场景描述质量
+
+  6.  质量是固有组成部分
+
+  7.  测试自动化组合
+
+  8.  注入质量门限
+
+  9.  总结 ![images](img/sq1.jpg) 第 5 章：引入共享激励 1.  案例研究：魔法王国
+
+  2.  什么是团队？
+
+  3.  目标与工作协议
+
+  4.  动机
+
+  5.  成为团队
+
+  6.  塔克曼群体发展阶段模型
+
+  7.  促进者与守护者
+
+  8.  成功案例
+
+  9.  Aaron Nichols：Rally Software 的 DevOps 实践
+
+  10. Lisa Crispin：天然的 DevOps
+
+  11. 总结 ![images](img/sq1.jpg) 第三部分：流程视角 ![images](img/sq1.jpg) 第 6 章：获取快速反馈 1.  DevOps
+  区域矩阵
+
+  2.  将开发扩展到运维
+
+  3.  将运维扩展到开发
+
+  4.  将开发嵌入到运维中
+
+  5.  将运维嵌入到开发中
+
+  6.  从看板开始
+
+  7.  看板介绍
+
+  8.  五个核心属性
+
+  9.  一个 DevOps 看板示例
+
+  10. 示例用例
+
+  11. 无序方法
+
+  12. 改进后的方法
+
+  13. 总结 ![images](img/sq1.jpg) 第 7 章：统一与整体方法 1.  概念入门
+
+  2.  非功能需求
+
+  3.  概念缺陷的起源
+
+  4.  有限理性
+
+  5.  复杂且动态的环境
+
+  6.  委托代理问题
+
+  7.  道德风险
+
+  8.  统一方法的属性
+
+  9.  促进可追溯性
+
+  10. 检查非功能需求
+
+  11. 对齐目标
+
+  12. 总结 ![images](img/sq1.jpg) 第四部分：技术视角 ![images](img/sq1.jpg) 第 8 章：自动化发布 1.  自动化发布的前提条件
+
+  2.  使用适当工具的模式
+
+  3.  使用交付管道
+
+  4.  使用基线
+
+  5.  共享版本号
+
+  6.  自动版本控制
+
+  7.  使用 RPM 发布容器
+
+  8.  应用基于任务的开发
+
+  9.  使用数据库更新脚本
+
+  10. 总结 ![images](img/sq1.jpg) 第 9 章：基础设施即代码 1.  基础设施即代码入门
+
+  2.  传统基础设施处理
+
+  3.  如何做得更好
+
+  4.  使用 Vagrant 测试环境
+
+  5.  仅主机网络、多虚拟机环境
+
+  6.  使用 Puppet 进行配置管理
+
+  7.  使用 Vagrant 进行持续集成
+
+  8.  补充工具
+
+  9.  使用 Puppet 进行配置管理
+
+  10. 设置 Puppet 主服务器
+
+  11. 设置 Puppet 客户端
+
+  12. 用例：使用 Puppet 的开源基础设施
+
+  13. 从 Jenkins 视角看需求
+
+  14. 在 Jenkins 中的实现方式
+
+  15. 下一步看什么？
+
+  16. 替代方案
+
+  17. 总结 ![images](img/sq1.jpg) 第 10 章：实例化需求 1.  验收测试入门
+
+  2.  作为沟通工具的验收测试
+
+  3.  定义你的验收标准
+
+  4.  详细阐述示例
+
+  5.  自动化验收标准
+
+  6.  实现测试
+
+  7.  将高级测试切分为步骤
+
+  8.  表格驱动测试
+
+  9.  将测试步骤实现为 Java 或 Groovy 类
+
+  10. 将步骤转化为可运行的测试
+
+  11. 页面对象模式
+
+  12. 测试结果报告
+
+  13. 提供活文档
+
+  14. 总结
+
+  15. 继续前进
+
+  16. 索引
+
+
+  ## 关于作者
+
+  ![image](img/9781430245698_unFigFM-01.jpg)
+
+  **Michael Hüttermann** 是一名自由开发者兼交付工程师。他提供项目支持（包括实践和概念层面），并举办关于敏捷、持续交付和 DevOps 领域的研讨会。作为
+  Oracle Java 冠军，他拥有深厚的软件开发背景，并认为体验软件在生产环境中的运行（而不仅仅是在桌面完成并运行时）至关重要。Michael 经常在会议上发表演讲，曾是
+  Agile 2009 工具专题的舞台制作人、科隆 Java 用户组的推动者、`java.net` JUGs 社区领袖、敏捷联盟成员以及 JetBrains 学院成员。Michael
+  撰写过三本书籍：《Agile Java Entwicklung in der Praxis》（德语，O''Reilly）、《Fragile Agile》（德语，Hanser，合著）和《Agile
+  ALM》（Manning）。Michael 现居德国科隆。更多信息和联系方式请访问：`http://huettermann.net`。
+
+
+  ## 关于技术审阅人
+
+  ![image](img/9781430245698_unFigFM-02.jpg)
+
+  **Patrick Debois** 多年来一直致力于弥合开发与运维之间的鸿沟。2009 年，他组织了第一届 `devopsdays.org` 大会，正因如此，世界现在才有了
+  *DevOps* 这个术语。他积极参与 DevOps 社区，分享众多技术和文化方面的想法，并不断鼓励其他人也这样做，特别是在传统 IT 企业中运用 DevOps
+  理念，并影响人们采用协作思维以取得更好的成果。
+
+  ![image](img/9781430245698_unFigFM-03.jpg)
+
+  **Lisa Crispin** 与 Janet Gregory 合著了《Agile Testing: A Practical Guide for Testers
+  and Agile Teams》（Addison-Wesley, 2009），合著了《Tip House of Extreme Testing》（Addison-Wesley,
+  2002），并为 Dorothy Graham 和 Mark Fewster 的《Experiences of Test Automation》（Addison-Wesley,
+  2011）以及《Beautiful Testing》（O''Reilly, 2009）撰稿。她乐于通过写作、演讲、教学以及参与全球敏捷测试社区来分享自己的经验。Lisa
+  于 2009 年被《Software Test & Performance Magazine》评为测试领域 13 位“有影响力的女性”之一。更多关于 Lisa
+  的工作，请访问 `www.lisacrispin.com`，Twitter 账号 @lisacrispin，或 `entaggle.com`/lisacrispin。
+
+
+  ## 致谢
+
+  首先，我要向 Ben Renow-Clarke、Anamika Panchoo、Kumar Dhaneesh、Louise Corrigan、Mary Bearden
+  以及 Apress 的所有其他同仁致以最诚挚的谢意，感谢他们协助将这个项目推向市场。我要感谢我的技术审阅人 Patrick Debois 和 Lisa Crispin
+  提供的非常宝贵的反馈。我特别感谢以下贡献者的帮助：感谢 Aaron Nichols 和 Lisa Crispin 为第 5 章贡献了成功案例。感谢 Heiko
+  Jungholt 对第 7 章的贡献。Heiko 自称是一个软件成瘾的 IT 变色龙，拥有开发者、架构师和项目经理的经验，并且在 DevOps 这个术语被创造出来之前很长一段时间就负责
+  IT 基础设施。感谢 Tyler Croy 和 Bastian Spanneberg 对第 9 章的贡献。Tyler 是 Jenkins 社区的知名声音，负责建立并维护
+  Jenkins 网站。Bastian 是 Puppet 工具的专家，目前就职于德国科技公司 Codecentric AG，负责围绕持续交付和 DevOps 的咨询工作。感谢
+  John Ferguson Smart 对第 10 章的贡献。John 是一名自雇顾问，以其关于开源工具链和敏捷实践（包括验收测试）的演讲和书籍而闻名。
+
+
+  ## 引言
+
+  在日常向客户交付有价值软件的工作中，开发和运维之间常常发生冲突。开发部门希望他们的变更（例如新功能）能快速交付给客户，而运维部门则更关心稳定性，这意味着不能过于频繁地更改生产系统。开发与运维之间的鸿沟体现在不同层面：
+
+  * **激励鸿沟** 源于开发和运维的不同目标。
+
+  * **流程鸿沟** 源于开发和运维在如何管理变更、将其投入生产并维持运行方面采用的不同方法。
+
+  * **工具鸿沟** 源于这样一个事实：传统上，开发和运维通常使用各自的工具来完成工作。
+
+
+  因此，开发和运维常常像孤岛一样运作，成为两个协作不佳的独立团队。在组织中，许多不同的设置可能导致这些鸿沟。例如，目标管理模式、敏捷实践与保守方法的冲突，以及开发人员机器上使用
+  `Nginx`、`OpenEJB` 和 Windows，而生产机器上使用 `Apache`、`JBoss` 和 Linux 等不同工具集。DevOps，即开发与运维的合成词，意味着通过协调激励措施以及共享流程和工具的方法来弥合这些鸿沟。DevOps
+  也意味着将敏捷实践的应用范围扩展到运维，以促进协作，并以整体方式简化整个软件交付流程。本书有助于弥合开发与运维之间的鸿沟。它介绍了 DevOps 作为将开发与运维结合在一起的现代方式。DevOps
+  的某些单一方面可能对你来说并不完全陌生，例如，你可能已经使用 Puppet 工具多年，但完整的配方集和向 DevOps 转变的思维方式构成了一种以最佳方式服务客户的新方法。此外，通过提供真实世界的用例（例如，如何使用看板或如何发布软件）和扎实的背景阐述（例如，关于项目中道德风险的危险），本书为
+  DevOps 提供了现实检验。本书对你来说有很多价值。我希望你能在其中找到一些有用的信息。祝你在项目工作中乐趣无穷并取得更大的成功！
+
+
+  ### 目标读者
+
+  *DevOps 开发者指南* 面向软件工程师，尤其是开发者。根据我的定义，开发者（即开发软件的人）当然包括程序员，但也包括测试人员、质量保证人员和系统管理员。对于那些希望通过集成其软件开发和交付方法来更进一步，以及希望塑造流程、决定或集成开源工具并在高级真实用例中寻求如何集成标准工具的工程师来说，这本书是一个完美的选择。
+
+
+  ### 你将学到什么
+
+  通过阅读本书，你将学到：
+
+  * 什么是 DevOps，以及它如何能够带来更好、更快的软件交付。
+
+  * 如何应用模式来改善开发与运维之间的协作。
+
+  * 如何统一流程和激励措施以支持共同目标。
+
+  * 如何开始或扩展一个跨越项目角色和阶段的工具基础设施。
+
+  * 如何通过适当的配方解决你个人环境中的痛点。
+
+  * 如何打破那些造成交付过程不必要迟缓的现有壁垒。
+
+
+  ### 本书结构
+
+  本书分为四个部分：
+
+  * **第一部分 基础：** 本部分提供了 DevOps 的基础知识，包括 DevOps 的定义。我们将讨论 DevOps 的构建模块。第一部分包含了理解后续部分所需的基础知识。
+
+  * **第二部分 度量和测量视角：** 本部分深入探讨了共享和对齐目标与激励的方法。你将了解到质量和测试是 DevOps 以及团队协作的关键方面。
+
+  * **第三部分 流程视角：** 本部分专门讨论与流程相关的 DevOps 方面。我们将讨论如何实现一个连接开发和运维的整体方法。
+
+  * **第四部分 技术视角：** 最后一部分将审视构成 DevOps 的技术组件。你将学习自动化发布流程以获取更快反馈的基础知识和工具。这里包含的其他主要方面包括基础设施即代码和实例化需求。
+
+
+  各个小节的内容可能略有重叠，但总体上它们各自聚焦于 DevOps 的重要概念。各部分的顺序表明，DevOps 最重要的方面是人、激励和目标，其次是流程，然后是技术细分。本书选择的划分方式允许你自行导航到不同的部分和章节，也可以从头到尾阅读。
+
+
+  ## 第一部分 基础
+
+  本部分提供了 DevOps 的基础知识，包括 DevOps 的定义、其构建模块以及它如何使你的工作受益。
+
+
+  ### 第 1 章 开发者 DevOps 入门
+
+  *分不清开发还是运维？简单规则：如果网站成功你得到表扬，你就是开发；如果网站宕机你被指责，你就是运维。* —DevOps Borat¹ 欢迎阅读《DevOps
+  开发者指南》。本书讨论了优化软件开发与运维之间协作的方法、流程和工具，并将敏捷方法引入到简化软件交付流程的所有环节。本章提供了所有必要的信息，帮助你理解什么是
+  DevOps，以及如何在理解的基础上在这一领域继续前进。本章将解释开发与运维之间存在的自然冲突，以及 DevOps 如何帮助解决这些冲突。它将解释影响 DevOps
+  的历史和运动，以及构成 DevOps 的视角和活动。除了探索 DevOps 的核心概念，我们还将探讨 DevOps *不是* 什么。不过，现在我们将从给出 DevOps
+  的定义开始。
+
+
+  #### DevOps 的定义
+
+  DevOps 的孤立方面已经众所周知多年，而其他方面则是新的。然而，没有一个统一的术语能够涵盖 DevOps 的所有方面。如今，*DevOps* 这个术语被广泛使用，并且与许多不同类型的内容相关联。当你阅读这些章节时，请记住，存在许多不同的
+  DevOps 定义，而本书提供了一种特定的定义，即从开发者角度来探讨 DevOps。本书将展示 DevOps 实际上是众所周知的先进实践与应对项目生命周期中软件交付和运维常见挑战的创新方法相结合的产物。
+  ![image](img/sq.jpg) **注意** 本书主要面向开发者。请注意，*开发者* 这一术语不仅仅指测试人员、程序员和质量保证专家。相反，“一个团队方法”（我将在本书中介绍）也包括来自运维的专家，例如，他们开发脚本或“基础设施即代码”。DevOps
+  这个术语是开发（代表软件开发者，包括程序员、测试人员和质量保证人员）和运维（代表将软件投入生产并管理生产基础设施的专家，包括系统管理员、数据库管理员和网络技术员）的结合。DevOps
+  描述了简化软件交付过程的实践，强调通过将反馈从生产环境回流到开发环境来学习，并改进周期时间（即从构思到交付的时间；更多关于此过程的信息请参见第 3 章）。DevOps
+  不仅能让你更快地交付软件，还能帮助你生产更高质量的软件，使其更符合个人需求和基本条件。DevOps 包含许多活动和方面，例如以下内容²：
+
+  * **文化：** 人重于流程和工具。软件是由人创造的，也是为人服务的。
+
+  * **自动化：** 自动化对于 DevOps 获取快速反馈至关重要。
+
+  * **度量：** DevOps 找到了一种特定的度量路径。质量和共享（或至少是对齐的）激励非常关键。
+
+  * **共享：** 创造一种人们分享想法、流程和工具的文化。
+
+
+  ##### DEVOPS 这个术语意味着什么？
+
+  DevOps 这个术语是开发和运维的合成词。DevOps 这个术语并非一夜之间产生。相反，许多运动和人物影响了 DevOps 的发展，我们接下来将探讨这些内容。
+
+
+  #### 影响与起源
+
+  Patrick Debois 于 2009 年在组织比利时 DevOpsDays 大会时创造了 DevOps 这个术语。³ 这是致力于该概念的一系列相关会议中的第一个，这些会议帮助推广了这个术语的流行。许多过去的运动、早期采用者和影响因素帮助创造了
+  DevOps 并将其转变为一个被接受的术语：
+
+  * **Patrick Debois** 在 2008 年多伦多 Agile 大会上主持了一个名为“敏捷运维与基础设施：你的基础设施有多敏捷？”的会议⁴，并发表了同名论文。⁵
+
+  * **Marcel Wegermann** 发布了一个名为“敏捷系统管理”的邮件列表。⁶
+
+  * **John Allspaw** 在 2009 年圣何塞 Velocity 大会上做了一个名为“每天 10 多次部署：开发与运维协作”的演讲。⁷
+
+  * **Steven Blank** 出版了一本名为《四步顿悟》的书。⁸
+
+  * **Eric Ries** 出版了《精益创业》⁹，其他人也撰写过关于“精益创业”领域的文章。
+
+  * **451 Group** 于 2010 年 9 月发布了第一份关于 DevOps 的分析师报告（题为“DevOps 的崛起”¹⁰）。
+
+
+  在没有反思具体内容或试图定义 DevOps 的情况下，就将工具或方法标榜为与“DevOps”一致，往往会导致随意的流行语。因此，人们可能会问，DevOps 运动的动机是什么？为了更好地理解这一动机，我们现在来审视开发与运维之间的潜在冲突。
+
+
+  #### 开发与运维的冲突
+
+  传统组织按工作类型划分团队（这通常会导致所谓的孤岛）。某些开发部门专门负责编写代码。许多公司也有专门的测试软件部门。由于将软件投入生产并维护运行通常需要软件开发以外的技能，因此会设立一个运维部门。划分工作领域似乎也有利于管理层。除了专业化团队，每个部门都有自己的经理，负责满足该特定部门的个性化需求。每个部门根据分工定义其目标。开发部门可能根据其创建新功能的速度来衡量，而运维部门可能根据服务器正常运行时间和应用程序响应时间来评判。不幸的是，如果度量指标稳定不变，运维被认为是成功的，而开发只有在许多事物发生变化时才会得到赞扬。由于冲突内嵌在这个系统中，深度协作不太可能发生。开发团队追求变化，而运维团队追求稳定（变化和稳定的定义将在第
+  2 章中讨论）。开发与运维之间的冲突是由相互冲突的动机、流程和工具共同造成的。结果，孤立的孤岛逐渐形成（参见图 1-1）。 ![9781430245698_Fig01-01.jpg](img/9781430245698_Fig01-01.jpg)
+  图 1-1. *开发与运维是两个不同的部门。通常，这些部门像孤岛一样运作，因为它们彼此独立¹¹* 简而言之，开发与运维之间的冲突如下：
+
+  * **需要变化：** 开发产生变化（例如新功能、错误修复以及基于变更请求的工作）。他们希望自己的变更能部署到生产环境。
+
+  * **害怕变化：** 一旦软件交付，运维部门希望避免对软件进行更改，以确保生产系统的稳定条件。
+
+
+  然而，软件工程和流程改进有着悠久的历史。那么“敏捷”方法呢？敏捷方法是否解决了这些痛点？开发和运维团队都会自我优化。开发和运维团队不是优化整个流程，而是改进各自的流程以实现各自的目标。开发者主要关注通过采用敏捷方法等来加速新功能的创建。相反，运维团队是孤立的群体，通过应用诸如信息技术基础架构库（ITIL）[¹²](#9781430245698_Ch01.xhtml#Fn12
+
+
+
+
+  '
+- '# 每个 Vagrant 虚拟环境都需要一个基础镜像来构建
+
+
+  `config.vm.box = "lucid32"`
+
+
+  '
+- '# 如果用户系统上尚不存在 `config.vm.box` 指定的基础镜像，
+
+  '
+- '# 则将从以下网址获取该镜像。
+
+
+
+
+  '
+- "# `config.vm.box_url = \"http://domain.com/path/to/above.box\"`\n\n结束\n\n唯一未被注释的选项是用于构建环境的基础盒子的名称，也就是我们刚刚添加到系统中的\
+  \ Ubuntu 盒子。可以看到，这里还可以添加一个 URL，用于指定基础盒子的下载来源。特别是当你认为会在团队中使用 Vagrant 时，这是一个让 Vagrant\
+  \ 文件具备可移植性的重要选项。如果其他人在使用该 Vagrant 文件时，其系统中尚未拥有该基础盒子，Vagrant 会自动下载它。\n\n#### Vagrant\
+  \ 盒子\n\n“盒子”是使用 Vagrant 创建虚拟环境的基础镜像。它是一个可移植文件，可供其他人（无论使用哪种 Vagrant 支持的平台）用于启动一个可运行的虚拟环境。\n\
+  \n就一开始而言，这些就已经足够了。尽管目前你的虚拟 Ubuntu 盒子只是刚搭好，但你现在就可以通过输入以下命令启动它：\n\n```\n> vagrant\
+  \ up\n```\n\n这应该会产生类似于代码清单 9-2 所示的输出。\n\n**代码清单 9-2. 启动 Vagrant 后的示例输出**\n\n```\n\
+  [default] Importing base box 'lucid32'. . .\n[default] The guest additions on this\
+  \ VM do not match the\ninstall version of VirtualBox! This may cause things such\
+  \ as\nforwarded ports, shared folders, and more tonot work properly.\nIf any of\
+  \ those things fail on this machine, please update the\nguest additions and repackage\
+  \ the box.\nGuest Additions Version: 4.1.0\nVirtualBox Version: 4.1.10\n[default]\
+  \ Matching MAC address for NAT networking. . .\n[default] Clearing any previously\
+  \ set forwarded ports. . .\n[default] Forwarding ports. . .\n[default] -- 22 =>\
+  \ 2222 (adapter 1)\n[default] Creating shared folders metadata. . .\n[default] Clearing\
+  \ any previously set network interfaces. . .\n[default] Booting VM. . .\n[default]\
+  \ Waiting for VM to boot. This can take a few minutes.\n[default] VM booted and\
+  \ ready for use!\n[default] Mounting shared folders. . .\n[default] -- v-root: /vagrant\n\
+  ```\n\n可以看到，Vagrant 首先导入并检查了基础盒子（请暂时忽略那个警告），设置了端口转发和共享文件夹，然后启动了虚拟机。包含 Vagrant 文件的文件夹会被挂载为虚拟机内的一个共享文件夹，路径为\
+  \ `/vagrant`。\n\n恭喜你，你已经成功创建了第一个 Vagrant 虚拟环境！现在你可能想登录进去做一些有趣的事情了。正如我们在代码清单 9-2\
+  \ 的日志输出中看到的，Vagrant 创建了一条从客户机（虚拟机，简称 VM）的端口 22 到宿主机（你的机器）端口 2222 的端口转发规则，因此，你可以通过\
+  \ Vagrant 的默认账户登录（每个 Vagrant 盒子都有一个用户 `vagrant`，密码也是 `vagrant`）。更标准的登录任何 Vagrant\
+  \ 盒子的方式是在命令行中输入：\n\n```\n> vagrant ssh\n```\n\n然后你就会登录成功。\n\n在默认设置下，除了默认的端口转发，你的盒子对外部是不可见的。然而，要将其用作测试系统，你需要让更多组件能够被你访问。实现这一目标的一种方法是定义你自己的端口转发规则。假设我们想在盒子上设置一个\
+  \ Web 服务器，并通过宿主机的端口 8001 来访问它。在 Vagrant 文件中，这应该像下面这样配置：\n\n```\nVagrant::Config.run\
+  \ do |config|\nconfig.vm.box = \"lucid32\"\nconfig.vm.forward_port 80, 8001\nend\n\
+  ```\n\n为了使这个配置更改生效，需要重新加载你的 Vagrant 环境：\n\n```\n> vagrant reload\n```\n\n这将关闭并使用新配置重启该盒子。现在，登录到你的盒子，安装\
+  \ Apache，然后你就可以在 [`localhost:8001`](http://localhost:8001) 看到 Web 服务器的默认页面了。\n\n\
+  ```\n> vagrant shh\nlucid32> sudo apt-get update\nlucid32> sudo apt-get install\
+  \ apache2\nlucid32> nano /var/www/index.html\n```\n\n最后，如果你不再需要这个环境了，你可以将其关闭、挂起或销毁：\n\
+  \n```\n> vagrant halt|suspend|destroy\n```\n\n关闭和挂起操作会保留虚拟机的状态（例如，底层的 VirtualBox\
+  \ 虚拟机不会被移除）。如果你销毁了一个盒子，你做的所有更改都会丢失。\n\n#### 仅主机网络与多虚拟机环境\n\n你可能已经想到，为测试系统上的每个组件设置端口转发并不是很高效，而你的想法是对的。除此之外，我们最初的目标之一是创建类生产环境，以便尽早消除配置错误。说到“类生产环境”，认为所有服务都只运行在一台宿主机上是不现实的。因此，能够用一个\
+  \ Vagrant 文件管理多个虚拟机也会很方便。幸运的是，Vagrant 通过仅主机网络和多虚拟机环境解决了所有这些问题。\n\n顾名思义，多虚拟机环境允许你用一个\
+  \ Vagrant 文件管理多个盒子。如果你在 Vagrant 中定义了多个盒子，则需要将盒子的名称添加到 Vagrant 命令中，以便 Vagrant 知道要启动、销毁、`ssh`\
+  \ 登录的是哪个盒子，等等。大多数命令可以不指定名称运行，此时它们将应用于当前 Vagrant 文件中定义的所有盒子。\n\n另一个特性是仅主机网络，它允许你为虚拟机分配静态\
+  \ IP 地址，这些地址仅能从宿主机访问。只要你不为这些盒子配置单独的子网掩码，它们之间也能相互通信。\n\n代码清单 9-3 展示了这两个特性的一个示例。\n\
+  \n**代码清单 9-3. 仅主机网络与多虚拟机环境示例**\n\n```\nVagrant::Config.run do |config|\n   config.vm.box\
+  \ = \"lucid32\"\n   config.vm.box_url = \"http://files.vagrantup.com/lucid32.box\"\
+  \n   config.vm.define :web do |web|\n      web.vm.network :hostonly, \"33.33.33.11\"\
+  \n   end\n   config.vm.define :db do |db|\n      db.vm.network :hostonly, \"33.33.33.12\"\
+  \n   end\nend\n```\n\n运行 `Up` 命令会创建两个虚拟机。你可以使用以下命令登录到它们：\n\n```\n> vagrant ssh web|db\n\
+  ```\n\n这两台虚拟机都可以在你的计算机上通过指定的 IP 地址访问到。\n\n### 使用 Puppet 进行配置\n\n既然我们已经涵盖了基础内容，现在终于可以进入核心主题了：将基础设施的设置作为代码来管理。到目前为止，我们只创建了一些轻量级的虚拟机。这很方便，但最终，我们希望创建安装了软件和配置的完整机器。\n\
+  \n由于 Vagrant 也提供了一种配置配置管理的机制，我们将用它来介绍下一个工具：Puppet。如前所述，Puppet 是一个基于 Ruby 的配置管理工具。它允许你创建所谓的清单（manifest），其中包含对当前系统的描述。\n\
+  \nVagrant 也允许你使用其他配置工具，比如 Chef，或者使用 Shell 脚本进行配置，但此处我们将重点介绍 Puppet。\n\n让我们回到上面用来检查虚拟机是否正常运行的那个小型\
+  \ Apache Web 服务器示例，并借助 Puppet 重新构建它。首先，我们需要告诉 Vagrant，它应该使用 Puppet 进行配置，以及在哪里可以找到\
+  \ Puppet 清单，如代码清单 9-4 所示：\n\n**代码清单 9-4. 在 Vagrant 中配置 Puppet**\n\n```\nVagrant::Config.run\
+  \ do |config|\n  config.vm.box = \"lucid32\"\n  config.vm.box_url = \"http://files.vagrantup.com/lucid32.box\"\
+  \n  config.vm.network :hostonly, \"33.33.33.10\"\n  config.vm.provision :puppet\
+  \ do |puppet|\n  puppet.manifests_path = \"manifests\"\n  puppet.manifest_file =\
+  \ \"webserver.pp\"\nend\n```\n\n我们告诉 Vagrant 在 `manifests` 文件夹中查找 Puppet 清单，并使用其中的\
+  \ `webserver.pp` 文件。在仔细查看此清单的内容之前，让我们先快速了解一下 Puppet 的工作原理。Puppet 使用一种领域特定语言，以资源的形式来描述系统。一个资源几乎可以是任何东西，从普通的文件、软件包、服务，甚至到命令执行。这些资源可以进一步分组为类、模块和节点定义。更多信息，请访问\
+  \ Puppet 的优秀在线文档。\n\n一个 Puppet 资源看起来像这样：\n\n```\n<resource type> { \"resource-name\"\
+  :\n attribute_name => attribute_value,\n .  .  .\n}\n```\n\n它由特定的资源类型（例如 `file`、`group`）、一个名称以及一系列键值对形式的属性组成。牢记这些基础知识后，让我们来看看我们的\
+  \ Web 服务器清单，如代码清单 9-5 所示：\n\n**代码清单 9-5. 配置 Web 服务器的 Puppet 清单**\n\n\n\n"
+- "# 修复 Lucid32 盒子中缺失的 Puppet 组\n\n`group { \"puppet\":\n  ensure => present,\n}`\n\
+  \n"
+- "# 更新过时的包列表\n\n`exec { \"refresh-packages\":\n  command => \"/usr/bin/apt-get update\"\
+  ,\n  before => Package[\"apache2\"],\n}`\n\n`package { \"apache2\":\n  ensure =>\
+  \ installed,\n}`\n\n`service { \"apache2\":\n  ensure => running,\n  require =>\
+  \ Package[\"apache2\"],\n}`\n\n`file { \"/var/www/index.html\":\n  ensure => file,\n\
+  \  content => \"<html><body><h1>Vagrant and Puppet rocks!</h1></body></html>\",\n\
+  \  require => Service[\"apache2\"],\n}`\n\n第一个资源声明了一个名为`puppet`的组应该存在于目标系统上。如果不是这种情况，`Puppet`将继续创建该组。`ensure`参数可以在许多`Puppet`资源中找到，用于指定资源的期望状态。下一个资源是一个命令执行，用于刷新\
+  \ Ubuntu 包仓库列表。接下来的两个资源告诉`Puppet`，操作系统的底层包管理器应该安装`apache2`包（如果尚未安装），并且相关服务应该正在运行。最后，最后一个资源修改了默认\
+  \ Apache 索引页的内容。\n\n你可能注意到某些资源具有`before`和`require`等参数，这些是所谓的元参数。它们指示`Puppet`中资源之间的依赖关系，因为`Puppet`本身对其资源没有保证的执行顺序。包和服务之间的依赖关系是典型的，因为显然在`Puppet`可以检查相关服务是否正在运行之前，需要先安装包。\n\
+  \n如果你现在启动这个虚拟机，与运行没有配置的`Vagrant`相比，你会看到更多的输出，并且在所有操作完成后，你可以访问`http://33.33.33.10`并查看修改后的索引页。\n\
+  \n#### 使用 Vagrant 进行持续集成\n\n阅读以上内容时，你可能已经想到将这些工具集成到你的持续集成设置中，以便动态创建测试环境。如果你使用流行的\
+  \ Jenkins CI 服务器，已经有由 Tyler Croy 编写的插件。它为 Jenkins 添加了新的构建步骤，以便在构建作业期间运行和配置 Vagrant\
+  \ 盒子。只需使用 Jenkins 插件管理页面安装该插件，然后创建一个新作业并按图 9-2 所示进行配置。\n\n![9781430245698_Fig09-01.jpg](img/9781430245698_Fig09-02.jpg)\n\
+  \n**图 9-2**：*将 Vagrant 配置为 Jenkins 构建作业*\n\n你可以看到我们勾选了告诉 Jenkins 在作业期间运行`Vagrant`的框，并告诉它在哪里找到`Vagrantfile`。然后，在构建本身中，执行了`Vagrant`的配置步骤（这里不是在启动盒子时执行），最后，我们使用`cURL`（一个用于传输数据的命令行工具，参见`http://curl.haxx.se`）检查\
+  \ Web 服务器是否正在运行并提供我们的演示索引页。\n\n如果你运行此作业并转到 Jenkins 中的控制台输出，你可以看到以上所有步骤的执行，如图 9-3\
+  \ 所示。\n\n![9781430245698_Fig09-02.jpg](img/9781430245698_Fig09-03.jpg)\n\n**图 9-3**：*Jenkins\
+  \ 构建作业输出*\n\n在现实场景中，你可能会在此构建中混合几个项目：一个包含你的基础设施规范和`Vagrantfile`的项目，一个你想测试的应用程序，另一个可能包含某种部署自动化（例如，使用`Maven`和`cargo-plug-in`）的项目，以及最后某种针对虚拟环境执行的验收或集成测试项目。\n\
+  \n通过这种设置，可以及早发现所有环境配置的差异，并在它们以后引发问题之前消除它们。\n\n在撰写本文时，用于 Jenkins 的 Vagrant 插件仍处于早期开发阶段。在测试中，仅主机网络在其开发的早期阶段不能可靠工作，但该插件仍然可以非常有助于为开发人员和系统管理员提供更快的反馈。此外，由于它是开源的，如果你发现任何错误，只需前往\
+  \ GitHub 并开始贡献。\n\n#### 补充工具\n\n关于 Vagrant 还有什么要说的？到目前为止，我们只使用了 Vagrant 网站上提供的 Ubuntu\
+  \ 基础盒子，但你可能想使用其他操作系统来设置自己的环境。有关于如何使用 VirtualBox 构建自己的盒子并将其打包以供以后重用的文档，这些文档位于 Vagrant\
+  \ 主页上。另一个选择是查看`http://vagrantbox.es`，这是一个列出由 Vagrant 社区成员构建并发布供下载的盒子（即不同操作系统的模板）的网站。\n\
+  \n第三个选择是使用开源工具 Veewee，它使构建 Vagrant 的新基础盒子更加容易。从 1.0 版本开始，Vagrant 也提供了对编写插件的支持，并且其后续发展尚待观察。请查看\
+  \ Vagrant 页面以获取更多信息（参见`http://vagrantup.com/`）。还有指向互联网中继聊天频道和 Google 小组的链接，在那里你会找到愿意提供帮助的志同道合的人。\n\
+  \n你可以使用简单的文本编辑器编辑 Puppet 清单和模块，但为了获得自动完成和其他不错的功能，你可能更喜欢使用基于 Eclipse 构建的 Geppetto。你可以使用`puppet-lint`检查\
+  \ Puppet 清单是否符合风格指南。另一个有用的工具是`guard-puppet`，它有助于自动重新应用 Puppet 配置。\n\n像`Cucumber-Puppet`和`puppet-rspec`这样的工具有助于测试你的清单。它们让你为你的清单编写\
+  \ Cucumber 和 RSpec 测试，以确保所有清单都符合你的清单策略。使用`puppet-rspec`，测试遵循以下结构：\n\n```ruby\nrequire\
+  \ 'spec_helper'\ndescribe '<name of the thing being tested>' do\n  # Your tests\
+  \ go in here\nend\n```\n\n所有这些精巧的工具都有助于将测试驱动开发（TDD）实践应用于 Puppet 清单，并将 Puppet 清单添加到你的持续集成和持续交付系统中。\n\
+  \n### 使用 Puppet 进行配置\n\n我们看到了使用 Puppet 与 Vagrant 一起管理虚拟环境的好处。这对于开发团队已经非常有用，也可以用于根据需要搭建和拆除\
+  \ QA 环境。但 Puppet 的功能远不止于此，它的实际作用是管理每种类型的环境，无论是开发环境还是生产环境。让我们看看如何设置一个 Puppet 服务器，该服务器将所有被管理节点的配置存储在一个中心位置，并根据需要分发它们。\n\
+  \n#### 设置 Puppet 主服务器\n\n首先，我们需要在本地系统上安装 Puppet，这将是我们的 Puppet 主服务器。这是以服务器模式运行 Puppet\
+  \ 并监听 Puppet 代理从那里拉取配置的主机。在 Ubuntu 中，安装非常简单：\n\n```bash\n> sudo apt-get install\
+  \ puppet\n```\n\n这将在你的本地机器上安装 Puppet，并将配置文件放入`/etc/puppet`。为了简化示例，我们启用新 Puppet 客户端的自动签名，以避免在\
+  \ Puppet 主服务器和客户端之间签名和交换证书。在生产环境中，你不应该这样做。要启用自动签名，将文件`autosign.conf`放入`/etc/puppet`，内容如下：\n\
+  \n```\n*.example.com\n```\n\n\n\n这将自动签署所有来自具有匹配主机名（例如 `web01.example.com`）的客户端的证书请求，并省去在主服务器和客户端能够互相通信之前进行证书交换的额外步骤。现在，重启\
+  \ Puppet 主服务器以使我们的更改生效：\n\n```\n> sudo /etc/init.d/puppetmaster restart\n```\n\n\
+  #### 设置 Puppet 客户端\n\n现在，我们准备设置一个充当 Puppet 客户端的主机。我们再次使用 Vagrant 来设置一个主机。只需创建一个新的\
+  \ Vagrant 文件，内容如清单 9-6 所示：\n\n***清单 9-6.**  配置 Puppet 客户端*\n\n```\nVagrant::Config.run\
+  \ do |config|\n  config.vm.box = \"lucid32\"\n  config.vm.box_url = \"http://files.vagrantup.com/lucid32.box\"\
+  \n  config.vm.network :hostonly, \"33.33.33.33\"\n  config.vm.host_name = \"node01.example.com\"\
+  \nend\n```\n\n启动这个虚拟机并通过 `ssh` 登录。为了最终使其能够连接到 Puppet 主服务器，我们必须在虚拟机的 `/etc/hosts`\
+  \ 中添加一条包含 Puppet 主服务器 IP 地址和主机名的条目。此外，我们需要在系统中添加一个 `puppet` 组，这在 `lucid32` 虚拟机中是缺失的。现在，你的虚拟主机就可以运行\
+  \ Puppet 代理了。通常情况下，代理会守护化并在后台定期运行，向主服务器请求最新的配置。为了说明幕后发生的事情，我们将在此手动执行操作。\n\n```\n\
+  > puppet agent --test --server <puppetmaster hostname>\n```\n\n这应该会产生类似于清单 9-7 的输出：\n\
+  \n***清单 9-7.**  测试 Puppet 代理的输出*\n\n```\ninfo: Creating a new SSL key for node01.example.com\n\
+  warning: peer certificate won't be verified in this SSL session\ninfo: Caching certificate\
+  \ for ca\nwarning: peer certificate won't be verified in this SSL session\ninfo:\
+  \ Creating a new SSL certificate request for\nnode01.example.com\ninfo: Certificate\
+  \ Request fingerprint (md5):\n1F:7D:07:3E:FC:0E:8F:67:18:A6:DC:8D:DE:E7:4A:2E\n\
+  warning: peer certificate won't be verified in this SSL session\ninfo: Caching certificate\
+  \ for node01.example.com\ninfo: Caching certificate_revocation_list for ca\nerr:\
+  \ Could not retrieve catalog from remote server: Error 400 on\nSERVER: Could not\
+  \ find default node or by name with\n'node01.example.com, node01.example, node01'\
+  \ on node\nnode01.example.com\nwarning: Not using cache on failed catalog\nerr:\
+  \ Could not retrieve catalog; skipping run\n```\n\n你可以看到代理和主服务器交换证书，并且主服务器尝试为请求节点查找目录。由于我们尚未配置任何内容，代理没有收到任何信息并中止了运行。如果代理是守护化并在后台运行，它会在配置的时间间隔内轮询主服务器，询问是否有新的或更改过的目录可用。如果有，目录将在客户端上执行。\n\
+  \n现在，让我们编写一个简单的节点定义。在你的本地机器上，转到 `/etc/puppet/manifests` 并为节点创建一个文件夹。然后编辑文件 `/etc/puppet/manifests/site.pp`\
+  \ 并添加以下行：\n\n```\nimport 'nodes/*'\n```\n\n这会告诉 Puppet 导入 `nodes` 文件夹中的所有文件，我们将在此处放置节点定义。创建一个文件\
+  \ `nodes/node01.pp`，内容如清单 9-8 所示：\n\n***清单 9-8.**  使用 Puppet 创建节点*\n\n```\nnode\
+  \ 'node01.example.com' {\n  file { \"/tmp/test.txt\":\n    ensure => file,\n   \
+  \ content => \"It works!\",\n  }\n}\n```\n\n如果在代理主机上重新运行 Puppet，你会看到 Puppet 主服务器向客户端交付一个目录，并在客户端上执行。在这个简单例子中，执行后我们将看到文件\
+  \ `test.txt`。\n\n在了解了 Vagrant 和 Puppet 的功能与优势之后，我们现在准备探索一个实际项目——Jenkins CI 构建服务器——是如何在\
+  \ DevOps 方法中运行这些工具的。\n\n#### 用例：使用 Puppet 的开源基础设施\n\n\n\n"
+- "# 你是否曾思考过基础设施？\n\n你是否曾从某个 ASF（Apache 软件基金会）项目下载过 `.jar` 文件，从 `kernel.org` 下载过 Debian\
+  \ 的 `.iso` 镜像，或者只是在维基百科上读过一篇文章？你是否曾停下来想过，这些比特数据是如何从某个地方传输到你这边的？是谁在运行那些机器，搭建那些网络，又在这一切出问题时接收那些页面？\n\
+  \n功能完善的基础设施是一个常被忽视，但却是蓬勃发展的开源生态系统中必不可少的组成部分。在上述例子中，可能有一些人，他们的兼职或全职工作就是照料和维护这些系统。\n\
+  \n不过，那些都是大型的重要项目，那我们这些其他项目该怎么办呢？\n\n#### 从 Jenkins 的视角看需求\n\n对于像 Jenkins（[`jenkins-ci.org`](http://jenkins-ci.org)）这样的项目来说，其基础设施的需求已经变得非常庞大，以至于无法再安放在某个“代码托管平台”上，或者舒适地托管在某位社区成员的\
+  \ `Linode` 实例上。Jenkins 在多个地点拥有多台机器，例如 OSUOSL（[`osuosl.org`](http://osuosl.org)），甚至还有亚马逊的\
+  \ EC2 上。\n\n起初，Jenkins 采用的是老式方法，也就是错误的方法：手动一台接一台地打造机器，调整配置，直到机器在生产环境中看似能正常工作。这种情况一直持续到一次（非常）代价高昂的配置错误，导致一台机器无意中提供了远超其应该服务的数\
+  \ TB 数据，而 Jenkins 只有在收到超额账单后才注意到并纠正了这个昂贵的错误。\n\n在这次“事件”之后，Jenkins 开始将 Puppet 纳入其管理工具包，以实现几个关键目标。基础设施应该是：\n\
+  \n- 可测试的（当然，是在生产环境之外）\n- 可审计的\n- 透明的\n\n不幸的是，将现有的、手工打造的基础设施迁移到由 Puppet 管理，是一个漫长而乏味的过程。想象一下在飞行途中重建喷气发动机，同时还要努力保持飞行高度稳定；这很难。\n\
+  \n#### Jenkins 的具体做法\n\n从一开始，Jenkins 的 Puppet 工作就与 Vagrant 紧密结合。Vagrant 能与 Puppet\
+  \ 很好地集成，允许用户轻松地启动一个基于 Linux 的虚拟机，并使用 Puppet 对其进行配置。让我们深入了解不同方面的细节。\n\n##### 运行 Puppet\n\
+  \nPuppet 可以通过两种方式之一运行：客户端-服务器架构和“独立模式”，前者是更常见的用例。客户端-服务器模型有其优点，例如能够立即推送更改，或者从所有节点收集所谓的\
+  \ facts（事实），但 Jenkins 使用的是独立模式。\n\nJenkins 想引入一种方法来消除额外的服务依赖；由于拥有多个地点，在使用客户端-服务器模型时，你只有两个选择：在一个地点引入单点故障，或者在每个地点部署一个\
+  \ Puppet master。\n\n这还涉及一个简单性的问题；由于 Vagrant 通过使用这种独立模式与 Puppet 集成，Jenkins 实际上是在本地以与生产环境更一致的方式测试他们的\
+  \ manifest（清单）。\n\n##### 权衡取舍\n\n正如你可能预料到的，放弃客户端-服务器模型意味着 Jenkins 必须自己复制某些功能。例如，由于\
+  \ Jenkins 无法向机器推送更新，Jenkins 有一个模块用于从 Git 自动更新每台机器。这个模块，如代码清单 9-9 所示，管理着从 Git 仓库定期拉取更新并运行每台机器的根\
+  \ manifest 的过程：\n\n***代码清单 9-9.** 管理 Git 拉取请求并运行根 Manifest*\n\n```\nclass autoupdate\
+  \ {\n\ninclude autoupdate::setup\n\nClass[\"autoupdate::setup\"] -> Class[\"autoupdate\"\
+  ]\n\ncron {\n\n\"pull puppet updates\" :\n  command    => \"(cd /root/infra-puppet\
+  \ && sh run.sh)\",\n  user       => root,\n  minute      => 15,\n  ensure      =>\
+  \ present;\n\n# 不妨在某个时候清理这些文件\n\"clean up old puppet logs\" :\n  command    => \"\
+  rm -f /root/infra-puppet/puppet.*.log\",\n  user       => root,\n  hour       =>\
+  \ 4,\n  minute      => 30,\n  weekday    => '*',\n  ensure      => present;\n\n\
+  } }\n\nclass autoupdate::setup {\n\nexec {\n\n\"setup_git_repo\" :\n  cwd    =>\
+  \ \"/root\",\n  creates => \"/root/infra-puppet\",\n  command => \"git clone git://github.com/jenkinsci/infra-puppet.git\"\
+  ,\n  require => Package[\"git-core\"],\n  # 对于新机器的情况，我们可能已经拥有这个目录\n  unless => \"\
+  test -d /root/infra-puppet/.git\",\n  path    => [\"/usr/bin\", \"/usr/local/bin\"\
+  ],\n\n}\n```\n\n此外，由于 Jenkins 没有使用客户端-服务器模块，这意味着 Jenkins 无法利用 Puppet 模块依赖管理方面的一些最新进展（示例用法：[`puppetlabs.com/blog/using-puppet-modules-to-install-and-manage-wordpress`](http://puppetlabs.com/blog/using-puppet-modules-to-install-and-manage-wordpress)）。所采取的方法是使用\
+  \ Git 子模块来管理对其他可重用模块的依赖，例如：\n\n- `puppetlabs-stdlib`：许多 Puppet Labs 模块的公共依赖项\n-\
+  \ `puppetlabs-firewall`：用于管理 `iptables` 规则\n- `puppetlabs-ntp`：用于自动设置 `ntp`、`crons`\
+  \ 等\n- `puppet-sshd`：用于管理 `sshd_configs` 并保持守护进程运行\n- `puppet-concat`：用于管理或拼接不支持\
+  \ `conf.d/` 风格目录的服务的配置\n- `puppet-postgres`：用于设置 PostgreSQL 权限、数据库等\n\n使用 `puppet-module-tool`，Puppet\
+  \ 可以在 Puppet Forge（参见[`forge.puppetlabs.com`](http://forge.puppetlabs.com)）上创建、安装和搜索模块，这是寻找和共享\
+  \ Puppet 模块的地方。从 Puppet 版本 2.7.12 开始，`puppet-module-tool` 已被移入核心功能。\n\n大多数 Puppet\
+  \ 模块都发布到 Puppet Forge，但它们的源代码通常托管在 Github 上，这使得将它们添加为子模块变得很容易，例如：\n\n```\n> cd project-root\n\
+  > git submodule add git://github.com/puppetlabs/puppetlabs-firewall.git modules/firewall\n\
+  > git commit -m \"添加防火墙模块以管理 iptables\"\n```\n\n将其添加到目录树后，在特定机器上使用它就相当简单了（注意：防火墙模块会添加一些资源，某些模块可能需要使用\
+  \ `include` 才能正确使用），如代码清单 9-10 所示：\n\n***代码清单 9-10.** 通过添加防火墙设置来扩展我们的配置*\n\n```\n\
+  firewall {\n\n'000 接受所有 icmp 请求' :\n  proto => 'icmp',\n  action => 'accept';\n\n\
+  '001 接受入站 ssh 请求' :\n  proto => 'tcp',\n  port   => 22,\n  action => 'accept';\n\
+  \n# 等等，等等\n\n}\n```\n\n子模块方法可能是一把双刃剑，如果不小心，可能会伤到自己。一方面，添加子模块能在一定程度上内置版本冻结功能。但另一方面，如果子模块更新过于频繁，或者处于持续的迭代中，那么你会让父项目中充斥着只是为了更新子模块引用的提交。\n\
+  \n无论使用客户端-服务器模式还是独立模式，重用 Puppet Forge 中的现有模块都是一个好决定，可以帮助快速启动项目，让你专注于自己的特定需求，而不是重新发明轮子。\n\
+  \n#### 真相之源\n\n这种独立设置与客户端-服务器模型相比的另一个主要区别在于由 Puppet 管理的机器的“真相之源”。在传统的客户端-服务器架构中，Puppet\
+  \ master 是老大，老大说了算。在 Jenkins 的设置中，GitHub 是我们唯一的真相之源。这意味着，无论我们仓库中“master”分支的状态如何，那就是机器的状态（大概有\
+  \ 15 分钟的延迟）。\n\n\n\n这种方法的第二个主要好处是，Jenkins 能够通过 GitHub 的拉取请求轻松接受对基础设施的贡献。你可以（理论上）提交一个拉取请求，在\
+  \ Jenkins 基础设施上添加一个全新的服务，该请求可以被审查并合并，而无需“核心”团队向你提供硬件本身的访问权限。\n\n#### 使用 Vagrant\
+  \ 进行测试\n\nJenkins 从我们的 Puppet 设置中获得的许多灵活性，并非完全来自 Puppet，而是 Puppet 与 Vagrant 的结合。很难想象有比这更方便的方式，能在不到\
+  \ 40 分钟内搭建一个完整的 BIND9 名称服务器¹⁸。\n\nJenkins 需要一个名称服务器，而且它需要快速搞定。幸运的是，它已经有了一套现有的 Puppet\
+  \ 基础设施，所以添加一个名称服务器的工作量并不大。\n\n首先，Jenkins 创建了一个分支来开展工作，然后设置了一些文件夹（为了保密，部分路径已修改）：\n\
+  \n***列表 9-11.** 将 BIND9 添加到我们的配置中*\n\n> `git checkout -b build-a-nameserver-quick`\n\
+  \n> `mkdir -p modules/bind/manifests modules/bind/files`\n\n> `vim modules/bind/manifests/init.pp`\n\
+  \n经过大约 10 分钟查找软件包名称后，他们定义了一组基本资源，构成了一个基于 BIND9 的简单名称服务器，如列表 9-11 所示：\n\n```\npackage\
+  \ {\n     'bind' :\n      ensure => present, # 确保软件包已安装在 Ubuntu 上\n      name  \
+  \  => 'bind9';\n}\n\nservice {\n     \"bind\" :\n      ensure => running, # 确保它在开机时启动并运行\n\
+  \      require => Package['bind'],\n      name     => 'bind9';\n}\n\n# 开放我们的防火墙（由\
+  \ puppetlabs-firewall 提供），允许\n# TCP 和 UDP 的 DNS 流量\nfirewall {\n\"900 accept tcp\
+  \ DNS queries\" :\nproto => \"tcp\",\nport    => 53,\naction => \"accept\";\n\"\
+  901 accept udp DNS queries\" :\nproto => \"udp\",\nport    => 53,\naction => \"\
+  accept\";\n}\n```\n\n如果你曾经设置过 BIND，就会知道安装和运行起来并不难。真正困难的是那些令人困惑、反复无常的配置文件。使用 Vagrant，我们会进入一个紧密的绑定-挫败-迭代循环：\n\
+  \n```\n> vagrant up # 同时会在虚拟机上线时进行配置\n> vagrant ssh # 登录到我们的虚拟机\n# 检查一切是否正常，哦，等等，不，不正常，\n\
+  # 你为什么要那样做，BIND？为什么！啊！你太蠢了！别那样\n# 表现，否则我就关掉你，就这样！\n> vagrant destroy # 我要让 BIND\
+  \ 看看谁才是老大！\n> vim init.pp # 好吧，我们哪里出错了。\n```\n\n在你的情况中，你可能不像 Jenkins 那样频繁使用 `vagrant\
+  \ destroy` 命令，但很难长时间不彻底清理（`destroy` 命令所做的）并仅凭纯粹的 Puppet 清单重新开始。\n\n在“快速构建名称服务器”项目进行到大约第\
+  \ 35 分钟时，Jenkins 已经让一切运行起来，并在本地机器上针对 Vagrant 虚拟机内运行的名称服务器执行 `dig(1)` 命令，进行最终检查以确保所有功能完全正常，然后将代码发送到\
+  \ GitHub：\n\n```\n> git commit modules/bind -m \"此处应填写详细且有描述性的提交信息\"\n> git push\
+  \ origin\n```\n\n在 15 分钟内，相应的机器上线，成为一个经过全面测试、代码审查、可重现且功能正常的名称服务器。\n\n#### 回到起点\n\
+  \n不幸的是，Jenkins 项目的目标不是构建一个教科书式的基础设施，而是构建一个能工作并持续工作的基础设施，这样 Jenkins 就能专注于打造一个一流的\
+  \ CI 服务器（我们可以在此补充说明，Puppet Labs 正在使用它：[`jenkins.puppetlabs.com`](http://jenkins.puppetlabs.com)）。我们可以每天回顾，弄清楚事情为何如此以及如何变成这样，而所有这些都记录在\
+  \ Git 仓库中。\n\n多亏了 Puppet，再加上一点 Vagrant，很多事情都能“直接运行”而无需过多干预，这就是 Jenkins 能够在不投入大量时间的情况下拥有庞大基础设施的原因。\n\
+  \n#### 下一步看什么？\n\nPuppet 可以与 Augeas¹⁹ 结合使用，让你无需使用模板就能修改现有文件。\n\n如果你开始在多个主机上使用 Puppet，你可能想进一步了解\
+  \ Puppet Dashboard，这是一个网络应用程序，可以让你监控所有 Puppet 管理节点的状态。\n\n你可能还想查看 PuppetDB，²⁰ 它是一个\
+  \ Puppet 数据仓库，用于管理、存储和检索所有平台生成的数据。\n\n社区还创建了许多现有的 Puppet 模块，你可以在 Puppet Forge（一个可重用\
+  \ Puppet 模块的仓库）中找到它们。\n\n所有提到的工具都在其网页上提供了丰富的文档，并设有邮件列表、Google 群组、互联网中继聊天频道，甚至三者兼备。请访问他们的网站以获取更多信息。\n\
+  \n如果你正在寻找关于 Puppet 的进一步文献，有两本近期出版的书籍可供参考：James Turnbull 和 Jeffrey McCune 合著的 *Pro\
+  \ Puppet*（Apress, 2011）以及 John Arundel 所著的 *Puppet 2.7 Cookbook*（Packt Publishing,\
+  \ 2011）。前者对 Puppet 进行了很好的整体介绍，也涵盖了高级主题和大量最佳实践。后者包含了许多小型且易于复用的方案，可解决你日常使用 Puppet\
+  \ 时遇到的问题。\n\n#### 替代方案\n\n通过 Vagrant 和 Puppet，我们研究了两种有助于开发、测试和运维的工具。然而，选择这两个工具完全是基于我个人的偏好，市面上还有许多其他配置管理框架，另外两个重要的开源工具是\
+  \ CFEngine²¹ 和 Chef。\n\n\n\n"
+- '# CFEngine 是这些开源工具中最古老的，最早可追溯至 1993 年。`Puppet`和`Chef`的初始版本分别发布于 2005 年和 2009 年。由于历史悠久，`CFEngine`可能应用最为广泛。然而，近年来`Chef`和`Puppet`都建立了强大的社区，并被许多初创公司和新兴企业所采用。此外，还有许多工具从这两者衍生而来，涉及集成驱动电子设备或测试驱动开发等主题，这或许使它们更值得考虑。不妨花些时间深入了解，看看你更中意哪一款。
+
+
+  此外，也存在商业化的和许多不太知名的框架与工具。请查阅维基百科或你常用的开发论坛以获取更多提示。
+
+
+  #### 结论
+
+
+  我们仅仅触及了本章所讨论工具所提供的可能性的皮毛。还有更多内容有待探索，希望这能激发你对使用这些工具或类似工具的好奇心。
+
+
+  通过配置管理和基础设施即代码这一范式，开发与运维的协作不再仅仅是一种可能，而几乎成为必然。毕竟，每个开发者都需要了解一定程度的系统管理知识，而每个系统管理员也必须学习架构师和开发者选择用来运行其应用的组件。这里描述的工具能够极大地促进两个群体之间的知识共享，并有助于推动
+  DevOps 运动取得更大成功。
+
+
+  现在，让我们进入本书讨论验收测试的最后一章。
+
+
+  ---
+
+
+  '
+- "# 实例化需求\n\n> 48%的 DevOps 人员自动化了他们的测试。12%的人测试了他们的自动化。3%的人两者都做。\n>\n> — DevOps Borat¹\n\
+  \nDevOps 的基本原则之一是，任何成功通过自动化检查重重考验的构建都有可能被交付到生产环境。这些检查可以专门验证任何新增或更新的代码是否破坏了现有功能。换句话说，它们防止了回归缺陷。正因如此，自动化测试在\
+  \ DevOps 流程中扮演着至关重要的角色。\n\n然而，自动化测试远不止是在构建服务器上运行一组单元测试。仅仅拥有一套自动化测试套件是不够的：如果你想自动地将产品交付到生产环境，每个团队成员还必须对这些测试的质量感到信服——即测试是否真正捕捉到了客户对产品的期望，以及测试是否具备足够的信息表达能力，以帮助开发者构建解决方案。\n\
+  \n在本章中，我们将讨论如何使用免费工具`Thucydides`²进行验收测试。我们将看到，通过提供所开发软件的可执行规范，验收测试是促进开发与运维之间协作的良好选择。`Thucydides`工具是实现这些测试的绝佳选择。\n\
+  \n### 验收测试入门\n\n当测试人员将其部分手动测试工作委托给一套自动化测试时，当整个团队都参与到创建可执行验收测试中时，她可能会担心失去某些控制权。将验收测试理解为一种良好的测试方式，往往是一个艰难的过程。开发者（包括测试人员）作为一个团队进行协作，以可执行测试的形式捕捉客户需求；一旦这些测试通过，团队便将它们转化为回归检查。\n\
+  \n验收测试的一大优势是透明度。产品负责人应该能够准确了解特定版本中交付了哪些功能，包括哪些功能正常（以及哪些不正常）。业务分析师应该能够准确地看到用户故事是如何被实现的。而运维团队则需要确切知道哪些功能被交付到生产环境，因为他们将负责支持这些功能。我们需要一种媒介来促进所有利益相关者之间的沟通，而这种媒介就是验收测试，我们将在接下来讨论。\n\
+  \n#### 验收测试作为沟通载体\n\n这种对沟通的聚焦是自动化验收测试，特别是诸如验收测试驱动开发等技术的典型特征。实际上，自动化验收测试既关乎执行测试，也同样关乎发布和沟通测试结果。\n\
+  \n##### 验收测试驱动开发\n\n`验收测试驱动开发`（`ATDD`）是`测试驱动开发`（`TDD`）的一种高级形式。在这种形式中，与用户协作定义的自动化验收标准驱动并聚焦于开发过程。这有助于确保每个人都理解哪些功能正在开发中。本章将通过示例介绍`ATDD`的基础知识。\n\
+  \n\n```markdown\n\n实际上，在开始开发工作之前指定验收测试的想法并不新鲜。20 世纪 80 年代，软件开发 V 模型就提出了项目初期编写的规格说明与项目末期执行的验收测试之间的紧密耦合。然而，直到最近几年，才出现了使从项目一开始就能自动化这些验收标准成为可能的软件工具和实践。\n\
+  \n有许多方法可以传达验收测试的结果，最佳方案显然会因团队和项目的不同而不同。在本章中，我们将探讨其中一种解决方案。`Thucydides` 是一个开源库，旨在让编写和报告自动化验收测试及回归测试变得更加容易。它提供了一些功能，帮助您组织和构建验收标准，并将它们与所测试的用户故事或功能相关联。当测试执行时，`Thucydides`\
+  \ 会生成详细的报告，包括整体测试结果的高级视图，以及描述应用程序如何实现其应交付功能的详细步骤文档。\n\n现在，让我们通过 `Thucydides` 开始验收测试的完整流程，从定义验收标准开始。\n\
+  \n#### 定义你的验收标准\n\nATDD 和自动化验收测试背后的关键概念之一是“通过实例进行规格说明”。通过实例进行规格说明指的是使用相对具体的例子来说明系统应该如何工作，而不是用非常笼统的术语来编写更正式的规格说明。\n\
+  \n让我们看一个例子。假设我们正在开发一个发布分类广告的网站（见图 10-1）。在许多项目中，需求以简单的用户故事形式表达，如下所示：\n\n![9781430245698_Fig10-01.jpg](img/9781430245698_Fig10-01.jpg)\n\
+  \n*图 10-1. 一个在线分类广告网站*\n\n- 为了找到最好的交易，作为买家，我想要查看特定类别中的所有可用广告。\n- 为了更快地找到我感兴趣的物品，作为买家，我想要能够根据描述或标题中的特定关键词列出所有广告。\n\
+  - 为了找到我能负担得起的物品，作为买家，我想要能够按价格范围筛选特定类别中的广告。\n- 为了降低邮费，作为买家，我想要能够仅列出特定地区的广告。\n\n为了澄清这些需求，我们会为每一个需求商定一份验收标准列表。在第一轮中，我们会列出一组关键示例，用以说明和澄清每个故事。例如，在我们的列表中，我们可能会提出以下一些内容：\n\
+  \n- 为了找到最好的交易，作为买家，我想要查看特定类别中的所有可用广告。\n- 为了更快地找到我感兴趣的物品，作为买家，我想要能够根据描述或标题中的特定关键词列出所有广告。\n\
+  - 列出“家居与园艺”类别中的所有广告。\n- 列出“宠物与动物”类别中所有包含“小狗”一词的广告。\n- 列出所有租金在 400 美元到 500 美元之间的待租房产。\n\
+  - 列出新南威尔士州所有待售的房产。\n\n这些具体的例子有助于更清晰地了解需求。这些例子还会引发关于需求细节和范围的讨论。例如，我们可能会发现，将关键词搜索限制在特定类别的广告中会更有用。因此，我们提供的例子（“列出‘宠物与动物’类别中所有包含‘小狗’一词的广告”）就说明了这一点。\n\
+  \n#### 细化示例\n\n一旦我们定义了验收标准，我们会将这些示例细化成更结构化的形式，以便在下一阶段更容易实现自动化。一种常见的方法是使用“`Given-When-Then`”结构来细化示例。这将焦点集中在操作和预期结果上。例如，基于上述示例，我们可能会提出以下内容：\n\
+  \n- `Given Sally` 想为儿子买一只小狗\n- `When` 她在“宠物与动物”类别中查找包含“小狗”一词的广告\n- `Then` 她应该得到一份与小狗相关的广告列表。\n\
+  \n或者\n\n- `Given Joe` 想在自己的预算内租一套公寓\n- `When` 他在“房产”类别中查找价格在 400 美元到 500 美元之间的“待租”广告\n\
+  - `Then` 他应该得到一份仅包含该价格范围内“待租”广告的列表。\n\n请注意，这些需求关注的是每个功能的业务价值，而没有深入探讨这些功能将如何实际实现或测试的细节。重点在于期望的业务成果是什么，而不是如何获得它。\n\
+  \n#### 自动化验收标准\n\n一旦我们将验收标准正式化，我们就可以将其自动化。这包括将验收标准实现为一个自动化测试，该测试可以作为自动构建过程的一部分来运行。自然，当我们首次运行测试时，它会失败，因为所涉及的功能尚未实现。\n\
+  \n在使用 `Thucydides` 时，我们通常会使用行为驱动开发（BDD）工具，例如 `easyb` 或 `JBehave` 来实现此目的。正如 Dan North\
+  \ 所说：“行为驱动开发（BDD）的立场是，你可以将一个需求的想法转化为已实现、已测试、可投入生产的代码，简单而有效，只要这个需求足够具体，让每个人都清楚是怎么回事”，并且“BDD\
+  \ 将故事作为功能和交付的基本单元。验收标准是故事的内在组成部分。”尽管并非不可或缺，但专门的 BDD 工具使得使用非开发人员易于理解的语言和结构来表达自动化验收标准变得更加容易和自然。\n\
+  \n在本章的其余部分，我们将使用 `easyb` 来说明使用 `Thucydides` 进行 ATDD 的原则。类似的方法也可用于其他 BDD 工具，如 `JBehave`。\n\
+  \n在 `easyb` 中，一个简单的自动化场景如下所示：\n\n```\nscenario \"List all of the ads containing\
+  \ the word 'puppy' in the 'Pets and animals' category\", {\n       given \"Sally\
+  \ wants to buy a puppy for her son\"\n       when \"she looks for ads in the 'Pets\
+  \ and Animals' category containing the word 'puppy'\"\n       then \"she should\
+  \ see a list of ads related to puppies.\"\n}\n```\n\n为了将此故事集成到 `Thucydides` 中，我们会添加更多细节，包括此验收标准所关联的功能。我们通过在场景中添加几行额外的代码来实现这一点，如清单\
+  \ 10-1 所示：\n\n***清单 10-1.*** *将故事集成到 Thucydides 中*\n\n```\nusing \"thucydides\"\n\
+  thucydides.tests.feature \"Search ads\"\nscenario \"List all of the ads containing\
+  \ the word 'puppy' in the 'Pets and animals' category\", {\n       given \"Sally\
+  \ wants to buy a puppy for her son\"\n       when \"she looks for ads in the 'Pets\
+  \ and Animals' category containing the word 'puppy'\"\n       then \"she should\
+  \ see a list of ads related to puppies.\"\n}\n```\n\n以类似的方式，我们会细化和自动化我们打算实现的其他验收标准。这通常发生在一个迭代或冲刺的开始阶段，并清晰地描绘出在当前冲刺中将实现哪些功能，以及每个功能必须满足哪些验收标准。\n\
+  \n```\n\n在 Thucydides 中，验收标准通常被组织成任意的分组，例如特性、行为，或者产品负责人认为合适的任何其他划分。这使得更容易从更高层面了解项目的进展以及哪些内容已经准备好交付。\n\
+  \n一旦自动化，验收标准就从纯文本文档转变为可执行规范。我们可以在自动化构建过程中运行它们，并生成类似于图 10-2 的报告，该报告提供了验收标准状态的高层次概览。这些报告还可以轻松深入地查看特定特性或功能区域，以便获取关于该特性准备就绪状态的更详细信息。在我们的示例中，一些测试仍处于待定状态。这是一个重要的点，它取决于测试是在何时编写的。场景首先被编写为“待定”状态。这些只是高层次的概要，以`Given-When-Then`结构描述特定故事的一组验收标准。当测试执行时，待定的场景会被跳过。然而，它们会出现在报告中，因此你可以知道哪些特性还需要实现。\n\
+  \n![9781430245698_Fig10-02.jpg](img/9781430245698_Fig10-02.jpg)\n\n图 10-2.  *所有验收测试最初都被报告为“待定”*\n\
+  \n通常情况下，在编码开始时或开始时编写测试效果最好。如果在编写任何代码之前就编写大量详细的可执行测试，或者等到太晚才编写测试，团队可能会遇到麻烦。他们应该尝试找到合适的时机。\n\
+  \n实现测试\n\n下一步是实现这些故事，以便它们能够实际执行应完成的测试。由于我们正在测试一个 Web 应用程序，因此使用自动化 Web 测试来实现至少部分验收标准是合理的。事实上，随着\
+  \ Web 应用程序设计变得越来越复杂和交互性越来越强，实现这些测试也变得越来越重要。\n\n我们现在可以直接使用诸如`Selenium 2`⁷之类的 Web\
+  \ 测试库来实现上述故事。然而，这会导致在自动化的验收标准中出现大量底层细节，这往往会使自动化的验收标准变得脆弱且难以维护。更好的做法是将这些细节与我们的功能规范完全隔离开。\n\
+  \n在编写了高层测试之后，我们现在可以进入将这些高层测试分解为细粒度步骤的阶段。\n\n将高层测试分解为步骤\n\n当我们实现这些验收标准时，我们首先将它们分解为逻辑步骤。这些步骤仍然用高层业务术语表达，不包含太多实现细节。它们的目的是表达用户应如何实现相应的业务目标，而不过多深入实现细节。这个步骤通常在一个迭代开始时，或在一个特性的工作开始之前进行，是由开发人员、测试人员和产品负责人或业务分析师协作完成的。\n\
+  \n例如，细化我们到目前为止一直在考虑的验收标准，团队可能会在 Thucydides 中提出以下更详细的场景，其中我添加了对步骤类的引用，因此也添加了这些类的`import`语句，如清单\
+  \ 10-2 所示：\n\n***清单 10-2***  *一个包含场景的更详细示例*\n\n```\nimport com.acme.onlineclassifieds.webtests.steps.BuyerSteps\n\
+  using \"thucydides\"\nthucydides.tests.feature \"Search ads\"\nthucydides.uses_default_base_url\
+  \ \"http://my.staging.server\"\nthucydides.uses_steps_named(\"sally\").from BuyerSteps\n\
+  scenario \"List all of the ads containing the word 'puppy' in the 'Pets and animals'\
+  \ category\", {\n       given \"Sally wants to buy a puppy for her son\"\n     \
+  \  when \"she looks for ads in the 'Pets and Animals' category containing the word\
+  \ 'puppy'\", {\n             sally.opens_home_page()\n             sally.chooses_category\
+  \ \"Pets & Animals\"\n             sally.looks_for_ads_containing_keywords \"puppy\"\
+  \n       }\n       then \"she should see a list of ads related to puppies.\", {\n\
+  \             sally.should_only_see_results_with_titles_containing \"puppy\"\n \
+  \      }\n}\n```\n\n这种方法有两个主要优点。首先，验收测试的实现对非开发人员来说仍然高度可读。当以这种方式编写验收标准时，其意图一目了然。其次，这些步骤成为可以复用于其他测试的构建块，这使得测试编写更快，维护更容易。\n\
+  \n表驱动测试\n\n在其他情况下，可能需要几个略有不同的示例来说明特定的特性。例如，考虑一个场景，其中常规客户可以获得一张特殊的金卡，根据卡上累积的积分数量，这张卡可以让他们享受不同的折扣率。为了应对这种情况，大多数\
+  \ BDD 工具也支持使用表驱动测试：例如，在`easyb`中，你可以编写如下的测试：\n\n```\nscenario \"A Gold Card customer\
+  \ gets a discount based on the number of points gained from previous sales\", {\n\
+  \       given \"Jill has a Gold Card with #numberOfPoints points\"\n       when\
+  \ \"she buys an article\"\n       then \"she should receive a #percentageDiscount\
+  \ discount\"\n       where \"examples of percentage discounts for different point\
+  \ values\", {\n             numberOfPoints         =             [0,      50,  \
+  \    100, 200]\n             percentageDiscount =       [0.0, 2.5, 5.0, 7.5]\n \
+  \      }\n}\n```\n\n正如你所看到的，表驱动测试是指定复杂场景的强大方法。高层场景只是我们测试的一部分，但我们仍然需要实现这些场景，并将它们映射到具体驱动\
+  \ GUI 的步骤，我们将在接下来讨论这一点。\n\n测试步骤作为 Java 或 Groovy 类\n\n在所有情况下，Thucydides 步骤本身都在 Java\
+  \ 或 Groovy 类中作为可复用的方法实现。它们最初可能只是作为简单的占位符，标记为“待定”步骤，如清单 10-3 所示：\n\n***清单 10-3***\
+  \  *占位符的使用，标记为待定*\n\n```\nclass BuyerSteps extends ScenarioSteps {\n       BuyerSteps(Pages\
+  \ pages) {\n             super(pages)\n       }\n       @Pending @Step\n       def\
+  \ opens_home_page() {}\n       @Pending @Step\n       def chooses_category(name)\
+  \ {}\n       @Pending @Step\n       def chooses_by_keywords(name, keywords) {}\n\
+  \       .  .  .\n       }\n```\n\n然后可以轻松地将 Java 或 Groovy 类集成到持续交付系统（例如，基于`Jenkins`的系统）中。\n\
+  \n将步骤转化为工作测试\n\n一旦完成，Thucydides 报告将显示场景步骤供所有人查看，提供关于此特性将如何实现的活文档（参见图 10-3）。这有助于记录所请求的内容以及它是如何实现的。最佳实践是每次构建时自动发布这些报告，并使其易于被所有团队成员获取（例如，将其放在项目\
+  \ wiki 上）。这有助于产品负责人和测试人员确保每个人对需要实现的内容有相同的理解。\n\n![9781430245698_Fig10-03.jpg](img/9781430245698_Fig10-03.jpg)\n\
+  \n\n[图 10-3]. *显示待处理测试的详细信息*\n\n当正在开发的功能变得更加稳定时，这些步骤可以被完善并转化为可运行的测试。这本质上涉及实现步骤方法，使它们能够实际对被测应用程序进行操作。\n\
+  \n良好的步骤实现通常相对简单，并且在 Web 测试中，通常会委托给 Selenium 2 的页面对象类（见下文）来与实际网页进行交互。在编写步骤实现时，开发人员还应考虑如何在适当的时候重构现有步骤，使其在不同测试中更具可复用性。\n\
+  \n[代码清单 10-4] 展示了一个用 Groovy 实现的简单步骤集合示例：\n\n```\nclass BuyerSteps extends ScenarioSteps\
+  \ {\n       BuyerSteps(Pages pages) {\n             super(pages)\n       }\n   \
+  \    @Step\n       def opens_home_page() {\n             pages[HomePage].open()\n\
+  \       }\n       @Step\n       def chooses_category(name) {\n             pages[HomePage].chooseCategory(name)\n\
+  \       }\n       @Step\n       def chooses_by_keywords(name, keywords) {\n    \
+  \         pages[HomePage].searchByKeywords(keywords)\n       }\n       @Step\n \
+  \      def should_only_see_results_with_prices_bewteen(int minimumPrice,\n     \
+  \                                                  int maximumPrice) {\n       \
+  \      def prices = pages[SearchResultsPage].getPrices()\n             prices.each\
+  \ {\n                        assert (it >= minimumPrice && it <= maximumPrice)\n\
+  \             }\n       }\n       ...\n}\n```\n\n测试是通过使用页面对象模式来实现的，我们接下来将讨论这一模式。\n\
+  \n#### 页面对象模式\n\n这些步骤方法大量使用了页面对象模式。页面对象模式是一种与工具和框架无关的方式，它将关于网页的详细信息封装在一个类中，并通过更面向业务的方法名来呈现。例如，在上述步骤实现中，我们使用了诸如\
+  \ `chooseCategory` 和 `searchByKeyword` 这样的术语，而不是直接引用 HTML 字段或按钮。这不仅使步骤实现更具可读性，还使维护工作更加容易，因为对特定页面的更改只需在对应的页面对象中进行，而无需修改所有使用该页面的测试。简而言之，页面对象将测试所交互的\
+  \ GUI 区域建模为测试代码中的对象。该模式通过减少重复代码（如果 UI 发生变化，只需在同一个地方进行修复）来促进代码复用，并简化维护工作（代码逻辑与页面分离）。[⁸]\n\
+  \nSelenium 2 和 Thucydides 都为页面对象模式提供了强有力的支持，以使网页交互的实际实现更易于编写和维护。[代码清单 10-5] 展示了一个使用\
+  \ Thucydides 的简单页面对象类的摘录：\n\n```\nclass ClassifiedAdsPage extends PageObject {\n\
+  \       WebElement search;\n       .  .  .\n       NewsClassifiedPage(WebDriver\
+  \ driver) {\n             super(driver)\n       }\n       def chooseCategory(name)\
+  \ {\n       findBy('.name').then(By.partialLinkText(name)).then().click()\n    \
+  \   }\n       def searchByKeywords(keywords) {\n             element(search).typeAndEnter(keywords)\n\
+  \       }\n       . . .\n}\n```\n\n我们现在来看如何为我们的测试设置报告。\n\n#### 报告测试结果\n\n随着项目的进展，用户故事将被实现，验收测试也将通过。通过验收测试的相对数量，可以清晰地看出已完成的进度，以及剩余工作量的大致情况（参见[图\
+  \ 10-4]）。\n\n![9781430245698_Fig10-04.jpg](img/9781430245698_Fig10-04.jpg)\n\n[图\
+  \ 10-4]. *进行中项目的测试结果*\n\n了解验收标准自动化示例所涉及的步骤数量也是非常有用的。通常来说，执行一个验收标准所涉及的步骤越多，实现相应功能的复杂性就越高。因此，报告不仅应包含通过测试和待处理测试的数量，还应基于测试中涉及的步骤数来报告相应功能的相对复杂度。实际上，与仅报告通过测试的数量相比，这可以提供更均衡的进度衡量指标。\n\
+  \n能够深入分析某个特定功能，并聚焦于该功能的通过测试和待处理测试的数量，也是非常有用的。ATDD 报告的一个重要方面是，既能查看整体概览，也能专注于某个特定功能，并根据相应自动化验收标准的数量和质量来评估其就绪程度。\n\
+  \n#### 提供活文档\n\nATDD 技术还应提供一种活文档的形式，将业务目标和请求的功能一直追溯到叙述性的示例，以及这些功能如何被实现的图示。活文档不仅有助于以一种所有项目成员都理解的方式来表达规格说明，还能确保这些规格说明始终保持最新；如果由于某种原因规格说明不再与系统的实际行为匹配，相应的测试将会失败。因此，这些活的规格说明成为了关于系统预期功能的唯一真实来源，这在需要对系统进行更改时也会成为一项无价的资源。\n\
+  \n如[图 10-5]所示，已实现功能的报告既显示了高层级的业务目标（以“给定-当-然后”句式呈现），也展示了说明该目标如何实现的步骤。\n\n![9781430245698_Fig10-05.jpg](img/9781430245698_Fig10-05.jpg)\n\
+  \n[图 10-5]. *测试报告同时也提供了一种活文档的形式*\n\n不同的利益相关者，特别是开发人员和产品负责人，还可以翻阅相应的截图，查看该实现如何在运行中的应用程序上执行。当测试失败时，这些截图对于调试也非常有用。这不仅构成了活文档的一部分，还可以帮助业务负责人建立对自动化测试质量的信心。\n\
+  \n#### 结论\n\n如果没有充足的自动化测试套件以及对这些测试的高度信心，DevOps 是不可能实现的。基于实例的规格说明提供了一种建立这种信心的方式：首先用高层级的业务术语表达需求，然后通过自动化这些需求来提供一套活文档，详细说明哪些需求被提出以及它们是如何被实现的。并且，展望未来，由自动化规格说明提供的这份活文档，既提供了关于应用程序行为的唯一真实来源，也提供了一套回归测试，以保护应用程序免受非预期的更改。\n\
+  \n#### 继续前进\n\n本章为本书画上了句号。在学习了 DevOps 的基础知识之后，我们继续探索了 DevOps 的三个不同视角：指标与度量视图、流程视图和技术视图。\n\
+  \n\n\nDevOps 有助于弥合开发与运维之间的鸿沟，并简化整体软件交付流程。在 DevOps 中，通过减少批次大小和缩短周期时间来改善特性流动，与通过自动化发布及解耦部署和发布来改善交付同等重要。质量是开发与交付流程中固有的一部分。良好的周期时间是一个领先质量属性的例子，有助于连接开发与运维。但支持性质量属性（例如测试覆盖率或咖啡供应）同样重要。应采用相关模式来提升质量，例如区分内部质量和外部质量、使用场景描述质量，以及强调测试自动化组合并注入质量门禁。\n\
+  \n综上所述，应用 DevOps 方法是一种思维模式的转变。建立一个由开发人员和运维人员组成的团队至关重要，并且这个团队需要围绕共同的激励机制保持一致。\n\n\
+  快速反馈不仅通过实现高度自动化来获得。快速反馈也是一个与软件开发和交付流程密切相关的主题。实施和讨论 DevOps，以及如何将一方扩展或嵌入另一方，有诸多不同方式。采用一种整体性的方法，例如使用`看板`，可能是简化交付流程的绝佳选择。\n\
+  \n在 DevOps 中，另一个与流程相关的关注点涉及建立和维护良好的概念。其中一例是那些对开发和运维都很重要的非功能性需求。应避免概念性缺陷，并尽早使其暴露。这些缺陷通常源于有限的理性、复杂多变的环境或道德风险。识别和最小化概念性缺陷的方法包括：促进可追溯性、检查非功能性需求，以及协调目标。\n\
+  \n流程应通过工具来实现。整合正确的工具对 DevOps 至关重要。发布流程的主要部分应实现自动化。这里重要的模式包括：使用交付流水线、基线、共享版本号、自动版本控制、发布容器，以及采用基于任务的开发方式。一个发布包含许多不同类型的制品，包括源代码、构建脚本、数据库元素、基础设施即代码以及验收测试。\n\
+  \n我们已经涵盖了所有这些不同的方面。现在您应该已经准备好开始使用 DevOps 了。那还等什么呢？让我们开始吧！\n\n希望您喜欢阅读本书，就像我喜欢写作它一样。祝您一切顺利，在\
+  \ DevOps 的道路上取得巨大成功！\n\n[¹](http://twitter.com/devops_borat/status/202501609828257792)\n\
+  [²](http://thucydides.net/)\n[³](http://www.easyb.org)\n[⁴](http://www.jbehave.org)\n\
+  [⁵](http://dannorth.net/whats-in-a-story/)\n[⁶](http://seleniumhq.org/)\n[⁷](http://code.google.com/p/selenium/wiki/PageObjects)\n\
+  \n**索引**\n\n- **A**\n- 验收测试\n- 验收标准\n- 自动化\n- 给定-当-那么结构\n- 高层级测试\n- 实现\n\n\n\nJava\
+  \ 或 Groovy 类\n\n列表\n\n在线分类广告网站\n\n页面对象模式\n\n需求\n\n表驱动测试\n\n可工作的测试\n\nATDD\n\n沟通\n\
+  \n测试结果\n\n活文档\n\n进行中的项目\n\n透明度\n\n验收测试驱动开发 (ATDD)\n\n敏捷项目设置\n\n开发人员\n\n开发\n\n运维\n\
+  \n项目角色\n\n质量\n\n共同目标\n\n稳定性\n\n敏捷软件开发\n\nArquillian\n\nArtifactory\n\n功能\n\n工单\n\
+  \n自动发布\n\n基线\n\n数据库更新脚本\n\n活动\n\n示例\n\n扩展与收缩脚本\n\n解耦部署与发布\n\n蓝绿部署\n\n通过抽象分支\n\n\
+  暗启动\n\n特性开关\n\n交付流水线\n\n特性\n\n功能视角\n\n目标\n\n增量与迭代\n\nMaven 版本插件\n\n分配坐标\n\n在构建时调用\n\
+  \n参数化\n\n监控\n\n陷阱\n\n自动化最佳实践\n\n自动化的讽刺\n\n边际成本定律\n\n自动化悖论\n\n动词/名词错误\n\n先决条件\n\n\
+  发布候选版本\n\nRPM（*参见* RPM）\n\n脚本与工具链\n\n共享版本号\n\nShell 脚本\n\n基于任务的开发（*参见* 基于任务的开发）\n\
+  \n技术视角\n\n自动测试\n\n验收标准\n\n测试策略中的错误\n\n服务测试\n\n测试自动化金字塔\n\nUI 测试\n\n单元测试\n\n![images](img/square1.jpg)\
+  \  **B**\n\n基线\n\n创建\n\n定义\n\n启动\n\n\n\n\n"
+- '# C
+
+
+  - 行为驱动开发（BDD）
+
+  - 蓝绿部署
+
+  - 通过抽象分支
+
+  - 失效的敏捷度量
+
+  - 构建流水线。*参见* 交付流水线
+
+
+  ![图片](img/#) C
+
+
+  - 容量
+
+  - `changeset47.sql`
+
+  - `changeset93.sql`
+
+  - `chooseCategory`
+
+  - 经典度量
+
+  - `Collectd`
+
+  - `configurator`
+
+  - 收缩脚本
+
+  - 周期时间
+
+
+  '
+- "# D\n\n![图片](img/#) D\n\n- 暗启动\n- `Datadog`\n- 完成的定义（DoD）\n- 交付\n    - 自动发布（*参见*\
+  \ 自动发布）\n    - 变更\n    - 小版本优于大版本\n- 交付流水线\n    - 示例\n    - 交付软件的步骤\n    - 技术视角\n\
+  - 部署\n- 开发周期\n- DevOps\n    - Aaron Nichols\n    - 架构委员会\n    - 架构委员会与每周同步会议\n \
+  \   - 协作流程\n    - 部署\n    - 回顾会议\n    - 共享核心价值观\n    - 活动与方面\n    - 敏捷软件（*另见* 敏捷项目设置）\n\
+  \    - 定义\n    - 交付（*参见* 交付）\n    - 开发与运维的冲突\n    - 开发 vs. 运维（*参见* 开发 vs. 运维）\n\
+  \    - 特性流（*参见* 特性流）\n    - 影响与起源\n    - Lisa Crispin\n    - 度量与指标（*参见* 度量与指标）\n\
+  \    - 运维（*参见* 运维）\n    - 流程\n    - 角色与结构\n    - 任务与视图\n    - 工具\n    - 工具套件\n \
+  \   - 传统项目设置（*参见* 传统项目设置）\n    - 价值观与目标\n    - 视图\n- DevOps 领域矩阵\n    - 无序方法\n \
+  \   - 临时事件\n    - 激进的时间表\n    - 开发团队\n    - 故障负载\n    - 关键痛点\n    - 优先级排序\n- 常见反模式\n\
+  - 将开发嵌入运维\n- 将运维嵌入开发\n- 知识共享\n- NASA 航天飞机\n\n\n\n\n`nonfunctional requirements`\n\
+  \n`extend development to operations`\n\n`delivery process reliability`\n\n`infrastructure\
+  \ code`\n\n`Kanban method`\n\n`processes and tools`\n\n`software development`\n\n\
+  `extend operations to development`\n\n`convergence`\n\n`log files`\n\n`monitoring\
+  \ and production metrics`\n\n`improved approach`\n\n`expedite lane`\n\n`filtering\
+  \ and prioritizing work items`\n\n`gatekeeper`\n\n`holistic changes`\n\n`initial\
+  \ approach`\n\n`key enablers`\n\n`value stream`\n\n`internal process and micro-optimized\
+  \ solution`\n\n`Dev vs. Ops`\n\n`conflict about performance`\n\n`conflicts after\
+  \ deployment`\n\n`conflicts during deployment`\n\n`DgenerateBackupPoms`\n\n**E**\n\
+  \n`EAR`\n\n`easyb`\n\n`Environment`\n\n`Expansion scripts`\n\n**F**\n\n`Failure`\n\
+  \n`Fault`\n\n`Feature toggles`\n\n`Flow of features`\n\n`batch size`\n\n`cycle time`\n\
+  \n`lead time`\n\n`Takt time`\n\n`throughput`\n\n`Flyway`\n\n`Function points`\n\n\
+  `FURPS acronym`\n\n`Fuzzy Front End (FFE)`\n\n**G**\n\n`Ganglia`\n\n`Git`\n\n`given-when-then\
+  \ structure`\n\n`@goal annotation`\n\n`Groovy plug-in`\n\n**H**\n\n`Hawthorne effect`\n\
+  \n`Horizontal optimization`\n\n**I**\n\n`Information Technology Infrastructure Library\
+  \ (ITIL)`\n\n`Infrastructure as code`\n\n`Agile software development`\n\n`CFEngine`\n\
+  \n`Chef`\n\n`definition`\n\n`DevOps movement`\n\n`errors and misunderstandings`\n\
+  \n`perl`\n\n`puppet`\n\n`'apache2' package`\n\n`Apache web server`\n\n`ASF`\n\n\
+  `Augeas`\n\n`autosign.conf file`\n\n`client`\n\n`configuration files`\n\n`Cucumber\
+  \ and RSpec tests`\n\n`definition`\n\n`/etc/puppet`\n\n`Geppetto`\n\n\n\nJenkins\n\
+  \nlucid32 box\n\nmanifests\n\nmetaparameters\n\nnodes creation\n\nplatform-generated\
+  \ data\n\nprovision\n\npuppet-lint\n\nresource\n\ntarget topolog\n\nTDD\n\nUbuntu\
+  \ package\n\nweb server\n\nscripts\n\ntarget machines\n\nupdate any shared environments\n\
+  \nVagrant\n\nbase box\n\nconfiguration files\n\ndefinition\n\nhost-only networking\n\
+  \n`vagrantbox.es`\n\ninitial Vagrant file\n\nJenkins Build Job\n\nmulti-VM environments\n\
+  \noutput\n\nreload\n\nRubyGems\n\nshut down and reboot\n\nsuspend/destroy\n\ntarget\
+  \ topology\n\ntest and development environments\n\nUbuntu 10.4 box\n\n> vagrant\
+  \ ssh\n\nvirtual environment\n\nIT service management (ITSM)\n\n**J**\n\nJBehave\n\
+  \nJenkins\n\ncontinuous integration server\n\nPuppet\n\nAuditable\n\nclient-server\
+  \ model\n\nfirewall settings\n\nGit Pull Requests and Running Root Manifest\n\n\
+  Linux-based virtual machine\n\nOSUOSL\n\npuppet-concat\n\npuppetlabs-firewall\n\n\
+  puppetlabs-ntp\n\npuppetlabs-stdlib\n\npuppet-sshd\n\nsource of truth\n\nstand-alone\
+  \ mode\n\nTestable\n\ntransparent\n\nVagrant integrates\n\nVagrant testing\n\nJIRA\n\
+  \n**K**\n\nKanban\n\ndemand signal\n\nfive core properties\n\ncollaborative process\n\
+  \nexplicit process\n\nflow management\n\nWIP limit\n\nworkflow visualization\n\n\
+  Kanban boards\n\nexpedite lane\n\nhorizontal lanes\n\nmultitasking\n\nsoftware tools\n\
+  \nvertical lanes\n\nroles and process\n\n\n\n全局性变革\n\n目录\n\n![images](img/square1.jpg)  **L**\n\
+  \nlastRun.txt\n\n前置时间\n\n--limit 1\n\n有限理性\n\nLiquibase\n\n活文档\n\n![images](img/square1.jpg)  **M**\n\
+  \n魔法王国，战争研究\n\nmanager.createSummary 流程\n\nMaven\n\n平均检测时间 (MTTD)\n\n平均修复/解决时间 (MTTR)\n\
+  \n测量与度量\n\n敏捷方法\n\n故障度量\n\n变更\n\n完成的定义 (DoD)\n\n一次性指针\n\n解决方案\n\n价值\n\n度量的传统用法\n\
+  \n道德风险循环\n\nMunin\n\n![images](img/square1.jpg)  **N**\n\nNagios\n\nNew Relic\n\n\
+  newVersion\n\nNexus\n\n创建节点\n\n![images](img/square1.jpg)  **O**\n\n运维\n\n敏捷流程\n\
+  \n与开发\n\n横向优化\n\nITSM\n\n发布时段\n\n![images](img/square1.jpg)  **P**\n\n页面对象模式\n\n\
+  pastRun\n\nPingdom\n\npostinstall 脚本\n\n委托-代理问题\n\nPuppet\n\n'apache2' 包\n\nApache\
+  \ Web 服务器\n\nASF\n\nAugeas\n\nautosign.conf 文件\n\n客户端\n\n配置文件\n\nCucumber 和 RSpec\
+  \ 测试\n\n定义\n\n/etc/puppet\n\nGeppetto\n\nlucid32 盒子\n\n清单文件\n\n元参数\n\n平台生成的数据\n\n\
+  puppet-lint\n\n资源\n\n目标拓扑结构\n\nTDD\n\nUbuntu 包\n\nWeb 服务器\n\n![images](img/square1.jpg)  **Q**\n\
+  \n质量\n\n特性\n\n持续集成\n\n定义\n\n退化\n\n外部质量\n\n内部质量\n\n关键发现\n\n可度量属性\n\n质量保证 (QA)\n\n\
+  质量门\n\n示例\n\n\n\n### 索引\n\n## F\n\n-   `features`\n-   `typical usage of`\n-   `reliability\
+  \ on context`\n-   `scenarios`\n-   `test automation mix` (*参见* `Automatic testing`)\n\
+  -   **R**\n    -   `Rally Software`. *参见* `DevOps`\n    -   `Release`\n    -   `Resilience`\n\
+  \    -   `rev`\n    -   `-r 1:HEAD`\n    -   `RPM`\n        -   `spec file` 和 `configuration`\n\
+  \        -   `topology`\n    -   `rpmbuild tool`\n    -   `Running tested features`\
+  \ (`RTF`)\n-   **S**\n    -   `Scrum`\n    -   `searchByKeyword`\n    -   `Selenium\
+  \ 2`\n    -   `Shared incentives`\n        -   `Magic Kingdoms`，战争研究\n        -\
+  \   `team`\n        -   `Alistair Cockburn` 指出\n        -   `behavior`\n       \
+  \ -   `complementary skills`\n        -   `consensus culture`\n        -   `definition`\n\
+  \        -   `development` 和 `operations`\n        -   `DevOps` (*参见* `DevOps`)\n\
+  \        -   `facilitator` 和 `caretakers`\n        -   `foundations`\n        -\
+  \   `goals`\n        -   `Hawthorne effect`\n        -   `management`\n        -\
+  \   `motivation`\n        -   `path`\n        -   `quick wins`\n        -   `scope`\n\
+  \        -   `size`\n        -   `slack time`\n        -   `steps`，重新安排与规划\n   \
+  \     -   `Tuckman’s stages`\n        -   `working agreements`\n    -   `Shared\
+  \ version number`\n        -   `access`\n        -   `advantages`\n        -   `pass`\n\
+  \    -   `SNAPSHOT`\n        -   `1.0.0-SNAPSHOT`\n        -   `1.0.13-SNAPSHOT`\n\
+  \    -   `Sonar`\n    -   `Specification by example`. *另请参见* `Acceptance test`\n\
+  \    -   `Staged builds`. *参见* `Delivery pipelines`\n    -   `Static code analysis`\n\
+  \    -   `--stop-on-copy`\n    -   `Subversion`\n-   **T**\n    -   `Table-driven\
+  \ tests`\n    -   `$TAG`\n    -   `Takt time`\n    -   `Task-based development`\n\
+  \        -   `example`\n        -   `features`\n        -   `prerequisites`\n  \
+  \  -   `Technical debt`\n    -   `Test coverage`\n    -   `Test-driven development`\
+  \ (`TDD`)\n    -   `Theory of constraints` (`TOC`)\n    -   `Throughput`\n    -\
+  \   `Thucydides` *另请参见* `Acceptance test`\n        -   `arbitrary groupings`\n \
+  \       -   `BDD`\n        -   `integrate story into`\n        -   `open source\
+  \ library`\n        -   `pending report`\n        -   `reports`\n    -   `Ticket\
+  \ system`\n    -   `Time-to-volume`\n    -   `Traditional project settings`\n  \
+  \      -   `common language`\n        -   `development`\n        -   `emphasis on\
+  \ titles`\n        -   `fear`\n        -   `hero cult`\n        -   `operations`\n\
+  \        -   `planning`\n        -   `programming`\n        -   `separate teams`\n\
+  \        -   `shadow responsibilities`\n        -   `software functionality`\n \
+  \       -   `testers` 和 `QA`\n        -   `ticket systems`\n        -   `waterfall-like\
+  \ scenario`\n-   **U**\n    -   `Unified and holistic approach`\n        -   `attributes`\n\
+  \            -   `aligning goals`\n            -   `foster traceability`\n     \
+  \       -   `nonfunctional requirement checking`\n        -   `conceptual deficits`\n\
+  \            -   `chain of rationality`\n            -   `complex and dynamic environments`\n\
+  \            -   `conceptual deficits`\n            -   `factors of`\n         \
+  \   -   `moral hazard`\n            -   `principal-agent problem`\n        -   `nonfunctional\
+  \ requirements`\n            -   `definition`\n            -   `FURPS acronym`\n\
+  \            -   `Gojko Adzic’s opinion`\n            -   `sample constraints`\n\
+  -   **V**\n    -   `Vagrant`\n        -   `base box`\n        -   `configuration\
+  \ files`\n        -   `definition`\n        -   `host-only networking`\n       \
+  \ -   `http://vagrantbox.es`\n        -   `initial Vagrant file`\n        -   `Jenkins\
+  \ Build Job`\n        -   `multi-VM environments`\n        -   `output`\n      \
+  \  -   `reload`\n        -   `RubyGems`\n        -   `shut down and reboot`\n  \
+  \      -   `suspend/destroy`\n        -   `target topology`\n        -   `Ubuntu\
+  \ 10.4 box`\n        -   `> vagrant ssh`\n    -   `Veewee`\n    -   `virtual environments`\n\
+  \    -   `Velocity`\n    -   `versions:set`\n    -   `versions:set -DnewVersion=1.0.0`\n\
+  \    -   `Vertical optimization`\n-   **W**, **X**\n    -   `wget`\n    -   `Work\
+  \ in process` (`WIP`)\n-   **Y**, **Z**\n    -   `YaST`\n    -   `YUM`\n"
