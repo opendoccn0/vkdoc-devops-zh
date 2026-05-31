@@ -1,4 +1,0 @@
-# ARGV << "--debug"
-
-ARGV << "--rack"
-
